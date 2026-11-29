@@ -1,0 +1,56 @@
+# An ordinary day: eight deliveries, three ramps, one refrigerated.
+# Hours are whole hours; a delivery of duration d starting at s occupies [s, s + d).
+
+opens = 6
+closes = 14
+precedence = [["D4", "D6"], ["D1", "D5"]]
+
+[[ramps]]
+name = "R1"
+refrigerated = true
+
+[[ramps]]
+name = "R2"
+refrigerated = false
+
+[[ramps]]
+name = "R3"
+refrigerated = false
+
+[[deliveries]]
+name = "D1"
+duration = 2
+refrigerated = true
+
+[[deliveries]]
+name = "D2"
+duration = 3
+refrigerated = true
+
+[[deliveries]]
+name = "D3"
+duration = 2
+refrigerated = true
+
+[[deliveries]]
+name = "D4"
+duration = 3
+
+[[deliveries]]
+name = "D5"
+duration = 2
+forklift = "W1"
+
+[[deliveries]]
+name = "D6"
+duration = 1
+forklift = "W1"
+
+[[deliveries]]
+name = "D7"
+duration = 2
+forklift = "W1"
+
+[[deliveries]]
+name = "D8"
+duration = 4

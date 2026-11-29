@@ -1,0 +1,29 @@
+# The mini day of lesson 3.4, Part A: small enough to check by hand.
+# Hours are whole hours; a delivery of duration d starting at s occupies [s, s + d).
+
+opens = 8
+closes = 12
+precedence = [["A", "C"]]
+
+[[ramps]]
+name = "R1"
+refrigerated = true
+
+[[ramps]]
+name = "R2"
+refrigerated = false
+
+[[deliveries]]
+name = "A"
+duration = 2
+refrigerated = true
+
+[[deliveries]]
+name = "B"
+duration = 1
+forklift = "W"
+
+[[deliveries]]
+name = "C"
+duration = 2
+forklift = "W"

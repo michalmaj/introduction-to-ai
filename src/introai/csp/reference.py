@@ -229,3 +229,97 @@ def count_solutions(csp: CSP, cap: int | None = None) -> int:
 
     backtrack({}, dict(csp.domains))
     return found
+
+
+# --- the warehouse delivery day ---------------------------------------------------------
+
+
+def _apart(da: int, db: int) -> Callable[[tuple, tuple], bool]:
+    """Two placements (ramp, start) whose hours [start, start + duration) do not overlap."""
+
+    def apart(x, y):
+        return x[1] + da <= y[1] or y[1] + db <= x[1]
+
+    return apart
+
+
+def delivery_csp(day) -> CSP:
+    """The delivery day as a CSP (the model of lesson 3.4).
+
+    One variable per delivery, in file order; its value is ``(ramp name, start)``.
+    The hours and cooling rules narrow the domains (ramps in file order, then start
+    hours ascending). The ramp, order and forklift rules are binary constraints
+    named ``"ramp"``, ``"order"`` and ``"forklift"``.
+    """
+    from introai.csp.core import Constraint
+
+    domains = {
+        d.name: [
+            (ramp.name, start)
+            for ramp in day.ramps
+            if ramp.refrigerated or not d.refrigerated
+            for start in range(day.opens, day.closes - d.duration + 1)
+        ]
+        for d in day.deliveries
+    }
+    constraints = []
+    deliveries = list(day.deliveries)
+    for i, a in enumerate(deliveries):
+        for b in deliveries[i + 1 :]:
+            apart = _apart(a.duration, b.duration)
+
+            def same_ramp_apart(x, y, apart=apart):
+                return x[0] != y[0] or apart(x, y)
+
+            constraints.append(Constraint((a.name, b.name), same_ramp_apart, "ramp"))
+            if a.forklift is not None and a.forklift == b.forklift:
+                constraints.append(Constraint((a.name, b.name), apart, "forklift"))
+    for first, second in day.precedence:
+        duration = day.delivery(first).duration
+
+        def before(x, y, duration=duration):
+            return x[1] + duration <= y[1]
+
+        constraints.append(Constraint((first, second), before, "order"))
+    return CSP([d.name for d in deliveries], domains, constraints)
+
+
+def schedule_violations(day, schedule: Mapping) -> list[tuple[str, tuple[str, ...]]]:
+    """Every broken rule of ``schedule`` as ``(rule, names)``, independent of any model.
+
+    The rules are ``"hours"``, ``"cold"``, ``"ramp"``, ``"order"`` and ``"forklift"``;
+    a delivery with no place is ``"missing"`` and one at a ramp the day does not
+    have is ``"unknown ramp"``. An empty list means the schedule is valid.
+    """
+    problems: list[tuple[str, tuple[str, ...]]] = []
+    ramps = {ramp.name: ramp for ramp in day.ramps}
+    placed = []
+    for d in day.deliveries:
+        if d.name not in schedule:
+            problems.append(("missing", (d.name,)))
+            continue
+        ramp, start = schedule[d.name]
+        if ramp not in ramps:
+            problems.append(("unknown ramp", (d.name,)))
+            continue
+        if start < day.opens or start + d.duration > day.closes:
+            problems.append(("hours", (d.name,)))
+        if d.refrigerated and not ramps[ramp].refrigerated:
+            problems.append(("cold", (d.name,)))
+        placed.append((d, ramp, start))
+
+    def overlap(p, q) -> bool:
+        return p[2] < q[2] + q[0].duration and q[2] < p[2] + p[0].duration
+
+    for i, p in enumerate(placed):
+        for q in placed[i + 1 :]:
+            if p[1] == q[1] and overlap(p, q):
+                problems.append(("ramp", (p[0].name, q[0].name)))
+            if p[0].forklift is not None and p[0].forklift == q[0].forklift and overlap(p, q):
+                problems.append(("forklift", (p[0].name, q[0].name)))
+    where = {p[0].name: p for p in placed}
+    for first, second in day.precedence:
+        if first in where and second in where:
+            if where[first][2] + where[first][0].duration > where[second][2]:
+                problems.append(("order", (first, second)))
+    return problems
