@@ -28,7 +28,7 @@ Najczęstsza pomyłka to start o 11 dla dostawy dwugodzinnej (skończyłaby się
 | Plan | Odpowiedź | Dlaczego |
 |---|---|---|
 | 1 | `"ramp"` | A zajmuje R1 od 8 do 10, a B stoi przy R1 od 9 do 10 |
-| 2 | `"none"` | B (9–10) i C (10–12) przy R2 się stykają, wózek W kończy B o 10 i zaczyna C o 10, a A kończy się o 10, zanim zacznie się C |
+| 2 | `"none"` | B (9–10) i C (10–12) przy R2 się stykają, wózek W kończy B o 10 i zaczyna C o 10, a A kończy się o 10, dokładnie wtedy, gdy zaczyna się C |
 | 3 | `"hours"` | C zaczyna się o 11 i trwa 2 godziny, więc skończyłaby się o 13 |
 | 4 | `"order"` | A kończy się o 11, a C zaczyna o 10 |
 | 5 | `"cold"` | A jest chłodzona, a stoi przy R2 |

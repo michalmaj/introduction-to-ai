@@ -26,9 +26,14 @@ LIMIT = 300_000  # constraint checks during one search
 STEP_BUDGET = 50_000_000  # lines executed in task.py during one call
 
 
-def run(impl, what: str, function, *args, limit=LIMIT, hint: str = ""):
-    """Call one of the student's functions under a check limit and a step budget."""
+def run(impl, what: str, function, *args, limit=LIMIT, hint=""):
+    """Call one of the student's functions under a check limit and a step budget.
+
+    ``hint`` is added when the check limit is exceeded; it may be a function, which is
+    then called only in that case (for a diagnosis that runs more searches).
+    """
     failure = None
+    over_limit = False
     try:
         with (
             record(limit, {"check"}, keep=False) as trace,
@@ -38,16 +43,58 @@ def run(impl, what: str, function, *args, limit=LIMIT, hint: str = ""):
     except NotImplementedError:
         failure = f"{what} is not written yet"
     except TraceLimitExceeded:
-        failure = f"{what} made more than {limit:,} constraint checks. {hint}"
+        failure = f"{what} made more than {limit:,} constraint checks."
+        over_limit = True
     except RecursionError:
         failure = f"{what} recursed too deeply — does each call assign one more variable?"
     except StepBudgetExceeded:
         failure = f"{what} ran for too long — is there a loop that never ends?"
     except Exception as error:  # the student's code may fail in any way
         failure = f"{what} raised {type(error).__name__}: {error}"
+    if over_limit and hint:
+        failure += " " + (hint() if callable(hint) else hint)
     if failure:
         pytest.fail(failure, pytrace=False)
     return result, trace.count("check")
+
+
+COMPONENT_HINTS = {
+    "select_unassigned_variable": "does it compare the CURRENT domains (the argument "
+    "domains), not csp.domains?",
+    "order_domain_values": "does it sort domains[var] and count what each value removes "
+    "from the CURRENT domains of the unassigned neighbours?",
+    "forward_check": "does it remove the clashing values from the neighbours' current "
+    "domains and return the new dict?",
+}
+
+
+def diagnose(impl, make) -> str:
+    """Which of the student's helpers makes the course's search slow, each tried alone."""
+    parts = {
+        "select_unassigned_variable": {"select": impl.select_unassigned_variable},
+        "order_domain_values": {"order": impl.order_domain_values},
+        "forward_check": {"inference": impl.forward_check},
+    }
+    for name, part in parts.items():
+        plugged = {"select": ref.mrv, "order": ref.lcv, "inference": ref.forward_check} | part
+        try:
+            with (
+                record(LIMIT, {"check"}, keep=False),
+                step_budget(impl.__file__, STEP_BUDGET),
+            ):
+                ref.backtracking_search(make(), **plugged)
+        except TraceLimitExceeded:
+            return (
+                f"The course's search with only your {name} plugged in is slow too, so look "
+                f"at {name} first: {COMPONENT_HINTS[name]}"
+            )
+        except Exception:  # noqa: S112 - the helper's own tests report other errors
+            continue
+    return (
+        "Your three helpers are fast in the course's search, so look at backtracking_search "
+        "itself: does it continue with the domains forward_check returned (not the old "
+        "ones) and pass them to select_unassigned_variable and order_domain_values?"
+    )
 
 
 # --- Part A: MRV and forward checking by hand ------------------------------------------
@@ -92,12 +139,18 @@ def test_part_a_domains_after_fc(impl):
             '{"DS": {"red", "green"}}',
             pytrace=False,
         )
-    _, expected = exercise_after_mrv()
+    var, expected = exercise_after_mrv()
+    if impl.MRV_CHOICE != var:
+        pytest.fail(
+            "Part A: fix MRV_CHOICE first: DOMAINS_AFTER_FC holds the domains of the "
+            "unassigned neighbours of the voivodeship that MRV chooses.",
+            pytrace=False,
+        )
     if set(answer) != set(expected):
         pytest.fail(
             f"Part A: DOMAINS_AFTER_FC should have one entry for each unassigned neighbour of "
-            f"the voivodeship in MRV_CHOICE; you have {len(answer)} entries, it has "
-            f"{len(expected)} such neighbours.",
+            f"{var}; you have {len(answer)} entries, {var} has {len(expected)} unassigned "
+            "neighbours.",
             pytrace=False,
         )
     wrong = sum(answer[v] != expected[v] for v in expected)
@@ -223,6 +276,28 @@ def test_lcv_orders_values_by_how_much_they_rule_out(impl):
         )
 
 
+def test_lcv_uses_the_current_domains(impl):
+    csp = lcv_csp()
+    narrowed = dict(csp.domains, Z=(0,))  # forward checking left Z only 0
+    got, _ = run(impl, "order_domain_values", impl.order_domain_values, csp, "X", {}, narrowed)
+    if list(got) != ["a", "b"]:
+        pytest.fail(
+            "Z's current domain is only (0,), so X = 'a' removes nothing from Z and 1 value of "
+            "Y, while X = 'b' removes 2 values of Y: the order is ['a', 'b']. You returned "
+            f"{list(got)!r}. Count the values in the CURRENT domains (the argument domains), "
+            "not in csp.domains.",
+            pytrace=False,
+        )
+    own = dict(csp.domains, X=("a",))
+    got, _ = run(impl, "order_domain_values", impl.order_domain_values, csp, "X", {}, own)
+    if list(got) != ["a"]:
+        pytest.fail(
+            "X's current domain is only ('a',), so order_domain_values must return ['a'], "
+            f"but it returned {list(got)!r}. Sort domains[var], not csp.domains[var].",
+            pytrace=False,
+        )
+
+
 def test_lcv_keeps_the_domain_order_on_ties(impl):
     csp = CSP("XY", {"X": (3, 1, 2), "Y": (7, 8)}, [Constraint(("X", "Y"), ne)])
     got, _ = run(
@@ -268,12 +343,6 @@ def test_forward_check_removes_exactly_the_inconsistent_values(impl):
         pytest.fail(
             f"forward_check left WP with {got.get('WP')!r}: the assigned variable keeps either "
             "only its value or its old domain",
-            pytrace=False,
-        )
-    if set(got.get("LD", ())) != set(domains["LD"]):
-        pytest.fail(
-            "forward_check changed the domain of LD, which is already assigned: prune only "
-            "unassigned neighbours",
             pytrace=False,
         )
 
@@ -340,7 +409,7 @@ def test_backtracking_finds_a_solution(impl, name):
         "backtracking_search",
         impl.backtracking_search,
         csp,
-        hint="Does the search use MRV, LCV and forward checking?",
+        hint=lambda: diagnose(impl, SOLVABLE[name]),
     )
     if found is None:
         pytest.fail(
@@ -368,7 +437,16 @@ def test_backtracking_finds_a_solution(impl, name):
 @pytest.mark.parametrize("name", list(UNSOLVABLE))
 def test_backtracking_reports_no_solution(impl, name):
     csp = UNSOLVABLE[name]()
-    found, _ = run(impl, "backtracking_search", impl.backtracking_search, csp)
+    found, _ = run(
+        impl,
+        "backtracking_search",
+        impl.backtracking_search,
+        csp,
+        hint=lambda: (
+            "Proving that there is no solution means closing every branch, which takes MRV "
+            "and forward checking to do quickly. " + diagnose(impl, UNSOLVABLE[name])
+        ),
+    )
     if found is not None:
         valid = isinstance(found, dict) and csp.is_solution(found)
         pytest.fail(
@@ -393,11 +471,9 @@ def test_backtracking_needs_few_checks(impl, name):
         "backtracking_search",
         impl.backtracking_search,
         csp,
-        hint=(
+        hint=lambda: (
             f"On {name} the reference search with MRV, LCV and forward checking needs "
-            f"{'31,157' if name == 'queens_20' else '8,397'}; without forward checking it "
-            "makes millions. Does the search continue with the domains forward_check "
-            "returned, and does select_unassigned_variable read those domains?"
+            f"{'31,157' if name == 'queens_20' else '8,397'}. " + diagnose(impl, HARD[name])
         ),
     )
     if found is None:

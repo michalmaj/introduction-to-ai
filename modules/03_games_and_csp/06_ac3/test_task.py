@@ -173,8 +173,16 @@ def test_ac3_solves_an_easy_sudoku(impl):
             f"{left} cells undecided.",
             pytrace=False,
         )
-    solution = {cell: got[cell][0] for cell in csp.variables}
-    assert csp.is_solution(solution)
+    solution = {cell: next(iter(got[cell])) for cell in csp.variables}
+    if not csp.is_solution(solution):
+        broken = csp.violated(solution)
+        pytest.fail(
+            "every cell has one digit left, but the grid breaks the rules, e.g. between "
+            f"{broken[0].scope if broken else 'a cell and its domain'}: a value was kept "
+            "without support. Check that revise keeps a value only when some value of the "
+            "neighbour goes with it.",
+            pytrace=False,
+        )
 
 
 def test_ac3_detects_a_wipeout(impl):

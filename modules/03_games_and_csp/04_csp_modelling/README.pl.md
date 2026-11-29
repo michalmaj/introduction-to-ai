@@ -11,7 +11,7 @@ Po tej lekcji:
 - zapiszesz problem jako CSP: zmienne, dziedziny i ograniczenia;
 - rozróżnisz ograniczenia unarne, binarne i globalne i zamienisz „wszystkie różne” na pary;
 - narysujesz graf ograniczeń i powiesz, co mówi o problemie;
-- policzysz, ile przypisań ma przestrzeń problemu i dlaczego przeszukiwanie CSP idzie zmienna po zmiennej;
+- policzysz, ile przypisań ma przestrzeń problemu, i wyjaśnisz, dlaczego przeszukiwanie CSP przypisuje zmienne po jednej;
 - zbudujesz model dnia dostaw w magazynie, który przyjmuje poprawne harmonogramy i odrzuca błędne.
 
 ## Problem
@@ -63,7 +63,7 @@ Bywają też **preferencje**, czyli warunki miękkie typu „lepiej rano niż wi
 - **częściowe**, gdy brakuje w nim jakiejś zmiennej, i **pełne**, gdy ma wszystkie;
 - **spójne**, gdy nie łamie żadnego ograniczenia między przypisanymi zmiennymi.
 
-**Rozwiązanie** to przypisanie pełne i spójne. W kodzie przypisanie to słownik, a `csp.is_solution(przypisanie)` sprawdza wszystkie trzy warunki.
+**Rozwiązanie** to przypisanie pełne i spójne. W kodzie przypisanie to słownik, a `csp.is_solution(przypisanie)` sprawdza, czy przypisanie jest pełne, czy każda wartość należy do dziedziny swojej zmiennej i czy żadne ograniczenie nie jest złamane.
 
 ### Graf ograniczeń
 
@@ -183,7 +183,7 @@ Kolejność: D4 przed D6 i D1 przed D5.
 
 **Dziedziny.**
 
-- D1 jest chłodzona, więc stoi tylko przy R1. Trwa 2 godziny i musi skończyć się do 14:00, więc może zacząć o 6, 7, …, 12. To 7 wartości: `("R1", 6)`, …, `("R1", 12)`.
+- D1 jest chłodzona, więc stoi tylko przy R1. Trwa 2 godziny i musi skończyć się do 14:00, więc może się zacząć o 6, 7, …, 12. To 7 wartości: `("R1", 6)`, …, `("R1", 12)`.
 - D4 może stanąć przy każdej z trzech ramp. Trwa 3 godziny, więc zaczyna się najpóźniej o 11. To 6 startów razy 3 rampy, czyli 18 wartości.
 - Tak samo liczymy pozostałe: D2 ma 6 wartości, D3 7, D5 21, D6 24, D7 21, a D8 15.
 
@@ -239,6 +239,7 @@ Metoda „wygeneruj i sprawdź”, która przegląda wszystkie pełne przypisani
 4. **Kolejność sprawdzana po starcie.** Ograniczenie kolejności sprawdza tylko, czy *a* zaczyna się przed *b*. Reguła wymaga, żeby *a* się skończyła, zanim *b* się zacznie.
 5. **Odwrócona kolejność.** Para (*a*, *b*) zostaje przeczytana jako „*b* przed *a*”. Model odrzuca wtedy wszystkie poprawne plany.
 6. **Wózek sprawdzany tylko przy jednej rampie.** Ograniczenie wózka porównuje godziny tylko wtedy, gdy obie dostawy stoją przy tej samej rampie. Wózek nie może jednak być w dwóch miejscach naraz.
+7. **Lambda, która pamięta ostatnią dostawę.** Relacja kolejności powstaje w pętli jako `lambda x, y: x[1] + duration <= y[1]`. Lambda odczytuje `duration` dopiero przy wywołaniu, a wtedy zmienna ma wartość z ostatniego obrotu pętli. Każde ograniczenie kolejności używa więc czasu trwania dostawy z ostatniej pary na liście.
 
 Testy lekcji wykrywają każdy z tych błędów.
 

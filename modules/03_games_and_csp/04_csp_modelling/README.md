@@ -63,7 +63,7 @@ An **assignment** gives values to some variables, for example {*X* = 1}. An assi
 - **partial** when some variable is missing, and **complete** when all are there;
 - **consistent** when it breaks no constraint between the assigned variables.
 
-A **solution** is a complete, consistent assignment. In code an assignment is a dictionary, and `csp.is_solution(assignment)` checks all three conditions.
+A **solution** is a complete, consistent assignment. In code an assignment is a dictionary, and `csp.is_solution(assignment)` checks that the assignment is complete, that every value belongs to its variable's domain and that no constraint is broken.
 
 ### The constraint graph
 
@@ -239,6 +239,7 @@ The size of the assignment space in this lesson's examples:
 4. **Order by start times.** The order constraint only checks that *a* starts before *b*. The rule requires *a* to finish before *b* starts.
 5. **The order turned around.** The pair (*a*, *b*) is read as "*b* before *a*". The model then rejects every valid plan.
 6. **A forklift checked at one ramp only.** The forklift constraint compares the hours only when both deliveries stand at the same ramp. A forklift, however, cannot be in two places at once.
+7. **A lambda that remembers the last delivery.** The order relation is built in a loop as `lambda x, y: x[1] + duration <= y[1]`. The lambda reads `duration` only when it is called, and by then the variable holds the value from the loop's last pass. Every order constraint then uses the duration of the delivery in the last pair on the list.
 
 The lesson's tests catch each of these mistakes.
 

@@ -52,7 +52,7 @@ function BACKTRACK(csp, assignment, domains) returns a solution or failure
 
 ### Choosing a variable: MRV
 
-The **MRV** (*minimum remaining values*) heuristic chooses the variable with the fewest values left in its current domain. It is also called the "fail first" rule. If some variable cannot be assigned anyway, it is better to find out at once than after assigning ten others.
+The **MRV** (*minimum remaining values*) heuristic chooses the variable with the fewest values left in its current domain. It is also called the "fail first" rule. If some variable cannot be given a value anyway, it is better to find out at once than after assigning ten others.
 
 At the start all domains are usually equal, so MRV needs a tie-break. The course uses this rule:
 
@@ -145,7 +145,7 @@ Take the three-colour map. Mazowieckie is already red and świętokrzyskie green
 | Time | O(*d*<sup>*n*</sup>) in the worst case, like any search over assignments; in practice orders of magnitude less |
 | Memory | O(*n*<sup>2</sup>·*d*): each of the *n* levels keeps its own copy of the domains |
 
-Assignments and constraint checks of the reference version, where "> 300k" means the search was stopped after 300,000 checks:
+Assignments and constraint checks of the reference version. "> 300k" means the search was stopped after 300,000 checks. Two cells of the FC column, for 20 queens and the `medium` sudoku, were measured without a limit, to show what they really cost:
 
 | Problem | plain | MRV | FC | MRV + FC | MRV + FC + LCV |
 |---|---|---|---|---|---|
@@ -160,7 +160,7 @@ What the table shows:
 
 - **MRV without FC does not help on the queens,** for the reason given above. On the map it helps, because the degree breaks the ties, and the degree changes with every assignment.
 - **MRV with FC is the biggest gain:** on 20 queens more than 25 million checks become 6 thousand.
-- **LCV does not always pay off.** It reduces the number of assignments on the queens, but every value must be scored, which costs checks. On the hard sudoku and on the `peak` day it leads the search down a worse path, and there are more assignments.
+- **LCV does not always pay off.** On 8 and 20 queens it reduces the number of assignments, but every value must be scored, which costs checks. On the hard sudoku and on the `peak` day it leads the search down a worse path, and there are more assignments.
 
 ## Limitations
 
@@ -172,10 +172,11 @@ What the table shows:
 1. **MRV without the tie-break.** With equal domains it simply takes the first variable. At the start of the search, when all domains are equal, MRV then chooses blindly.
 2. **Degree counted with assigned neighbours.** The tie is broken by the number of all neighbours, not only the unassigned ones. A variable whose neighbours are already assigned constrains no future decisions.
 3. **LCV turned around.** The values are sorted from the most constraining, because the sort direction got mixed up. That is the opposite of the rule we want.
-4. **An empty domain passed on.** Forward checking removes values but does not check whether a domain became empty. The search then goes deeper and finds the dead end only many steps later.
+4. **An empty domain passed on.** Forward checking removes values but does not check whether a domain became empty. The search then goes one level deeper and only there notices that a variable has no value left. The function also breaks its contract, which says to return `None` on a wipeout.
 5. **Domains pruned in place.** Forward checking changes the dictionary it was given instead of a copy. After backtracking the search sees domains pruned by a branch that no longer exists.
 6. **Forward checking whose result is thrown away.** The search checks whether forward checking returned `None`, but continues with the old domains. MRV then sees full domains, and the search makes millions of checks.
 7. **An assignment that is never undone.** After a dead end the variable stays in the assignment. The search still treats it as assigned and misses solutions.
+8. **LCV on the full domains.** A value's cost is counted on `csp.domains` instead of the current domains, or LCV sorts the values of `csp.domains[var]`. Values that forward checking has already removed come back into play, and the score no longer says how much a value really takes from the neighbours.
 
 The lesson's tests catch each of these mistakes.
 
@@ -194,7 +195,7 @@ Implement four functions in `task.py`:
 - `forward_check(csp, var, value, assignment, domains)` returns new domains, or `None` on a wipeout. It does not change the dictionary `domains`;
 - `backtracking_search(csp)` returns a solution (a dictionary) or `None`, using the three functions above.
 
-`domains` are the current domains: a dictionary from variable to a tuple of values, which starts as a copy `dict(csp.domains)`. `csp.domains` is read-only. `task.py` does not import `introai.csp.reference`.
+`domains` are the current domains: a dictionary that gives each variable a tuple of its values. It starts as a copy `dict(csp.domains)`. `csp.domains` is read-only. `task.py` does not import `introai.csp.reference`.
 
 ### How to check
 
@@ -222,7 +223,7 @@ Each helper has its own tests on small problems. The search must solve the map, 
 
 Open [experiments.ipynb](experiments.ipynb). Before each experiment, write down your prediction, then check it:
 
-1. This lesson's table computed live with your functions: how many assignments and checks does each combination of heuristics cost?
+1. The heuristics table computed live with your functions: how many assignments and checks does each combination cost on the map, the queens, sudoku and the delivery days?
 2. *n* queens for *n* from 4 to 40: how does the number of assignments grow with FC, MRV + FC and MRV + FC + LCV?
 3. The map with four and with three colours: what does the colouring look like, and how many assignments does it take to prove that three colours are not enough?
 
@@ -268,7 +269,7 @@ Write an inner function `backtrack(assignment, domains)` exactly as in the pseud
 
 - After your own attempt, compare with the solution and answers in [solutions/03_games_and_csp/05_backtracking/](../../../solutions/03_games_and_csp/05_backtracking/).
 - Optional lesson [3.6](../06_ac3/README.md) presents AC-3 constraint propagation, which sees conflicts further than forward checking.
-- Optional lesson 4.5 solves the same delivery day in a completely different way, with a genetic algorithm.
+- Optional lesson 4.5 solves the same delivery day in a completely different way: with a genetic algorithm.
 
 ## References
 

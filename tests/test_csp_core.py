@@ -121,3 +121,11 @@ def test_constraint_is_frozen():
     constraint = Constraint(("X", "Y"), lt, "X < Y")
     with pytest.raises(AttributeError):
         constraint.name = "other"
+
+
+def test_domains_copy_gives_a_plain_dict():
+    csp = small()
+    copy = csp.domains.copy()
+    assert type(copy) is dict and copy == dict(csp.domains)
+    copy["X"] = (1,)
+    assert csp.domains["X"] == (1, 2, 3)

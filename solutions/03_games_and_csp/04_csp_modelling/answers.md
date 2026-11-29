@@ -28,7 +28,7 @@ The most common mistake is a start at 11 for a two-hour delivery (it would end a
 | Plan | Answer | Why |
 |---|---|---|
 | 1 | `"ramp"` | A occupies R1 from 8 to 10, and B stands at R1 from 9 to 10 |
-| 2 | `"none"` | B (9–10) and C (10–12) touch at R2, forklift W finishes B at 10 and starts C at 10, and A ends at 10, before C starts |
+| 2 | `"none"` | B (9–10) and C (10–12) touch at R2, forklift W finishes B at 10 and starts C at 10, and A ends at 10, exactly when C starts |
 | 3 | `"hours"` | C starts at 11 and takes 2 hours, so it would end at 13 |
 | 4 | `"order"` | A ends at 11, and C starts at 10 |
 | 5 | `"cold"` | A is refrigerated but stands at R2 |

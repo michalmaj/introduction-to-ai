@@ -54,6 +54,10 @@ class ReadOnlyDomains(Mapping):
     def __len__(self) -> int:
         return len(self._domains)
 
+    def copy(self) -> dict:
+        """A plain, writable ``dict`` with the same domains."""
+        return dict(self._domains)
+
     def __setitem__(self, var, values):
         raise TypeError("csp.domains is read-only: copy it with dict(csp.domains)")
 

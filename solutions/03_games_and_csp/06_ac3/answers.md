@@ -50,6 +50,7 @@ The reference solution is the lesson's pseudocode: `revise` builds a new tuple o
 Alternatives:
 
 - [stack_ac3.py](alternatives/stack_ac3.py) takes arcs from a stack, not a queue. The result is the same, and the number of checks is usually a little higher: 20,151 instead of 14,069 on the `medium` sudoku.
+- [set_domains.py](alternatives/set_domains.py) keeps the domains as sets and removes the values without support with a set difference. The tests compare domains as sets, so such a result is correct too.
 - [queue_with_duplicates.py](alternatives/queue_with_duplicates.py) does not check whether an arc is already waiting in the queue. The same arc is sometimes checked several times in a row. The result does not change, but the `medium` sudoku takes 32,073 checks.
 
 ## Review questions

@@ -63,7 +63,7 @@ Niech *c* oznacza liczbę ograniczeń binarnych, a *d* największą dziedzinę. 
 
 ### Wynik nie zależy od kolejności
 
-Wartość usunięta przez `revise` nie ma wsparcia w bieżącej dziedzinie sąsiada, a dziedziny tylko się zmniejszają, więc później też by go nie miała. Każda kolejność łuków usuwa więc tylko takie wartości, których nie usunąć nie można. AC-3 kończy się, gdy żaden łuk nie może już nic usunąć. Wynik to największe dziedziny, w których wszystkie łuki są spójne, i jest jeden. Kolejność wpływa tylko na liczbę sprawdzeń.
+Wartość usunięta przez `revise` nie ma wsparcia w bieżącej dziedzinie sąsiada, a dziedziny tylko się zmniejszają, więc później też by go nie miała. Każda kolejność łuków usuwa więc tylko takie wartości, które i tak musiałyby zniknąć. AC-3 kończy się, gdy żaden łuk nie może już nic usunąć. Wynik to największe dziedziny, w których wszystkie łuki są spójne, i jest jeden. Kolejność wpływa tylko na liczbę sprawdzeń.
 
 ## Prześledź ręcznie
 
@@ -129,7 +129,7 @@ MAC kosztuje więcej sprawdzeń na jedno przypisanie, ale zwykle potrzebuje mnie
 | Wynik | największe dziedziny, w których wszystkie łuki są spójne; ten sam dla każdej kolejności łuków |
 | Czas | *O*(*c*·*d*<sup>3</sup>) |
 | Pamięć | *O*(*c*) na kolejkę |
-| Co gwarantuje | jeśli jakaś dziedzina jest pusta, rozwiązania nie ma; w przeciwnym razie nie gwarantuje niczego |
+| Co gwarantuje | żadna usunięta wartość nie należy do żadnego rozwiązania, więc pusta dziedzina dowodzi, że rozwiązania nie ma; brak pustej dziedziny nie dowodzi, że rozwiązanie istnieje |
 
 Spójność łuków to warunek konieczny, ale nie wystarczający:
 
@@ -141,7 +141,7 @@ Spójność łuków to jeden z poziomów spójności:
 
 - **spójność węzłów:** każda wartość spełnia ograniczenia unarne. W lekcji 3.4 zapewnialiśmy ją, budując dziedziny;
 - **spójność łuków:** każda wartość ma wsparcie u każdego sąsiada;
-- **spójność ścieżek:** każda para spójnych wartości dwóch zmiennych ma wsparcie w każdej trzeciej zmiennej. Pozwala zauważyć na przykład, że trójkąt województw nie da się pokolorować dwoma kolorami, czego spójność łuków nie widzi.
+- **spójność ścieżek:** każda para spójnych wartości dwóch zmiennych ma wsparcie w każdej trzeciej zmiennej. Pozwala zauważyć na przykład, że trójkąta województw nie da się pokolorować dwoma kolorami, czego spójność łuków nie widzi.
 
 Wyższe poziomy wykrywają więcej sprzeczności, ale kosztują coraz więcej. W praktyce najczęściej używa się spójności łuków i specjalnych algorytmów dla ograniczeń globalnych.
 
@@ -235,7 +235,7 @@ Gdy `revise(csp, domains, x, y)` zwróci `True`, sprawdź najpierw, czy `domains
 - Łuk (*X*, *Y*) jest spójny, gdy każda wartość *X* ma wsparcie w *Y*. AC-3 przywraca spójność wszystkich łuków i dopisuje łuki (*Z*, *X*) po każdej zmianie *X*.
 - Wynik AC-3 nie zależy od kolejności łuków. Kosztuje *O*(*c*·*d*<sup>3</sup>).
 - MAC to AC-3 po każdym przypisaniu: mniej przypisań kosztem większej liczby sprawdzeń.
-- Pusta dziedzina dowodzi braku rozwiązania, ale spójność łuków nie dowodzi jego istnienia. AC-3 patrzy zawsze na dwie zmienne naraz, więc nie widzi cykli, liczenia ani ukrytych jedynek.
+- Pusta dziedzina dowodzi braku rozwiązania, ale spójność łuków nie dowodzi jego istnienia. AC-3 patrzy zawsze na dwie zmienne naraz, więc nie widzi nieparzystych cykli, warunków na sumę godzin ani ukrytych jedynek.
 
 ## Co dalej
 

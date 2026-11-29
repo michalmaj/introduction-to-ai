@@ -50,6 +50,7 @@ Rozwiązanie wzorcowe to pseudokod z lekcji: `revise` buduje nową krotkę warto
 Alternatywy:
 
 - [stack_ac3.py](alternatives/stack_ac3.py) zdejmuje łuki ze stosu, a nie z kolejki. Wynik jest ten sam, a liczba sprawdzeń zwykle trochę większa: na sudoku `medium` 20 151 zamiast 14 069.
+- [set_domains.py](alternatives/set_domains.py) trzyma dziedziny jako zbiory i usuwa wartości bez wsparcia różnicą zbiorów. Testy porównują dziedziny jako zbiory, więc taki wynik też jest poprawny.
 - [queue_with_duplicates.py](alternatives/queue_with_duplicates.py) nie sprawdza, czy łuk już czeka w kolejce. Ten sam łuk bywa sprawdzany kilka razy z rzędu. Wynik się nie zmienia, ale na sudoku `medium` sprawdzeń jest 32 073.
 
 ## Pytania kontrolne

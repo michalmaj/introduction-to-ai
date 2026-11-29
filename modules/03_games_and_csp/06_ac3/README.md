@@ -63,7 +63,7 @@ Let *c* be the number of binary constraints and *d* the largest domain. There ar
 
 ### The result does not depend on the order
 
-A value removed by `revise` has no support in the neighbour's current domain, and domains only shrink, so it would have none later either. Any order of the arcs therefore removes only values that must go. AC-3 ends when no arc can remove anything more. The result is the largest domains in which every arc is consistent, and there is only one. The order affects only the number of checks.
+A value removed by `revise` has no support in the neighbour's current domain, and domains only shrink, so it would have none later either. Any order of the arcs therefore removes only values that would have to go anyway. AC-3 ends when no arc can remove anything more. The result is the largest domains in which every arc is consistent, and there is only one. The order affects only the number of checks.
 
 ## Trace it by hand
 
@@ -129,7 +129,7 @@ MAC costs more checks per assignment, but usually needs fewer assignments. Assig
 | Result | the largest domains in which every arc is consistent; the same for any order of the arcs |
 | Time | *O*(*c*·*d*<sup>3</sup>) |
 | Memory | *O*(*c*) for the queue |
-| What it guarantees | if some domain is empty, there is no solution; otherwise it guarantees nothing |
+| What it guarantees | no removed value belongs to any solution, so an empty domain proves there is no solution; no empty domain does not prove that a solution exists |
 
 Arc consistency is a necessary condition, not a sufficient one:
 
@@ -235,7 +235,7 @@ When `revise(csp, domains, x, y)` returns `True`, first check whether `domains[x
 - The arc (*X*, *Y*) is consistent when every value of *X* has a support in *Y*. AC-3 makes every arc consistent and adds the arcs (*Z*, *X*) after every change of *X*.
 - The result of AC-3 does not depend on the order of the arcs. It costs *O*(*c*·*d*<sup>3</sup>).
 - MAC is AC-3 after every assignment: fewer assignments at the cost of more checks.
-- An empty domain proves there is no solution, but arc consistency does not prove that one exists. AC-3 always looks at two variables at a time, so it cannot see cycles, counting or hidden singles.
+- An empty domain proves there is no solution, but arc consistency does not prove that one exists. AC-3 always looks at two variables at a time, so it cannot see odd cycles, conditions on total hours or hidden singles.
 
 ## What next
 

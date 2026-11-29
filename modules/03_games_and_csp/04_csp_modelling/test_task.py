@@ -50,21 +50,21 @@ def load(name: str) -> DeliveryDay:
 def build(impl, name: str) -> CSP:
     """Call impl.delivery_csp on a day and turn crashes into hints."""
     day = load(name)
+    failure = None
+    # pytest.fail is called after the except blocks, so the output shows only the hint
     try:
         with step_budget(impl.__file__, STEP_BUDGET):
             csp = impl.delivery_csp(day)
     except NotImplementedError:
-        pytest.fail("delivery_csp is not written yet", pytrace=False)
+        failure = "delivery_csp is not written yet"
     except StepBudgetExceeded:
-        pytest.fail(
-            "delivery_csp ran for too long — is there a loop that never ends?", pytrace=False
-        )
+        failure = "delivery_csp ran for too long — is there a loop that never ends?"
     except (TypeError, ValueError) as error:
-        pytest.fail(f"delivery_csp({name!r} day) could not build the CSP: {error}", pytrace=False)
+        failure = f"delivery_csp({name!r} day) could not build the CSP: {error}"
     except Exception as error:  # the student's code may fail in any way
-        pytest.fail(
-            f"delivery_csp({name!r} day) raised {type(error).__name__}: {error}", pytrace=False
-        )
+        failure = f"delivery_csp({name!r} day) raised {type(error).__name__}: {error}"
+    if failure:
+        pytest.fail(failure, pytrace=False)
     if not isinstance(csp, CSP):
         pytest.fail(
             f"delivery_csp must return a CSP(variables, domains, constraints), got {csp!r}",
@@ -79,13 +79,13 @@ def guarded(impl, what: str, function, *args):
         with step_budget(impl.__file__, STEP_BUDGET):
             return function(*args)
     except StepBudgetExceeded:
-        pytest.fail(f"{what} ran for too long — does a relation loop forever?", pytrace=False)
+        failure = f"{what} ran for too long — does a relation loop forever?"
     except Exception as error:  # a relation may fail in any way
-        pytest.fail(
+        failure = (
             f"{what} raised {type(error).__name__}: {error}. A relation gets two values such "
-            "as ('R1', 6) and ('R2', 9).",
-            pytrace=False,
+            "as ('R1', 6) and ('R2', 9)."
         )
+    pytest.fail(failure, pytrace=False)
 
 
 def describe(schedule: dict) -> str:
@@ -113,18 +113,16 @@ def solve(impl, name: str):
         ):
             return ref.backtracking_search(csp, select=ref.mrv, inference=ref.forward_check)
     except TraceLimitExceeded:
-        pytest.fail(
+        failure = (
             f"the course's solver made more than {LIMIT} constraint checks on your model of "
             f"the {name!r} day; with the reference model it needs a few thousand. Are some "
-            "domains too large (rules 1–2 belong in the domains) or a constraint missing?",
-            pytrace=False,
+            "domains too large (rules 1–2 belong in the domains) or a constraint missing?"
         )
     except StepBudgetExceeded:
-        pytest.fail("your relations ran for too long during the search", pytrace=False)
+        failure = "your relations ran for too long during the search"
     except Exception as error:  # a relation may fail in any way
-        pytest.fail(
-            f"the search on your model raised {type(error).__name__}: {error}", pytrace=False
-        )
+        failure = f"the search on your model raised {type(error).__name__}: {error}"
+    pytest.fail(failure, pytrace=False)
 
 
 # --- Part A: counting and checking by hand ---------------------------------------------
@@ -307,14 +305,23 @@ def test_rejects_two_deliveries_at_once_on_a_ramp(impl):
     )
 
 
-def test_rejects_a_broken_order(impl):
+@pytest.mark.parametrize(
+    "moved, value",
+    [("D1", ("R1", 7)), ("D4", ("R2", 11))],
+    ids=["D1_before_D5", "D4_before_D6"],
+)
+def test_rejects_a_broken_order(impl, moved, value):
+    # D1 (2 h) and D4 (3 h) differ in duration from each other and from D5 and D6, so a
+    # rule that uses the wrong delivery's duration lets one of these moves through.
     assert_rejected(
         impl,
         "order_touching",
-        "D1",
-        ("R1", 7),
+        moved,
+        value,
         "order",
-        "Starting first is not enough: the first delivery must END before the second starts.",
+        "Starting first is not enough: the first delivery must END before the second "
+        "starts, and its own duration decides when it ends. If the relation is a lambda "
+        "built in a loop, pass the duration as a default argument (lambda x, y, d=d: ...).",
     )
 
 

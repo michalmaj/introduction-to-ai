@@ -52,7 +52,7 @@ function BACKTRACK(csp, przypisanie, dziedziny) returns rozwiązanie albo poraż
 
 ### Wybór zmiennej: MRV
 
-Heurystyka **MRV** (*minimum remaining values*) wybiera zmienną, której zostało najmniej wartości w bieżącej dziedzinie. Nazywa się ją też regułą „najpierw porażka” (*fail first*). Jeśli jakaś zmienna i tak nie da się przypisać, lepiej przekonać się o tym od razu, a nie po przypisaniu dziesięciu innych.
+Heurystyka **MRV** (*minimum remaining values*) wybiera zmienną, której zostało najmniej wartości w bieżącej dziedzinie. Nazywa się ją też regułą „najpierw porażka” (*fail first*). Jeśli jakiejś zmiennej i tak nie da się przypisać wartości, lepiej przekonać się o tym od razu, a nie po przypisaniu dziesięciu innych.
 
 Na początku wszystkie dziedziny są zwykle równe, więc MRV potrzebuje rozstrzygania remisów. W kursie obowiązuje taka reguła:
 
@@ -145,7 +145,7 @@ Weź mapę w trzech kolorach. Mazowieckie ma już kolor czerwony, a świętokrzy
 | Czas | w najgorszym razie O(*d*<sup>*n*</sup>), jak każde przeszukiwanie przypisań; w praktyce o rzędy wielkości mniej |
 | Pamięć | O(*n*<sup>2</sup>·*d*): każdy z *n* poziomów trzyma własną kopię dziedzin |
 
-Przypisania i sprawdzenia ograniczeń w wersji wzorcowej, gdzie „> 300 tys.” oznacza przerwanie po 300 000 sprawdzeń:
+Przypisania i sprawdzenia ograniczeń w wersji wzorcowej. „> 300 tys.” oznacza, że przeszukiwanie przerwano po 300 000 sprawdzeń. Dwie komórki kolumny FC, dla 20 hetmanów i sudoku `medium`, zmierzono bez limitu, żeby pokazać, ile naprawdę kosztują:
 
 | Problem | zwykły | MRV | FC | MRV + FC | MRV + FC + LCV |
 |---|---|---|---|---|---|
@@ -160,7 +160,7 @@ Wnioski z tabeli:
 
 - **MRV bez FC nie pomaga na hetmanach,** z powodu opisanego wyżej. Na mapie pomaga, bo remisy rozstrzyga stopień, a ten zmienia się z każdym przypisaniem.
 - **MRV z FC to największy zysk:** na 20 hetmanach z ponad 25 milionów sprawdzeń robi się 6 tysięcy.
-- **LCV nie zawsze się opłaca.** Zmniejsza liczbę przypisań na hetmanach, ale każdą wartość trzeba ocenić, co kosztuje sprawdzenia. Na trudnym sudoku i w dniu `peak` prowadzi przeszukiwanie gorszą drogą i przypisań jest więcej.
+- **LCV nie zawsze się opłaca.** Na 8 i 20 hetmanach zmniejsza liczbę przypisań, ale każdą wartość trzeba ocenić, co kosztuje sprawdzenia. Na trudnym sudoku i w dniu `peak` prowadzi przeszukiwanie gorszą drogą i przypisań jest więcej.
 
 ## Ograniczenia
 
@@ -172,10 +172,11 @@ Wnioski z tabeli:
 1. **MRV bez rozstrzygania remisów.** Przy równych dziedzinach wybierana jest po prostu pierwsza zmienna. Na początku przeszukiwania, gdy wszystkie dziedziny są równe, MRV wybiera wtedy na ślepo.
 2. **Stopień liczony z przypisanymi sąsiadami.** Remis rozstrzyga liczba wszystkich sąsiadów, a nie tylko nieprzypisanych. Zmienna, której sąsiedzi są już przypisani, nie ogranicza żadnych przyszłych decyzji.
 3. **Odwrócone LCV.** Wartości są sortowane od najbardziej ograniczającej, bo pomylił się kierunek sortowania. To reguła odwrotna do tej, której chcemy.
-4. **Pusta dziedzina przekazana dalej.** Forward checking usuwa wartości, ale nie sprawdza, czy któraś dziedzina została pusta. Przeszukiwanie schodzi wtedy głębiej i wykrywa ślepy zaułek dopiero po wielu krokach.
+4. **Pusta dziedzina przekazana dalej.** Forward checking usuwa wartości, ale nie sprawdza, czy któraś dziedzina została pusta. Przeszukiwanie schodzi wtedy o poziom głębiej i dopiero tam zauważa, że zmienna nie ma żadnej wartości. Funkcja łamie przy tym umowę, która każe przy wyczerpaniu zwrócić `None`.
 5. **Dziedziny przycinane w miejscu.** Forward checking zmienia słownik, który dostał, zamiast kopii. Po nawrocie przeszukiwanie widzi dziedziny przycięte przez gałąź, której już nie ma.
 6. **Wynik forward checking wyrzucony.** Przeszukiwanie sprawdza, czy forward checking zwrócił `None`, ale dalej idzie ze starymi dziedzinami. MRV widzi wtedy pełne dziedziny i przeszukiwanie robi miliony sprawdzeń.
 7. **Przypisanie, którego nikt nie cofa.** Po ślepym zaułku zmienna zostaje w przypisaniu. Przeszukiwanie uważa ją dalej za przypisaną i omija rozwiązania.
+8. **LCV liczone na pełnych dziedzinach.** Koszt wartości jest liczony na `csp.domains`, a nie na bieżących dziedzinach, albo LCV sortuje wartości z `csp.domains[var]`. Wartości, które forward checking już usunął, wracają do gry, a ocena przestaje mówić, ile dana wartość naprawdę odbiera sąsiadom.
 
 Testy lekcji wykrywają każdy z tych błędów.
 
@@ -194,7 +195,7 @@ Zaimplementuj w `task.py` cztery funkcje:
 - `forward_check(csp, var, value, assignment, domains)` zwraca nowe dziedziny albo `None` przy wyczerpaniu. Nie zmienia słownika `domains`;
 - `backtracking_search(csp)` zwraca rozwiązanie (słownik) albo `None` i korzysta z trzech funkcji powyżej.
 
-`domains` to bieżące dziedziny: słownik ze zmiennej w krotkę wartości, który na początku jest kopią `dict(csp.domains)`. `csp.domains` jest tylko do odczytu. `task.py` nie importuje `introai.csp.reference`.
+`domains` to bieżące dziedziny: słownik, który każdej zmiennej przypisuje krotkę jej wartości. Na początku jest kopią `dict(csp.domains)`. `csp.domains` jest tylko do odczytu. `task.py` nie importuje `introai.csp.reference`.
 
 ### Jak sprawdzić
 
@@ -222,7 +223,7 @@ Każda funkcja pomocnicza ma własne testy na małych problemach. Przeszukiwanie
 
 Otwórz [experiments.pl.ipynb](experiments.pl.ipynb). Przed każdym eksperymentem zapisz swoje przewidywanie, a potem je sprawdź:
 
-1. Tabela z tej lekcji policzona na żywo z Twoimi funkcjami: ile przypisań i sprawdzeń kosztuje każda kombinacja heurystyk?
+1. Tabela heurystyk policzona na żywo z Twoimi funkcjami: ile przypisań i sprawdzeń kosztuje każda kombinacja na mapie, hetmanach, sudoku i dniach dostaw?
 2. *n* hetmanów dla *n* od 4 do 40: jak rośnie liczba przypisań przy FC, MRV + FC i MRV + FC + LCV?
 3. Mapa w czterech i w trzech kolorach: jak wygląda kolorowanie i ile przypisań potrzeba, żeby udowodnić, że trzy kolory nie wystarczą?
 
@@ -268,7 +269,7 @@ Napisz funkcję wewnętrzną `backtrack(assignment, domains)` dokładnie według
 
 - Po własnej próbie porównaj się z rozwiązaniem i odpowiedziami w [solutions/03_games_and_csp/05_backtracking/](../../../solutions/03_games_and_csp/05_backtracking/).
 - Lekcja opcjonalna [3.6](../06_ac3/README.pl.md) pokazuje propagację ograniczeń AC-3, która widzi konflikty dalej niż forward checking.
-- Ten sam dzień dostaw rozwiązuje zupełnie inaczej, algorytmem genetycznym, lekcja opcjonalna 4.5.
+- Lekcja opcjonalna 4.5 rozwiązuje ten sam dzień dostaw zupełnie inaczej: algorytmem genetycznym.
 
 ## Bibliografia
 
