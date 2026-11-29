@@ -22,3 +22,20 @@ def test_difference_names_missing_and_unexpected_variables():
 
 def test_no_difference_is_an_empty_string():
     assert describe_domain_difference({"A": {1, 2}}, {"A": (2, 1)}) == ""
+
+
+def test_canonical_orders_variables_and_sorts_domains():
+    from introai.csp import CSP, Constraint
+    from introai.testing.csp import canonical
+
+    csp = CSP(
+        ["B", "A"],
+        {"A": {("R2", 6), ("R1", 7), ("R1", 6)}, "B": [3, 1]},
+        [Constraint(("A", "B"), lambda a, b: True, "any")],
+    )
+    result = canonical(csp, ["A", "B", "Q"])
+    assert result.variables == ("A", "B")
+    assert result.domains["A"] == (("R1", 6), ("R1", 7), ("R2", 6))
+    assert result.domains["B"] == (1, 3) and result.constraints == csp.constraints
+    unsortable = CSP(["X"], {"X": [("R1", 6), 5]}, [])
+    assert canonical(unsortable).domains["X"] == (("R1", 6), 5)

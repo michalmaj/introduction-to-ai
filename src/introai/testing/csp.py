@@ -37,3 +37,24 @@ def _first(values: list):
         return sorted(values)[0]
     except TypeError:
         return values[0]
+
+
+def canonical(csp, variables=None):
+    """The same CSP with its variables in the given order and every domain sorted.
+
+    Two correct models of one problem then lead a deterministic search the same
+    way, whatever order their author chose. Variables of ``csp`` that are not in
+    ``variables`` keep their place after the listed ones; a domain whose values
+    cannot be compared keeps its order.
+    """
+    from introai.csp import CSP
+
+    order = [v for v in (variables or ()) if v in csp.domains]
+    order += [v for v in csp.variables if v not in order]
+    domains = {}
+    for var in order:
+        try:
+            domains[var] = sorted(csp.domains[var])
+        except TypeError:
+            domains[var] = list(csp.domains[var])
+    return CSP(order, domains, csp.constraints)
