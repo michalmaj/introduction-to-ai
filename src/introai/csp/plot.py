@@ -37,7 +37,9 @@ def plot_schedule(day: DeliveryDay, schedule: Mapping, ax: Axes | None = None) -
 
     hours = day.closes - day.opens
     if ax is None:
-        _, ax = plt.subplots(figsize=(1.0 + 0.85 * hours, 0.9 + 0.55 * len(day.ramps)))
+        _, ax = plt.subplots(
+            figsize=(1.6 + 0.85 * hours, 0.9 + 0.55 * len(day.ramps)), layout="constrained"
+        )
     rows = {ramp.name: i for i, ramp in enumerate(day.ramps)}
     for delivery in day.deliveries:
         if delivery.name not in schedule:
