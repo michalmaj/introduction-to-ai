@@ -147,7 +147,7 @@ id = "3.4"
 dir = "04_csp_modelling"
 title = { pl = "Modelowanie problemów z ograniczeniami", en = "Modelling constraint satisfaction problems" }
 kind = "core"
-status = "planned"
+status = "ready"
 requires = ["2.5"]
 
 [[module.lesson]]
@@ -155,7 +155,7 @@ id = "3.5"
 dir = "05_backtracking"
 title = { pl = "Backtracking z heurystykami i forward checking", en = "Backtracking with heuristics and forward checking" }
 kind = "core"
-status = "planned"
+status = "ready"
 requires = ["3.4"]
 
 [[module.lesson]]
@@ -163,7 +163,7 @@ id = "3.6"
 dir = "06_ac3"
 title = { pl = "Propagacja ograniczeń AC-3", en = "Constraint propagation with AC-3" }
 kind = "optional"
-status = "planned"
+status = "ready"
 requires = ["3.5"]
 
 [[module.lesson]]

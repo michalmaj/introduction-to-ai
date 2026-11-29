@@ -17,11 +17,11 @@ After this module you will be able to:
 
 The list of the module's lessons, their prerequisites and their status are in the [course map](../../COURSE_MAP.md).
 
-The module has two parts, which can be done in either order:
+The module has two parts with core lessons, which can be done in either order, and optional lessons:
 
 - **games, core lessons:** 3.1 → 3.2 → 3.3. After lesson 3.3 your program plays "four in a row" with your own evaluation function;
-- **constraint satisfaction, core lessons:** 3.4 → 3.5. They need only lesson 2.5. They are in preparation;
-- **optional lessons:** 3.6 on AC-3 constraint propagation (after 3.5), and 3.7 on games with chance and 3.8 on Monte Carlo tree search (both after 3.3). They are in preparation.
+- **constraint satisfaction, core lessons:** 3.4 → 3.5. They need only lesson 2.5. After lesson 3.5 your search plans a warehouse day, solves sudoku and proves that the map of Poland cannot be coloured with three colours;
+- **optional lessons:** 3.6 on AC-3 constraint propagation (after 3.5), and 3.7 on games with chance and 3.8 on Monte Carlo tree search (both after 3.3). Lessons 3.7 and 3.8 are in preparation.
 
 ## Where this leads
 
