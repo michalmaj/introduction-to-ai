@@ -17,11 +17,11 @@ Po tym module:
 
 Listę lekcji modułu, ich zależności i stan przygotowania znajdziesz w [mapie kursu](../../COURSE_MAP.pl.md).
 
-Moduł ma dwie części, które można robić w dowolnej kolejności:
+Moduł ma dwie części z lekcjami core, które można robić w dowolnej kolejności, oraz lekcje opcjonalne:
 
 - **gry, lekcje core:** 3.1 → 3.2 → 3.3. Po lekcji 3.3 Twój program gra w „cztery w rzędzie” z własną funkcją oceny;
-- **problemy z ograniczeniami, lekcje core:** 3.4 → 3.5. Wymagają tylko lekcji 2.5. Są w przygotowaniu;
-- **lekcje opcjonalne:** 3.6 o propagacji ograniczeń AC-3 (po 3.5) oraz 3.7 o grach z losowością i 3.8 o przeszukiwaniu drzewa metodą Monte Carlo (obie po 3.3). Są w przygotowaniu.
+- **problemy z ograniczeniami, lekcje core:** 3.4 → 3.5. Wymagają tylko lekcji 2.5. Po lekcji 3.5 Twoje przeszukiwanie układa plan dnia w magazynie, rozwiązuje sudoku i dowodzi, że mapy Polski nie da się pokolorować trzema kolorami;
+- **lekcje opcjonalne:** 3.6 o propagacji ograniczeń AC-3 (po 3.5) oraz 3.7 o grach z losowością i 3.8 o przeszukiwaniu drzewa metodą Monte Carlo (obie po 3.3). Lekcje 3.7 i 3.8 są w przygotowaniu.
 
 ## Dokąd to prowadzi
 

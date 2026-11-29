@@ -29,7 +29,7 @@ Przycinanie alfa-beta (*alpha-beta pruning*) robi to systematycznie. Podczas prz
 
 ### Dwie gwarancje: α i β
 
-Na każdym węźle alfa-beta pamięta dwie liczby, obie z perspektywy MAX:
+W każdym węźle alfa-beta pamięta dwie liczby, obie z perspektywy MAX:
 
 - **α** to najlepsza wartość, jaką MAX ma już zapewnioną gdzieś na ścieżce od korzenia do tego węzła. Na nic gorszego MAX się nie zgodzi.
 - **β** to najlepsza wartość, jaką ma już zapewnioną MIN, czyli najmniejsza. Na nic większego MIN się nie zgodzi.

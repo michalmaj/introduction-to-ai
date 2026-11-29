@@ -1,0 +1,95 @@
+# The peak day: sixteen deliveries fill all 36 ramp-hours exactly.
+# Hours are whole hours; a delivery of duration d starting at s occupies [s, s + d).
+
+opens = 6
+closes = 15
+precedence = [["D1", "D10"], ["D11", "D2"], ["D10", "D6"]]
+
+[[ramps]]
+name = "R1"
+refrigerated = true
+
+[[ramps]]
+name = "R2"
+refrigerated = false
+
+[[ramps]]
+name = "R3"
+refrigerated = false
+
+[[ramps]]
+name = "R4"
+refrigerated = false
+
+[[deliveries]]
+name = "D1"
+duration = 2
+
+[[deliveries]]
+name = "D2"
+duration = 4
+
+[[deliveries]]
+name = "D3"
+duration = 1
+
+[[deliveries]]
+name = "D4"
+duration = 3
+
+[[deliveries]]
+name = "D5"
+duration = 3
+
+[[deliveries]]
+name = "D6"
+duration = 1
+forklift = "W2"
+
+[[deliveries]]
+name = "D7"
+duration = 2
+refrigerated = true
+forklift = "W2"
+
+[[deliveries]]
+name = "D8"
+duration = 2
+
+[[deliveries]]
+name = "D9"
+duration = 2
+forklift = "W2"
+
+[[deliveries]]
+name = "D10"
+duration = 2
+refrigerated = true
+
+[[deliveries]]
+name = "D11"
+duration = 2
+
+[[deliveries]]
+name = "D12"
+duration = 2
+refrigerated = true
+
+[[deliveries]]
+name = "D13"
+duration = 2
+refrigerated = true
+
+[[deliveries]]
+name = "D14"
+duration = 3
+forklift = "W1"
+
+[[deliveries]]
+name = "D15"
+duration = 3
+
+[[deliveries]]
+name = "D16"
+duration = 2
+forklift = "W1"

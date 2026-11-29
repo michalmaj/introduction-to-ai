@@ -19,7 +19,7 @@ import re
 from collections.abc import Callable, Sequence
 from pathlib import Path
 
-from introai.authoring import game_blocks
+from introai.authoring import csp_blocks, game_blocks
 from introai.search import reference
 from introai.search.core import Node, expand
 from introai.search.examples import EXAMPLES, EXERCISE_EXAMPLES, HEURISTICS
@@ -307,7 +307,7 @@ def _game_block(render: Callable[[dict[str, str]], str]) -> Callable[[dict[str, 
     def wrapped(params: dict[str, str]) -> str:
         try:
             return render(params)
-        except game_blocks.GameBlockError as error:
+        except (game_blocks.GameBlockError, csp_blocks.CSPBlockError) as error:
             raise BlockError(str(error)) from None
 
     return wrapped
@@ -321,6 +321,7 @@ _RENDERERS: dict[str, Callable[[dict[str, str]], str]] = {
     "tree-levels": _render_tree_levels,
     "search-tree": _render_search_tree,
     "heuristic": _render_heuristic,
+    **{kind: _game_block(render) for kind, render in csp_blocks.RENDERERS.items()},
 }
 _REVEALING = {"trace-table", "tree-levels", "search-tree"}
 
@@ -427,6 +428,7 @@ def process_file(path: Path, *, check: bool, repo_root: Path) -> list[str]:
             revealing = (
                 kind in _REVEALING and params.get("example") in EXERCISE_EXAMPLES
             ) or game_blocks.reveals_answers(kind, params)
+            revealing = revealing or csp_blocks.reveals_answers(kind, params)
             if revealing and in_lessons:
                 raise BlockError(
                     f"{kind} blocks for {params.get('example')!r} would reveal Part A answers"
