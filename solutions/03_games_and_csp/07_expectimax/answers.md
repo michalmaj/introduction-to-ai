@@ -99,6 +99,7 @@ The reference solution is the minimax of lesson 3.1 with a fourth case for a cha
 Alternatives:
 
 - [three_functions.py](alternatives/three_functions.py) has three functions, as in the textbook: for MAX, MIN and chance nodes. The function that picks which one to call uses a single transposition table.
+- [chance_before_terminal.py](alternatives/chance_before_terminal.py) checks the `CHANCE` case before the terminal test. The order does not matter, because a chance node is never a terminal state.
 - [functools_cache.py](alternatives/functools_cache.py) uses `functools.cache` on an inner function instead of its own dictionary. The inner function is made in every call, so its memory is new too.
 
 ## Review questions

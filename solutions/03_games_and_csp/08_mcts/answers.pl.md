@@ -88,11 +88,12 @@ Alternatywy:
 
 - [best_average_move.py](alternatives/best_average_move.py) wybiera na końcu dziecko korzenia o najlepszej średniej zamiast najczęściej odwiedzanego. Po wielu iteracjach oba wybory prawie zawsze się pokrywają, bo UCB1 najczęściej odwiedza najlepsze dziecko.
 - [random_expansion.py](alternatives/random_expansion.py) rozwija losowy niewypróbowany ruch, wylosowany tym samym `rng`, więc przeszukiwanie da się powtórzyć.
+- [children_first.py](alternatives/children_first.py) dodaje nowe dziecko na początek listy `children`. Kolejność dzieci nie ma znaczenia poza rozstrzyganiem remisów UCB1.
 - [recursive_iteration.py](alternatives/recursive_iteration.py) zapisuje jedną iterację jako rekurencyjne zejście, które wraca ze stanem końcowym rozgrywki i po drodze aktualizuje statystyki.
 
 ## Pytania kontrolne
 
-### 1. Dlaczego D, a nie B
+### 1. B i D
 
 UCB1 to średnia plus premia za rzadkie odwiedziny. B ma najlepszą średnią (0,75), ale był odwiedzany 8 razy, więc jego premia jest mała (0,83). D ma średnią tylko 0,33, ale odwiedzano go 3 razy, więc premia jest duża (1,36). Suma dla D (1,69) przewyższa sumę dla B (1,58). Trzy rozgrywki to za mało, żeby uznać D za słaby ruch, więc przeszukiwanie sprawdza go jeszcze raz.
 
@@ -102,7 +103,7 @@ Dobra odpowiedź zawiera:
 - wyjaśnienie, że mało odwiedzin oznacza niepewną średnią;
 - uwagę, że czysta eksploatacja wybrałaby B.
 
-### 2. Statystyki dla gracza, który wszedł do węzła
+### 2. Statystyki dla gracza, który wykonał ruch do węzła
 
 O tym, którym dzieckiem pójść, decyduje gracz, który ma ruch w rodzicu. Porównuje dzieci według swoich wyników, więc statystyki dziecka muszą być liczone dla niego. W węźle, w którym ruch ma MIN, statystyki dzieci są wynikami MIN. Gdyby wszystkie węzły liczyły wynik gracza z korzenia, MIN wybierałby ruchy najlepsze dla MAX, czyli przeszukiwanie zakładałoby, że przeciwnik pomaga. W testach z kółkiem i krzyżykiem taki błąd znajduje jedyny dobry ruch w 0 ziarnach na 10.
 

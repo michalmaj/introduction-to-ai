@@ -88,11 +88,12 @@ Alternatives:
 
 - [best_average_move.py](alternatives/best_average_move.py) picks the root's child with the best average at the end instead of the most visited one. After many iterations the two choices almost always agree, because UCB1 visits the best child most.
 - [random_expansion.py](alternatives/random_expansion.py) expands a random untried move, drawn with the same `rng`, so the search can still be repeated.
+- [children_first.py](alternatives/children_first.py) puts the new child at the front of the `children` list. The order of the children does not matter, except for breaking ties in UCB1.
 - [recursive_iteration.py](alternatives/recursive_iteration.py) writes one iteration as a recursive descent that returns the playout's terminal state and updates the statistics on the way back.
 
 ## Review questions
 
-### 1. Why D and not B
+### 1. B and D
 
 UCB1 is the average plus a bonus for rare visits. B has the best average (0.75), but it was visited 8 times, so its bonus is small (0.83). D's average is only 0.33, but it was visited 3 times, so its bonus is large (1.36). The sum for D (1.69) exceeds the sum for B (1.58). Three playouts are too few to call D a weak move, so the search checks it once more.
 

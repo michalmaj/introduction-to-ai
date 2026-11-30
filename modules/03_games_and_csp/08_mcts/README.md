@@ -43,7 +43,7 @@ Why count the result for the player at the parent? Because that player chooses b
 One iteration has four steps:
 
 1. **Selection (SELECT).** Start at the root. While the node has no untried moves and has children, go to the child with the largest UCB1. You stop at a node that still has an untried move, or at a terminal node.
-2. **Expansion (EXPAND).** Take one untried move of that node, remove it from `untried`, add its child and go to it. In this lesson we take the first move in `actions` order. That matters in the exercise by hand; the tests accept any choice. A terminal node stays as it is.
+2. **Expansion (EXPAND).** Take one untried move of that node, remove it from `untried`, add its child and go to it. In this lesson we take the first move in `actions` order. That matters in the exercise by hand; the tests accept any choice (a random one is discussed in "What the tests do not check"). A terminal node stays as it is.
 3. **Simulation (SIMULATE).** From the new node play the game to the end with moves chosen at random, each with the same probability. Such a game is called a playout.
 4. **Back-propagation (BACK-PROPAGATE).** Going from the new node up to the root, add 1 to each node's `visits`, and add to its `total` the result of the playout for the player who made the move into that node.
 
@@ -62,19 +62,19 @@ The first term is about exploitation: it is the average result of the move. The 
 ### Pseudocode
 
 ```text
-MCTS-SEARCH(game, state, iterations, seed):
+MCTS-SEARCH(game, state, iterations, seed, c):
     rng ← a random number generator with seed `seed`
     root ← a new node with state `state`
     repeat `iterations` times:
-        leaf ← SELECT(root)
+        leaf ← SELECT(root, c)
         child ← EXPAND(game, leaf)
         terminal ← SIMULATE(game, child.state, rng)
         BACK-PROPAGATE(game, child, terminal)
     return (the move of the root's child with the largest visits, root)
 
-SELECT(n):
+SELECT(n, c):
     while n.untried is empty and n.children is not empty:
-        n ← the child of n with the largest UCB1
+        n ← the child of n with the largest UCB1 with constant c
     return n
 
 EXPAND(game, n):
@@ -285,6 +285,7 @@ A thousand iterations from the empty board take the reference version about 0.02
 6. **Randomness from the random module.** Simulation draws moves with `random.choice` instead of `rng.choice`. A search with the same seed gives a different result every time, so it cannot be repeated or checked.
 7. **Every reward for the root player.** Back-propagation adds to every node the result of the player to move at the root. At nodes where the opponent chooses, selection then looks for the moves best for us, not for them. The search assumes the opponent helps us and misses their most dangerous replies.
 8. **A draw counted as a loss.** A draw gives 0 instead of 0.5. Moves that surely draw then look like losses, and the search prefers risk.
+9. **The constant *c* gets lost.** `mcts_search` is given `c` but calls `select(root)` without it, so selection always uses the default √2. The search works, but changing *c* has no effect, and experiment 4 of the notebook shows the same result everywhere.
 
 The lesson's tests catch each of these mistakes.
 
@@ -303,7 +304,7 @@ Implement six functions in `task.py`. The class `Node` is given:
 - `expand(game, node)`: adds the child of one untried move and returns it; returns a terminal node unchanged;
 - `simulate(game, state, rng)`: a playout with random moves chosen by `rng`; returns the terminal state;
 - `backpropagate(game, node, terminal)`: counts the playout that ended in `terminal` in every node from `node` up to the root;
-- `mcts_search(game, state, iterations, seed, c)`: makes `random.Random(seed)` and the root, runs `iterations` iterations and returns a pair `(move, root)`. The move leads to the root's child with the most visits; when the game is already over, it is `None`.
+- `mcts_search(game, state, iterations, seed, c)`: makes `random.Random(seed)` and the root, runs `iterations` iterations, passing `c` on to selection, and returns a pair `(move, root)`. The move leads to the root's child with the most visits; when the game is already over, it is `None`.
 
 By default *c* = √2. The tests check each function on its own on small trees, and the whole search with fixed seeds: in tic-tac-toe positions where only one move does not lose, it must find that move in at least 9 seeds out of 10.
 
@@ -328,8 +329,8 @@ The failure messages say which property is broken. Start with the tests of the s
 
 - **Playing strength beyond a few positions.** The tests check five positions. An MCTS that passes them may play poorly in others.
 - **Speed.** Slow code passes if it fits in the step limit. In the notebook's matches it will get in your way.
-- **The choice of the untried move.** The tests accept any way, a random one too, as long as it uses the same `rng`.
-- **Understanding.** Passing tests do not prove that you can explain why selection in the exercise goes to D.
+- **The choice of the untried move.** The tests accept any way, a random one too, as long as it uses the same `rng`. The tests call `expand(game, node)` without a generator, so if you want to draw at random, give `expand` a parameter `rng=None` and pass it on from `mcts_search`.
+- **Understanding.** Passing tests do not prove that you can explain why selection in the exercise takes the path it takes.
 - **Workarounds of the import ban.** The test detects a plain import of `introai.games.reference`, but not every trick.
 
 ## Experiments
@@ -343,7 +344,7 @@ Open [experiments.ipynb](experiments.ipynb). Before each experiment write down y
 
 ## Review questions
 
-1. In the exercise B has the best average, yet selection goes to D. Why?
+1. Compare the nodes B and D in the exercise. Which term of UCB1 decides the choice at the root, and why?
 2. Why are a node's statistics counted for the player who made the move into it, and not for the player at the root?
 3. Why does MCTS need about 10,000 iterations to keep up with alpha-beta at depth 2 with weighted lines, while against alpha-beta without an evaluation it wins from about 1,000?
 4. What happens with *c* = 0? Give an example from the exercise or from the notebook.

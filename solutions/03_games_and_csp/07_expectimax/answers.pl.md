@@ -99,6 +99,7 @@ Rozwiązanie wzorcowe to minimaks z lekcji 3.1 z czwartym przypadkiem dla węzł
 Alternatywy:
 
 - [three_functions.py](alternatives/three_functions.py) ma trzy funkcje, jak w podręczniku: dla węzłów MAX, MIN i losowych. Funkcja wybierająca, którą z nich wywołać, korzysta z jednej tablicy transpozycji.
+- [chance_before_terminal.py](alternatives/chance_before_terminal.py) sprawdza przypadek `CHANCE` przed testem końca gry. Kolejność nie ma znaczenia, bo węzeł losowy nigdy nie jest stanem końcowym.
 - [functools_cache.py](alternatives/functools_cache.py) zamiast własnego słownika używa `functools.cache` na funkcji wewnętrznej. Funkcja wewnętrzna powstaje przy każdym wywołaniu, więc i jej pamięć jest nowa.
 
 ## Pytania kontrolne

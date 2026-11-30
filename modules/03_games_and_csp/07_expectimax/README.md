@@ -251,7 +251,7 @@ Slippery tic-tac-toe with *p* = 0.2 is worth 0.3347 to X: chance gives an edge t
 
 1. **Chance as an opponent.** A chance node gets the smallest value of its outcomes, as if the opponent moved there. This happens in code like `max if mover == player else min` without a separate `CHANCE` case. The search then plays too cautiously and avoids the moves that give the most on average.
 2. **A plain average.** A chance node takes the arithmetic mean of its outcomes and ignores `game.probability`. In the slippery game hitting the chosen cell has probability 0.8 and each slip much less, so such an average greatly overrates the slips.
-3. **The turn flips at a chance node.** The search passes a "maximizing" flag down and flips it at every level of the tree, the chance level included. After the draw the player who aimed chooses again. Who is to move is decided by `game.to_move(s)`, not by the parity of the depth.
+3. **The turn flips at a chance node.** The search passes a "maximizing" flag down and flips it at every level of the tree, the chance level included. The search then lets the player who aimed choose again after the draw. Who is to move is decided by `game.to_move(s)`, not by the parity of the depth.
 4. **No transposition table.** The search is correct and passes the tests on small positions, but it cannot solve the whole game in time. The test `test_whole_game` stops it after 200,000 calls of `result`.
 5. **A table shared between calls.** The dictionary lives outside the function, at module level or as a default argument value, and survives the call. The next search, with another *p* or for the other player, gets old, wrong values from it.
 6. **A chance node at the start.** The search is given a state where the mark is still in the air. Nobody chooses a move there, so there is nothing to return. The value of an opening, that is of the state after aiming, is the expected value of the outcomes: the sum of P(*r*) times the value of the state after outcome *r*. Once the mark has landed the opponent is to move, so the value the search returns for them must be taken with the opposite sign.
@@ -312,7 +312,7 @@ Open [experiments.ipynb](experiments.ipynb). Before each experiment write down y
 ## Review questions
 
 1. In ordinary tic-tac-toe minimax considers all nine openings equally good. Why does expectimax pick the centre with *p* = 0.2?
-2. Why does squaring the leaves in tree 2 of Part A change expectimax's move, while it would never change minimax's move?
+2. Compare expectimax's moves in tree 2 of Part A before and after squaring the leaves. What would happen to minimax's move? Explain the difference.
 3. Playing O against a random X, expectimax won 937 games out of 1,000 and lost 6, while minimax won 822 and lost none. Why does expectimax win more often and still lose sometimes?
 4. Why does a transposition table make the whole slippery game feasible, and why must it be made anew in every call?
 5. Suppose a mark can slip only to a neighbouring cell. What has to change in the game, and what in your `expectiminimax_search`?

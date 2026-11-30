@@ -43,7 +43,7 @@ Dlaczego wynik liczymy dla gracza z rodzica? Bo to on wybiera między dziećmi. 
 Jedna iteracja ma cztery kroki:
 
 1. **Wybór (SELECT).** Zacznij od korzenia. Dopóki węzeł nie ma niewypróbowanych ruchów i ma dzieci, przechodź do dziecka o największej wartości UCB1. Zatrzymasz się w węźle, który ma jeszcze niewypróbowany ruch, albo w węźle końcowym.
-2. **Rozwinięcie (EXPAND).** Weź jeden niewypróbowany ruch tego węzła, usuń go z `untried`, dodaj jego dziecko i przejdź do niego. W tej lekcji bierzemy pierwszy ruch w kolejności `actions`. Ma to znaczenie w ćwiczeniu ręcznym, a testy przyjmują dowolny wybór. Węzeł końcowy zostaje bez zmian.
+2. **Rozwinięcie (EXPAND).** Weź jeden niewypróbowany ruch tego węzła, usuń go z `untried`, dodaj jego dziecko i przejdź do niego. W tej lekcji bierzemy pierwszy ruch w kolejności `actions`. Ma to znaczenie w ćwiczeniu ręcznym, a testy przyjmują dowolny wybór (o losowym piszemy w sekcji „Czego testy nie sprawdzają”). Węzeł końcowy zostaje bez zmian.
 3. **Symulacja (SIMULATE).** Z nowego węzła rozegraj partię do końca ruchami wybieranymi losowo, każdy z tym samym prawdopodobieństwem. Taką partię nazywa się rozgrywką (*playout*).
 4. **Propagacja wstecz (BACK-PROPAGATE).** Idąc od nowego węzła do korzenia, dodaj każdemu węzłowi 1 do `visits`, a do `total` wynik rozgrywki dla gracza, który wykonał ruch do tego węzła.
 
@@ -62,19 +62,19 @@ Pierwszy składnik odpowiada za eksploatację: to średni wynik ruchu. Drugi odp
 ### Pseudokod
 
 ```text
-MCTS-SEARCH(game, state, iterations, seed):
+MCTS-SEARCH(game, state, iterations, seed, c):
     rng ← generator liczb losowych z ziarnem seed
     root ← nowy węzeł ze stanem state
     powtórz iterations razy:
-        leaf ← SELECT(root)
+        leaf ← SELECT(root, c)
         child ← EXPAND(game, leaf)
         terminal ← SIMULATE(game, child.state, rng)
         BACK-PROPAGATE(game, child, terminal)
     zwróć (ruch dziecka korzenia o największym visits, root)
 
-SELECT(n):
+SELECT(n, c):
     dopóki n.untried jest puste i n.children nie jest puste:
-        n ← dziecko n o największym UCB1
+        n ← dziecko n o największym UCB1 ze stałą c
     zwróć n
 
 EXPAND(game, n):
@@ -124,7 +124,7 @@ MCTS można przerwać po dowolnej iteracji i od razu zagrać najczęściej odwie
 
 ### Przykład rozwiązany
 
-Tak wygląda drzewo MCTS po 10 iteracjach w małej grze zapisanej jako drzewo, jak w lekcji 3.1. ▲ i ▼ oznaczają, kto ma ruch w węźle. Liczby U/N przy węźle to jego statystyki, liczone dla gracza, który do węzła wszedł, czyli dla gracza z rodzica. Korzeń pokazuje tylko N. Przerywane węzły to ruchy niewypróbowane. Najniższy poziom drzewa gry to stany końcowe; liść K jest wart 0, czyli remis.
+Tak wygląda drzewo MCTS po 10 iteracjach w małej grze zapisanej jako drzewo, jak w lekcji 3.1. ▲ i ▼ oznaczają, kto ma ruch w węźle. Liczby U/N przy węźle to jego statystyki, liczone dla gracza, który wykonał ruch prowadzący do węzła, czyli dla gracza z rodzica. Korzeń pokazuje tylko N. Przerywane węzły to ruchy niewypróbowane. Najniższy poziom drzewa gry to stany końcowe; liść K jest wart 0, czyli remis.
 
 <!-- generated:mcts-tree example=mcts_worked lang=pl -->
 ```mermaid
@@ -285,6 +285,7 @@ Tysiąc iteracji od pustej planszy trwa w wersji wzorcowej około 0,02 s w kół
 6. **Losowość z modułu `random`.** Symulacja losuje ruchy funkcją `random.choice` zamiast `rng.choice`. Przeszukiwanie z tym samym ziarnem daje za każdym razem inny wynik, więc nie da się go powtórzyć ani sprawdzić.
 7. **Każda nagroda dla gracza z korzenia.** Propagacja dodaje każdemu węzłowi wynik gracza, który ma ruch w korzeniu. W węzłach, w których wybiera przeciwnik, wybór szuka wtedy ruchów najlepszych dla nas, a nie dla niego. Przeszukiwanie zakłada, że przeciwnik nam pomaga, i przegapia jego najgroźniejsze odpowiedzi.
 8. **Remis liczony jak porażka.** Remis daje 0 zamiast 0,5. Ruchy, które pewnie remisują, wyglądają wtedy jak przegrane, a przeszukiwanie woli ryzyko.
+9. **Stała *c* gubi się po drodze.** `mcts_search` dostaje `c`, ale wywołuje `select(root)` bez niego, więc wybór zawsze używa domyślnego √2. Przeszukiwanie działa, tylko zmiana *c* nic nie daje, a eksperyment 4 w notebooku pokazuje wszędzie ten sam wynik.
 
 Testy lekcji wykrywają każdy z tych błędów.
 
@@ -303,7 +304,7 @@ Zaimplementuj w `task.py` sześć funkcji. Klasę `Node` dostajesz gotową:
 - `expand(game, node)`: dodaje dziecko jednego niewypróbowanego ruchu i je zwraca; węzeł końcowy zwraca bez zmian;
 - `simulate(game, state, rng)`: rozgrywka losowymi ruchami wybieranymi przez `rng`, zwraca stan końcowy;
 - `backpropagate(game, node, terminal)`: liczy rozgrywkę zakończoną w `terminal` w każdym węźle od `node` do korzenia;
-- `mcts_search(game, state, iterations, seed, c)`: tworzy `random.Random(seed)` i korzeń, wykonuje `iterations` iteracji i zwraca parę `(ruch, korzeń)`. Ruch prowadzi do dziecka korzenia z największą liczbą odwiedzin, a gdy gra już się skończyła, jest `None`.
+- `mcts_search(game, state, iterations, seed, c)`: tworzy `random.Random(seed)` i korzeń, wykonuje `iterations` iteracji, przekazując `c` do wyboru, i zwraca parę `(ruch, korzeń)`. Ruch prowadzi do dziecka korzenia z największą liczbą odwiedzin, a gdy gra już się skończyła, jest `None`.
 
 Domyślnie *c* = √2. Testy sprawdzają każdą funkcję osobno na małych drzewach, a całe przeszukiwanie na stałych ziarnach: w pozycjach kółka i krzyżyka, w których tylko jeden ruch nie przegrywa, musi go znaleźć w co najmniej 9 ziarnach na 10.
 
@@ -328,8 +329,8 @@ Komunikaty błędów mówią, która własność jest złamana. Zacznij od test�
 
 - **Siły gry poza kilkoma pozycjami.** Testy sprawdzają pięć pozycji. MCTS, który je przechodzi, może grać słabo w innych.
 - **Szybkości.** Wolny kod przejdzie, jeśli zmieści się w limicie kroków. W meczach w notebooku będzie Ci przeszkadzać.
-- **Wyboru niewypróbowanego ruchu.** Testy przyjmują dowolny sposób, także losowy, o ile korzysta z tego samego `rng`.
-- **Zrozumienia.** Przechodzące testy nie dowodzą, że umiesz wyjaśnić, dlaczego wybór w ćwiczeniu idzie do D.
+- **Wyboru niewypróbowanego ruchu.** Testy przyjmują dowolny sposób, także losowy, o ile korzysta z tego samego `rng`. Testy wywołują `expand(game, node)` bez generatora, więc jeśli chcesz losować, dodaj do `expand` parametr `rng=None` i przekazuj go z `mcts_search`.
+- **Zrozumienia.** Przechodzące testy nie dowodzą, że umiesz wyjaśnić, dlaczego wybór w ćwiczeniu idzie tą, a nie inną drogą.
 - **Obejścia zakazu importu.** Test wykrywa zwykły import `introai.games.reference`, ale nie każdą sztuczkę.
 
 ## Eksperymenty
@@ -343,7 +344,7 @@ Otwórz [experiments.pl.ipynb](experiments.pl.ipynb). Przed każdym eksperymente
 
 ## Pytania kontrolne
 
-1. W ćwiczeniu B ma najlepszą średnią, a wybór idzie do D. Dlaczego?
+1. Porównaj w ćwiczeniu węzły B i D. Który składnik UCB1 rozstrzyga o wyborze w korzeniu i dlaczego?
 2. Dlaczego statystyki węzła liczy się dla gracza, który wykonał ruch do tego węzła, a nie dla gracza z korzenia?
 3. Dlaczego MCTS potrzebuje około 10 000 iteracji, żeby dotrzymać kroku alfa-becie na głębokość 2 z liniami ważonymi, a z alfa-betą bez oceny wygrywa już od około 1 000?
 4. Co się dzieje przy *c* = 0? Podaj przykład z ćwiczenia albo z notebooka.
@@ -376,7 +377,7 @@ Sprawdź po kolei: czy `select` schodzi w głąb, a nie tylko o jeden poziom; cz
 
 - MCTS buduje drzewo stopniowo, w iteracjach złożonych z wyboru, rozwinięcia, symulacji i propagacji wstecz.
 - UCB1 łączy średni wynik ruchu z premią za rzadkie odwiedziny. Stała *c* ustala, ile eksploracji dostaje przeszukiwanie.
-- Statystyki węzła są liczone dla gracza, który do niego wszedł. Dzięki temu każdy gracz wybiera ruchy najlepsze dla siebie.
+- Statystyki węzła są liczone dla gracza, który wykonał ruch prowadzący do tego węzła. Dzięki temu każdy gracz wybiera ruchy najlepsze dla siebie.
 - MCTS nie potrzebuje funkcji oceny i można go przerwać w dowolnej chwili, ale z dobrą oceną wiedza o grze często wygrywa z liczbą iteracji.
 - Algorytm losowy da się sprawdzać i powtarzać, jeśli cała losowość pochodzi z jednego generatora z ziarnem.
 

@@ -312,7 +312,7 @@ Otwórz [experiments.pl.ipynb](experiments.pl.ipynb). Przed każdym eksperymente
 ## Pytania kontrolne
 
 1. W zwykłym kółku i krzyżyku minimaks uważa wszystkie dziewięć otwarć za równie dobre. Dlaczego expectimax przy *p* = 0,2 wybiera środek?
-2. Dlaczego w drzewie 2 z części A podniesienie liści do kwadratu zmienia ruch expectimaksu, a ruchu minimaksu nie zmieniłoby nigdy?
+2. Porównaj ruchy expectimaksu w drzewie 2 z części A przed podniesieniem liści do kwadratu i po nim. Co stałoby się z ruchem minimaksu? Wyjaśnij różnicę.
 3. Grając kółkiem z losowym X, expectimax wygrał 937 partii z 1000 i przegrał 6, a minimaks wygrał 822 i nie przegrał żadnej. Dlaczego expectimax wygrywa częściej, a mimo to czasem przegrywa?
 4. Dlaczego tablica transpozycji pozwala policzyć całą grę z poślizgiem i dlaczego musi powstawać od nowa przy każdym wywołaniu?
 5. Załóżmy, że znak może się ześlizgnąć tylko na pole sąsiednie. Co trzeba zmienić w grze, a co w Twoim `expectiminimax_search`?
