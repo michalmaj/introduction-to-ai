@@ -12,7 +12,7 @@ from collections.abc import Callable, Mapping, Sequence
 from dataclasses import dataclass, field
 
 from introai.games.core import Action, Game, State
-from introai.games.reference import h_alpha_beta_search
+from introai.games.reference import expectiminimax_search, h_alpha_beta_search
 
 Strategy = Callable[[Game, State], Action]
 """A player: a function that picks a move in a state."""
@@ -32,6 +32,25 @@ def search_player(search, **kwargs) -> Strategy:
 def alpha_beta_player(depth: int, evaluate) -> Strategy:
     """A player that uses the reference depth-limited alpha-beta with ``evaluate``."""
     return search_player(h_alpha_beta_search, depth=depth, evaluate=evaluate)
+
+
+def expectimax_player(search=expectiminimax_search, model: Game | None = None) -> Strategy:
+    """A player that plays the move ``search(model, state)`` returns (lesson 3.7).
+
+    ``model`` is the game the player believes it is playing, by default the
+    game it is given: ``AgainstRandom(game, opponent)`` makes it expect a random
+    opponent. The search does not change between calls, so the player keeps
+    the move of every position it has already solved.
+    """
+    moves: dict = {}
+
+    def player(game: Game, state: State) -> Action:
+        believed = game if model is None else model
+        if (believed, state) not in moves:
+            moves[believed, state] = search(believed, state)[1]
+        return moves[believed, state]
+
+    return player
 
 
 @dataclass(frozen=True)

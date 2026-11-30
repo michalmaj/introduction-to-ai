@@ -10,7 +10,7 @@ from __future__ import annotations
 
 import math
 
-from introai.games.core import Game, Player, State
+from introai.games.core import CHANCE, Game, Player, State
 from introai.trace import emit, wants
 
 
@@ -181,6 +181,70 @@ def h_alpha_beta_search(game: Game, state: State, depth: int, evaluate):
         return v, move
 
     return max_value(state, -math.inf, math.inf, depth)
+
+
+def expectiminimax_value(game: Game, state: State, player: Player) -> float:
+    """The expectiminimax value of ``state`` for ``player`` (lesson 3.7).
+
+    At a chance node it is the expected value of the outcomes; every position
+    is solved once per call.
+    """
+    solved: dict = {}
+
+    def value(s):
+        if s not in solved:
+            if game.is_terminal(s):
+                solved[s] = game.utility(s, player)
+            else:
+                mover = game.to_move(s)
+                if mover == CHANCE:
+                    solved[s] = sum(
+                        game.probability(s, r) * value(game.result(s, r)) for r in game.actions(s)
+                    )
+                else:
+                    values = [value(game.result(s, a)) for a in game.actions(s)]
+                    solved[s] = max(values) if mover == player else min(values)
+        return solved[s]
+
+    return value(state)
+
+
+def expectiminimax_search(game: Game, state: State):
+    """The move with the best expected value for the player to move (lesson 3.7).
+
+    MAX and MIN nodes work as in minimax; a chance node is worth the sum of
+    P(r) times the value of each outcome r. A transposition table, made anew
+    in every call, solves each position once. ``state`` must be a state where a
+    player moves: at a chance node nobody chooses, so a ``ValueError`` is raised.
+    """
+    player = game.to_move(state)
+    if player == CHANCE:
+        raise ValueError(f"{state!r} is a chance node: nobody chooses a move there")
+    solved: dict = {}
+
+    def value(s):
+        if s not in solved:
+            if game.is_terminal(s):
+                solved[s] = game.utility(s, player), None
+            else:
+                mover = game.to_move(s)
+                if mover == CHANCE:
+                    v = sum(
+                        game.probability(s, r) * value(game.result(s, r))[0]
+                        for r in game.actions(s)
+                    )
+                    solved[s] = v, None
+                else:
+                    maximizing = mover == player
+                    v, move = (-math.inf if maximizing else math.inf), None
+                    for a in game.actions(s):
+                        v2 = value(game.result(s, a))[0]
+                        if (v2 > v) if maximizing else (v2 < v):
+                            v, move = v2, a
+                    solved[s] = v, move
+        return solved[s]
+
+    return value(state)
 
 
 def _opponent(game: Game, player: Player) -> Player:
