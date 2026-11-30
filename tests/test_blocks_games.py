@@ -308,7 +308,7 @@ def test_mcts_tree_after_one_more_iteration_marks_what_changed():
     assert '    A["▲ A 11"] --> B["▼ B 3,5/5"]' in lines
     assert '    B --> E["▲ E 0,5/2"]' in lines
     assert '    E --> K(["K 0,5/1"])' in lines
-    assert "    E -.-> L([\"L\"])" in lines
+    assert '    E -.-> L(["L"])' in lines
     assert "    class L,N,O,P,Q,R,S,T,U,V untried" in lines
     assert "    classDef changed stroke-width:3px,font-weight:bold" in lines
     assert "    class A,B,E,K changed" in lines
@@ -321,7 +321,7 @@ def test_mcts_exercise_hides_the_subtrees_it_does_not_give():
     assert '    B -.- B_rest["⋯"]' in lines
     assert '    C -.- C_rest["⋯"]' in lines
     assert '    D --> I["▲ I 1/1"]' in lines
-    assert "    I -.-> S([\"S\"])" in lines
+    assert '    I -.-> S(["S"])' in lines
     assert "E" not in out.replace("graph TD", "").replace("classDef", "")
 
 
