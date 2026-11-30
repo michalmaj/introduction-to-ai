@@ -6,13 +6,14 @@ openings and swap colours, so every result is reproducible.
 
 from __future__ import annotations
 
+import itertools
 import random
 from collections import Counter
 from collections.abc import Callable, Mapping, Sequence
 from dataclasses import dataclass, field
 
 from introai.games.core import Action, Game, State
-from introai.games.reference import expectiminimax_search, h_alpha_beta_search
+from introai.games.reference import expectiminimax_search, h_alpha_beta_search, mcts_search
 
 Strategy = Callable[[Game, State], Action]
 """A player: a function that picks a move in a state."""
@@ -49,6 +50,20 @@ def expectimax_player(search=expectiminimax_search, model: Game | None = None) -
         if (believed, state) not in moves:
             moves[believed, state] = search(believed, state)[1]
         return moves[believed, state]
+
+    return player
+
+
+def mcts_player(iterations: int, seed: int, search=mcts_search) -> Strategy:
+    """A player that runs ``search(game, state, iterations, seed + i)`` for its ``i``-th move.
+
+    One seed gives one sequence of searches, so a game or a match with this
+    player can be repeated exactly.
+    """
+    calls = itertools.count()
+
+    def player(game: Game, state: State) -> Action:
+        return search(game, state, iterations, seed + next(calls))[0]
 
     return player
 

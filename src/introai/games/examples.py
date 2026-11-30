@@ -3,7 +3,8 @@
 ``worked_tree`` is traced step by step in the lessons. ``minimax_exercise`` and
 ``alpha_beta_exercise`` are the trees students work through by hand, so their
 values and traces must never appear in lesson pages (see ``GAME_EXERCISES``).
-The trees with chance nodes of lesson 3.7 are in ``CHANCE_EXAMPLES``.
+The trees with chance nodes of lesson 3.7 are in ``CHANCE_EXAMPLES`` and the
+MCTS trees of lesson 3.8 in ``MCTS_EXAMPLES``.
 """
 
 from __future__ import annotations
@@ -12,6 +13,7 @@ import random
 from collections.abc import Callable
 
 from introai.games.core import CHANCE
+from introai.games.mcts import Node, tree_from_stats
 from introai.games.trees import ChanceTree, GameTree
 
 
@@ -251,6 +253,53 @@ def random_chance_tree(branching: int, depth: int, seed: int) -> ChanceTree:
     return ChanceTree(children, dict(zip(level, values, strict=True)), "r", kinds, probabilities)
 
 
+def _mcts_game(leaves: dict[str, float]) -> GameTree:
+    """The shape of both MCTS trees: A → B, C, D, each with two children over two leaves."""
+    middle = {"B": "EF", "C": "GH", "D": "IJ"}
+    below = dict(zip("EFGHIJ", ["KL", "MN", "OP", "QR", "ST", "UV"], strict=True))
+    spec = (
+        "A",
+        [
+            (m, [(n, [(leaf, leaves[leaf]) for leaf in below[n]]) for n in kids])
+            for m, kids in middle.items()
+        ],
+    )
+    return _tree(spec)
+
+
+def mcts_worked() -> tuple[GameTree, Node]:
+    """The MCTS tree traced in lesson 3.8: after 10 playouts, before the 11th.
+
+    The leaf values agree with the statistics: they are where the earlier
+    playouts could have ended.
+    """
+    game = _mcts_game(dict(K=0, L=1, M=1, N=-1, O=-1, P=1, Q=-1, R=0, S=-1, T=0, U=1, V=-1))
+    stats = {
+        "B": (3, 4),
+        "E": (0, 1),
+        "F": (0, 2),
+        "M": (1, 1),
+        "C": (1, 3),
+        "G": (1, 1),
+        "H": (1, 1),
+        "D": (1, 3),
+        "I": (1, 1),
+        "J": (0, 1),
+    }
+    return game, tree_from_stats(game, 10, stats)
+
+
+def mcts_exercise() -> tuple[GameTree, Node]:
+    """The MCTS tree students work through by hand in lesson 3.8, Part A.
+
+    Only the root's children and the subtree of D carry statistics; the
+    subtrees of B and C are left out of the exercise.
+    """
+    game = _mcts_game(dict(K=1, L=1, M=0, N=-1, O=-1, P=0, Q=1, R=-1, S=1, T=-1, U=1, V=0))
+    stats = {"B": (6, 8), "C": (2, 5), "D": (1, 3), "I": (1, 1), "J": (0, 1)}
+    return game, tree_from_stats(game, 16, stats)
+
+
 TIC_TAC_TOE_POSITIONS: dict[str, tuple[str, ...]] = {
     "win_now": ("X.X", "OO.", "..."),
     "block": ("X..", ".OX", ".O."),
@@ -259,6 +308,14 @@ TIC_TAC_TOE_POSITIONS: dict[str, tuple[str, ...]] = {
     "draw": ("X..", ".O.", "..."),
 }
 """Tic-tac-toe positions the tests search (X to move, except in ``o_to_move``)."""
+
+MCTS_POSITIONS: dict[str, tuple[str, ...]] = {
+    "o_stops_a_fork": ("O.X", "...", ".X."),
+    "o_blocks_a_row": ("..O", ".XX", "..."),
+    "x_blocks_a_row": (".X.", "OO.", "..X"),
+    "block": TIC_TAC_TOE_POSITIONS["block"],
+}
+"""Tic-tac-toe positions with one move that does not lose: the tests of MCTS (lesson 3.8)."""
 
 GAME_EXAMPLES: dict[str, Callable[[], GameTree]] = {
     "worked_tree": worked_tree,
@@ -276,7 +333,19 @@ CHANCE_EXAMPLES: dict[str, Callable[[], ChanceTree]] = {
 }
 """Trees with chance nodes (lesson 3.7), kept apart so ``GAME_EXAMPLES`` holds ``GameTree``s."""
 
+MCTS_EXAMPLES: dict[str, Callable[[], tuple[GameTree, Node]]] = {
+    "mcts_worked": mcts_worked,
+    "mcts_exercise": mcts_exercise,
+}
+"""MCTS trees with statistics (lesson 3.8): each function returns ``(game, root)``."""
+
 GAME_EXERCISES: frozenset[str] = frozenset(
-    {"minimax_exercise", "alpha_beta_exercise", "expectimax_exercise", "scale_exercise"}
+    {
+        "minimax_exercise",
+        "alpha_beta_exercise",
+        "expectimax_exercise",
+        "scale_exercise",
+        "mcts_exercise",
+    }
 )
 """Trees students solve by hand: lesson pages must not show their values or traces."""

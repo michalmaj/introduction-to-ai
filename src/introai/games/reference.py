@@ -1,16 +1,21 @@
 """Reference game-playing searches and evaluation functions.
 
-These are the course's own versions of what students write in lessons 3.1–3.3.
-Every search returns ``(value, move)``: the value of ``state`` for the player to
-move there, and the move that achieves it (``None`` when the game is over). Of
-moves with equal value the first in ``actions`` order is kept.
+These are the course's own versions of what students write in lessons 3.1–3.3
+and 3.7. Every search returns ``(value, move)``: the value of ``state`` for the
+player to move there, and the move that achieves it (``None`` when the game is
+over). Of moves with equal value the first in ``actions`` order is kept.
+
+Monte Carlo tree search (lesson 3.8) is the exception: ``mcts_search`` returns
+``(move, root)``, the move and the search tree it grew.
 """
 
 from __future__ import annotations
 
 import math
+import random
 
 from introai.games.core import CHANCE, Game, Player, State
+from introai.games.mcts import Node
 from introai.trace import emit, wants
 
 
@@ -245,6 +250,71 @@ def expectiminimax_search(game: Game, state: State):
         return solved[s]
 
     return value(state)
+
+
+SQRT2 = math.sqrt(2)
+"""The default exploration constant *c* of UCB1."""
+
+
+def ucb1(node: Node, c: float = SQRT2) -> float:
+    """UCB1(n) = U(n)/N(n) + c·√(ln N(parent) / N(n)) for a visited, non-root node."""
+    return node.total / node.visits + c * math.sqrt(math.log(node.parent.visits) / node.visits)
+
+
+def select(node: Node, c: float = SQRT2) -> Node:
+    """SELECT: go down by the largest UCB1 until a node has untried moves or is terminal."""
+    while not node.untried and node.children:
+        node = max(node.children, key=lambda child: ucb1(child, c))
+    return node
+
+
+def expand(game: Game, node: Node) -> Node:
+    """EXPAND: add the child of the first untried move and return it; a terminal node stays."""
+    if not node.untried:
+        return node
+    move = node.untried.pop(0)
+    child = Node(game, game.result(node.state, move), parent=node, move=move)
+    node.children.append(child)
+    return child
+
+
+def simulate(game: Game, state: State, rng: random.Random) -> State:
+    """SIMULATE: play uniformly random moves with ``rng`` until the game ends."""
+    while not game.is_terminal(state):
+        state = game.result(state, rng.choice(game.actions(state)))
+    return state
+
+
+def backpropagate(game: Game, node: Node, terminal: State) -> None:
+    """BACK-PROPAGATE: from ``node`` up to the root, count the playout that ended in ``terminal``.
+
+    Every node gets one more visit and the reward, (utility + 1) / 2, of the
+    player who made the move into it.
+    """
+    while node is not None:
+        node.visits += 1
+        if node.parent is not None:
+            mover = game.to_move(node.parent.state)
+            node.total += (game.utility(terminal, mover) + 1) / 2
+        node = node.parent
+
+
+def mcts_search(game: Game, state: State, iterations: int, seed: int, c: float = SQRT2):
+    """Monte Carlo tree search from ``state``: ``iterations`` playouts with ``random.Random(seed)``.
+
+    Returns ``(move, root)``: the move to the most visited child of the root
+    (``None`` when the game is over) and the tree grown.
+    """
+    rng = random.Random(seed)
+    root = Node(game, state)
+    for _ in range(iterations):
+        leaf = select(root, c)
+        child = expand(game, leaf)
+        terminal = simulate(game, child.state, rng)
+        backpropagate(game, child, terminal)
+    if not root.children:
+        return None, root
+    return max(root.children, key=lambda child: child.visits).move, root
 
 
 def _opponent(game: Game, player: Player) -> Player:
