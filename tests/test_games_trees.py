@@ -1,8 +1,15 @@
 import pytest
 
 from introai.games import examples
-from introai.games.examples import GAME_EXAMPLES, GAME_EXERCISES, tree_evaluation
-from introai.games.trees import GameTree
+from introai.games.core import CHANCE
+from introai.games.examples import (
+    CHANCE_EXAMPLES,
+    GAME_EXAMPLES,
+    GAME_EXERCISES,
+    squared_leaves,
+    tree_evaluation,
+)
+from introai.games.trees import ChanceTree, GameTree
 from introai.trace import record
 
 
@@ -167,5 +174,177 @@ def test_registry_of_examples():
         "evaluation_tree",
         "cutoff_tree",
     }
-    assert GAME_EXERCISES == {"minimax_exercise", "alpha_beta_exercise"}
+    assert {"minimax_exercise", "alpha_beta_exercise"} <= GAME_EXERCISES
     assert all(isinstance(make(), GameTree) for make in GAME_EXAMPLES.values())
+
+
+def chance_shape(tree, node=None):
+    """A chance tree as nested (name, kind, children) and (name, value) pairs."""
+    node = tree.initial if node is None else node
+    if tree.is_terminal(node):
+        return (node, tree.leaves[node])
+    kind = tree.to_move(node)
+    kids = [chance_shape(tree, child) for child in tree.actions(node)]
+    if kind == CHANCE:
+        kids = [(tree.probability(node, kid[0]), kid) for kid in kids]
+    return (node, kind, kids)
+
+
+def small_chance():
+    return ChanceTree(
+        {"A": ["B", "C"], "B": ["D", "E"], "D": ["D1", "D2"]},
+        {"C": 1, "D1": 2, "D2": 3, "E": 4},
+        "A",
+        kinds={"A": "MAX", "B": "CHANCE", "D": "MIN"},
+        probabilities={"D": 0.25, "E": 0.75},
+    )
+
+
+def test_chance_tree_has_explicit_kinds_and_probabilities():
+    tree = small_chance()
+    assert tree.players == ("MAX", "MIN")
+    assert [tree.to_move(n) for n in "ABD"] == ["MAX", CHANCE, "MIN"]
+    assert tree.actions("B") == ["D", "E"]
+    assert tree.probability("B", "D") == 0.25 and tree.probability("B", "E") == 0.75
+    assert tree.result("B", "E") == "E"
+    assert not tree.is_terminal("B") and tree.is_terminal("E")
+    assert tree.utility("D1", "MAX") == 2 and tree.utility("D1", "MIN") == -2
+
+
+def test_probability_is_only_for_children_of_chance_nodes():
+    tree = small_chance()
+    with pytest.raises(ValueError, match="chance"):
+        tree.probability("A", "B")
+    with pytest.raises(ValueError, match="child"):
+        tree.probability("B", "C")
+
+
+def test_chance_tree_subtree_keeps_the_kinds():
+    sub = small_chance().subtree("D")
+    assert sub.initial == "D" and sub.to_move("D") == "MIN"
+    assert sub.actions("D") == ["D1", "D2"]
+
+
+def test_leaves_of_a_chance_tree_name_the_next_player():
+    tree = small_chance()
+    assert tree.to_move("D1") == "MAX"
+    assert tree.to_move("E") == "MIN"
+    assert tree.to_move("C") == "MIN"
+
+
+@pytest.mark.parametrize(
+    "probabilities, kinds, message",
+    [
+        ({"D": 0.5, "E": 0.4}, None, "sum"),
+        ({"D": 0.0, "E": 1.0}, None, "between"),
+        ({"D": 1.5, "E": -0.5}, None, "between"),
+        ({"D": 1.0}, None, "probability"),
+        ({"D": 0.25, "E": 0.75, "B": 1.0}, None, "chance"),
+        ({"D": 0.25, "E": 0.75}, {"A": "MAX", "B": "DICE", "D": "MIN"}, "kind"),
+        ({"D": 0.25, "E": 0.75}, {"A": "MAX", "B": "CHANCE"}, "kind"),
+    ],
+    ids=[
+        "do_not_sum_to_one",
+        "zero",
+        "out_of_range",
+        "missing",
+        "not_below_a_chance_node",
+        "unknown_kind",
+        "inner_node_without_kind",
+    ],
+)
+def test_chance_tree_rejects_bad_probabilities(probabilities, kinds, message):
+    kinds = kinds or {"A": "MAX", "B": "CHANCE", "D": "MIN"}
+    with pytest.raises(ValueError, match=message):
+        ChanceTree(
+            {"A": ["B", "C"], "B": ["D", "E"], "D": ["D1", "D2"]},
+            {"C": 1, "D1": 2, "D2": 3, "E": 4},
+            "A",
+            kinds=kinds,
+            probabilities=probabilities,
+        )
+
+
+def test_chance_tree_rejects_a_node_reached_twice():
+    with pytest.raises(ValueError, match="twice"):
+        ChanceTree(
+            {"A": ["B", "C"], "B": ["C"]},
+            {"C": 1},
+            "A",
+            kinds={"A": "MAX", "B": "CHANCE"},
+            probabilities={"C": 1.0},
+        )
+
+
+def test_worked_chance_tree_shape():
+    assert chance_shape(examples.worked_chance_tree()) == (
+        "A",
+        "MAX",
+        [
+            ("B", CHANCE, [
+                (0.5, ("D", "MIN", [("D1", 2), ("D2", 4)])),
+                (0.5, ("E", "MIN", [("E1", 7), ("E2", 3)])),
+            ]),
+            ("C", CHANCE, [
+                (0.25, ("F", "MIN", [("F1", 1), ("F2", 6)])),
+                (0.75, ("G", "MIN", [("G1", 5), ("G2", 4)])),
+            ]),
+        ],
+    )  # fmt: skip
+
+
+def test_expectimax_exercise_shape():
+    assert chance_shape(examples.expectimax_exercise()) == (
+        "A",
+        "MAX",
+        [
+            ("B", CHANCE, [
+                (0.5, ("E", "MIN", [("E1", 3), ("E2", 8)])),
+                (0.5, ("F", "MIN", [("F1", 6), ("F2", 4)])),
+            ]),
+            ("C", CHANCE, [
+                (0.2, ("G", "MIN", [("G1", 9), ("G2", 1)])),
+                (0.8, ("H", "MIN", [("H1", 5), ("H2", 7)])),
+            ]),
+            ("D", CHANCE, [
+                (0.7, ("I", "MIN", [("I1", 2), ("I2", 6)])),
+                (0.3, ("J", "MIN", [("J1", 8), ("J2", 9)])),
+            ]),
+        ],
+    )  # fmt: skip
+
+
+def test_scale_exercise_shape_and_its_squared_leaves():
+    tree = examples.scale_exercise()
+    assert chance_shape(tree) == (
+        "A",
+        "MAX",
+        [
+            ("B", CHANCE, [(0.5, ("B1", 2)), (0.5, ("B2", 8))]),
+            ("C", CHANCE, [(0.5, ("C1", 5)), (0.5, ("C2", 6))]),
+        ],
+    )
+    squared = squared_leaves(tree)
+    assert squared.leaves == {"B1": 4, "B2": 64, "C1": 25, "C2": 36}
+    assert tree.leaves["B2"] == 8
+
+
+def test_random_chance_tree_alternates_kinds_with_probabilities_in_tenths():
+    tree = examples.random_chance_tree(3, 4, seed=1)
+    kinds = ["MAX", CHANCE, "MIN", CHANCE]
+    for node in tree.children:
+        assert tree.to_move(node) == kinds[tree.depth(node)]
+        assert len(tree.actions(node)) == 3
+        if tree.to_move(node) == CHANCE:
+            probabilities = [tree.probability(node, c) for c in tree.actions(node)]
+            assert all(abs(p * 10 - round(p * 10)) < 1e-9 for p in probabilities)
+    assert sorted(tree.leaves.values()) == list(range(1, 82))
+    assert chance_shape(examples.random_chance_tree(3, 4, seed=1)) == chance_shape(tree)
+    assert chance_shape(examples.random_chance_tree(3, 4, seed=2)) != chance_shape(tree)
+
+
+def test_registry_of_chance_examples():
+    assert set(CHANCE_EXAMPLES) == {"worked_chance_tree", "expectimax_exercise", "scale_exercise"}
+    assert {"expectimax_exercise", "scale_exercise"} <= GAME_EXERCISES
+    assert all(isinstance(make(), ChanceTree) for make in CHANCE_EXAMPLES.values())
+    assert not set(CHANCE_EXAMPLES) & set(GAME_EXAMPLES)

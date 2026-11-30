@@ -41,8 +41,8 @@ Generated from `course.toml` — do not edit by hand. **Core** lessons form the 
 | 3.4 | [Modelling constraint satisfaction problems](modules/03_games_and_csp/04_csp_modelling/README.md) | core | 2.5 | ready |
 | 3.5 | [Backtracking with heuristics and forward checking](modules/03_games_and_csp/05_backtracking/README.md) | core | 3.4 | ready |
 | 3.6 | [Constraint propagation with AC-3](modules/03_games_and_csp/06_ac3/README.md) | optional | 3.5 | ready |
-| 3.7 | Expectimax: games with chance | optional | 3.3 | planned |
-| 3.8 | Monte Carlo tree search | optional | 3.3 | planned |
+| 3.7 | [Expectimax: games with chance](modules/03_games_and_csp/07_expectimax/README.md) | optional | 3.3 | ready |
+| 3.8 | [Monte Carlo tree search](modules/03_games_and_csp/08_mcts/README.md) | optional | 3.3 | ready |
 
 ## M4 · Nature-inspired algorithms
 

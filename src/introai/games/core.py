@@ -5,6 +5,13 @@ game has an ``initial`` state, ``to_move``, ``actions``, a transition model
 ``result``, a terminal test ``is_terminal`` and ``utility``, the final score of a
 terminal state for one player.
 
+A game with chance (a ``StochasticGame``) also has chance nodes, the states
+where dice, a shuffle or a slip decide what happens next. There ``to_move``
+returns ``CHANCE``, ``actions`` lists the outcomes (each with a probability
+above zero), ``result`` applies one of them and ``probability(state, outcome)``
+gives its probability; the probabilities at one chance node sum to 1. A chance
+node is never terminal.
+
 The games in this package report every call to ``result`` (event ``"result"``)
 and to ``utility`` (event ``"utility"``) to an active recording, so tests and
 experiments can see how many positions a search looked at.
@@ -18,6 +25,9 @@ from collections.abc import Hashable, Sequence
 State = Hashable
 Action = Hashable
 Player = str
+
+CHANCE: Player = "CHANCE"
+"""What ``to_move`` returns at a chance node: nobody chooses there, chance does."""
 
 
 class Game(ABC):
@@ -45,3 +55,11 @@ class Game(ABC):
     @abstractmethod
     def utility(self, state: State, player: Player) -> float:
         """The final score of the terminal ``state`` for ``player``."""
+
+
+class StochasticGame(Game):
+    """A game with chance nodes, where ``to_move`` returns ``CHANCE``."""
+
+    @abstractmethod
+    def probability(self, state: State, outcome: Action) -> float:
+        """The probability of ``outcome`` at the chance node ``state``."""

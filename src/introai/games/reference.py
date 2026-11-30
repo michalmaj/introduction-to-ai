@@ -1,16 +1,21 @@
 """Reference game-playing searches and evaluation functions.
 
-These are the course's own versions of what students write in lessons 3.1–3.3.
-Every search returns ``(value, move)``: the value of ``state`` for the player to
-move there, and the move that achieves it (``None`` when the game is over). Of
-moves with equal value the first in ``actions`` order is kept.
+These are the course's own versions of what students write in lessons 3.1–3.3
+and 3.7. Every search returns ``(value, move)``: the value of ``state`` for the
+player to move there, and the move that achieves it (``None`` when the game is
+over). Of moves with equal value the first in ``actions`` order is kept.
+
+Monte Carlo tree search (lesson 3.8) is the exception: ``mcts_search`` returns
+``(move, root)``, the move and the search tree it grew.
 """
 
 from __future__ import annotations
 
 import math
+import random
 
-from introai.games.core import Game, Player, State
+from introai.games.core import CHANCE, Game, Player, State
+from introai.games.mcts import Node
 from introai.trace import emit, wants
 
 
@@ -181,6 +186,135 @@ def h_alpha_beta_search(game: Game, state: State, depth: int, evaluate):
         return v, move
 
     return max_value(state, -math.inf, math.inf, depth)
+
+
+def expectiminimax_value(game: Game, state: State, player: Player) -> float:
+    """The expectiminimax value of ``state`` for ``player`` (lesson 3.7).
+
+    At a chance node it is the expected value of the outcomes; every position
+    is solved once per call.
+    """
+    solved: dict = {}
+
+    def value(s):
+        if s not in solved:
+            if game.is_terminal(s):
+                solved[s] = game.utility(s, player)
+            else:
+                mover = game.to_move(s)
+                if mover == CHANCE:
+                    solved[s] = sum(
+                        game.probability(s, r) * value(game.result(s, r)) for r in game.actions(s)
+                    )
+                else:
+                    values = [value(game.result(s, a)) for a in game.actions(s)]
+                    solved[s] = max(values) if mover == player else min(values)
+        return solved[s]
+
+    return value(state)
+
+
+def expectiminimax_search(game: Game, state: State):
+    """The move with the best expected value for the player to move (lesson 3.7).
+
+    MAX and MIN nodes work as in minimax; a chance node is worth the sum of
+    P(r) times the value of each outcome r. A transposition table, made anew
+    in every call, solves each position once. ``state`` must be a state where a
+    player moves: at a chance node nobody chooses, so a ``ValueError`` is raised.
+    """
+    player = game.to_move(state)
+    if player == CHANCE:
+        raise ValueError(f"{state!r} is a chance node: nobody chooses a move there")
+    solved: dict = {}
+
+    def value(s):
+        if s not in solved:
+            if game.is_terminal(s):
+                solved[s] = game.utility(s, player), None
+            else:
+                mover = game.to_move(s)
+                if mover == CHANCE:
+                    v = sum(
+                        game.probability(s, r) * value(game.result(s, r))[0]
+                        for r in game.actions(s)
+                    )
+                    solved[s] = v, None
+                else:
+                    maximizing = mover == player
+                    v, move = (-math.inf if maximizing else math.inf), None
+                    for a in game.actions(s):
+                        v2 = value(game.result(s, a))[0]
+                        if (v2 > v) if maximizing else (v2 < v):
+                            v, move = v2, a
+                    solved[s] = v, move
+        return solved[s]
+
+    return value(state)
+
+
+SQRT2 = math.sqrt(2)
+"""The default exploration constant *c* of UCB1."""
+
+
+def ucb1(node: Node, c: float = SQRT2) -> float:
+    """UCB1(n) = U(n)/N(n) + c·√(ln N(parent) / N(n)) for a visited, non-root node."""
+    return node.total / node.visits + c * math.sqrt(math.log(node.parent.visits) / node.visits)
+
+
+def select(node: Node, c: float = SQRT2) -> Node:
+    """SELECT: go down by the largest UCB1 until a node has untried moves or is terminal."""
+    while not node.untried and node.children:
+        node = max(node.children, key=lambda child: ucb1(child, c))
+    return node
+
+
+def expand(game: Game, node: Node) -> Node:
+    """EXPAND: add the child of the first untried move and return it; a terminal node stays."""
+    if not node.untried:
+        return node
+    move = node.untried.pop(0)
+    child = Node(game, game.result(node.state, move), parent=node, move=move)
+    node.children.append(child)
+    return child
+
+
+def simulate(game: Game, state: State, rng: random.Random) -> State:
+    """SIMULATE: play uniformly random moves with ``rng`` until the game ends."""
+    while not game.is_terminal(state):
+        state = game.result(state, rng.choice(game.actions(state)))
+    return state
+
+
+def backpropagate(game: Game, node: Node, terminal: State) -> None:
+    """BACK-PROPAGATE: from ``node`` up to the root, count the playout that ended in ``terminal``.
+
+    Every node gets one more visit and the reward, (utility + 1) / 2, of the
+    player who made the move into it.
+    """
+    while node is not None:
+        node.visits += 1
+        if node.parent is not None:
+            mover = game.to_move(node.parent.state)
+            node.total += (game.utility(terminal, mover) + 1) / 2
+        node = node.parent
+
+
+def mcts_search(game: Game, state: State, iterations: int, seed: int, c: float = SQRT2):
+    """Monte Carlo tree search from ``state``: ``iterations`` playouts with ``random.Random(seed)``.
+
+    Returns ``(move, root)``: the move to the most visited child of the root
+    (``None`` when the game is over) and the tree grown.
+    """
+    rng = random.Random(seed)
+    root = Node(game, state)
+    for _ in range(iterations):
+        leaf = select(root, c)
+        child = expand(game, leaf)
+        terminal = simulate(game, child.state, rng)
+        backpropagate(game, child, terminal)
+    if not root.children:
+        return None, root
+    return max(root.children, key=lambda child: child.visits).move, root
 
 
 def _opponent(game: Game, player: Player) -> Player:

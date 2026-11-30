@@ -13,6 +13,8 @@ After this module you will be able to:
 - stop a search at a given depth and design your own evaluation function for positions;
 - describe a problem as variables, domains and constraints, and solve it with backtracking search, helped by heuristics and constraint propagation.
 
+The optional lessons on games also show how to take chance into account in a search (expectimax) and how to choose a move from random playouts (MCTS).
+
 ## Lessons
 
 The list of the module's lessons, their prerequisites and their status are in the [course map](../../COURSE_MAP.md).
@@ -21,7 +23,9 @@ The module has two parts with core lessons, which can be done in either order, a
 
 - **games, core lessons:** 3.1 → 3.2 → 3.3. After lesson 3.3 your program plays "four in a row" with your own evaluation function;
 - **constraint satisfaction, core lessons:** 3.4 → 3.5. They need only lesson 2.5. After lesson 3.5 your search plans a warehouse day, solves sudoku and proves that the map of Poland cannot be coloured with three colours;
-- **optional lessons:** 3.6 on AC-3 constraint propagation (after 3.5), and 3.7 on games with chance and 3.8 on Monte Carlo tree search (both after 3.3). Lessons 3.7 and 3.8 are in preparation.
+- **optional lessons:** 3.6 on AC-3 constraint propagation (after 3.5), and 3.7 and 3.8 on games (both after 3.3):
+  - in lesson 3.7 your search with chance nodes solves the whole game of slippery tic-tac-toe, where a mark sometimes lands on another cell than the one chosen, and plays a random opponent better than minimax;
+  - in lesson 3.8 your MCTS chooses moves from random playouts, without an evaluation function, and plays matches on the 5 × 5 board against the alpha-beta of lesson 3.3.
 
 ## Where this leads
 
