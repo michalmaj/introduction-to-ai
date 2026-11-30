@@ -13,6 +13,8 @@ Po tym module:
 - przerwiesz przeszukiwanie na zadanej głębokości i zaprojektujesz własną funkcję oceny pozycji;
 - opiszesz problem jako zmienne, dziedziny i ograniczenia i rozwiążesz go przeszukiwaniem z nawrotami, wspieranym heurystykami i propagacją ograniczeń.
 
+Po lekcjach opcjonalnych o grach dodatkowo uwzględnisz w przeszukiwaniu losowość (expectimax) i wybierzesz ruch na podstawie losowych rozgrywek (MCTS).
+
 ## Lekcje
 
 Listę lekcji modułu, ich zależności i stan przygotowania znajdziesz w [mapie kursu](../../COURSE_MAP.pl.md).
@@ -21,7 +23,9 @@ Moduł ma dwie części z lekcjami core, które można robić w dowolnej kolejno
 
 - **gry, lekcje core:** 3.1 → 3.2 → 3.3. Po lekcji 3.3 Twój program gra w „cztery w rzędzie” z własną funkcją oceny;
 - **problemy z ograniczeniami, lekcje core:** 3.4 → 3.5. Wymagają tylko lekcji 2.5. Po lekcji 3.5 Twoje przeszukiwanie układa plan dnia w magazynie, rozwiązuje sudoku i dowodzi, że mapy Polski nie da się pokolorować trzema kolorami;
-- **lekcje opcjonalne:** 3.6 o propagacji ograniczeń AC-3 (po 3.5) oraz 3.7 o grach z losowością i 3.8 o przeszukiwaniu drzewa metodą Monte Carlo (obie po 3.3). Lekcje 3.7 i 3.8 są w przygotowaniu.
+- **lekcje opcjonalne:** 3.6 o propagacji ograniczeń AC-3 (po 3.5) oraz 3.7 i 3.8 o grach (obie po 3.3):
+  - w lekcji 3.7 Twoje przeszukiwanie z węzłami losowymi rozwiązuje całe kółko i krzyżyk z poślizgiem, w którym znak czasem spada na inne pole niż wybrane, i gra z losowym przeciwnikiem lepiej niż minimaks;
+  - w lekcji 3.8 Twój MCTS wybiera ruchy na podstawie losowych rozgrywek, bez funkcji oceny, i gra mecze na planszy 5 × 5 z alfa-betą z lekcji 3.3.
 
 ## Dokąd to prowadzi
 

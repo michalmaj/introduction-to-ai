@@ -171,7 +171,7 @@ id = "3.7"
 dir = "07_expectimax"
 title = { pl = "Expectimax: gry z losowością", en = "Expectimax: games with chance" }
 kind = "optional"
-status = "planned"
+status = "ready"
 requires = ["3.3"]
 
 [[module.lesson]]
@@ -179,7 +179,7 @@ id = "3.8"
 dir = "08_mcts"
 title = { pl = "Monte Carlo Tree Search", en = "Monte Carlo tree search" }
 kind = "optional"
-status = "planned"
+status = "ready"
 requires = ["3.3"]
 
 [[module]]

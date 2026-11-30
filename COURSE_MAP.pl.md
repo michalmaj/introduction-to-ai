@@ -41,8 +41,8 @@ Plik generowany z `course.toml` — nie edytuj go ręcznie. Lekcje **core** twor
 | 3.4 | [Modelowanie problemów z ograniczeniami](modules/03_games_and_csp/04_csp_modelling/README.pl.md) | core | 2.5 | gotowa |
 | 3.5 | [Backtracking z heurystykami i forward checking](modules/03_games_and_csp/05_backtracking/README.pl.md) | core | 3.4 | gotowa |
 | 3.6 | [Propagacja ograniczeń AC-3](modules/03_games_and_csp/06_ac3/README.pl.md) | opcjonalna | 3.5 | gotowa |
-| 3.7 | Expectimax: gry z losowością | opcjonalna | 3.3 | w przygotowaniu |
-| 3.8 | Monte Carlo Tree Search | opcjonalna | 3.3 | w przygotowaniu |
+| 3.7 | [Expectimax: gry z losowością](modules/03_games_and_csp/07_expectimax/README.pl.md) | opcjonalna | 3.3 | gotowa |
+| 3.8 | [Monte Carlo Tree Search](modules/03_games_and_csp/08_mcts/README.pl.md) | opcjonalna | 3.3 | gotowa |
 
 ## M4 · Algorytmy inspirowane naturą
 
