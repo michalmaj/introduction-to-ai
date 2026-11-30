@@ -151,6 +151,13 @@ def test_part_a_stats_after(impl):
         pytest.fail("Part A: fill in STATS_AFTER in task.py", pytrace=False)
     if not isinstance(given, dict):
         pytest.fail("Part A: STATS_AFTER must be a dictionary", pytrace=False)
+    path = impl.SELECTED_PATH
+    if path is None or list(path) != expected_path():
+        pytest.fail(
+            "Part A: fix SELECTED_PATH first: an iteration changes statistics only along "
+            "the path SELECT takes and in the node EXPAND adds.",
+            pytrace=False,
+        )
     missing = [name for name in drawn if name not in given]
     if missing:
         pytest.fail(f"Part A: add STATS_AFTER entries for {', '.join(missing)}", pytrace=False)
@@ -169,13 +176,6 @@ def test_part_a_stats_after(impl):
     ):
         pytest.fail(
             "Part A: every entry of STATS_AFTER must be a pair (total, visits)", pytrace=False
-        )
-    path = impl.SELECTED_PATH
-    if path is None or list(path) != expected_path():
-        pytest.fail(
-            "Part A: fix SELECTED_PATH first: an iteration changes statistics only along "
-            "the path SELECT takes and in the node EXPAND adds.",
-            pytrace=False,
         )
     wrong = sum(
         abs(given[n][0] - expected[n][0]) > PART_A_TOLERANCE or given[n][1] != expected[n][1]
@@ -347,7 +347,7 @@ def test_expand_adds_one_untried_child(impl):
             problems.append(f"its move {new.move!r} was not one of the untried moves")
         if new.move in node.untried or len(node.untried) != len(before) - 1:
             problems.append("its move must be removed from the parent's untried list")
-        if len(node.children) != round_ or node.children[-1] is not new:
+        if len(node.children) != round_ or not any(c is new for c in node.children):
             problems.append("it must be added to the parent's children")
         if new.parent is not node:
             problems.append("its parent must be the node being expanded")
@@ -544,6 +544,26 @@ def test_mcts_is_reproducible(impl):
             "mcts_search, pass it to simulate, and use no other source of randomness",
             pytrace=False,
         )
+
+
+def test_mcts_uses_the_exploration_constant(impl):
+    _, greedy = search_with_c(impl, 0.0)
+    _, curious = search_with_c(impl, 3.0)
+    if [stats(c) for c in greedy.children] == [stats(c) for c in curious.children]:
+        pytest.fail(
+            "mcts_search with c = 0 and with c = 3 grew the same tree: pass c on to select "
+            "(and from select to ucb1), so that the exploration constant has an effect",
+            pytrace=False,
+        )
+
+
+def search_with_c(impl, c):
+    found = call(impl, "mcts_search", TIC_TAC_TOE, TIC_TAC_TOE.initial, 200, 0, c)
+    if not isinstance(found, tuple) or len(found) != 2 or not isinstance(found[1], Node):
+        pytest.fail(
+            f"mcts_search must return a pair (move, root Node), got {found!r}", pytrace=False
+        )
+    return found
 
 
 @pytest.mark.parametrize("name", sorted(MCTS_POSITIONS))

@@ -137,8 +137,15 @@ class AgainstRandom(StochasticGame):
         return getattr(self.game, name)
 
     def to_move(self, state: State) -> Player:
+        """The wrapped game's player, or ``CHANCE`` where the random player would move.
+
+        A terminal state is never a chance node, even if by the rules it would be the
+        random player's turn.
+        """
         mover = self.game.to_move(state)
-        return CHANCE if mover == self.random_player else mover
+        if mover == self.random_player and not self.game.is_terminal(state):
+            return CHANCE
+        return mover
 
     def actions(self, state: State) -> list[Action]:
         return list(self.game.actions(state))

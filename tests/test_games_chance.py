@@ -161,3 +161,11 @@ def test_against_random_is_uniform_over_the_random_players_moves():
 def test_against_random_needs_a_player_of_the_game():
     with pytest.raises(ValueError, match="player"):
         AgainstRandom(TIC_TAC_TOE, "Z")
+
+
+def test_against_random_terminal_states_are_not_chance_nodes():
+    game = AgainstRandom(TIC_TAC_TOE, "X")
+    over = ("OOO", "XX.", "X..")  # O has won; by the counts it would be X's turn
+    assert game.is_terminal(over)
+    assert game.to_move(over) != CHANCE
+    assert game.to_move(over) == TIC_TAC_TOE.to_move(over)

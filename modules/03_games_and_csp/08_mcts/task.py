@@ -94,6 +94,8 @@ def backpropagate(game: Game, node: Node, terminal) -> None:
 def mcts_search(game: Game, state, iterations: int, seed: int, c: float = math.sqrt(2)):
     """Run ``iterations`` iterations of MCTS from ``state`` with random.Random(seed).
 
+    Pass ``c`` on to select, so that it is the constant UCB1 uses.
+
     Return (move, root): the move to the root's child with the most visits (None when
     the game is over) and the root of the tree you grew.
     """

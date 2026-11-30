@@ -57,6 +57,10 @@ CONVENTION = (
     "scored with game.utility(leaf, that player); a chance node is worth the sum of "
     "game.probability(s, r) times the value of each outcome r"
 )
+STALE_HINT = (
+    "If many tests fail at once, check also for a table kept from an earlier call "
+    "(see test_table_is_new_for_every_call)."
+)
 TABLE_HINT = (
     "add a transposition table: a dictionary of the positions already solved, made inside "
     "expectiminimax_search (lesson 3.1, Properties, 'Positions repeat')"
@@ -108,7 +112,7 @@ def check_position(impl, game, state, label):
     if not math.isclose(value, expected, abs_tol=TOLERANCE):
         pytest.fail(
             f"{label}: expectiminimax_search returned the value {value!r}, which is not right. "
-            f"Remember: {CONVENTION}.",
+            f"Remember: {CONVENTION}. {STALE_HINT}",
             pytrace=False,
         )
     options = move_values(game, state)
@@ -209,7 +213,7 @@ def test_values_on_chance_trees(impl, name):
             f"{len(decision_nodes)} MAX and MIN nodes of {name}, for example {value!r} at "
             f"{node!r} (a {tree.to_move(node)} node). Remember: {CONVENTION}. Chance is not "
             "an opponent: it does not pick the worst outcome, and its outcomes are not "
-            "equally likely unless the probabilities say so.",
+            f"equally likely unless the probabilities say so. {STALE_HINT}",
             pytrace=False,
         )
     if wrong_moves:
