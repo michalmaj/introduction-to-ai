@@ -317,6 +317,7 @@ _RENDERERS: dict[str, Callable[[dict[str, str]], str]] = {
     "graph": _render_graph,
     "game-tree": _game_block(game_blocks.render_game_tree),
     "alpha-beta-table": _game_block(game_blocks.render_alpha_beta_table),
+    "mcts-tree": _game_block(game_blocks.render_mcts_tree),
     "trace-table": _render_trace_table,
     "tree-levels": _render_tree_levels,
     "search-tree": _render_search_tree,
