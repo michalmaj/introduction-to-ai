@@ -18,7 +18,7 @@ Po tej lekcji:
 
 Robot magazynowy dostaje zamówienie: listę pól przy regałach, z których ma zabrać towar. Wyjeżdża z doku, odwiedza wszystkie pola w dowolnej kolejności i wraca. Od kolejności zależy, ile przejedzie. To prawie ten sam problem co zbieranie paczek z lekcji 2.5 i 2.7 (tam robot nie wracał do doku), tylko dużo większy.
 
-W lekcji 2.7 A\* rozwiązywał go dokładnie: stanem była para (pole robota, zbiór paczek, które jeszcze leżą). Przy sześciu paczkach potrzebował 6844 rozwinięć, a z każdą kolejną paczką mniej więcej dwa razy więcej. Prawdziwe zamówienie ma kilkadziesiąt pozycji. Dla 40 pól jest 40! ≈ 8 · 10<sup>47</sup> kolejności. Najlepszy znany algorytm dokładny, programowanie dynamiczne Helda–Karpa, w czystym Pythonie rozwiązuje zamówienie z 16 polami w niecałe pół sekundy, ale każde dwa pola więcej wydłużają czas mniej więcej pięciokrotnie. Dla 40 pól liczyłby latami i zabrakłoby mu pamięci.
+W lekcji 2.5 A\* rozwiązywał go dokładnie: stanem była para (pole robota, zbiór paczek, które jeszcze leżą). Przy sześciu paczkach potrzebował ponad 6800 rozwinięć, a z każdą kolejną paczką mniej więcej dwa razy więcej. Prawdziwe zamówienie ma kilkadziesiąt pozycji. Dla 40 pól jest 40! ≈ 8 · 10<sup>47</sup> kolejności. Algorytm dokładny z najlepszą znaną gwarancją czasu w najgorszym przypadku, programowanie dynamiczne Helda–Karpa, w czystym Pythonie rozwiązuje zamówienie z 16 polami w niecałe pół sekundy, ale każde dwa pola więcej wydłużają czas mniej więcej pięciokrotnie. Dla 40 pól liczyłby latami i zabrakłoby mu pamięci.
 
 Potrzebujemy metody, która szybko znajdzie **dobrą** trasę, nawet jeśli nie umie udowodnić, że jest **najlepsza**.
 
@@ -62,8 +62,9 @@ function BEST-NEIGHBOUR(problem, tour) returns a move or None
     best_length ← L(tour); best_move ← None
     for i ← 0 to n − 2 do
         for j ← i + 1 to n − 1 do
-            if L(2-OPT(tour, i, j)) < best_length then
-                best_length ← L(2-OPT(tour, i, j)); best_move ← (i, j)
+            length ← L(2-OPT(tour, i, j))
+            if length < best_length then
+                best_length ← length; best_move ← (i, j)
     return best_move
 
 function HILL-CLIMBING(problem, tour) returns a tour
@@ -103,15 +104,17 @@ Temperaturę wyznacza **schemat chłodzenia** (*schedule*): funkcja numeru kroku
 ```text
 function SIMULATED-ANNEALING(problem, tour, schedule, rng) returns a tour
     current ← tour; best ← tour
+    L_current ← L(tour); L_best ← L_current
     for t ← 1, 2, … do
         T ← schedule(t)
         if T = 0 then return best
         (i, j) ← a random move drawn with rng
         next ← 2-OPT(current, i, j)
-        Δ ← L(next) − L(current)
+        L_next ← L(next)                        ▷ the only measurement in a step
+        Δ ← L_next − L_current
         if Δ ≤ 0 or rng.random() < e^(−Δ/T) then
-            current ← next
-            if L(current) < L(best) then best ← current
+            current ← next; L_current ← L_next
+            if L_current < L_best then best ← current; L_best ← L_current
 ```
 
 To pseudokod z AIMA (rys. 4.5) z jedną zmianą: AIMA zwraca na końcu bieżący stan, a my najlepszy, jaki algorytm widział. Pod koniec temperatura jest niska, więc zwykle to ten sam stan, ale przy zbyt krótkim chłodzeniu bieżąca trasa może być gorsza od najlepszej, a pamiętanie najlepszej nic nie kosztuje.
@@ -126,7 +129,7 @@ Wspinaczka tylko **eksploatuje**: idzie tam, gdzie od razu jest lepiej. Losowe r
 
 Przeszukiwanie lokalne działa też na problemach z modułu 3. Klasyczny przykład z AIMA to 8 hetmanów: stanem jest plansza z jednym hetmanem w każdej kolumnie, sąsiadem jest plansza z jednym hetmanem przesuniętym w obrębie swojej kolumny, a funkcja celu to liczba par hetmanów, które się atakują. Najstromsza wspinaczka rozwiązuje tylko około 14% losowych plansz, a pracę kończy średnio po 3–4 ruchach, niezależnie od tego, czy jej się udało. Ze 100 ruchami bocznymi rozwiązuje ich około 94%.
 
-Dla problemów z ograniczeniami AIMA podaje metodę **min-conflicts**: zacznij od pełnego przypisania, a potem w każdym kroku weź losową zmienną, która narusza jakieś ograniczenie, i nadaj jej wartość łamiącą najmniej ograniczeń. Rozwiązuje 1000 hetmanów w kilkuset krokach, a w lekcji 3.5 nawet backtracking z MRV i forward checking potrzebował do 20 hetmanów ponad stu przypisań. Min-conflicts nie zastępuje jednak backtrackingu: nie umie stwierdzić, że rozwiązania nie ma.
+Dla problemów z ograniczeniami AIMA podaje metodę **min-conflicts**: zacznij od pełnego przypisania, a potem w każdym kroku weź losową zmienną, która narusza jakieś ograniczenie, i nadaj jej wartość łamiącą najmniej ograniczeń. Rozwiązuje 1000 hetmanów w kilkuset krokach, a w lekcji 3.5 nawet backtracking z MRV i forward checking potrzebował przy 20 hetmanach ponad stu przypisań. Min-conflicts nie zastępuje jednak backtrackingu: nie umie stwierdzić, że rozwiązania nie ma.
 
 ### Ograniczenia
 
@@ -289,6 +292,7 @@ W wersji wzorcowej jedna wspinaczka na zamówieniu z 40 polami i wyżarzanie z 2
 8. **Temperatura, która nie spada.** Temperatura jest odczytana raz, dla *t* = 1, i używana do końca. Algorytm błądzi wtedy przez cały bieg tak, jak na początku.
 9. **Zwracanie ostatniej trasy.** Wyżarzanie zwraca bieżącą trasę zamiast najlepszej, jaką widziało. Przy zbyt krótkim chłodzeniu bieżąca trasa może być dużo dłuższa.
 10. **Losowość z modułu `random`.** Ruchy lub decyzje o przyjęciu są losowane funkcjami `random.sample` albo `random.random` zamiast metodami `rng`. Bieg z tym samym ziarnem daje wtedy za każdym razem co innego.
+11. **Ta sama trasa mierzona kilka razy.** Wyżarzanie w każdym kroku mierzy od nowa bieżącą trasę, zamiast pamiętać jej długość. Wynik jest ten sam, ale każdy krok zużywa dwa pomiary zamiast jednego, więc budżet, którym eksperymenty porównują metody, przestaje się zgadzać.
 
 Testy lekcji wykrywają każdy z tych błędów.
 
@@ -308,7 +312,7 @@ Zaimplementuj w `task.py` pięć funkcji:
 - `acceptance_probability(delta, temperature)`: 1 dla Δ ≤ 0, w przeciwnym razie e<sup>−Δ/*T*</sup>;
 - `simulated_annealing(problem, tour, schedule, rng)`: wyżarzanie według pseudokodu, zwraca najlepszą trasę, jaką widziało.
 
-Trasy mierz wyłącznie metodą `problem.tour_length(tour)`. Testy liczą te pomiary, więc nie dodawaj odległości samodzielnie. Każdy losowy wybór rób przez `rng`, na przykład `rng.sample(range(n), 2)` i `rng.random()`.
+Trasy mierz wyłącznie metodą `problem.tour_length(tour)`. Testy liczą te pomiary, więc nie dodawaj odległości samodzielnie. W wyżarzaniu mierz każdą nową trasę raz, a długości bieżącej i najlepszej trasy trzymaj w zmiennych, jak w pseudokodzie: pomiary są budżetem, którym eksperymenty porównują metody. Każdy losowy wybór rób przez `rng`, na przykład `rng.sample(range(n), 2)` i `rng.random()`.
 
 Testy porównują wspinaczkę z wersją wzorcową ruch po ruchu. Wyżarzanie sprawdzają na stałych ziarnach: na zamówieniu z 12 polami (`small_order()`) musi znaleźć najkrótszą trasę, o długości 124, w co najmniej 8 ziarnach na 10.
 

@@ -228,6 +228,8 @@ W wersji wzorcowej 20 mrówek przez 50 iteracji na zamówieniu z 12 polami to ok
 7. **Feromon w jedną stronę.** Mrówka dodaje feromon tylko do τ[*a*][*b*], a nie do τ[*b*][*a*]. Tablica przestaje być symetryczna, a ta sama trasa przejechana w drugą stronę nie korzysta z feromonu.
 8. **Zapomniana najlepsza trasa.** Kolonia zwraca najlepszą trasę ostatniej iteracji, a historia zawiera najlepszą długość każdej iteracji z osobna. Dobra trasa znaleziona wcześniej ginie, a historia potrafi rosnąć.
 9. **Losowość z modułu `random`.** Mrówka losuje funkcją `random.choices` zamiast metodą `rng.choices`. Uruchomienie z tym samym ziarnem daje wtedy za każdym razem co innego.
+10. **Długość liczona na boku.** Kolonia sumuje odległości tras sama, zamiast mierzyć je przez `problem.tour_length`. Wynik może być dobry, ale nikt nie widzi, ile tras kolonia zmierzyła, więc porównanie budżetów i rysunek feromonu w notebooku przestają działać.
+11. **Wspólne wiersze tablicy feromonu.** Tablica zbudowana jako `[[tau0] * size] * size` ma *n* + 1 odwołań do jednej i tej samej listy. Depozyt na jednej krawędzi zmienia wtedy całą kolumnę, a feromon przestaje mówić, które krawędzie są dobre.
 
 Testy lekcji wykrywają każdy z tych błędów.
 

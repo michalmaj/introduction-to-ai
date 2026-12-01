@@ -58,8 +58,9 @@ def run(impl, name, *args, limit=LIMIT):
         failure = f"{name} ran for too long — is there a loop that never ends?"
     except OverflowError:
         failure = (
-            f"{name} overflowed in math.exp: check the sign of the exponent. A tour longer by "
-            "Δ > 0 is accepted with probability e^(−Δ/T), which is never more than 1."
+            f"{name} overflowed in math.exp. For Δ ≤ 0 return 1 without computing the "
+            "exponential (e^(−Δ/T) is then huge when T is small). For Δ > 0 check the sign of "
+            "the exponent: e^(−Δ/T) is never more than 1."
         )
     except ValueError as error:
         failure = f"{name} raised ValueError: {error}"
@@ -186,6 +187,8 @@ def test_part_a_acceptance(impl):
 )
 def test_two_opt_reverses_the_segment(impl, i, j, expected):
     got = call(impl, "two_opt", [1, 2, 3, 4, 5, 6], i, j)
+    if not isinstance(got, list | tuple):
+        pytest.fail(f"two_opt returned {got!r}: it must return the new tour, a list", pytrace=False)
     if list(got) != expected:
         pytest.fail(
             f"two_opt([1, 2, 3, 4, 5, 6], {i}, {j}) returned {list(got)}, expected {expected}: "
@@ -290,7 +293,7 @@ def test_hill_climbing_follows_the_steepest_moves(impl):
 
 def test_acceptance_probability(impl):
     cases = [(-3, 2, 1.0), (0, 2, 1.0), (4, 10, math.exp(-0.4)), (12, 10, math.exp(-1.2))]
-    cases.append((1000, 0.001, 0.0))
+    cases += [(1000, 0.001, 0.0), (-1000, 0.001, 1.0)]
     for delta, temperature, expected in cases:
         got = call(impl, "acceptance_probability", delta, temperature)
         if not isinstance(got, numbers.Real) or abs(got - expected) > 1e-9:
@@ -318,12 +321,47 @@ def test_annealing_stops_when_the_temperature_reaches_zero(impl):
             "temperature is already 0, so it stops before any move.",
             pytrace=False,
         )
+    asked = []
+    base = exponential_schedule(5, 0.01, 50)
+
+    def schedule(t):
+        asked.append(t)
+        return base(t)
+
+    annealing(impl, problem, start, schedule, 0)
+    if not asked or asked[0] != 1:
+        pytest.fail(
+            f"simulated_annealing first asked for schedule({asked[0] if asked else '…'}); the "
+            "steps are t = 1, 2, 3, …",
+            pytrace=False,
+        )
+    if max(asked) > 50:
+        pytest.fail(
+            "schedule(50) returned 0, but simulated_annealing kept going and asked for "
+            f"schedule({max(asked)}). Stop as soon as the temperature is 0.",
+            pytrace=False,
+        )
+    if 50 not in asked:
+        pytest.fail(
+            f"simulated_annealing stopped after schedule({max(asked)}), before the temperature "
+            "reached 0 (at t = 50). Keep going while schedule(t) is above 0.",
+            pytrace=False,
+        )
+
+
+def test_annealing_measures_each_new_tour_once(impl):
+    problem = small_order()
+    start = random_tours(problem, 1, seed=3)[0]
     _, trace = annealing(impl, problem, start, exponential_schedule(5, 0.01, 50), 0)
     measured = len(evaluations(trace))
+    if measured == 0:
+        pytest.fail(NO_TOURS.format(name="simulated_annealing"), pytrace=False)
     if measured > 51:
         pytest.fail(
-            f"with a schedule that reaches 0 at t = 50 simulated_annealing measured {measured} "
-            "tours; one per step plus the start is at most 51. Stop when schedule(t) is 0.",
+            f"in 49 steps simulated_annealing measured {measured} tours; the start and one new "
+            "tour per step make 50. Measure each new tour once with problem.tour_length and keep "
+            "the lengths of the current and the best tour in variables: the measurements are "
+            "the budget that the experiments compare.",
             pytrace=False,
         )
 

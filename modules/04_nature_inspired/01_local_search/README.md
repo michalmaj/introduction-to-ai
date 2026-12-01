@@ -18,7 +18,7 @@ After this lesson you will be able to:
 
 A warehouse robot gets an order: a list of cells next to shelves where it has to pick up goods. It leaves the dock, visits all the cells in any order and comes back. The order of the visits decides how far it drives. This is almost the same problem as collecting parcels in lessons 2.5 and 2.7 (there the robot did not return to the dock), only much larger.
 
-In lesson 2.7 A\* solved it exactly: a state was the pair (the robot's cell, the set of parcels still on the floor). With six parcels it needed 6844 expansions, and roughly twice as many with each further parcel. A real order has dozens of lines. For 40 cells there are 40! ≈ 8 · 10<sup>47</sup> orders. The best known exact algorithm, the Held–Karp dynamic programme, solves an order of 16 cells in under half a second in pure Python, but every two extra cells make it about five times slower. For 40 cells it would run for years and run out of memory.
+In lesson 2.5 A\* solved it exactly: a state was the pair (the robot's cell, the set of parcels still on the floor). With six parcels it needed over 6800 expansions, and roughly twice as many with each further parcel. A real order has dozens of lines. For 40 cells there are 40! ≈ 8 · 10<sup>47</sup> orders. The exact algorithm with the best known worst-case time guarantee, the Held–Karp dynamic programme, solves an order of 16 cells in under half a second in pure Python, but every two extra cells make it about five times slower. For 40 cells it would run for years and run out of memory.
 
 We need a method that quickly finds a **good** tour, even if it cannot prove that it is the **best** one.
 
@@ -62,8 +62,9 @@ function BEST-NEIGHBOUR(problem, tour) returns a move or None
     best_length ← L(tour); best_move ← None
     for i ← 0 to n − 2 do
         for j ← i + 1 to n − 1 do
-            if L(2-OPT(tour, i, j)) < best_length then
-                best_length ← L(2-OPT(tour, i, j)); best_move ← (i, j)
+            length ← L(2-OPT(tour, i, j))
+            if length < best_length then
+                best_length ← length; best_move ← (i, j)
     return best_move
 
 function HILL-CLIMBING(problem, tour) returns a tour
@@ -103,15 +104,17 @@ The temperature comes from a **schedule**: a function of the step number *t*. We
 ```text
 function SIMULATED-ANNEALING(problem, tour, schedule, rng) returns a tour
     current ← tour; best ← tour
+    L_current ← L(tour); L_best ← L_current
     for t ← 1, 2, … do
         T ← schedule(t)
         if T = 0 then return best
         (i, j) ← a random move drawn with rng
         next ← 2-OPT(current, i, j)
-        Δ ← L(next) − L(current)
+        L_next ← L(next)                        ▷ the only measurement in a step
+        Δ ← L_next − L_current
         if Δ ≤ 0 or rng.random() < e^(−Δ/T) then
-            current ← next
-            if L(current) < L(best) then best ← current
+            current ← next; L_current ← L_next
+            if L_current < L_best then best ← current; L_best ← L_current
 ```
 
 This is the pseudocode from AIMA (Fig. 4.5) with one change: AIMA returns the current state at the end, we return the best one the algorithm has seen. At the end the temperature is low, so usually they are the same, but with too short a cooling the current tour can be worse than the best one, and remembering the best costs nothing.
@@ -289,6 +292,7 @@ In the reference version one climb on the 40-stop order and annealing with 20,00
 8. **A temperature that never falls.** The temperature is read once, for *t* = 1, and used until the end. The algorithm then wanders through the whole run as it did at the start.
 9. **Returning the last tour.** Annealing returns the current tour instead of the best one it has seen. With too short a cooling the current tour can be much longer.
 10. **Randomness from the random module.** Moves or acceptance decisions are drawn with `random.sample` or `random.random` instead of the methods of `rng`. A run with the same seed then gives something different every time.
+11. **Measuring the same tour again.** Annealing measures the current tour anew at every step instead of remembering its length. The result is the same, but every step uses two measurements instead of one, so the budget by which the experiments compare methods no longer adds up.
 
 The lesson's tests catch each of these mistakes.
 
@@ -308,7 +312,7 @@ Implement five functions in `task.py`:
 - `acceptance_probability(delta, temperature)`: 1 for Δ ≤ 0, otherwise e<sup>−Δ/*T*</sup>;
 - `simulated_annealing(problem, tour, schedule, rng)`: annealing as in the pseudocode, returning the best tour it has seen.
 
-Measure tours only with `problem.tour_length(tour)`. The tests count these measurements, so do not add up distances yourself. Make every random choice with `rng`, for example `rng.sample(range(n), 2)` and `rng.random()`.
+Measure tours only with `problem.tour_length(tour)`. The tests count these measurements, so do not add up distances yourself. In annealing, measure each new tour once and keep the lengths of the current and the best tour in variables, as in the pseudocode: the measurements are the budget by which the experiments compare methods. Make every random choice with `rng`, for example `rng.sample(range(n), 2)` and `rng.random()`.
 
 The tests compare hill climbing with the reference version move by move. They check annealing with fixed seeds: on the 12-stop order (`small_order()`) it must find the shortest tour, of length 124, in at least 8 of 10 seeds.
 

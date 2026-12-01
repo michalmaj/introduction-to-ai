@@ -228,6 +228,8 @@ In the reference version 20 ants for 50 iterations on the 12-stop order take abo
 7. **Pheromone in one direction.** The ant adds pheromone only to τ[*a*][*b*], not to τ[*b*][*a*]. The table stops being symmetric, and the same tour driven the other way does not benefit from the pheromone.
 8. **Forgetting the best tour.** The colony returns the best tour of the last iteration, and the history holds each iteration's best length on its own. A good tour found earlier is lost, and the history can grow.
 9. **Randomness from the random module.** The ant draws with the function `random.choices` instead of the method `rng.choices`. A run with the same seed then gives something different every time.
+10. **Lengths computed on the side.** The colony adds up the distances of its tours itself instead of measuring them with `problem.tour_length`. The result may be good, but nobody sees how many tours the colony measured, so the comparison of budgets and the pheromone drawing in the notebook stop working.
+11. **Rows of tau that are one list.** A table built as `[[tau0] * size] * size` holds *n* + 1 references to one and the same list. A deposit on one edge then changes a whole column, and the pheromone no longer tells which edges are good.
 
 The lesson's tests catch each of these mistakes.
 

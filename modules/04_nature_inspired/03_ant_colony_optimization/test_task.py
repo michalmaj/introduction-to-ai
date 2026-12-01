@@ -35,10 +35,18 @@ SEEDS_FOR_FREQUENCIES = 2000
 
 def run(impl, name, *args):
     """Call impl.<name>(*args); turn crashes and endless loops into hints."""
+    return run_traced(impl, name, *args)[0]
+
+
+def run_traced(impl, name, *args):
+    """Like run, but also return the recorded "evaluate" events."""
     failure = None
     try:
-        with record(limit=LIMIT, kinds={"evaluate"}), step_budget(impl.__file__, STEP_BUDGET):
-            return getattr(impl, name)(*args)
+        with (
+            record(limit=LIMIT, kinds={"evaluate"}) as trace,
+            step_budget(impl.__file__, STEP_BUDGET),
+        ):
+            return getattr(impl, name)(*args), trace
     except NotImplementedError:
         failure = f"{name} is not written yet"
     except TraceLimitExceeded:
@@ -345,6 +353,27 @@ def test_ant_colony_returns_a_tour_and_its_history(impl):
             )
 
 
+def test_ant_colony_measures_its_tours(impl):
+    problem = small_order()
+    result, trace = run_traced(impl, "ant_colony", problem, 10, 20, random.Random(0))
+    measured = [event.data["length"] for event in trace.of_kind("evaluate")]
+    if not measured:
+        pytest.fail(
+            "ant_colony measured no tours with problem.tour_length. Measure every ant's tour "
+            "with it: the tests and the experiments count these measurements, and the notebook "
+            "rebuilds the pheromone from them.",
+            pytrace=False,
+        )
+    history = list(result[1]) if isinstance(result, tuple | list) and len(result) == 2 else []
+    unknown = [h for h in history if h not in measured]
+    if unknown:
+        pytest.fail(
+            f"history holds {unknown[0]}, a length no measured tour had. Record the lengths that "
+            "problem.tour_length returned.",
+            pytrace=False,
+        )
+
+
 def test_ant_colony_is_reproducible(impl):
     problem = small_order()
     first = ants(impl, problem, 10, 15, 3)
@@ -376,7 +405,8 @@ def test_ant_colony_finds_the_optimum_of_the_test_order(impl):
         pytest.fail(
             f"ant_colony (20 ants, 50 iterations, the default parameters) found the shortest "
             f"tour ({SMALL_ORDER_OPTIMUM}) in {hits} of 10 seeds (lengths {sorted(lengths)}); the "
-            "course's version finds it in all 10. Is the visibility 1/d rather than d?",
+            "course's version finds it in all 10. Is the visibility 1/d rather than d? Is every "
+            "row of tau its own list? [[tau0] * size] * size makes all rows one and the same.",
             pytrace=False,
         )
 

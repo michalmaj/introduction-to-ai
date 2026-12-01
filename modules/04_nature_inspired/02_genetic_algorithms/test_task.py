@@ -68,6 +68,16 @@ def tour_of(name, got, n):
     return list(got)
 
 
+def child_of(got):
+    """The child returned by order_crossover as a list, or a failure with a hint."""
+    if not isinstance(got, list | tuple):
+        pytest.fail(
+            f"order_crossover returned {got!r}: it must return the child, a new list",
+            pytrace=False,
+        )
+    return list(got)
+
+
 def evolve(impl, problem, population_size, generations, seed, mutation_rate=0.2):
     """Run the student's GA; check the shape of what it returns."""
     result, trace = run(
@@ -181,9 +191,9 @@ CROSSOVER_CASES = [
 
 @pytest.mark.parametrize("p1, p2, i, j", CROSSOVER_CASES)
 def test_order_crossover_examples(impl, p1, p2, i, j):
-    got = call(impl, "order_crossover", list(p1), list(p2), i, j)
+    got = child_of(call(impl, "order_crossover", list(p1), list(p2), i, j))
     expected = reference_order_crossover(p1, p2, i, j)
-    if list(got) != expected:
+    if got != expected:
         pytest.fail(
             f"order_crossover({p1}, {p2}, {i}, {j}) returned {list(got)}, expected {expected}. "
             f"Keep p1[{i}…{j}] in place; fill the other positions from {(j + 1) % len(p1)} on, "
@@ -198,8 +208,8 @@ def test_order_crossover_gives_a_permutation(impl):
         n = rng.randint(4, 12)
         p1, p2 = rng.sample(range(1, n + 1), n), rng.sample(range(1, n + 1), n)
         i, j = sorted(rng.sample(range(n), 2))
-        got = call(impl, "order_crossover", p1, p2, i, j)
-        if not is_permutation(list(got), n):
+        got = child_of(call(impl, "order_crossover", p1, p2, i, j))
+        if not is_permutation(got, n):
             pytest.fail(
                 f"order_crossover({p1}, {p2}, {i}, {j}) returned {list(got)}, which does not "
                 f"hold each of 1…{n} exactly once. A child that repeats a stop is not a tour.",
@@ -224,7 +234,13 @@ def test_tournament_picks_the_shortest(impl):
     cases = [([0, 2, 4], 0), ([2, 1, 6], 1), ([6, 3, 1], 6), ([0, 5, 2], 5), ([4], 4)]
     for contestants, winner in cases:
         got = call(impl, "tournament", population, lengths, list(contestants))
-        if got is None or list(got) != population[winner]:
+        if not isinstance(got, list | tuple):
+            pytest.fail(
+                f"tournament returned {got!r}: return the winner's tour, population[k], not its "
+                "index k (Part A asks for indices, Part B for tours)",
+                pytrace=False,
+            )
+        if list(got) != population[winner]:
             pytest.fail(
                 f"tournament with lengths {lengths} and contestants {contestants} returned "
                 f"{got}, expected the tour of individual {winner}, {population[winner]}. The "
