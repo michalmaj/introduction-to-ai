@@ -275,7 +275,7 @@ Another order of four cells:
 | Optimality | no (a local optimum) | no; only with unrealistically slow cooling |
 | Randomness | no (except the start tour) | yes; the result depends on the seed |
 
-In the reference version one climb on the 40-stop order takes about 0.25 s, and annealing with 20,000 steps about 0.2 s.
+In the reference version one climb on the 40-stop order and annealing with 20,000 steps take about 0.07 s each.
 
 ## Common mistakes
 

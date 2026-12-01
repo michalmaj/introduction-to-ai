@@ -174,3 +174,14 @@ def test_map_examples_have_the_pinned_tables():
         [16, 6, 9, 10, 0],
     ]
     assert worked.start == exercise.start == [1, 2, 3, 4]
+
+
+def test_tour_length_accepts_numpy_integers_and_rejects_floats():
+    import numpy as np
+
+    problem = DistanceTable(WORKED_ROWS)
+    assert problem.tour_length([np.int64(s) for s in (2, 3, 1, 4)]) == 40
+    with pytest.raises(ValueError, match="stop numbers"):
+        problem.tour_length([1.0, 2.0, 3.0, 4.0])
+    with pytest.raises(ValueError, match="stop numbers"):
+        problem.tour_length([True, 2, 3, 4])

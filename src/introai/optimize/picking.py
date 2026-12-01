@@ -40,6 +40,7 @@ class TourProblem:
 
     n: int
     _table: list[list[int]]
+    _stops: frozenset[int]
 
     def distance(self, a: int, b: int) -> int:
         """The number of steps between stop ``a`` and stop ``b`` (0 is the dock)."""
@@ -61,6 +62,14 @@ class TourProblem:
         return rng.sample(range(1, self.n + 1), self.n)
 
     def _check(self, tour: Sequence[int]) -> None:
+        # Fast path for the common case: a list or tuple of plain ints, each stop once.
+        if (
+            type(tour) in (list, tuple)
+            and len(tour) == self.n
+            and all(type(s) is int for s in tour)
+            and set(tour) == self._stops
+        ):
+            return
         try:
             stops = list(tour)
         except TypeError:
@@ -103,6 +112,7 @@ class DistanceTable(TourProblem):
                     raise ValueError(f"the table must be symmetric: ({a}, {b}) and ({b}, {a})")
         self._table = table
         self.n = size - 1
+        self._stops = frozenset(range(1, self.n + 1))
 
     def __repr__(self) -> str:
         return f"DistanceTable({self._table!r})"
@@ -126,6 +136,7 @@ class PickingProblem(TourProblem):
         self.dock: Cell = warehouse.dock
         self.cells: tuple[Cell, ...] = (warehouse.dock, *cells)
         self.n = len(cells)
+        self._stops = frozenset(range(1, self.n + 1))
         self._parents = [_bfs(warehouse, source) for source in self.cells]
         self._table = []
         for parents in self._parents:

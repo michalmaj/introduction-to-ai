@@ -275,7 +275,7 @@ Inne zamówienie z czterema polami:
 | Optymalność | nie (optimum lokalne) | nie; tylko przy nierealnie wolnym chłodzeniu |
 | Losowość | nie (poza wyborem trasy startowej) | tak; wynik zależy od ziarna |
 
-W wersji wzorcowej jedna wspinaczka na zamówieniu z 40 polami trwa około 0,25 s, a wyżarzanie z 20 000 krokami około 0,2 s.
+W wersji wzorcowej jedna wspinaczka na zamówieniu z 40 polami i wyżarzanie z 20 000 krokami trwają po około 0,07 s.
 
 ## Częste błędy
 
