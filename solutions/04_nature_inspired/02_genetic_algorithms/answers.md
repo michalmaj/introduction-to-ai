@@ -117,7 +117,7 @@ A good answer includes:
 
 ### 5. Is the memetic algorithm better than annealing?
 
-No, this is not proof yet. One run of the memetic algorithm measured 164,230 tours, more than eight times as many as annealing in experiment 4 (20,000). A fair comparison needs the same budget: annealing with a budget of 300,000 evaluations finds a tour of length 200 in every seed, as experiment 3 of lesson 4.3 shows. Also, five seeds is few, and both methods reached the same best known length, so we cannot see which is better. We would need a harder order, more seeds and the same budget, counted in evaluations or in time.
+No, this is not proof yet. One run of the memetic algorithm measured 164,230 tours, more than eight times as many as annealing in experiment 4 (20,000). A fair comparison needs the same budget: annealing with a budget of 220,000 evaluations finds a tour of length 200 in every seed, as experiment 3 of lesson 4.3 shows. Also, five seeds is few, and both methods reached the same best known length, so we cannot see which is better. We would need a harder order, more seeds and the same budget, counted in evaluations or in time.
 
 A good answer includes:
 

@@ -117,7 +117,7 @@ Dobra odpowiedź zawiera:
 
 ### 5. Czy algorytm memetyczny jest lepszy od wyżarzania
 
-Nie, to jeszcze nie dowód. Jedno uruchomienie algorytmu memetycznego zmierzyło 164 230 tras, ponad osiem razy więcej niż wyżarzanie w eksperymencie 4 (20 000). Uczciwe porównanie wymaga tego samego budżetu: wyżarzanie z budżetem 300 000 ocen znajduje trasę o długości 200 we wszystkich ziarnach, co pokazuje eksperyment 3 w lekcji 4.3. Do tego pięć ziaren to mało, a obie metody osiągnęły tę samą najlepszą znaną długość, więc nie widać, która jest lepsza. Trzeba by trudniejszego zamówienia, większej liczby ziaren i tego samego budżetu, liczonego w ocenach albo w czasie.
+Nie, to jeszcze nie dowód. Jedno uruchomienie algorytmu memetycznego zmierzyło 164 230 tras, ponad osiem razy więcej niż wyżarzanie w eksperymencie 4 (20 000). Uczciwe porównanie wymaga tego samego budżetu: wyżarzanie z budżetem 220 000 ocen znajduje trasę o długości 200 we wszystkich ziarnach, co pokazuje eksperyment 3 w lekcji 4.3. Do tego pięć ziaren to mało, a obie metody osiągnęły tę samą najlepszą znaną długość, więc nie widać, która jest lepsza. Trzeba by trudniejszego zamówienia, większej liczby ziaren i tego samego budżetu, liczonego w ocenach albo w czasie.
 
 Dobra odpowiedź zawiera:
 
