@@ -192,7 +192,7 @@ id = "4.1"
 dir = "01_local_search"
 title = { pl = "Przeszukiwanie lokalne i symulowane wyżarzanie", en = "Local search and simulated annealing" }
 kind = "core"
-status = "planned"
+status = "ready"
 requires = ["2.5"]
 
 [[module.lesson]]
@@ -200,7 +200,7 @@ id = "4.2"
 dir = "02_genetic_algorithms"
 title = { pl = "Algorytmy genetyczne", en = "Genetic algorithms" }
 kind = "core"
-status = "planned"
+status = "ready"
 requires = ["4.1"]
 
 [[module.lesson]]
@@ -208,7 +208,7 @@ id = "4.3"
 dir = "03_ant_colony_optimization"
 title = { pl = "Optymalizacja mrowiskowa (ACO)", en = "Ant colony optimization (ACO)" }
 kind = "core"
-status = "planned"
+status = "ready"
 requires = ["4.2"]
 
 [[module.lesson]]
