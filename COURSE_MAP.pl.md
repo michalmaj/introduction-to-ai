@@ -48,9 +48,9 @@ Plik generowany z `course.toml` — nie edytuj go ręcznie. Lekcje **core** twor
 
 | ID | Lekcja | Rodzaj | Wymaga | Status |
 |---|---|---|---|---|
-| 4.1 | Przeszukiwanie lokalne i symulowane wyżarzanie | core | 2.5 | w przygotowaniu |
-| 4.2 | Algorytmy genetyczne | core | 4.1 | w przygotowaniu |
-| 4.3 | Optymalizacja mrowiskowa (ACO) | core | 4.2 | w przygotowaniu |
+| 4.1 | [Przeszukiwanie lokalne i symulowane wyżarzanie](modules/04_nature_inspired/01_local_search/README.pl.md) | core | 2.5 | gotowa |
+| 4.2 | [Algorytmy genetyczne](modules/04_nature_inspired/02_genetic_algorithms/README.pl.md) | core | 4.1 | gotowa |
+| 4.3 | [Optymalizacja mrowiskowa (ACO)](modules/04_nature_inspired/03_ant_colony_optimization/README.pl.md) | core | 4.2 | gotowa |
 | 4.4 | Optymalizacja rojem cząstek (PSO) | opcjonalna | 4.3 | w przygotowaniu |
 | 4.5 | Algorytm genetyczny dla harmonogramu | opcjonalna | 4.3, 3.5 | w przygotowaniu |
 | 4.6 | Boidy i emergencja | opcjonalna | 4.3 | w przygotowaniu |

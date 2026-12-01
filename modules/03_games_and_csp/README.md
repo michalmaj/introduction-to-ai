@@ -29,5 +29,5 @@ The module has two parts with core lessons, which can be done in either order, a
 
 ## Where this leads
 
-- **Module 4, nature-inspired algorithms.** Local search scores states with an objective function, much as an evaluation function scores a game position, and does not look for a path to a goal. The delivery schedule of the constraint lessons returns there in lesson 4.5, solved with a genetic algorithm.
+- **[Module 4](../04_nature_inspired/README.md), nature-inspired algorithms.** Local search scores states with an objective function, much as an evaluation function scores a game position, and does not look for a path to a goal. The delivery schedule of the constraint lessons returns there in lesson 4.5, solved with a genetic algorithm.
 - **Module 8, reinforcement learning.** Monte Carlo tree search (lesson 3.8) chooses moves by weighing what is already known against what is still worth trying. The same dilemma of exploration and exploitation opens module 8.

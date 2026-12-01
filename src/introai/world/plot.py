@@ -35,8 +35,12 @@ def plot_map(
     title: str | None = None,
     ax: Axes | None = None,
     expanded_label: str = "expanded",
+    show_start: bool = True,
 ) -> Axes:
-    """Draw the map, the expanded cells and the path; return the axes."""
+    """Draw the map, the expanded cells and the path; return the axes.
+
+    With ``show_start=False`` the robot's start ``R`` is drawn as plain floor.
+    """
     import matplotlib.pyplot as plt
     from matplotlib.colors import ListedColormap
     from matplotlib.patches import Patch, Rectangle
@@ -80,7 +84,8 @@ def plot_map(
     for spine in ax.spines.values():
         spine.set_visible(False)
 
-    labels = [("R", warehouse.start), ("D", warehouse.dock)]
+    labels = [("R", warehouse.start)] if show_start else []
+    labels.append(("D", warehouse.dock))
     labels += [("P", cell) for cell in sorted(warehouse.parcels)]
     for label, (row, col) in labels:
         ax.text(

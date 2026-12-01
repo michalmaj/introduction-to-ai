@@ -42,3 +42,8 @@ def test_plot_map_shows_slow_zones_in_the_legend():
     m = WarehouseMap.from_text("#####\n#R~D#\n#####")
     ax = plot_map(m, path=[(1, 1), (1, 2)])
     assert [t.get_text() for t in ax.get_legend().get_texts()] == ["obstacle", "slow zone", "path"]
+
+
+def test_plot_map_can_hide_the_start():
+    ax = plot_map(WarehouseMap.from_text(SMALL), show_start=False)
+    assert [t.get_text() for t in ax.texts] == ["D"]

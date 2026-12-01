@@ -48,9 +48,9 @@ Generated from `course.toml` — do not edit by hand. **Core** lessons form the 
 
 | ID | Lesson | Type | Requires | Status |
 |---|---|---|---|---|
-| 4.1 | Local search and simulated annealing | core | 2.5 | planned |
-| 4.2 | Genetic algorithms | core | 4.1 | planned |
-| 4.3 | Ant colony optimization (ACO) | core | 4.2 | planned |
+| 4.1 | [Local search and simulated annealing](modules/04_nature_inspired/01_local_search/README.md) | core | 2.5 | ready |
+| 4.2 | [Genetic algorithms](modules/04_nature_inspired/02_genetic_algorithms/README.md) | core | 4.1 | ready |
+| 4.3 | [Ant colony optimization (ACO)](modules/04_nature_inspired/03_ant_colony_optimization/README.md) | core | 4.2 | ready |
 | 4.4 | Particle swarm optimization (PSO) | optional | 4.3 | planned |
 | 4.5 | A genetic algorithm for scheduling | optional | 4.3, 3.5 | planned |
 | 4.6 | Boids and emergence | optional | 4.3 | planned |
