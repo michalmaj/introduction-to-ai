@@ -79,7 +79,7 @@ The default parameters in this lesson are α = 1, β = 3, ρ = 0.2, *q* = 1 and 
 
 ### Stagnation
 
-The more pheromone on the edges of one tour, the more readily the ants repeat it and the more pheromone it gets. In the end all ants build the same tour. This is **stagnation**: the colony stops searching. In experiment 2, with ρ = 0.8 all ants walked the same tour by iteration 25, and with ρ = 0.2 by iteration 100.
+The more pheromone on the edges of one tour, the more readily the ants repeat it and the more pheromone it gets. In the end all ants build the same tour. This is **stagnation**: the colony stops searching. In experiment 2, with ρ = 0.8 all ants built the same tour as early as iteration 16, with ρ = 0.2 in iteration 65, and with ρ = 0.05 at most half of the ants built the most common tour up to iteration 100.
 
 Stagnation is the premature convergence of lesson 4.2 in another disguise. A popular remedy is the MAX–MIN Ant System (Stützle and Hoos): the pheromone on every edge is bounded from below and above, so no edge becomes almost impossible or almost certain, and only the best ant deposits pheromone. We mention it only in theory.
 

@@ -78,7 +78,7 @@ A good answer includes:
 
 ### 2. Why evaporation
 
-Without evaporation pheromone only accumulates. The trails of the first, random and often poor tours stay forever, and the differences between edges grow without end. Evaporation makes mainly what the ants found recently count, so the colony can abandon worse roads. Too fast evaporation has the opposite effect: edges nobody has used recently quickly lose almost all their pheromone, and a few recent tours start to dominate. In experiment 2, with ρ = 0.8 all ants built the same tour by iteration 25. That is stagnation.
+Without evaporation pheromone only accumulates. The trails of the first, random and often poor tours stay forever, and the differences between edges grow without end. Evaporation makes mainly what the ants found recently count, so the colony can abandon worse roads. Too fast evaporation has the opposite effect: edges nobody has used recently quickly lose almost all their pheromone, and a few recent tours start to dominate. In experiment 2, with ρ = 0.8 all ants built the same tour as early as iteration 16. That is stagnation.
 
 A good answer includes:
 

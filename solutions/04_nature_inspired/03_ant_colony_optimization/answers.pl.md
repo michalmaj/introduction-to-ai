@@ -78,7 +78,7 @@ Dobra odpowiedź zawiera:
 
 ### 2. Po co parowanie
 
-Bez parowania feromon tylko przybywa. Ślady pierwszych, przypadkowych i często słabych tras zostają na zawsze, a różnice między krawędziami rosną bez końca. Parowanie sprawia, że liczy się głównie to, co mrówki znalazły niedawno, więc kolonia może porzucić gorsze drogi. Za szybkie parowanie ma odwrotny skutek: krawędzie, których nikt ostatnio nie użył, szybko tracą prawie cały feromon, a kilka ostatnich tras zaczyna dominować. W eksperymencie 2 przy ρ = 0,8 wszystkie mrówki budowały tę samą trasę już w 25. iteracji. To stagnacja.
+Bez parowania feromon tylko przybywa. Ślady pierwszych, przypadkowych i często słabych tras zostają na zawsze, a różnice między krawędziami rosną bez końca. Parowanie sprawia, że liczy się głównie to, co mrówki znalazły niedawno, więc kolonia może porzucić gorsze drogi. Za szybkie parowanie ma odwrotny skutek: krawędzie, których nikt ostatnio nie użył, szybko tracą prawie cały feromon, a kilka ostatnich tras zaczyna dominować. W eksperymencie 2 przy ρ = 0,8 wszystkie mrówki budowały tę samą trasę już w 16. iteracji. To stagnacja.
 
 Dobra odpowiedź zawiera:
 

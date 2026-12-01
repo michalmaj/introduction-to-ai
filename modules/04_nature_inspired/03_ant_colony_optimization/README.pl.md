@@ -79,7 +79,7 @@ Domyślne parametry w tej lekcji to α = 1, β = 3, ρ = 0,2, *q* = 1 i τ<sub>0
 
 ### Stagnacja
 
-Im więcej feromonu na krawędziach jednej trasy, tym chętniej mrówki ją powtarzają i tym więcej feromonu dostaje. W końcu wszystkie mrówki budują tę samą trasę. To **stagnacja**: kolonia przestaje szukać. W eksperymencie 2 przy ρ = 0,8 wszystkie mrówki chodziły tą samą trasą już w 25. iteracji, a przy ρ = 0,2 w setnej.
+Im więcej feromonu na krawędziach jednej trasy, tym chętniej mrówki ją powtarzają i tym więcej feromonu dostaje. W końcu wszystkie mrówki budują tę samą trasę. To **stagnacja**: kolonia przestaje szukać. W eksperymencie 2 przy ρ = 0,8 wszystkie mrówki zbudowały tę samą trasę już w 16. iteracji, przy ρ = 0,2 w 65., a przy ρ = 0,05 do setnej iteracji najczęstszą trasę budowała najwyżej połowa mrówek.
 
 Stagnacja to przedwczesna zbieżność z lekcji 4.2 w innym przebraniu. Popularne lekarstwo to MAX–MIN Ant System (Stützle i Hoos): feromon na każdej krawędzi jest ograniczony z dołu i z góry, więc żadna krawędź nie staje się prawie niemożliwa ani prawie pewna, a feromon odkłada tylko najlepsza mrówka. Wspominamy o nim tylko w teorii.
 
