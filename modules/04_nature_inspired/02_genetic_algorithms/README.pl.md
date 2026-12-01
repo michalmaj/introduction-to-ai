@@ -16,7 +16,7 @@ Po tej lekcji:
 
 ## Problem
 
-W lekcji 4.1 przeszukiwanie lokalne pamiętało jedną trasę i poprawiało ją małymi krokami. Wyżarzanie z losowymi restartami to w gruncie rzeczy wiele niezależnych prób, które nic sobie nie mówią. Co by było, gdyby wiele tras szukało naraz i dzieliło się tym, co znalazły?
+W lekcji 4.1 przeszukiwanie lokalne pamiętało jedną trasę i poprawiało ją małymi krokami. Wspinaczka z losowymi restartami to w gruncie rzeczy wiele niezależnych prób, które nic sobie nie mówią. Co by było, gdyby wiele tras szukało naraz i dzieliło się tym, co znalazły?
 
 Taki pomysł podsuwa ewolucja. Organizmy, które lepiej pasują do środowiska, częściej mają potomstwo. Potomstwo dziedziczy cechy obojga rodziców, a od czasu do czasu pojawia się mutacja. Po wielu pokoleniach populacja jest lepiej przystosowana, choć nikt jej nie projektował. John Holland opisał ten mechanizm jako metodę obliczeniową w latach 70. i nazwał go **algorytmem genetycznym** (*genetic algorithm*, GA).
 
@@ -89,7 +89,7 @@ Algorytm zwraca najlepszą trasę ostatniej populacji i historię: listę najlep
 
 ### Różnorodność i przedwczesna zbieżność
 
-Krzyżowanie potrafi połączyć dobre fragmenty tylko wtedy, gdy rodzice się różnią. Gdy selekcja jest silna, a mutacja rzadka, w kilkanaście pokoleń populacja wypełnia się kopiami kilku tras. To **przedwczesna zbieżność**: krzyżowanie dwóch takich samych tras daje tę samą trasę, więc dalej działa już tylko mutacja. W eksperymencie 3 przy mutacji 0,05 z 60 różnych tras po 50 pokoleniach zostaje 9.
+Krzyżowanie potrafi połączyć dobre fragmenty tylko wtedy, gdy rodzice się różnią. Gdy selekcja jest silna, a mutacja rzadka, w kilkadziesiąt pokoleń populacja wypełnia się kopiami kilku tras. To **przedwczesna zbieżność**: krzyżowanie dwóch takich samych tras daje tę samą trasę, więc dalej działa już tylko mutacja. W eksperymencie 3 przy mutacji 0,05 z 60 różnych tras po 50 pokoleniach zostaje 9.
 
 To znów kompromis między eksploracją a eksploatacją. Silna selekcja i elityzm eksploatują to, co już jest dobre, a mutacja i różnorodność populacji eksplorują. Rolę temperatury z wyżarzania pełnią tu wielkość turnieju i prawdopodobieństwo mutacji.
 

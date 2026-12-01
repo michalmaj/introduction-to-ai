@@ -28,5 +28,6 @@ The module's optional lessons are in preparation.
 
 ## Where it leads
 
+- **The optional lesson 4.7, a critical look at the metaphor zoo** (in preparation). It returns to comparing methods fairly: the no free lunch theorem says that, averaged over all problems, no method is better than another.
 - **Module 7, machine learning.** The optional lesson 7.7 chooses the weights of a perceptron with a genetic algorithm instead of a learning rule.
 - **Module 8, reinforcement learning.** The trade-off between exploration and exploitation, which in this module the temperature, mutation and pheromone evaporation control, returns there as the central problem of a learning agent.

@@ -16,7 +16,7 @@ After this lesson you will be able to:
 
 ## The problem
 
-In lesson 4.1 local search remembered one tour and improved it in small steps. Annealing with random restarts is really many independent attempts that tell each other nothing. What if many tours searched at once and shared what they found?
+In lesson 4.1 local search remembered one tour and improved it in small steps. Hill climbing with random restarts is really many independent attempts that tell each other nothing. What if many tours searched at once and shared what they found?
 
 Evolution suggests such an idea. Organisms that fit their environment better have offspring more often. Offspring inherit traits from both parents, and now and then a mutation appears. After many generations the population is better adapted, although nobody designed it. John Holland described this mechanism as a computational method in the 1970s and called it a **genetic algorithm** (GA).
 
@@ -89,7 +89,7 @@ The algorithm returns the best tour of the last population and the history: the 
 
 ### Diversity and premature convergence
 
-Crossover can combine good parts only when the parents differ. When selection is strong and mutation rare, within a dozen generations the population fills with copies of a few tours. This is **premature convergence**: crossing two equal tours gives the same tour, so only mutation is still at work. In experiment 3, with mutation 0.05, of 60 different tours 9 are left after 50 generations.
+Crossover can combine good parts only when the parents differ. When selection is strong and mutation rare, within a few dozen generations the population fills with copies of a few tours. This is **premature convergence**: crossing two equal tours gives the same tour, so only mutation is still at work. In experiment 3, with mutation 0.05, of 60 different tours 9 are left after 50 generations.
 
 This is again the trade-off between exploration and exploitation. Strong selection and elitism exploit what is already good, and mutation and the diversity of the population explore. Here the size of the tournament and the mutation rate play the role of the temperature in annealing.
 
