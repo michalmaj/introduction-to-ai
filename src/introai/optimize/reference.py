@@ -280,3 +280,156 @@ def ant_colony(
                 best, best_length = tour, length
         history.append(best_length)
     return list(best), history
+
+
+# --- 4.4: particle swarm optimization ----------------------------------------------------
+
+
+def update_velocity(v, x, p, g, r1, r2, w, c1, c2) -> list[float]:
+    """The new velocity: w·v + c1·r1·(p − x) + c2·r2·(g − x), dimension by dimension."""
+    return [
+        w * vd + c1 * r1d * (pd - xd) + c2 * r2d * (gd - xd)
+        for vd, xd, pd, gd, r1d, r2d in zip(v, x, p, g, r1, r2)
+    ]
+
+
+def move(x, v, bounds) -> list[float]:
+    """The new position x + v, clipped to the bounds."""
+    return [min(hi, max(lo, xd + vd)) for xd, vd, (lo, hi) in zip(x, v, bounds)]
+
+
+def pso(
+    problem,
+    particles: int,
+    iterations: int,
+    rng: random.Random,
+    w: float = 0.7298,
+    c1: float = 1.49618,
+    c2: float = 1.49618,
+) -> tuple[list[float], list[float]]:
+    """Particle swarm optimization with a global best and asynchronous updates.
+
+    Positions start uniform in the bounds and velocities at 0. In every iteration
+    each particle draws r1 and then r2 (one number per dimension each), moves, is
+    measured, and updates its own best and the swarm's best. Returns the swarm's
+    best position and ``history``, the swarm's best cost after each iteration
+    (0 = the initial swarm).
+    """
+    dim = problem.dim
+    positions = [[rng.uniform(lo, hi) for lo, hi in problem.bounds] for _ in range(particles)]
+    velocities = [[0.0] * dim for _ in range(particles)]
+    bests = [list(x) for x in positions]
+    best_costs = [problem.cost(x) for x in positions]
+    k = min(range(particles), key=best_costs.__getitem__)
+    swarm_best, swarm_cost = list(bests[k]), best_costs[k]
+    history = [swarm_cost]
+    for _ in range(iterations):
+        for i in range(particles):
+            r1 = [rng.random() for _ in range(dim)]
+            r2 = [rng.random() for _ in range(dim)]
+            velocities[i] = update_velocity(
+                velocities[i], positions[i], bests[i], swarm_best, r1, r2, w, c1, c2
+            )
+            positions[i] = move(positions[i], velocities[i], problem.bounds)
+            value = problem.cost(positions[i])
+            if value < best_costs[i]:
+                bests[i], best_costs[i] = list(positions[i]), value
+                if value < swarm_cost:
+                    swarm_best, swarm_cost = list(positions[i]), value
+        history.append(swarm_cost)
+    return swarm_best, history
+
+
+def random_search(problem, rng: random.Random, evaluations: int) -> float:
+    """The lowest cost among ``evaluations`` positions drawn uniformly from the bounds."""
+    return min(
+        problem.cost([rng.uniform(lo, hi) for lo, hi in problem.bounds]) for _ in range(evaluations)
+    )
+
+
+# --- 4.5: a genetic algorithm for the delivery schedule ----------------------------------
+
+
+def placements(day, delivery) -> list[tuple[str, int]]:
+    """The (ramp, start) pairs that keep the hours, cold and arrival rules."""
+    return [
+        (ramp.name, start)
+        for ramp in day.ramps
+        if ramp.refrigerated or not delivery.refrigerated
+        for start in range(day.arrival(delivery), day.closes - delivery.duration + 1)
+    ]
+
+
+def random_schedule(day, rng: random.Random) -> dict:
+    """Every delivery at a placement chosen uniformly at random with ``rng``."""
+    return {d.name: rng.choice(placements(day, d)) for d in day.deliveries}
+
+
+def waiting(day, schedule) -> int:
+    """The total waiting of the trucks: Σ (start − arrival)."""
+    return sum(schedule[d.name][1] - day.arrival(d) for d in day.deliveries)
+
+
+def conflicts(day, schedule) -> int:
+    """How many pairs break the ramp, forklift or order rule (intervals [s, s + d))."""
+    placed = [(d, *schedule[d.name]) for d in day.deliveries]
+    count = 0
+    for i, (a, ramp_a, start_a) in enumerate(placed):
+        for b, ramp_b, start_b in placed[i + 1 :]:
+            overlap = start_a < start_b + b.duration and start_b < start_a + a.duration
+            if ramp_a == ramp_b and overlap:
+                count += 1
+            if a.forklift is not None and a.forklift == b.forklift and overlap:
+                count += 1
+    for first, second in day.precedence:
+        if schedule[first][1] + day.delivery(first).duration > schedule[second][1]:
+            count += 1
+    return count
+
+
+def schedule_cost(day, schedule, weight: float) -> float:
+    """weight · conflicts + waiting."""
+    return weight * conflicts(day, schedule) + waiting(day, schedule)
+
+
+def uniform_crossover(a: dict, b: dict, rng: random.Random) -> dict:
+    """A new schedule: each delivery's gene from ``a`` (draw < 0.5) or from ``b``."""
+    return {name: (a[name] if rng.random() < 0.5 else b[name]) for name in a}
+
+
+def mutate_schedule(day, schedule: dict, rng: random.Random, rate: float) -> dict:
+    """A new schedule: each delivery, with probability ``rate``, at a random placement."""
+    child = dict(schedule)
+    for d in day.deliveries:
+        if rng.random() < rate:
+            child[d.name] = rng.choice(placements(day, d))
+    return child
+
+
+def schedule_ga(
+    day,
+    rng: random.Random,
+    population_size: int = 100,
+    generations: int = 200,
+    mutation_rate: float = 0.1,
+    weight: float = 10,
+    tournament_size: int = 3,
+) -> tuple[dict, list[float]]:
+    """A GA for the delivery day: tournaments, uniform crossover, mutation, one elite."""
+    population = [random_schedule(day, rng) for _ in range(population_size)]
+    costs = [schedule_cost(day, s, weight) for s in population]
+    history = [min(costs)]
+    for _ in range(generations):
+        children = [population[costs.index(min(costs))]]
+        while len(children) < population_size:
+            a = population[
+                min(rng.sample(range(population_size), tournament_size), key=costs.__getitem__)
+            ]
+            b = population[
+                min(rng.sample(range(population_size), tournament_size), key=costs.__getitem__)
+            ]
+            children.append(mutate_schedule(day, uniform_crossover(a, b, rng), rng, mutation_rate))
+        population = children
+        costs = [schedule_cost(day, s, weight) for s in population]
+        history.append(min(costs))
+    return population[costs.index(min(costs))], history

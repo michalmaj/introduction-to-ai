@@ -41,3 +41,36 @@ def brute_force(problem: TourProblem) -> int:
 def _length(problem: TourProblem, tour) -> int:
     stops = [0, *tour, 0]
     return sum(problem.distance(a, b) for a, b in zip(stops, stops[1:]))
+
+
+def min_waiting(day) -> tuple[int, dict]:
+    """The least total waiting of a valid schedule, by branch and bound (lesson 4.5).
+
+    Backtracking over the CSP of lesson 3.4 (with arrival hours), variables with the
+    fewest values first, starts ascending; a branch is cut as soon as its waiting
+    reaches the best found so far. Returns (waiting, schedule).
+    """
+    from introai.csp.reference import delivery_csp
+
+    csp = delivery_csp(day)
+    order = sorted(csp.variables, key=lambda var: len(csp.domains[var]))
+    arrival = {d.name: day.arrival(d) for d in day.deliveries}
+    best: list = [None, None]
+
+    def search(assignment: dict, so_far: int) -> None:
+        if best[0] is not None and so_far >= best[0]:
+            return
+        if len(assignment) == len(order):
+            best[0], best[1] = so_far, dict(assignment)
+            return
+        var = order[len(assignment)]
+        for value in sorted(csp.domains[var], key=lambda v: v[1]):
+            if csp.consistent(var, value, assignment):
+                assignment[var] = value
+                search(assignment, so_far + value[1] - arrival[var])
+                del assignment[var]
+
+    search({}, 0)
+    if best[0] is None:
+        raise ValueError("the day has no valid schedule")
+    return best[0], {d.name: best[1][d.name] for d in day.deliveries}

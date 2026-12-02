@@ -7,8 +7,9 @@ pheromone table updated in place) without affecting the next call.
 from __future__ import annotations
 
 from collections.abc import Callable
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 
+from introai.csp.schedule import DAYS_DIR, DeliveryDay
 from introai.optimize.picking import DistanceTable, PickingProblem, TourProblem, picking_warehouse
 
 
@@ -151,6 +152,88 @@ def pheromone_exercise() -> PheromoneExample:
     return PheromoneExample(tau, [[2, 1, 3]], [20], 0.5, 1.0)
 
 
+@dataclass
+class PSOExample:
+    """One particle's step: position, velocity, own best, swarm best and the drawn numbers."""
+
+    x: list[float]
+    v: list[float]
+    p: list[float]
+    g: list[float]
+    r1: list[float]
+    r2: list[float]
+    w: float
+    c1: float
+    c2: float
+    bounds: list[tuple[float, float]]
+
+
+@dataclass
+class ScheduleExample:
+    day: DeliveryDay
+    schedule: dict
+    weight: float
+
+
+@dataclass
+class ScheduleCrossoverExample:
+    day: DeliveryDay
+    p: dict
+    q: dict
+    draws: list[float]
+    weight: float
+
+
+_HALL_BOUNDS = [(0, 20.0), (0, 12.0)]
+
+
+def pso_worked() -> PSOExample:
+    return PSOExample(
+        [3.0, 5.0], [0.5, -1.0], [4.0, 4.0], [6.0, 7.0], [0.5, 0.25], [0.1, 0.4],
+        0.7, 1.0, 2.0, _HALL_BOUNDS,
+    )  # fmt: skip
+
+
+def pso_exercise() -> PSOExample:
+    """Part A of lesson 4.4: one step of a particle near the hall's wall."""
+    return PSOExample(
+        [4.0, 11.0], [1.0, 2.0], [5.0, 12.0], [8.0, 12.0], [0.4, 0.5], [0.2, 0.6],
+        0.5, 1.5, 1.5, _HALL_BOUNDS,
+    )  # fmt: skip
+
+
+def mini_with_arrivals() -> DeliveryDay:
+    """The mini day of lesson 3.4 with trucks arriving at 8 (A), 9 (B) and 8 (C)."""
+    mini = DeliveryDay.from_file(DAYS_DIR / "mini.toml")
+    arrives = {"A": 8, "B": 9, "C": 8}
+    deliveries = tuple(replace(d, arrives=arrives[d.name]) for d in mini.deliveries)
+    return replace(mini, deliveries=deliveries)
+
+
+def schedule_worked() -> ScheduleExample:
+    return ScheduleExample(
+        mini_with_arrivals(), {"A": ("R1", 8), "B": ("R2", 9), "C": ("R2", 9)}, 10
+    )
+
+
+def schedule_exercise() -> ScheduleExample:
+    """Part A of lesson 4.5: conflicts, waiting and cost of one schedule."""
+    return ScheduleExample(
+        mini_with_arrivals(), {"A": ("R1", 9), "B": ("R2", 9), "C": ("R2", 10)}, 10
+    )
+
+
+def crossover_exercise() -> ScheduleCrossoverExample:
+    """Part A of lesson 4.5: the child of two schedules for given draws."""
+    return ScheduleCrossoverExample(
+        mini_with_arrivals(),
+        {"A": ("R1", 9), "B": ("R2", 9), "C": ("R2", 10)},
+        {"A": ("R1", 8), "B": ("R2", 11), "C": ("R1", 10)},
+        [0.7, 0.2, 0.5],
+        10,
+    )
+
+
 OPTIMIZE_EXAMPLES: dict[str, Callable[[], object]] = {
     "two_opt_worked": two_opt_worked,
     "two_opt_exercise": two_opt_exercise,
@@ -164,6 +247,11 @@ OPTIMIZE_EXAMPLES: dict[str, Callable[[], object]] = {
     "transition_exercise": transition_exercise,
     "pheromone_worked": pheromone_worked,
     "pheromone_exercise": pheromone_exercise,
+    "pso_worked": pso_worked,
+    "pso_exercise": pso_exercise,
+    "schedule_worked": schedule_worked,
+    "schedule_exercise": schedule_exercise,
+    "crossover_exercise": crossover_exercise,
 }
 
 OPTIMIZE_EXERCISES = {
@@ -173,4 +261,7 @@ OPTIMIZE_EXERCISES = {
     "roulette_exercise",
     "transition_exercise",
     "pheromone_exercise",
+    "pso_exercise",
+    "schedule_exercise",
+    "crossover_exercise",
 }
