@@ -196,3 +196,83 @@ def test_exercise_answers_are_refused_in_lessons(tmp_path: Path, line, refused):
     answers.parent.mkdir()
     answers.write_text(f"<!-- generated:{line} -->\n<!-- /generated -->\n")
     assert process_file(answers, check=False, repo_root=tmp_path) == []
+
+
+# --- lessons 4.4 and 4.5 -----------------------------------------------------------------
+
+PSO_WORKED_PL = """\
+w = 0,7, c1 = 1, c2 = 2. Granice: pierwsza współrzędna od 0 do 20, druga od 0 do 12.
+
+| Wymiar | x | v | p | g | r1 | r2 | w·v | c1·r1·(p − x) | c2·r2·(g − x) | nowe v | nowe x |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| 1 | 3 | 0,5 | 4 | 6 | 0,5 | 0,1 | 0,35 | 0,5 | 0,6 | 1,45 | 4,45 |
+| 2 | 5 | −1 | 4 | 7 | 0,25 | 0,4 | −0,7 | −0,25 | 1,6 | 0,65 | 5,65 |"""
+
+SCHEDULE_WORKED_EN = """\
+The day: opens 8, closes 12; ramps R1 (refrigerated), R2; order: A before C. Weight 10.
+
+| Delivery | Hours | Refrigerated | Forklift | Arrives | Ramp | Start | End | Waiting |
+|---|---|---|---|---|---|---|---|---|
+| A | 2 | yes | — | 8 | R1 | 8 | 10 | 0 |
+| B | 1 | no | W | 9 | R2 | 9 | 10 | 0 |
+| C | 2 | no | W | 8 | R2 | 9 | 11 | 1 |
+
+Conflicts:
+
+- ramp R2: B [9, 10) and C [9, 11);
+- forklift W: B [9, 10) and C [9, 11);
+- order A → C: A ends at 10, C starts at 9.
+
+Cost = 10 · 3 + 1 = 31."""
+
+
+def test_pso_table_of_the_worked_example():
+    assert render("pso-table", example="pso_worked", lang="pl") == PSO_WORKED_PL
+
+
+def test_pso_table_notes_clipping_and_hides_answers_for_inputs():
+    full = render("pso-table", example="pso_exercise", lang="en")
+    assert "| 2 | 11 | 2 | 12 | 12 | 0.5 | 0.6 | 1 | 0.75 | 0.9 | 2.65 | 13.65 → 12 |" in full
+    inputs = render("pso-table", example="pso_exercise", lang="en", show="inputs")
+    assert inputs.splitlines()[2] == "| Dimension | x | v | p | g | r1 | r2 |"
+    assert "2.65" not in inputs
+
+
+def test_schedule_table_of_the_worked_example():
+    assert render("schedule-table", example="schedule_worked", lang="en") == SCHEDULE_WORKED_EN
+
+
+def test_schedule_table_inputs_and_polish():
+    inputs = render("schedule-table", example="schedule_exercise", lang="pl", show="inputs")
+    assert "| Dostawa | Czas | Chłodnicza | Wózek | Przyjazd | Rampa | Start |" in inputs
+    assert "Konflikty" not in inputs and "Koszt" not in inputs
+    full = render("schedule-table", example="schedule_exercise", lang="pl")
+    assert "- kolejność A → C: A kończy się o 11, C zaczyna o 10." in full
+    assert full.endswith("Koszt = 10 · 1 + 3 = 13.")
+
+
+def test_schedule_table_of_the_crossover_exercise():
+    inputs = render("schedule-table", example="crossover_exercise", lang="en", show="inputs")
+    assert "| Delivery | P | Q | Draw |" in inputs
+    assert "| A | (R1, 9) | (R1, 8) | 0.7 |" in inputs
+    full = render("schedule-table", example="crossover_exercise", lang="en")
+    assert "| A | (R1, 9) | (R1, 8) | 0.7 | Q | (R1, 8) |" in full
+    assert "Conflicts: none." in full and full.endswith("Cost = 10 · 0 + 2 = 2.")
+
+
+@pytest.mark.parametrize(
+    "line, refused",
+    [
+        ("pso-table example=pso_exercise lang=pl", True),
+        ("pso-table example=pso_exercise lang=pl show=inputs", False),
+        ("schedule-table example=schedule_exercise lang=en", True),
+        ("schedule-table example=crossover_exercise lang=en show=inputs", False),
+        ("schedule-table example=schedule_worked lang=en", False),
+    ],
+)
+def test_new_exercise_answers_are_refused_in_lessons(tmp_path: Path, line, refused):
+    lesson = tmp_path / "modules" / "04_x" / "04_y"
+    lesson.mkdir(parents=True)
+    page = lesson / "README.md"
+    page.write_text(f"<!-- generated:{line} -->\n<!-- /generated -->\n")
+    assert bool(process_file(page, check=False, repo_root=tmp_path)) == refused
