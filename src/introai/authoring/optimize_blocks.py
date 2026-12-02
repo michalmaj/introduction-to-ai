@@ -6,7 +6,10 @@
 - ``ga-table example=NAME lang=pl|en [show=inputs]``: order crossover, a tournament or
   roulette selection;
 - ``aco-table example=NAME lang=pl|en [show=inputs]``: an ant's transition
-  probabilities or a pheromone update.
+  probabilities or a pheromone update;
+- ``pso-table example=NAME lang=pl|en [show=inputs]``: one particle's step, term by term;
+- ``schedule-table example=NAME lang=pl|en [show=inputs]``: a delivery schedule with its
+  waiting, conflicts and cost, or a uniform crossover of two schedules.
 
 For Part A exercises (``OPTIMIZE_EXERCISES``) lesson pages may show only the inputs:
 ``two-opt-table`` is refused, and the other two need ``show=inputs``.
@@ -20,7 +23,10 @@ from introai.optimize.examples import (
     OPTIMIZE_EXERCISES,
     CrossoverExample,
     PheromoneExample,
+    PSOExample,
     RouletteExample,
+    ScheduleCrossoverExample,
+    ScheduleExample,
     TournamentExample,
     TransitionExample,
     TwoOptExample,
@@ -66,6 +72,32 @@ _TEXT = {
         "evaporated": "po parowaniu",
         "added": "dodane",
         "after": "τ po",
+        "pso_intro": "w = {w}, c1 = {c1}, c2 = {c2}. Granice: {bounds}.",
+        "bound": "{which} współrzędna od {lo} do {hi}",
+        "bound_more": "{which} od {lo} do {hi}",
+        "which": ["pierwsza", "druga", "trzecia", "czwarta"],
+        "dimension": "Wymiar",
+        "new_v": "nowe v",
+        "new_x": "nowe x",
+        "day": "Dzień: otwarcie {opens}, zamknięcie {closes}; rampy {ramps}; kolejność: {order}. "
+        "Waga {weight}.",
+        "cold_ramp": "{name} (chłodzona)",
+        "before_word": "{a} przed {b}",
+        "none_order": "dowolna",
+        "schedule_header": "| Dostawa | Czas | Chłodnicza | Wózek | Przyjazd | Rampa | Start |",
+        "schedule_more": " Koniec | Czekanie |",
+        "yes": "tak",
+        "no": "nie",
+        "conflicts": "Konflikty:",
+        "no_conflicts": "Konflikty: brak.",
+        "ramp_conflict": "rampa {ramp}: {a} [{sa}, {ea}) i {b} [{sb}, {eb})",
+        "forklift_conflict": "wózek {fork}: {a} [{sa}, {ea}) i {b} [{sb}, {eb})",
+        "order_conflict": "kolejność {a} → {b}: {a} kończy się o {ea}, {b} zaczyna o {sb}",
+        "cost": "Koszt = {weight} · {conflicts} + {waiting} = {cost}.",
+        "cross_intro": "Gen dostawy pochodzi od P, gdy wylosowana liczba jest mniejsza niż 0,5, "
+        "a w przeciwnym razie od Q. Waga {weight}.",
+        "cross_header": "| Dostawa | P | Q | Losowanie |",
+        "cross_more": " Od | Dziecko |",
     },
     "en": {
         "step": "**Step {k}.** Tour {tour}, length {length}.",
@@ -99,6 +131,34 @@ _TEXT = {
         "evaporated": "after evaporation",
         "added": "added",
         "after": "τ after",
+        "pso_intro": "w = {w}, c1 = {c1}, c2 = {c2}. Bounds: {bounds}.",
+        "bound": "{which} coordinate from {lo} to {hi}",
+        "bound_more": "{which} from {lo} to {hi}",
+        "which": ["first", "second", "third", "fourth"],
+        "dimension": "Dimension",
+        "new_v": "new v",
+        "new_x": "new x",
+        "day": "The day: opens {opens}, closes {closes}; ramps {ramps}; order: {order}. "
+        "Weight {weight}.",
+        "cold_ramp": "{name} (refrigerated)",
+        "before_word": "{a} before {b}",
+        "none_order": "any",
+        "schedule_header": (
+            "| Delivery | Duration | Refrigerated | Forklift | Arrives | Ramp | Start |"
+        ),
+        "schedule_more": " End | Waiting |",
+        "yes": "yes",
+        "no": "no",
+        "conflicts": "Conflicts:",
+        "no_conflicts": "Conflicts: none.",
+        "ramp_conflict": "ramp {ramp}: {a} [{sa}, {ea}) and {b} [{sb}, {eb})",
+        "forklift_conflict": "forklift {fork}: {a} [{sa}, {ea}) and {b} [{sb}, {eb})",
+        "order_conflict": "order {a} → {b}: {a} ends at {ea}, {b} starts at {sb}",
+        "cost": "Cost = {weight} · {conflicts} + {waiting} = {cost}.",
+        "cross_intro": "A delivery's gene comes from P when the drawn number is below 0.5, "
+        "and from Q otherwise. Weight {weight}.",
+        "cross_header": "| Delivery | P | Q | Draw |",
+        "cross_more": " From | Child |",
     },
 }
 
@@ -109,7 +169,8 @@ def reveals_answers(kind: str, params: dict[str, str]) -> bool:
         return False
     if kind == "two-opt-table":
         return True
-    return kind in {"ga-table", "aco-table"} and params.get("show") != "inputs"
+    revealing = {"ga-table", "aco-table", "pso-table", "schedule-table"}
+    return kind in revealing and params.get("show") != "inputs"
 
 
 def _example(params: dict[str, str]):
@@ -135,6 +196,7 @@ def _inputs_only(params: dict[str, str]) -> bool:
 
 def _num(value: float, params: dict[str, str], digits: int | None = None) -> str:
     text = f"{value:.{digits}f}" if digits is not None else f"{value:g}"
+    text = text.replace("-", "−")
     return text.replace(".", ",") if params.get("lang") == "pl" else text
 
 
@@ -370,10 +432,140 @@ def _pheromone(example: PheromoneExample, text: dict, inputs: bool, params: dict
     return intro + "\n\n" + "\n".join(lines)
 
 
+def render_pso_table(params: dict[str, str]) -> str:
+    name, example = _example(params)
+    text = _text(params)
+    inputs = _inputs_only(params)
+    if not isinstance(example, PSOExample):
+        raise OptimizeBlockError(f"{name} is not a particle swarm example")
+    ex = example
+    bounds = ", ".join(
+        text["bound" if d == 0 else "bound_more"].format(
+            which=text["which"][d], lo=_num(lo, params), hi=_num(hi, params)
+        )
+        for d, (lo, hi) in enumerate(ex.bounds)
+    )
+    intro = text["pso_intro"].format(
+        w=_num(ex.w, params), c1=_num(ex.c1, params), c2=_num(ex.c2, params), bounds=bounds
+    )
+    columns = [text["dimension"], "x", "v", "p", "g", "r1", "r2"]
+    if not inputs:
+        columns += ["w·v", "c1·r1·(p − x)", "c2·r2·(g − x)", text["new_v"], text["new_x"]]
+    lines = [_row(columns), _separator(len(columns))]
+    for d in range(len(ex.x)):
+        cells = [d + 1] + [_num(v[d], params) for v in (ex.x, ex.v, ex.p, ex.g, ex.r1, ex.r2)]
+        if not inputs:
+            inertia = ex.w * ex.v[d]
+            memory = ex.c1 * ex.r1[d] * (ex.p[d] - ex.x[d])
+            social = ex.c2 * ex.r2[d] * (ex.g[d] - ex.x[d])
+            velocity = inertia + memory + social
+            raw = ex.x[d] + velocity
+            lo, hi = ex.bounds[d]
+            clipped = min(hi, max(lo, raw))
+            position = _num(raw, params)
+            if clipped != raw:
+                position += f" → {_num(clipped, params)}"
+            cells += [_num(round(v, 10), params) for v in (inertia, memory, social, velocity)]
+            cells.append(position if clipped != raw else _num(round(raw, 10), params))
+        lines.append(_row(cells))
+    return intro + "\n\n" + "\n".join(lines)
+
+
+def _day_intro(day, weight, text, params) -> str:
+    ramps = ", ".join(
+        text["cold_ramp"].format(name=r.name) if r.refrigerated else r.name for r in day.ramps
+    )
+    order = ", ".join(text["before_word"].format(a=a, b=b) for a, b in day.precedence)
+    return text["day"].format(
+        opens=day.opens, closes=day.closes, ramps=ramps, order=order or text["none_order"],
+        weight=_num(weight, params),
+    )  # fmt: skip
+
+
+def _conflict_lines(day, schedule, text) -> list[str]:
+    placed = [(d, *schedule[d.name]) for d in day.deliveries]
+    found = []
+    for i, (a, ramp_a, sa) in enumerate(placed):
+        for b, ramp_b, sb in placed[i + 1 :]:
+            ea, eb = sa + a.duration, sb + b.duration
+            overlap = sa < eb and sb < ea
+            names = {"a": a.name, "b": b.name, "sa": sa, "ea": ea, "sb": sb, "eb": eb}
+            if ramp_a == ramp_b and overlap:
+                found.append(text["ramp_conflict"].format(ramp=ramp_a, **names))
+            if a.forklift is not None and a.forklift == b.forklift and overlap:
+                found.append(text["forklift_conflict"].format(fork=a.forklift, **names))
+    for first, second in day.precedence:
+        end = schedule[first][1] + day.delivery(first).duration
+        if end > schedule[second][1]:
+            found.append(
+                text["order_conflict"].format(a=first, b=second, ea=end, sb=schedule[second][1])
+            )
+    return found
+
+
+def _cost_lines(day, schedule, weight, text, params) -> list[str]:
+    found = _conflict_lines(day, schedule, text)
+    wait = sum(schedule[d.name][1] - day.arrival(d) for d in day.deliveries)
+    if found:
+        lines = [text["conflicts"], ""]
+        lines += [f"- {c}{'.' if k == len(found) - 1 else ';'}" for k, c in enumerate(found)]
+    else:
+        lines = [text["no_conflicts"]]
+    total = weight * len(found) + wait
+    lines += ["", text["cost"].format(
+        weight=_num(weight, params), conflicts=len(found), waiting=wait, cost=_num(total, params)
+    )]  # fmt: skip
+    return lines
+
+
+def render_schedule_table(params: dict[str, str]) -> str:
+    name, example = _example(params)
+    text = _text(params)
+    inputs = _inputs_only(params)
+    if isinstance(example, ScheduleExample):
+        day, schedule = example.day, example.schedule
+        header = text["schedule_header"] + ("" if inputs else text["schedule_more"])
+        lines = [header, _separator(header.count("|") - 1)]
+        for d in day.deliveries:
+            ramp, start = schedule[d.name]
+            cells = [d.name, d.duration, text["yes"] if d.refrigerated else text["no"],
+                     d.forklift or "—", day.arrival(d), ramp, start]  # fmt: skip
+            if not inputs:
+                cells += [start + d.duration, start - day.arrival(d)]
+            lines.append(_row(cells))
+        result = _day_intro(day, example.weight, text, params) + "\n\n" + "\n".join(lines)
+        if not inputs:
+            result += "\n\n" + "\n".join(_cost_lines(day, schedule, example.weight, text, params))
+        return result
+    if isinstance(example, ScheduleCrossoverExample):
+        ex = example
+        header = text["cross_header"] + ("" if inputs else text["cross_more"])
+        lines = [header, _separator(header.count("|") - 1)]
+        child = {}
+        for (name_, gene_p), draw in zip(ex.p.items(), ex.draws):
+            gene_q = ex.q[name_]
+            cells = [name_, f"({gene_p[0]}, {gene_p[1]})", f"({gene_q[0]}, {gene_q[1]})",
+                     _num(draw, params)]  # fmt: skip
+            source = "P" if draw < 0.5 else "Q"
+            child[name_] = gene_p if source == "P" else gene_q
+            if not inputs:
+                cells += [source, f"({child[name_][0]}, {child[name_][1]})"]
+            lines.append(_row(cells))
+        intro = text["cross_intro"].format(weight=_num(ex.weight, params))
+        intro = intro.replace("0.5", "0,5") if params.get("lang") == "pl" else intro
+        result = intro + "\n\n" + "\n".join(lines)
+        if not inputs:
+            result += "\n\n" + "\n".join(_cost_lines(ex.day, child, ex.weight, text, params))
+        return result
+    raise OptimizeBlockError(f"{name} is not a schedule example")
+
+
 RENDERERS = {
     "picking-map": render_picking_map,
     "distance-table": render_distance_table,
     "two-opt-table": render_two_opt_table,
     "ga-table": render_ga_table,
     "aco-table": render_aco_table,
+    "pso-table": render_pso_table,
+    "schedule-table": render_schedule_table,
 }

@@ -1,0 +1,85 @@
+# The rush day of lesson 4.5: twelve trucks, most of them early in the morning.
+# Hours are whole hours; a delivery of duration d starting at s occupies [s, s + d),
+# and it cannot start before its truck arrives (arrives).
+
+opens = 6
+closes = 16
+precedence = [["D4", "D8"], ["D2", "D10"]]
+
+[[ramps]]
+name = "R1"
+refrigerated = true
+
+[[ramps]]
+name = "R2"
+refrigerated = false
+
+[[ramps]]
+name = "R3"
+refrigerated = false
+
+[[deliveries]]
+name = "D1"
+duration = 2
+refrigerated = true
+arrives = 8
+
+[[deliveries]]
+name = "D2"
+duration = 1
+refrigerated = true
+arrives = 10
+
+[[deliveries]]
+name = "D3"
+duration = 3
+refrigerated = true
+arrives = 7
+
+[[deliveries]]
+name = "D4"
+duration = 1
+arrives = 6
+
+[[deliveries]]
+name = "D5"
+duration = 1
+forklift = "W1"
+arrives = 10
+
+[[deliveries]]
+name = "D6"
+duration = 2
+arrives = 6
+
+[[deliveries]]
+name = "D7"
+duration = 2
+forklift = "W1"
+arrives = 12
+
+[[deliveries]]
+name = "D8"
+duration = 2
+arrives = 8
+
+[[deliveries]]
+name = "D9"
+duration = 2
+forklift = "W1"
+arrives = 6
+
+[[deliveries]]
+name = "D10"
+duration = 2
+arrives = 7
+
+[[deliveries]]
+name = "D11"
+duration = 1
+arrives = 8
+
+[[deliveries]]
+name = "D12"
+duration = 2
+arrives = 7

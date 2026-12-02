@@ -19,6 +19,10 @@ when it keeps five rules:
 5. **forklift:** two deliveries that need the same forklift do not overlap,
    whatever their ramps.
 
+A delivery may also have an arrival hour (``arrives``, lesson 4.5): its truck
+comes then, so the delivery cannot start earlier (rule **arrival**). Without it
+the truck is there when the day opens.
+
 Days are stored as TOML files in ``data/schedules/`` (see :data:`DAYS_DIR`).
 """
 
@@ -47,6 +51,7 @@ class Delivery:
     duration: int
     refrigerated: bool = False
     forklift: str | None = None
+    arrives: int | None = None
 
 
 @dataclass(frozen=True)
@@ -81,6 +86,17 @@ class DeliveryDay:
                     f"{delivery.name} takes {delivery.duration} hours, longer than the day "
                     f"({self.opens}–{self.closes})"
                 )
+            if delivery.arrives is not None:
+                if delivery.arrives < self.opens:
+                    raise ValueError(
+                        f"{delivery.name} arrives at {delivery.arrives}, before the day opens "
+                        f"at {self.opens}"
+                    )
+                if delivery.arrives + delivery.duration > self.closes:
+                    raise ValueError(
+                        f"{delivery.name} arrives at {delivery.arrives}, too late to be unloaded "
+                        f"before {self.closes}"
+                    )
         known = {delivery.name for delivery in self.deliveries}
         for pair in self.precedence:
             if len(pair) != 2:
@@ -92,6 +108,10 @@ class DeliveryDay:
     def delivery(self, name: str) -> Delivery:
         """The delivery with this name."""
         return next(d for d in self.deliveries if d.name == name)
+
+    def arrival(self, delivery: Delivery) -> int:
+        """The hour the delivery's truck arrives: ``arrives``, or the opening hour."""
+        return self.opens if delivery.arrives is None else delivery.arrives
 
     def ramp(self, name: str) -> Ramp:
         """The ramp with this name."""
@@ -109,13 +129,15 @@ class DeliveryDay:
             ramps.append(Ramp(item["name"], bool(item.get("refrigerated", False))))
         deliveries = []
         for item in data.get("deliveries", []):
-            _only(item, {"name", "duration", "refrigerated", "forklift"}, "a delivery")
+            _only(item, {"name", "duration", "refrigerated", "forklift", "arrives"}, "a delivery")
+            arrives = item.get("arrives")
             deliveries.append(
                 Delivery(
                     item["name"],
                     int(item["duration"]),
                     bool(item.get("refrigerated", False)),
                     item.get("forklift"),
+                    None if arrives is None else int(arrives),
                 )
             )
         return cls(

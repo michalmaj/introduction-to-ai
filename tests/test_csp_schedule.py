@@ -238,3 +238,60 @@ def test_plot_map_labels_every_voivodeship_with_its_colour():
     labels = {t.get_text() for t in ax.texts}
     assert "WP\nR" in labels and "LD\nG" in labels and "MZ" in labels
     assert len([t for t in ax.texts]) == len(VOIVODESHIPS)
+
+
+# --- arrival hours (lesson 4.5) ----------------------------------------------------------
+
+
+def test_deliveries_without_arrival_arrive_at_opening():
+    small = day("small")
+    assert all(d.arrives is None for d in small.deliveries)
+    assert all(small.arrival(d) == small.opens for d in small.deliveries)
+
+
+def test_loading_reads_arrival_hours(tmp_path):
+    text = GOOD.replace('name = "B"\nduration = 1', 'name = "B"\nduration = 1\narrives = 10')
+    loaded = DeliveryDay.from_file(write(tmp_path, text))
+    assert loaded.delivery("B").arrives == 10
+    assert loaded.arrival(loaded.delivery("B")) == 10
+    assert loaded.arrival(loaded.delivery("A")) == 8
+
+
+@pytest.mark.parametrize("arrives, words", [(7, "before the day opens"), (12, "too late")])
+def test_arrival_hours_are_validated(tmp_path, arrives, words):
+    text = GOOD.replace(
+        'name = "B"\nduration = 1', f'name = "B"\nduration = 1\narrives = {arrives}'
+    )
+    with pytest.raises(ValueError, match=words):
+        DeliveryDay.from_file(write(tmp_path, text))
+
+
+def test_the_rush_day():
+    rush = day("rush")
+    assert (rush.opens, rush.closes, [r.name for r in rush.ramps]) == (6, 16, ["R1", "R2", "R3"])
+    assert [r.refrigerated for r in rush.ramps] == [True, False, False]
+    rows = [(d.name, d.duration, d.refrigerated, d.forklift, d.arrives) for d in rush.deliveries]
+    assert rows == [
+        ("D1", 2, True, None, 8), ("D2", 1, True, None, 10), ("D3", 3, True, None, 7),
+        ("D4", 1, False, None, 6), ("D5", 1, False, "W1", 10), ("D6", 2, False, None, 6),
+        ("D7", 2, False, "W1", 12), ("D8", 2, False, None, 8), ("D9", 2, False, "W1", 6),
+        ("D10", 2, False, None, 7), ("D11", 1, False, None, 8), ("D12", 2, False, None, 7),
+    ]  # fmt: skip
+    assert rush.precedence == (("D4", "D8"), ("D2", "D10"))
+
+
+def test_model_domains_start_at_arrival():
+    rush = day("rush")
+    csp = ref.delivery_csp(rush)
+    assert min(start for _, start in csp.domains["D7"]) == 12
+    assert {ramp for ramp, _ in csp.domains["D1"]} == {"R1"}
+    small = day("small")
+    assert min(start for _, start in ref.delivery_csp(small).domains["D1"]) == small.opens
+
+
+def test_violations_report_an_early_start():
+    rush = day("rush")
+    schedule = ref.backtracking_search(ref.delivery_csp(rush), ref.mrv, inference=ref.forward_check)
+    assert ref.schedule_violations(rush, schedule) == []
+    early = dict(schedule, D7=(schedule["D7"][0], 10))
+    assert ("arrival", ("D7",)) in ref.schedule_violations(rush, early)

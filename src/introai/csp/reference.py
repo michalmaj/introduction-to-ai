@@ -247,8 +247,8 @@ def delivery_csp(day) -> CSP:
     """The delivery day as a CSP (the model of lesson 3.4).
 
     One variable per delivery, in file order; its value is ``(ramp name, start)``.
-    The hours and cooling rules narrow the domains (ramps in file order, then start
-    hours ascending). The ramp, order and forklift rules are binary constraints
+    The hours, cooling and arrival rules narrow the domains (ramps in file order, then
+    start hours ascending). The ramp, order and forklift rules are binary constraints
     named ``"ramp"``, ``"order"`` and ``"forklift"``.
     """
     from introai.csp.core import Constraint
@@ -258,7 +258,7 @@ def delivery_csp(day) -> CSP:
             (ramp.name, start)
             for ramp in day.ramps
             if ramp.refrigerated or not d.refrigerated
-            for start in range(day.opens, day.closes - d.duration + 1)
+            for start in range(day.arrival(d), day.closes - d.duration + 1)
         ]
         for d in day.deliveries
     }
@@ -287,7 +287,8 @@ def delivery_csp(day) -> CSP:
 def schedule_violations(day, schedule: Mapping) -> list[tuple[str, tuple[str, ...]]]:
     """Every broken rule of ``schedule`` as ``(rule, names)``, independent of any model.
 
-    The rules are ``"hours"``, ``"cold"``, ``"ramp"``, ``"order"`` and ``"forklift"``;
+    The rules are ``"hours"``, ``"arrival"``, ``"cold"``, ``"ramp"``, ``"order"`` and
+    ``"forklift"``;
     a delivery with no place is ``"missing"`` and one at a ramp the day does not
     have is ``"unknown ramp"``. An empty list means the schedule is valid.
     """
@@ -304,6 +305,8 @@ def schedule_violations(day, schedule: Mapping) -> list[tuple[str, tuple[str, ..
             continue
         if start < day.opens or start + d.duration > day.closes:
             problems.append(("hours", (d.name,)))
+        elif start < day.arrival(d):
+            problems.append(("arrival", (d.name,)))
         if d.refrigerated and not ramps[ramp].refrigerated:
             problems.append(("cold", (d.name,)))
         placed.append((d, ramp, start))

@@ -275,6 +275,9 @@ def test_examples_registry():
         "roulette_exercise",
         "transition_exercise",
         "pheromone_exercise",
+        "pso_exercise",
+        "schedule_exercise",
+        "crossover_exercise",
     }
     assert OPTIMIZE_EXERCISES <= set(OPTIMIZE_EXAMPLES)
     first, second = example("pheromone_exercise"), example("pheromone_exercise")
