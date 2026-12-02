@@ -88,7 +88,7 @@ function CONFLICTS(day, schedule)
     count ← 0
     for each pair of deliveries (a, b):
         if same ramp and [s_a, s_a + d_a) overlaps [s_b, s_b + d_b) then count ← count + 1
-        if same forklift and they overlap then count ← count + 1
+        if a and b need the same forklift (not None) and they overlap then count ← count + 1
     for each precedence pair (first, second):
         if s_first + d_first > s_second then count ← count + 1
     return count
@@ -108,7 +108,7 @@ Przewaga algorytmu genetycznego pojawia się wtedy, gdy poprawnych planów jest 
 
 ### Przykład rozwiązany
 
-Mały dzień z lekcji 3.4 z godzinami przyjazdów. Plan, waga kary 10:
+Dzień `mini` z lekcji 3.4 z godzinami przyjazdów. Plan, waga kary 10:
 
 <!-- generated:schedule-table example=schedule_worked lang=pl -->
 Dzień: otwarcie 8, zamknięcie 12; rampy R1 (chłodzona), R2; kolejność: A przed C. Waga 10.
@@ -183,8 +183,9 @@ W wersji wzorcowej populacja 100 planów przez 200 pokoleń na dniu `rush` to ok
 6. **Kara bez wagi.** Koszt to konflikty + czekanie, bez mnożenia przez wagę. Jeden konflikt kosztuje wtedy tyle co godzina czekania i algorytm woli łamać reguły.
 7. **Rodzic zmieniony w miejscu.** Krzyżowanie wpisuje geny drugiego rodzica do słownika pierwszego i go zwraca. Rodzic w populacji zamienia się w dziecko, choć jego koszt policzono wcześniej.
 8. **Mutacja, która ignoruje prawdopodobieństwo.** Każda dostawa dostaje nowe ustawienie, niezależnie od `rate`. Każde dziecko jest wtedy w praktyce losowym planem.
-9. **Mutacja rodzica.** Mutacja zmienia słownik, który dostała, i go zwraca. Jeśli to elita, najlepszy plan populacji zmienia się bez oceny.
-10. **Losowość z modułu `random`.** Losowe plany, krzyżowanie albo mutacja korzystają z funkcji modułu `random` zamiast z metod `rng`. Uruchomienie z tym samym ziarnem daje wtedy za każdym razem co innego.
+9. **Mutacja rodzica.** Mutacja zmienia słownik, który dostała, i go zwraca. W gotowej pętli `mutate` dostaje dziecko świeżo zbudowane przez krzyżowanie, więc nic się nie psuje, ale tylko dlatego, że krzyżowanie tworzy nowy słownik. Funkcja, która zmienia swój argument, psuje populację, gdy tylko ktoś wywoła ją na jednym z jej planów.
+10. **Brak wózka to nie wspólny wózek.** Porównanie `a.forklift == b.forklift` daje `True` także dla dwóch dostaw, które w ogóle nie potrzebują wózka, bo `None == None`. Konfliktów wychodzi wtedy za dużo, a poprawne plany wyglądają na niepoprawne.
+11. **Losowość z modułu `random`.** Losowe plany, krzyżowanie albo mutacja korzystają z funkcji modułu `random` zamiast z metod `rng`. Uruchomienie z tym samym ziarnem daje wtedy za każdym razem co innego.
 
 Testy lekcji wykrywają każdy z tych błędów.
 
@@ -201,7 +202,7 @@ Zaimplementuj w `task.py` siedem funkcji:
 - `placements(day, delivery)`: lista ustawień dopuszczalnych (rampa, godzina);
 - `random_schedule(day, rng)`: plan, w którym każda dostawa ma ustawienie wybrane przez `rng.choice` z jej ustawień dopuszczalnych;
 - `waiting(day, schedule)`: suma start − przyjazd;
-- `conflicts(day, schedule)`: liczba złamań reguł rampy, wózka i kolejności, liczona raz na parę i regułę;
+- `conflicts(day, schedule)`: liczba złamań reguł rampy, wózka i kolejności, liczona raz na parę i regułę; dostawa, która nie potrzebuje wózka, ma `forklift` równe `None` i z nikim wózka nie dzieli;
 - `cost(day, schedule, weight)`: waga · konflikty + czekanie;
 - `crossover(a, b, rng)`: nowy plan, każdy gen od `a` albo `b` z prawdopodobieństwem ½;
 - `mutate(day, schedule, rng, rate)`: nowy plan, każda dostawa z prawdopodobieństwem `rate` w nowym, losowym ustawieniu dopuszczalnym.
@@ -230,7 +231,7 @@ Zacznij od `placements`, `waiting` i `conflicts`, które nie korzystają z losow
 ## Czego testy nie sprawdzają
 
 - **Kolejności ustawień dopuszczalnych.** Testy porównują je jako zbiory.
-- **Doboru wagi kary.** Testy używają wagi 10. Jak waga zmienia wynik, pokazuje eksperyment 3.
+- **Doboru wagi kary.** Uruchomienie algorytmu w testach używa wagi 10. Jak waga zmienia wynik, pokazuje eksperyment 3.
 - **Szybkości.** Wolny kod przejdzie, ale eksperymenty w notebooku będą trwały długo.
 - **Zrozumienia.** Przechodzące testy nie dowodzą, że umiesz wyjaśnić, dlaczego na dniu `overbooked` algorytm genetyczny nie znajdzie planu i nie wie dlaczego.
 - **Obejścia zakazu importu.** Test wykrywa zwykły import `introai.optimize.reference`, ale nie każdą sztuczkę.
@@ -271,7 +272,7 @@ Przedziały [*s*<sub>1</sub>, *e*<sub>1</sub>) i [*s*<sub>2</sub>, *e*<sub>2</su
 <details>
 <summary>Podpowiedź 3: algorytm nie znajduje poprawnego planu</summary>
 
-Sprawdź po kolei: czy `cost` mnoży konflikty przez wagę; czy `mutate` zmienia dostawę tylko z prawdopodobieństwem `rate`; czy krzyżowanie i mutacja tworzą nowe słowniki, zamiast zmieniać rodzica (elita musi przetrwać bez zmian).
+Sprawdź po kolei: czy `cost` mnoży konflikty przez wagę; czy `mutate` zmienia dostawę tylko z prawdopodobieństwem `rate`; czy krzyżowanie i mutacja tworzą nowe słowniki, zamiast zmieniać rodzica (elita musi przetrwać bez zmian); czy dwie dostawy bez wózka (`forklift` to `None`) nie liczą się jako konflikt wózka.
 
 </details>
 

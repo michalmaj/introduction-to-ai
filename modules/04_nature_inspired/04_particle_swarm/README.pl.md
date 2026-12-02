@@ -154,7 +154,9 @@ W wersji wzorcowej 30 cząstek przez 200 iteracji na zadaniu ze stacjami to oko�
 3. **Cząstki, które opuszczają halę.** Nowa pozycja nie jest przycinana do granic. Stacja może wtedy stanąć poza halą, a koszt liczy się dla punktu, którego nie ma.
 4. **Rój z krótką pamięcią.** Najlepsza pozycja roju to najlepsza z obecnych pozycji, a nie najlepsza w historii. Gdy wszystkie cząstki odlecą z dobrego miejsca, rój o nim zapomina, a najlepszy koszt w historii może wzrosnąć.
 5. **Cząstka bez pamięci.** Własna najlepsza pozycja cząstki nie jest aktualizowana i zostaje pozycją startową. Cząstki ciągnie wtedy ciągle do przypadkowych punktów startowych.
-6. **Losowość z modułu `random`.** *r*<sub>1</sub> i *r*<sub>2</sub> są losowane funkcją `random.random` zamiast metodą `rng.random`. Uruchomienie z tym samym ziarnem daje wtedy za każdym razem co innego.
+6. **Ta sama pozycja mierzona dwa razy.** Nowa pozycja jest mierzona raz, żeby sprawdzić, czy jest lepsza, i drugi raz, żeby zapamiętać koszt. Wynik jest ten sam, ale każdy ruch zużywa dwa pomiary, więc budżet przestaje się zgadzać, a w notebooku pomiary nie układają się już po 30 na iterację.
+7. **Jedna liczba losowa na wszystkie wymiary.** *r*<sub>1</sub> i *r*<sub>2</sub> są losowane raz na cząstkę, a nie osobno w każdym wymiarze. Cząstka porusza się wtedy tylko wzdłuż prostych w stronę *p* i *g* i gorzej bada otoczenie.
+8. **Losowość z modułu `random`.** *r*<sub>1</sub> i *r*<sub>2</sub> są losowane funkcją `random.random` zamiast metodą `rng.random`. Uruchomienie z tym samym ziarnem daje wtedy za każdym razem co innego.
 
 Testy lekcji wykrywają każdy z tych błędów.
 
@@ -177,6 +179,7 @@ Koszt pozycji mierz wyłącznie przez `problem.cost(x)`, raz na każdy ruch czą
 Testy sprawdzają krok cząstki dokładnie. Cały rój sprawdzają na stałych ziarnach:
 
 - żadna zmierzona pozycja nie wychodzi poza granice;
+- każda nowa pozycja jest mierzona raz, a *r*<sub>1</sub> i *r*<sub>2</sub> są losowane osobno w każdym wymiarze;
 - najlepszy koszt w historii nie rośnie;
 - funkcja Rastrigina w 2 wymiarach spada poniżej 0,01 w co najmniej 8 ziarnach na 10;
 - stacje są rozmieszczone ze średnią odległością co najwyżej 2,46 m w co najmniej 8 ziarnach na 10.

@@ -154,7 +154,9 @@ In the reference version 30 particles for 200 iterations on the stations task ta
 3. **Particles that leave the hall.** The new position is not clipped to the bounds. A charging station can then stand outside the hall, and the cost is computed for a point that does not exist.
 4. **A swarm with a short memory.** The swarm's best position is the best of the current positions, not the best in history. When all particles fly away from a good place, the swarm forgets it, and the best cost in the history can grow.
 5. **A particle without memory.** A particle's own best position is not updated and stays its starting position. The particles are then pulled forever towards random starting points.
-6. **Randomness from the random module.** *r*<sub>1</sub> and *r*<sub>2</sub> are drawn with the function `random.random` instead of the method `rng.random`. A run with the same seed then gives something different every time.
+6. **Measuring the same position twice.** A new position is measured once to see whether it is better and again to store its cost. The result is the same, but every move uses two measurements, so the budget no longer adds up, and in the notebook the measurements no longer come 30 per iteration.
+7. **One random number for all dimensions.** *r*<sub>1</sub> and *r*<sub>2</sub> are drawn once per particle, not separately in every dimension. The particle then moves only along the lines towards *p* and *g*, and explores its surroundings worse.
+8. **Randomness from the random module.** *r*<sub>1</sub> and *r*<sub>2</sub> are drawn with the function `random.random` instead of the method `rng.random`. A run with the same seed then gives something different every time.
 
 The lesson's tests catch each of these mistakes.
 
@@ -177,6 +179,7 @@ Measure positions only with `problem.cost(x)`, once for every move of a particle
 The tests check a particle's step exactly. They check the whole swarm with fixed seeds:
 
 - no measured position leaves the bounds;
+- every new position is measured once, and *r*<sub>1</sub> and *r*<sub>2</sub> are drawn separately in every dimension;
 - the best cost in the history does not grow;
 - Rastrigin's function in 2 dimensions falls below 0.01 in at least 8 of 10 seeds;
 - the stations are placed with a mean distance of at most 2.46 m in at least 8 of 10 seeds.

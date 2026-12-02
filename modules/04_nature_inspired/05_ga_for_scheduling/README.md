@@ -88,7 +88,7 @@ function CONFLICTS(day, schedule)
     count ← 0
     for each pair of deliveries (a, b):
         if same ramp and [s_a, s_a + d_a) overlaps [s_b, s_b + d_b) then count ← count + 1
-        if same forklift and they overlap then count ← count + 1
+        if a and b need the same forklift (not None) and they overlap then count ← count + 1
     for each precedence pair (first, second):
         if s_first + d_first > s_second then count ← count + 1
     return count
@@ -108,12 +108,12 @@ A genetic algorithm gains the upper hand when there are many valid plans and we 
 
 ### Worked example
 
-The small day of lesson 3.4 with arrival hours. A plan, penalty weight 10:
+The `mini` day of lesson 3.4 with arrival hours. A plan, penalty weight 10:
 
 <!-- generated:schedule-table example=schedule_worked lang=en -->
 The day: opens 8, closes 12; ramps R1 (refrigerated), R2; order: A before C. Weight 10.
 
-| Delivery | Hours | Refrigerated | Forklift | Arrives | Ramp | Start | End | Waiting |
+| Delivery | Duration | Refrigerated | Forklift | Arrives | Ramp | Start | End | Waiting |
 |---|---|---|---|---|---|---|---|---|
 | A | 2 | yes | — | 8 | R1 | 8 | 10 | 0 |
 | B | 1 | no | W | 9 | R2 | 9 | 10 | 0 |
@@ -137,7 +137,7 @@ B and C stand at the same ramp and overlap in the hours [9, 10), so that is a ra
 <!-- generated:schedule-table example=schedule_exercise lang=en show=inputs -->
 The day: opens 8, closes 12; ramps R1 (refrigerated), R2; order: A before C. Weight 10.
 
-| Delivery | Hours | Refrigerated | Forklift | Arrives | Ramp | Start |
+| Delivery | Duration | Refrigerated | Forklift | Arrives | Ramp | Start |
 |---|---|---|---|---|---|---|
 | A | 2 | yes | — | 8 | R1 | 9 |
 | B | 1 | no | W | 9 | R2 | 9 |
@@ -183,8 +183,9 @@ In the reference version a population of 100 plans for 200 generations on the `r
 6. **A penalty without a weight.** The cost is conflicts + waiting, without multiplying by the weight. One conflict then costs as much as an hour of waiting, and the algorithm prefers breaking rules.
 7. **A parent changed in place.** Crossover writes the second parent's genes into the first parent's dictionary and returns it. The parent in the population turns into the child, although its cost was computed earlier.
 8. **Mutation that ignores the rate.** Every delivery gets a new placement, whatever `rate` is. Every child is then in effect a random plan.
-9. **Mutating the parent.** Mutation changes the dictionary it was given and returns it. If that is the elite, the population's best plan changes without being evaluated.
-10. **Randomness from the random module.** Random plans, crossover or mutation use functions of the `random` module instead of the methods of `rng`. A run with the same seed then gives something different every time.
+9. **Mutating the parent.** Mutation changes the dictionary it was given and returns it. In the given loop `mutate` gets the child that crossover has just built, so nothing breaks, but only because crossover makes a new dictionary. A function that changes its argument breaks the population as soon as someone calls it on one of its plans.
+10. **No forklift is not a shared forklift.** The comparison `a.forklift == b.forklift` is `True` also for two deliveries that need no forklift at all, because `None == None`. There are then too many conflicts, and valid plans look invalid.
+11. **Randomness from the random module.** Random plans, crossover or mutation use functions of the `random` module instead of the methods of `rng`. A run with the same seed then gives something different every time.
 
 The lesson's tests catch each of these mistakes.
 
@@ -201,7 +202,7 @@ Implement seven functions in `task.py`:
 - `placements(day, delivery)`: the list of placements (ramp, hour);
 - `random_schedule(day, rng)`: a plan in which every delivery has a placement chosen with `rng.choice` from its placements;
 - `waiting(day, schedule)`: the sum of start − arrival;
-- `conflicts(day, schedule)`: the number of breaks of the ramp, forklift and order rules, counted once per pair and rule;
+- `conflicts(day, schedule)`: the number of breaks of the ramp, forklift and order rules, counted once per pair and rule; a delivery that needs no forklift has `forklift` equal to `None` and shares no forklift with anyone;
 - `cost(day, schedule, weight)`: weight · conflicts + waiting;
 - `crossover(a, b, rng)`: a new plan, each gene from `a` or `b` with probability ½;
 - `mutate(day, schedule, rng, rate)`: a new plan, each delivery with probability `rate` at a new random placement.
@@ -230,7 +231,7 @@ Start with `placements`, `waiting` and `conflicts`, which use no randomness.
 ## What the tests do not check
 
 - **The order of the placements.** The tests compare them as sets.
-- **The choice of the penalty weight.** The tests use weight 10. Experiment 3 shows how the weight changes the result.
+- **The choice of the penalty weight.** The run of the algorithm in the tests uses weight 10. Experiment 3 shows how the weight changes the result.
 - **Speed.** Slow code passes, but the experiments in the notebook will take long.
 - **Understanding.** Passing tests do not prove that you can explain why on the `overbooked` day the genetic algorithm will not find a plan and does not know why.
 - **Getting around the import ban.** The test detects a plain import of `introai.optimize.reference`, but not every trick.
@@ -271,7 +272,7 @@ The intervals [*s*<sub>1</sub>, *e*<sub>1</sub>) and [*s*<sub>2</sub>, *e*<sub>2
 <details>
 <summary>Hint 3: the algorithm finds no valid plan</summary>
 
-Check in turn: whether `cost` multiplies the conflicts by the weight; whether `mutate` changes a delivery only with probability `rate`; whether crossover and mutation make new dictionaries instead of changing a parent (the elite must survive unchanged).
+Check in turn: whether `cost` multiplies the conflicts by the weight; whether `mutate` changes a delivery only with probability `rate`; whether crossover and mutation make new dictionaries instead of changing a parent (the elite must survive unchanged); whether two deliveries without a forklift (`forklift` is `None`) are kept from counting as a forklift conflict.
 
 </details>
 

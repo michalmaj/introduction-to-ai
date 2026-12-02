@@ -36,7 +36,9 @@ CHILD_COST: int | None = None
 #   - a schedule is a dict {delivery name: (ramp name, start hour)};
 #   - day.deliveries, day.ramps, day.precedence (pairs of names), day.opens, day.closes,
 #     day.delivery(name) and day.arrival(delivery) describe the day; a delivery has
-#     name, duration, refrigerated and forklift; a ramp has name and refrigerated;
+#     name, duration, refrigerated and forklift (None when it needs none); a ramp has
+#     name and refrigerated; use day.arrival(delivery), not delivery.arrives, which is
+#     None on days without arrival hours;
 #   - never change a schedule you are given: build new dicts;
 #   - every random choice uses the rng you are given, never the random module.
 # ---------------------------------------------------------------------------------------
@@ -70,9 +72,9 @@ def conflicts(day: DeliveryDay, schedule: dict) -> int:
     """How many pairs break a binary rule.
 
     Count each pair once per rule: two deliveries at the same ramp whose hours overlap,
-    two deliveries with the same forklift whose hours overlap (on any ramps), and each
-    precedence pair (first, second) where first ends after second starts. A delivery
-    of duration d starting at s occupies [s, s + d).
+    two deliveries that need the same forklift (not None) whose hours overlap (on any
+    ramps), and each precedence pair (first, second) where first ends after second
+    starts. A delivery of duration d starting at s occupies [s, s + d).
     """
     raise NotImplementedError(
         "TODO: implement conflicts in task.py (or set IMPLEMENTATION = "

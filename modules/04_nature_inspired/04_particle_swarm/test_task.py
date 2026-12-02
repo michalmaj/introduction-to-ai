@@ -243,6 +243,45 @@ def test_history_matches_the_measured_costs(impl):
         )
 
 
+def test_pso_measures_each_move_once(impl):
+    problem = stations_problem()
+    _, _, measured = swarm(impl, problem, 10, 30, 2)
+    if len(measured) != 10 * 31:
+        pytest.fail(
+            f"10 particles over 30 iterations measured {len(measured)} positions; the start and "
+            "one measurement per move make 10 · 31 = 310. Measure each new position once and "
+            "keep the costs of the particles' bests and of the swarm's best in variables: the "
+            "measurements are the budget the experiments compare.",
+            pytrace=False,
+        )
+
+
+class CountingRandom(random.Random):
+    """A Random that counts calls of random() (uniform calls it too)."""
+
+    def __init__(self, seed):
+        super().__init__(seed)
+        self.calls = 0
+
+    def random(self):
+        self.calls += 1
+        return super().random()
+
+
+def test_pso_draws_r1_and_r2_per_dimension(impl):
+    problem = stations_problem()
+    rng = CountingRandom(4)
+    result, _ = run(impl, "pso", problem, 10, 5, rng)
+    needed = 2 * problem.dim * 10 * 5
+    if rng.calls < needed:
+        pytest.fail(
+            f"in 5 iterations of 10 particles in {problem.dim} dimensions pso drew {rng.calls} "
+            f"random numbers; r1 and r2 need one rng.random() per dimension each, {needed} in all. "
+            "One number for all dimensions moves a particle only along the line towards p or g.",
+            pytrace=False,
+        )
+
+
 def test_pso_is_reproducible(impl):
     problem = stations_problem()
     first = swarm(impl, problem, 10, 20, 3)[:2]

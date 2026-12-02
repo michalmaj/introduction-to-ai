@@ -55,6 +55,12 @@ def call(impl, name, *args, budget=STEP_BUDGET):
             f"{name} raised KeyError: {error}. A schedule has one entry per delivery, keyed by "
             "the delivery's name."
         )
+    except TypeError as error:
+        failure = (
+            f"{name} raised TypeError: {error}. If something is None: a delivery without an "
+            "arrival hour has arrives = None (use day.arrival(delivery)), and a delivery that "
+            "needs no forklift has forklift = None."
+        )
     pytest.fail(failure, pytrace=False)
 
 
@@ -116,6 +122,10 @@ def test_part_a_child(impl):
             'Part A: CHILD must be a dict with A, B and C, like {"A": ("R1", 8), ...}',
             pytrace=False,
         )
+    if not all(isinstance(given[name], list | tuple) and len(given[name]) == 2 for name in child):
+        pytest.fail(
+            'Part A: every gene of CHILD is a pair (ramp, start), like ("R1", 8)', pytrace=False
+        )
     wrong = sum(tuple(given[name]) != child[name] for name in child)
     wrong += given_cost != child_cost
     if wrong:
@@ -159,6 +169,23 @@ def test_placements_examples(impl, day_name, delivery):
             "a placement keeps the hours (start ≥ opens, end ≤ closes), the cold rule "
             "(refrigerated deliveries only at refrigerated ramps) and the arrival "
             "(start ≥ day.arrival(delivery)).",
+            pytrace=False,
+        )
+
+
+def test_random_schedule_varies_with_the_seed(impl):
+    seen = {d.name: set() for d in RUSH.deliveries}
+    for seed in range(100):
+        schedule = schedule_of(
+            "random_schedule", call(impl, "random_schedule", RUSH, random.Random(seed)), RUSH
+        )
+        for name, gene in schedule.items():
+            seen[name].add(gene)
+    fixed = [name for name, genes in seen.items() if len(genes) < 3]
+    if fixed:
+        pytest.fail(
+            f"over 100 seeds random_schedule gave {fixed[0]} only {sorted(seen[fixed[0]])}: choose "
+            "each delivery's placement at random with rng.choice",
             pytrace=False,
         )
 
@@ -237,6 +264,21 @@ def test_conflicts_examples(impl):
             )
 
 
+def test_conflicts_ignore_deliveries_without_a_forklift(impl):
+    valid = csp_reference.backtracking_search(
+        csp_reference.delivery_csp(RUSH), csp_reference.mrv, inference=csp_reference.forward_check
+    )
+    got = number_of("conflicts", call(impl, "conflicts", RUSH, dict(valid)))
+    if got != 0:
+        pytest.fail(
+            f"conflicts returned {got} for a valid schedule of the rush day, expected 0. Several "
+            "deliveries in it need no forklift (forklift is None) and overlap at different ramps; "
+            "None == None is True in Python, but deliveries without a forklift share none. "
+            "Check `a.forklift is not None` before comparing.",
+            pytrace=False,
+        )
+
+
 def test_cost_uses_the_weight(impl):
     ex = OPTIMIZE_EXAMPLES["schedule_worked"]()
     for weight, expected in ((0, 1), (1, 4), (10, 31), (1000, 3001)):
@@ -275,19 +317,21 @@ def test_crossover_takes_each_gene_from_a_parent(impl):
 
 
 def test_crossover_mixes_the_parents(impl):
-    from_a = total = 0
+    from_a = dict.fromkeys((d.name for d in RUSH.deliveries), 0)
     for seed in range(200):
         a, b = two_parents(seed % 20)
         child = schedule_of("crossover", call(impl, "crossover", a, b, random.Random(seed)), RUSH)
-        from_a += sum(child[n] == a[n] for n in child)
-        total += len(child)
-    share = from_a / total
-    if not 0.45 <= share <= 0.55:
-        pytest.fail(
-            f"over 200 crossovers {share:.0%} of the genes came from the first parent; each gene "
-            "should come from either parent with probability ½",
-            pytrace=False,
-        )
+        for n in child:
+            from_a[n] += child[n] == a[n]
+    for name, count in from_a.items():
+        share = count / 200
+        if not 0.35 <= share <= 0.65:
+            pytest.fail(
+                f"over 200 crossovers the gene of {name} came from the first parent in {share:.0%} "
+                "of them; each gene, on its own, should come from either parent with probability "
+                "½ (one draw per delivery, not one cut point for the whole schedule)",
+                pytrace=False,
+            )
 
 
 def test_crossover_does_not_change_the_parents(impl):
@@ -348,8 +392,9 @@ def test_mutate_does_not_change_its_input(impl):
     call(impl, "mutate", RUSH, a, random.Random(5), 1.0)
     if a != a0:
         pytest.fail(
-            "mutate changed the schedule it was given. Return a new dict: the parent may be the "
-            "elite of the population.",
+            "mutate changed the schedule it was given. Return a new dict. In the given loop mutate "
+            "only gets the child that crossover has just built, but a function that changes its "
+            "argument breaks the population as soon as it is called on one of its members.",
             pytrace=False,
         )
 
