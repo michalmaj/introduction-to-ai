@@ -14,6 +14,8 @@ After this module you will be able to:
 - implement ant colony optimization and explain the role of pheromone and its evaporation;
 - compare random methods on the same problem, with the same budget and over many seeds, and explain why the result depends on how the budget is counted.
 
+The optional lessons also show how to solve a continuous problem with a particle swarm and how to turn hard constraints into a penalty in the cost function.
+
 ## Lessons
 
 The list of the module's lessons, their prerequisites and their status are in the [course map](../../COURSE_MAP.md).
@@ -24,7 +26,12 @@ All three core lessons solve the same problem: the order of visiting the cells o
 - **4.2** breeds a population of tours with a genetic algorithm;
 - **4.3** builds tours with colonies of ants and ends with a comparison of all four methods.
 
-The module's optional lessons are in preparation.
+Optional lessons, after lesson 4.3:
+
+- **4.4** takes the search into a continuous space: your particle swarm places charging stations on an open hall;
+- **4.5** returns to the delivery schedule of lessons 3.4–3.5 (it also needs lesson 3.5): your genetic algorithm with a penalty for broken rules builds a day on which trucks arrive at different times, so that they wait as little as possible.
+
+The other optional lessons are in preparation.
 
 ## Where it leads
 

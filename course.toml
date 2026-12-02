@@ -216,7 +216,7 @@ id = "4.4"
 dir = "04_particle_swarm"
 title = { pl = "Optymalizacja rojem cząstek (PSO)", en = "Particle swarm optimization (PSO)" }
 kind = "optional"
-status = "planned"
+status = "ready"
 requires = ["4.3"]
 
 [[module.lesson]]
@@ -224,7 +224,7 @@ id = "4.5"
 dir = "05_ga_for_scheduling"
 title = { pl = "Algorytm genetyczny dla harmonogramu", en = "A genetic algorithm for scheduling" }
 kind = "optional"
-status = "planned"
+status = "ready"
 requires = ["4.3", "3.5"]
 
 [[module.lesson]]

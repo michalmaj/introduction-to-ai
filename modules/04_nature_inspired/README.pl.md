@@ -14,6 +14,8 @@ Po tym module:
 - zaimplementujesz optymalizację mrowiskową i wyjaśnisz rolę feromonu i jego parowania;
 - porównasz metody losowe na tym samym problemie, przy tym samym budżecie i na wielu ziarnach, i wyjaśnisz, dlaczego wynik zależy od sposobu liczenia budżetu.
 
+Po lekcjach opcjonalnych dodatkowo rozwiążesz problem ciągły rojem cząstek i zamienisz ograniczenia twarde na karę w funkcji kosztu.
+
 ## Lekcje
 
 Listę lekcji modułu, ich zależności i stan przygotowania znajdziesz w [mapie kursu](../../COURSE_MAP.pl.md).
@@ -24,7 +26,12 @@ Wszystkie trzy lekcje core rozwiązują ten sam problem: kolejność odwiedzania
 - **4.2** hoduje populację tras algorytmem genetycznym;
 - **4.3** buduje trasy koloniami mrówek i kończy się porównaniem wszystkich czterech metod.
 
-Lekcje opcjonalne modułu są w przygotowaniu.
+Lekcje opcjonalne, po lekcji 4.3:
+
+- **4.4** przenosi poszukiwania do przestrzeni ciągłej: Twój rój cząstek rozstawia stacje ładowania na otwartej hali;
+- **4.5** wraca do harmonogramu dostaw z lekcji 3.4–3.5 (wymaga też lekcji 3.5): Twój algorytm genetyczny z karą za złamane reguły układa dzień, w którym ciężarówki przyjeżdżają o różnych porach, tak żeby jak najmniej czekały.
+
+Pozostałe lekcje opcjonalne są w przygotowaniu.
 
 ## Dokąd to prowadzi
 

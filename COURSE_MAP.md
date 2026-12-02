@@ -51,8 +51,8 @@ Generated from `course.toml` — do not edit by hand. **Core** lessons form the 
 | 4.1 | [Local search and simulated annealing](modules/04_nature_inspired/01_local_search/README.md) | core | 2.5 | ready |
 | 4.2 | [Genetic algorithms](modules/04_nature_inspired/02_genetic_algorithms/README.md) | core | 4.1 | ready |
 | 4.3 | [Ant colony optimization (ACO)](modules/04_nature_inspired/03_ant_colony_optimization/README.md) | core | 4.2 | ready |
-| 4.4 | Particle swarm optimization (PSO) | optional | 4.3 | planned |
-| 4.5 | A genetic algorithm for scheduling | optional | 4.3, 3.5 | planned |
+| 4.4 | [Particle swarm optimization (PSO)](modules/04_nature_inspired/04_particle_swarm/README.md) | optional | 4.3 | ready |
+| 4.5 | [A genetic algorithm for scheduling](modules/04_nature_inspired/05_ga_for_scheduling/README.md) | optional | 4.3, 3.5 | ready |
 | 4.6 | Boids and emergence | optional | 4.3 | planned |
 | 4.7 | A critical look at the metaphor zoo | optional | 4.3 | planned |
 
