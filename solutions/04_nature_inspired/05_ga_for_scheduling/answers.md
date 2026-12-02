@@ -21,7 +21,7 @@ CHILD_COST = 2
 <!-- generated:schedule-table example=schedule_exercise lang=en -->
 The day: opens 8, closes 12; ramps R1 (refrigerated), R2; order: A before C. Weight 10.
 
-| Delivery | Hours | Refrigerated | Forklift | Arrives | Ramp | Start | End | Waiting |
+| Delivery | Duration | Refrigerated | Forklift | Arrives | Ramp | Start | End | Waiting |
 |---|---|---|---|---|---|---|---|---|
 | A | 2 | yes | — | 8 | R1 | 9 | 11 | 1 |
 | B | 1 | no | W | 9 | R2 | 9 | 10 | 0 |
@@ -118,7 +118,7 @@ A good answer includes:
 
 ## Your turn from the notebook
 
-On the `rush` day, plans optimised for the cost "the waiting of refrigerated trucks counts three times" have the same short waiting of the refrigerated trucks (3 hours) as plans optimised for plain waiting, and sometimes a longer total waiting. Less is not possible: before 10 the only refrigerated ramp serves D3 (arrival 7, 3 hours), so D1 or D2 must wait. The best is for D2 (1 hour) to go in at 10 and for D1 to wait until 11. The new goal has nothing to improve here.
+On the `rush` day, plans optimised for the cost "the waiting of refrigerated trucks counts three times" have the same short waiting of the refrigerated trucks (3 hours) as plans optimised for plain waiting, and sometimes a longer total waiting. Less is not possible: before 10 the only refrigerated ramp serves D3 (arrival 7, 3 hours), so D1 or D2 must wait. The best is for D2 (1 hour) to go in at 10 and for D1 to wait until 11. The new goal has little to improve here: with plain waiting the refrigerated trucks waited 3 hours in four seeds of five and 4 in one, and with the new goal 3 in all.
 
 The goal "finish the day as early as possible" takes almost always the value 14 or 15 on this day. Such a flat cost does not tell better plans from worse ones, so selection has nothing to hold on to. It is better combined with a goal that changes with small changes of the plan, for example waiting.
 

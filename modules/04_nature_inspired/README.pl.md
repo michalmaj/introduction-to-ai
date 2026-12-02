@@ -29,7 +29,7 @@ Wszystkie trzy lekcje core rozwiązują ten sam problem: kolejność odwiedzania
 Lekcje opcjonalne, po lekcji 4.3:
 
 - **4.4** przenosi poszukiwania do przestrzeni ciągłej: Twój rój cząstek rozstawia stacje ładowania na otwartej hali;
-- **4.5** wraca do harmonogramu dostaw z lekcji 3.4–3.5 (wymaga też lekcji 3.5): Twój algorytm genetyczny z karą za złamane reguły układa dzień, w którym ciężarówki przyjeżdżają o różnych porach, tak żeby jak najmniej czekały.
+- **4.5** wraca do harmonogramu dostaw z lekcji 3.4–3.5 (wymaga też lekcji 3.5): gotowy algorytm genetyczny z Twoimi funkcjami i karą za złamane reguły układa dzień, w którym ciężarówki przyjeżdżają o różnych porach, tak żeby jak najmniej czekały.
 
 Pozostałe lekcje opcjonalne są w przygotowaniu.
 

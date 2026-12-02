@@ -34,7 +34,7 @@ Konflikty:
 Koszt = 10 · 1 + 3 = 13.
 <!-- /generated -->
 
-B kończy się o 10, a C zaczyna o 10 na tej samej rampie R2 i z tym samym wózkiem W. Przedziały [9, 10) i [10, 12) tylko się stykają, więc to nie konflikt. Jedyny konflikt to kolejność: A kończy się o 11, a C miało zacząć się po A, o 10.
+B kończy się o 10, a C zaczyna o 10 na tej samej rampie R2 i z tym samym wózkiem W. Przedziały [9, 10) i [10, 12) tylko się stykają, więc to nie konflikt. Jedyny konflikt to kolejność: A kończy się o 11, a dostawa C miała zacząć się po A, o 10.
 
 **Dziecko krzyżowania:**
 
@@ -52,7 +52,7 @@ Konflikty: brak.
 Koszt = 10 · 0 + 2 = 2.
 <!-- /generated -->
 
-Dziecko nie ma konfliktów: A na R1 kończy się o 10, a C na R1 zaczyna się o 10, więc się stykają i kolejność jest zachowana. Czeka tylko C, dwie godziny (przyjechało o 8). Dziecko jest lepsze od obojga rodziców: z dwóch planów z konfliktami powstał plan poprawny.
+Dziecko nie ma konfliktów: A na R1 kończy się o 10, a C na R1 zaczyna się o 10, więc się stykają i kolejność jest zachowana. Czeka tylko ciężarówka C, dwie godziny (przyjechała o 8). Dziecko jest lepsze od obojga rodziców: z dwóch planów z konfliktami powstał plan poprawny.
 
 ## Część B
 
@@ -118,7 +118,7 @@ Dobra odpowiedź zawiera:
 
 ## Twoja kolej z notebooka
 
-Na dniu `rush` plany optymalizowane pod koszt „czekanie chłodni liczy się potrójnie” mają tak samo krótkie czekanie chłodni (3 godziny) jak plany optymalizowane pod zwykłe czekanie, a łączne czekanie nieraz dłuższe. Mniej się nie da: jedyna rampa chłodzona przed 10 obsługuje D3 (przyjazd 7, 3 godziny), więc D1 albo D2 musi czekać. Najlepiej, gdy D2 (1 godzina) wchodzi o 10, a D1 czeka do 11. Nowy cel nie ma tu czego poprawić.
+Na dniu `rush` plany optymalizowane pod koszt „czekanie chłodni liczy się potrójnie” mają tak samo krótkie czekanie chłodni (3 godziny) jak plany optymalizowane pod zwykłe czekanie, a łączne czekanie nieraz dłuższe. Mniej się nie da: jedyna rampa chłodzona przed 10 obsługuje D3 (przyjazd 7, 3 godziny), więc D1 albo D2 musi czekać. Najlepiej, gdy D2 (1 godzina) wchodzi o 10, a D1 czeka do 11. Nowy cel ma tu niewiele do poprawienia: przy zwykłym czekaniu chłodnie czekały 3 godziny w czterech ziarnach na pięć i 4 w jednym, a przy nowym celu 3 we wszystkich.
 
 Cel „jak najwcześniej skończyć dzień” przyjmuje na tym dniu prawie zawsze wartość 14 albo 15. Taki płaski koszt nie odróżnia lepszych planów od gorszych, więc selekcja nie ma się czego uczepić. Lepiej łączyć go z celem, który zmienia się przy małych zmianach planu, na przykład z czekaniem.
 

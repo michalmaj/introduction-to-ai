@@ -29,7 +29,7 @@ All three core lessons solve the same problem: the order of visiting the cells o
 Optional lessons, after lesson 4.3:
 
 - **4.4** takes the search into a continuous space: your particle swarm places charging stations on an open hall;
-- **4.5** returns to the delivery schedule of lessons 3.4–3.5 (it also needs lesson 3.5): your genetic algorithm with a penalty for broken rules builds a day on which trucks arrive at different times, so that they wait as little as possible.
+- **4.5** returns to the delivery schedule of lessons 3.4–3.5 (it also needs lesson 3.5): a ready genetic algorithm with your functions and a penalty for broken rules builds a day on which trucks arrive at different times, so that they wait as little as possible.
 
 The other optional lessons are in preparation.
 

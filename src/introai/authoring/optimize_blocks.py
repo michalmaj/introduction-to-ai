@@ -144,7 +144,7 @@ _TEXT = {
         "before_word": "{a} before {b}",
         "none_order": "any",
         "schedule_header": (
-            "| Delivery | Hours | Refrigerated | Forklift | Arrives | Ramp | Start |"
+            "| Delivery | Duration | Refrigerated | Forklift | Arrives | Ramp | Start |"
         ),
         "schedule_more": " End | Waiting |",
         "yes": "yes",

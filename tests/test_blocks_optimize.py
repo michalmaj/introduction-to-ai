@@ -211,7 +211,7 @@ w = 0,7, c1 = 1, c2 = 2. Granice: pierwsza współrzędna od 0 do 20, druga od 0
 SCHEDULE_WORKED_EN = """\
 The day: opens 8, closes 12; ramps R1 (refrigerated), R2; order: A before C. Weight 10.
 
-| Delivery | Hours | Refrigerated | Forklift | Arrives | Ramp | Start | End | Waiting |
+| Delivery | Duration | Refrigerated | Forklift | Arrives | Ramp | Start | End | Waiting |
 |---|---|---|---|---|---|---|---|---|
 | A | 2 | yes | — | 8 | R1 | 8 | 10 | 0 |
 | B | 1 | no | W | 9 | R2 | 9 | 10 | 0 |
