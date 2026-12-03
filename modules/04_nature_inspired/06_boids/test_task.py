@@ -43,8 +43,8 @@ def run(impl, name, *args):
     try:
         with step_budget(impl.__file__, STEP_BUDGET):
             return getattr(impl, name)(*args)
-    except NotImplementedError:
-        failure = f"{name} is not written yet"
+    except NotImplementedError as error:
+        failure = str(error) if "TODO" in str(error) else f"{name} is not written yet"
     except ZeroDivisionError:
         failure = f"{name} divided by zero: {HINTS.get(name, 'check every division')}"
     except RecursionError:
@@ -201,7 +201,11 @@ def test_neighbours_examples(impl):
     for hall, fleet, i, radius, label in cases:
         expected = course.neighbours(hall, fleet, i, radius)
         got = run(impl, "neighbours", hall, list(fleet), i, radius)
-        if not isinstance(got, list) or sorted(got) != expected:
+        if not isinstance(got, list):
+            pytest.fail(
+                f"neighbours returned {got!r}: it must return a list of indices", pytrace=False
+            )
+        if sorted(got) != expected:
             pytest.fail(
                 f"neighbours for robot {i} ({label}, radius {radius}) returned {got!r}, expected "
                 f"{expected}. Use hall.distance (it goes the short way round the loop), "
@@ -236,6 +240,12 @@ def rule_cases():
             Robot((5.0, 5.0), (0.3, 0.0)),
             [Robot((5.0, 5.0), (0.1, 0.1)), Robot((6.5, 5.0), (0.2, 0.0))],
             "a robot on the same spot and one outside the personal space",
+        ),
+        (
+            Hall(),
+            Robot((5.0, 5.0), (0.3, 0.0)),
+            [Robot((6.0, 5.0), (0.2, 0.1)), Robot((5.0, 5.9), (0.1, 0.2))],
+            "one robot exactly at the personal space (1 m) and one just inside it",
         ),
         (Hall(), Robot((5.0, 5.0), (0.3, 0.0)), [], "a robot that sees nobody"),
     ]  # fmt: skip
@@ -308,6 +318,12 @@ def velocity_cases():
             Rules(separation=0, alignment=0.5, cohesion=0),
             "two robots meeting head-on, where alignment cancels the velocity exactly",
         ),
+        (
+            Hall(),
+            [Robot((19.8, 6.0), (0.2, 0.1)), Robot((0.2, 6.3), (0.1, 0.3)),
+             Robot((18.0, 5.0), (0.3, -0.1))],
+            0, Rules(), "robots across the east wall of the loop (whom does it see?)",
+        ),
     ]  # fmt: skip
 
 
@@ -353,14 +369,31 @@ def test_step_is_synchronous(impl):
         expected = course.step(hall, fleet, rules)
         got = fleet_of("step", run(impl, "step", hall, list(fleet), rules), len(fleet))
         for k, (g, e) in enumerate(zip(got, expected)):
-            if not (close(g.velocity, e.velocity) and close(g.position, e.position)):
+            if close(g.velocity, e.velocity) and close(g.position, e.position):
+                continue
+            ended = (
+                f"step for {label}: robot {k} ended at {show(g.position)} with velocity "
+                f"{show(g.velocity)}, expected {show(e.position)} and {show(e.velocity)}."
+            )
+            if not close(g.velocity, e.velocity):
+                own = vector("new_velocity", run(impl, "new_velocity", hall, list(fleet), k, rules))
+                if close(own, g.velocity):
+                    pytest.fail(
+                        f"{ended} Your step agrees with your new_velocity, so new_velocity is "
+                        "wrong for this fleet: check whom each robot sees (hall.distance), "
+                        "the personal space (strictly closer) and the speed limits.",
+                        pytrace=False,
+                    )
                 pytest.fail(
-                    f"step for {label}: robot {k} ended at {show(g.position)} with velocity "
-                    f"{show(g.velocity)}, expected {show(e.position)} and {show(e.velocity)}. "
-                    "Compute every new velocity from the fleet as it was before the step, and "
-                    "only then move each robot with its new velocity (hall.move).",
+                    f"{ended} Compute every new velocity from the fleet as it was before the "
+                    "step: do not move a robot until all new velocities are known.",
                     pytrace=False,
                 )
+            pytest.fail(
+                f"{ended} The velocity is right; move each robot with its new velocity, "
+                "using hall.move(position, new velocity).",
+                pytrace=False,
+            )
 
 
 def test_step_does_not_change_its_input(impl):
@@ -454,8 +487,9 @@ def test_alignment_orders_the_fleet(impl):
         pytest.fail(
             "without alignment the fleet still ordered itself "
             f"({sorted(round(p, 2) for p in disordered)}); the course's version stays at or "
-            "below 0.5 in all 10 seeds. Does polarization use headings only, and does "
-            "new_velocity use rules.alignment as the weight of alignment?",
+            "below 0.5 in all 10 seeds. Does polarization use headings only, does "
+            "new_velocity use rules.alignment as the weight of alignment, and does step "
+            "compute all new velocities before it moves any robot?",
             pytrace=False,
         )
 
