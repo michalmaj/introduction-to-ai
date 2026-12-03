@@ -351,6 +351,31 @@ def forward_chain(rules: list[Rule], facts: list[str]) -> list[str]:
     return [step.fact for step in forward_chain_steps(rules, facts) if not step.skipped]
 
 
+def forward_chain_indexed(rules: list[Rule], facts: list[str]) -> list[str]:
+    """``forward_chain`` with an index from each symbol to the rules that use it.
+
+    Same facts in the same order, but a fact touches only its own rules instead of
+    the whole list, so the time grows linearly with the size of the rule base.
+    """
+    count = [len(rule.premises) for rule in rules]
+    using: dict[str, list[int]] = {}
+    for k, rule in enumerate(rules):
+        for premise in rule.premises:
+            using.setdefault(premise, []).append(k)
+    known: dict[str, None] = {}
+    agenda = deque(facts)
+    while agenda:
+        fact = agenda.popleft()
+        if fact in known:
+            continue
+        known[fact] = None
+        for k in using.get(fact, ()):
+            count[k] -= 1
+            if count[k] == 0:
+                agenda.append(rules[k].conclusion)
+    return list(known)
+
+
 def fc_entails(rules: list[Rule], facts: list[str], query: str) -> bool:
     """Does forward chaining from ``facts`` reach ``query``?"""
     count = [len(rule.premises) for rule in rules]

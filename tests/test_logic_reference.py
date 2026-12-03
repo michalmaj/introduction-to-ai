@@ -268,3 +268,19 @@ def test_examples_registry():
     assert LOGIC_EXERCISES <= set(LOGIC_EXAMPLES)
     assert isinstance(water((1, 1)), Symbol) and isinstance(damp((1, 1)), Symbol)
     assert And(Symbol("A"), Symbol("B")).operands == (Symbol("A"), Symbol("B"))
+
+
+def test_the_indexed_version_gives_the_same_facts_in_the_same_order():
+    from introai.logic.reference import forward_chain_indexed
+
+    rng = random.Random(2)
+    names = [f"s{i}" for i in range(10)]
+    for _ in range(100):
+        rules = [
+            Rule(tuple(rng.sample(names, rng.randint(1, 3))), rng.choice(names)) for _ in range(12)
+        ]
+        facts = rng.sample(names, 3)
+        assert forward_chain_indexed(rules, facts) == forward_chain(rules, facts)
+    diagnostics = robot_diagnostics()
+    facts = ["battery_light_red", "charging_slow", "charger_led_off", "robot_slow", "motor_hot"]
+    assert forward_chain_indexed(diagnostics, facts) == forward_chain(diagnostics, facts)
