@@ -53,8 +53,8 @@ Plik generowany z `course.toml` — nie edytuj go ręcznie. Lekcje **core** twor
 | 4.3 | [Optymalizacja mrowiskowa (ACO)](modules/04_nature_inspired/03_ant_colony_optimization/README.pl.md) | core | 4.2 | gotowa |
 | 4.4 | [Optymalizacja rojem cząstek (PSO)](modules/04_nature_inspired/04_particle_swarm/README.pl.md) | opcjonalna | 4.3 | gotowa |
 | 4.5 | [Algorytm genetyczny dla harmonogramu](modules/04_nature_inspired/05_ga_for_scheduling/README.pl.md) | opcjonalna | 4.3, 3.5 | gotowa |
-| 4.6 | Boidy i emergencja | opcjonalna | 4.3 | w przygotowaniu |
-| 4.7 | Krytycznie o „zoo metafor” | opcjonalna | 4.3 | w przygotowaniu |
+| 4.6 | [Boidy i emergencja](modules/04_nature_inspired/06_boids/README.pl.md) | opcjonalna | 4.3 | gotowa |
+| 4.7 | [Krytycznie o „zoo metafor”](modules/04_nature_inspired/07_metaphor_zoo/README.pl.md) | opcjonalna | 4.4 | gotowa |
 
 ## M5 · Wiedza, logika i wnioskowanie
 

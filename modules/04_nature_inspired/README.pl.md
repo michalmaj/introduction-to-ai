@@ -14,7 +14,7 @@ Po tym module:
 - zaimplementujesz optymalizację mrowiskową i wyjaśnisz rolę feromonu i jego parowania;
 - porównasz metody losowe na tym samym problemie, przy tym samym budżecie i na wielu ziarnach, i wyjaśnisz, dlaczego wynik zależy od sposobu liczenia budżetu.
 
-Po lekcjach opcjonalnych dodatkowo rozwiążesz problem ciągły rojem cząstek i zamienisz ograniczenia twarde na karę w funkcji kosztu.
+Po lekcjach opcjonalnych dodatkowo rozwiążesz problem ciągły rojem cząstek, zamienisz ograniczenia twarde na karę w funkcji kosztu, zobaczysz, jak z reguł lokalnych powstaje porządek we flocie robotów, i ocenisz krytycznie „nową” metodę.
 
 ## Lekcje
 
@@ -29,12 +29,12 @@ Wszystkie trzy lekcje core rozwiązują ten sam problem: kolejność odwiedzania
 Lekcje opcjonalne, po lekcji 4.3:
 
 - **4.4** przenosi poszukiwania do przestrzeni ciągłej: Twój rój cząstek rozstawia stacje ładowania na otwartej hali;
-- **4.5** wraca do harmonogramu dostaw z lekcji 3.4–3.5 (wymaga też lekcji 3.5): gotowy algorytm genetyczny z Twoimi funkcjami i karą za złamane reguły układa dzień, w którym ciężarówki przyjeżdżają o różnych porach, tak żeby jak najmniej czekały.
-
-Pozostałe lekcje opcjonalne są w przygotowaniu.
+- **4.5** wraca do harmonogramu dostaw z lekcji 3.4–3.5 (wymaga też lekcji 3.5): gotowy algorytm genetyczny z Twoimi funkcjami i karą za złamane reguły układa dzień, w którym ciężarówki przyjeżdżają o różnych porach, tak żeby jak najmniej czekały;
+- **4.6** niczego nie optymalizuje: czterdzieści robotów na tej samej hali stosuje trzy reguły lokalne (separację, wyrównanie i spójność), a Ty mierzysz, jak we flocie powstaje porządek;
+- **4.7** (wymaga lekcji 4.4) rozbiera „nowy” algorytm, liczy twierdzenie no free lunch i pokazuje, jak uczciwie oceniać metody. Ma tylko część A, a notebook porównuje wymyślony algorytm z Twoim rojem z lekcji 4.4.
 
 ## Dokąd to prowadzi
 
-- **Lekcja opcjonalna 4.7, krytycznie o „zoo metafor”** (w przygotowaniu). Wraca do uczciwego porównywania metod: twierdzenie no free lunch mówi, że uśredniona po wszystkich problemach żadna metoda nie jest lepsza od innej.
+- **Lekcja opcjonalna [4.7](07_metaphor_zoo/README.pl.md), krytycznie o „zoo metafor”.** Wraca do uczciwego porównywania metod: twierdzenie no free lunch mówi, że uśredniona po wszystkich problemach żadna metoda nie jest lepsza od innej.
 - **Moduł 7, uczenie maszynowe.** Lekcja opcjonalna 7.7 dobiera wagi perceptronu algorytmem genetycznym zamiast reguły uczenia.
 - **Moduł 8, uczenie ze wzmocnieniem.** Kompromis między eksploracją a eksploatacją, który w tym module regulują temperatura, mutacja i parowanie feromonu, wraca tam jako główny problem uczącego się agenta.

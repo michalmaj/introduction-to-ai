@@ -328,7 +328,7 @@ Najpierw pomnóż każdą liczbę w tablicy przez `1 - rho`. Dopiero potem, dla 
 ## Co dalej
 
 - Po własnej próbie porównaj się z rozwiązaniem i odpowiedziami w [solutions/04_nature_inspired/03_ant_colony_optimization/](../../../solutions/04_nature_inspired/03_ant_colony_optimization/).
-- To ostatnia lekcja core modułu 4. Lekcje opcjonalne, gdy będą gotowe, pokażą optymalizację rojem cząstek (4.4), algorytm genetyczny dla harmonogramu dostaw z modułu 3 (4.5), zachowania roju robotów (4.6) i krytyczne spojrzenie na metody „inspirowane naturą” (4.7).
+- To ostatnia lekcja core modułu 4. Lekcje opcjonalne pokazują optymalizację rojem cząstek ([4.4](../04_particle_swarm/README.pl.md)), algorytm genetyczny dla harmonogramu dostaw z modułu 3 ([4.5](../05_ga_for_scheduling/README.pl.md)), zachowania floty robotów ([4.6](../06_boids/README.pl.md)) i krytyczne spojrzenie na metody „inspirowane naturą” ([4.7](../07_metaphor_zoo/README.pl.md)).
 
 ## Bibliografia
 

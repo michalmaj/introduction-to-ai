@@ -232,7 +232,7 @@ id = "4.6"
 dir = "06_boids"
 title = { pl = "Boidy i emergencja", en = "Boids and emergence" }
 kind = "optional"
-status = "planned"
+status = "ready"
 requires = ["4.3"]
 
 [[module.lesson]]
@@ -240,8 +240,8 @@ id = "4.7"
 dir = "07_metaphor_zoo"
 title = { pl = "Krytycznie o „zoo metafor”", en = "A critical look at the metaphor zoo" }
 kind = "optional"
-status = "planned"
-requires = ["4.3"]
+status = "ready"
+requires = ["4.4"]
 
 [[module]]
 id = "M5"

@@ -287,7 +287,7 @@ Sprawdź po kolei: czy `cost` mnoży konflikty przez wagę; czy `mutate` zmienia
 ## Co dalej
 
 - Po własnej próbie porównaj się z rozwiązaniem i odpowiedziami w [solutions/04_nature_inspired/05_ga_for_scheduling/](../../../solutions/04_nature_inspired/05_ga_for_scheduling/).
-- Lekcje opcjonalne 4.6 o rojach robotów i 4.7 o krytyce metod „inspirowanych naturą” są w przygotowaniu.
+- Lekcja opcjonalna [4.6](../06_boids/README.pl.md) pokazuje, jak z reguł lokalnych powstaje porządek we flocie robotów, a [4.7](../07_metaphor_zoo/README.pl.md) patrzy krytycznie na metody „inspirowane naturą”.
 
 ## Bibliografia
 

@@ -287,7 +287,7 @@ Check in turn: whether `cost` multiplies the conflicts by the weight; whether `m
 ## What next
 
 - After your own attempt, compare with the solution and answers in [solutions/04_nature_inspired/05_ga_for_scheduling/](../../../solutions/04_nature_inspired/05_ga_for_scheduling/).
-- The optional lessons 4.6 on robot swarms and 4.7 on a critique of "nature-inspired" methods are in preparation.
+- The optional lesson [4.6](../06_boids/README.md) shows how order appears in a fleet of robots from local rules, and [4.7](../07_metaphor_zoo/README.md) takes a critical look at "nature-inspired" methods.
 
 ## References
 

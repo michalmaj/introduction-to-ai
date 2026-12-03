@@ -53,8 +53,8 @@ Generated from `course.toml` — do not edit by hand. **Core** lessons form the 
 | 4.3 | [Ant colony optimization (ACO)](modules/04_nature_inspired/03_ant_colony_optimization/README.md) | core | 4.2 | ready |
 | 4.4 | [Particle swarm optimization (PSO)](modules/04_nature_inspired/04_particle_swarm/README.md) | optional | 4.3 | ready |
 | 4.5 | [A genetic algorithm for scheduling](modules/04_nature_inspired/05_ga_for_scheduling/README.md) | optional | 4.3, 3.5 | ready |
-| 4.6 | Boids and emergence | optional | 4.3 | planned |
-| 4.7 | A critical look at the metaphor zoo | optional | 4.3 | planned |
+| 4.6 | [Boids and emergence](modules/04_nature_inspired/06_boids/README.md) | optional | 4.3 | ready |
+| 4.7 | [A critical look at the metaphor zoo](modules/04_nature_inspired/07_metaphor_zoo/README.md) | optional | 4.4 | ready |
 
 ## M5 · Knowledge, logic and inference
 

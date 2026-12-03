@@ -261,6 +261,7 @@ Check in turn: whether the particles' own best positions are updated; whether th
 
 - After your own attempt, compare with the solution and answers in [solutions/04_nature_inspired/04_particle_swarm/](../../../solutions/04_nature_inspired/04_particle_swarm/).
 - Lesson 4.5 returns to the delivery schedule of module 3 and builds it with a genetic algorithm with a penalty for broken constraints.
+- Lesson [4.7](../07_metaphor_zoo/README.md) takes apart a "new" algorithm that, rewritten, turns out to be your PSO.
 
 ## References
 

@@ -328,7 +328,7 @@ First multiply every number in the table by `1 - rho`. Only then, for every ant,
 ## What next
 
 - After your own attempt, compare with the solution and answers in [solutions/04_nature_inspired/03_ant_colony_optimization/](../../../solutions/04_nature_inspired/03_ant_colony_optimization/).
-- This is the last core lesson of module 4. The optional lessons, once ready, show particle swarm optimization (4.4), a genetic algorithm for the delivery schedule of module 3 (4.5), the behaviour of a swarm of robots (4.6) and a critical look at "nature-inspired" methods (4.7).
+- This is the last core lesson of module 4. The optional lessons show particle swarm optimization ([4.4](../04_particle_swarm/README.md)), a genetic algorithm for the delivery schedule of module 3 ([4.5](../05_ga_for_scheduling/README.md)), the behaviour of a fleet of robots ([4.6](../06_boids/README.md)) and a critical look at "nature-inspired" methods ([4.7](../07_metaphor_zoo/README.md)).
 
 ## References
 
