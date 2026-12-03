@@ -57,7 +57,7 @@ def _rules(text: str) -> list[Rule]:
 def truth_table_worked() -> TruthTableExample:
     return TruthTableExample(
         [parse("P => Q"), parse("Q | R"), parse("~R")],
-        [parse("Q"), parse("P"), parse("P => Q")],
+        [parse("Q"), parse("P"), parse("Q & ~R")],
         ["P", "Q", "R"],
     )
 
