@@ -16,7 +16,7 @@ Po tej lekcji:
 
 ## Problem
 
-Na otwartej hali z lekcji 4.4 jeździ czterdzieści robotów transportowych. Nie ma dyspozytora, który mówiłby każdemu, dokąd jechać. Każdy robot ma tylko czujniki, które widzą inne roboty w promieniu kilku metrów. Chcemy, żeby flota mimo to jeździła w porządku: bez zderzeń, w jednym kierunku i w jednej grupie.
+Na otwartej hali magazynu, tej samej co w lekcji opcjonalnej 4.4, jeździ czterdzieści robotów transportowych. Nie ma dyspozytora, który mówiłby każdemu, dokąd jechać. Każdy robot ma tylko czujniki, które widzą inne roboty w promieniu kilku metrów. Chcemy, żeby flota mimo to jeździła w porządku: bez zderzeń, w jednym kierunku i w jednej grupie.
 
 Ta lekcja różni się od poprzednich lekcji modułu. Lekcje 4.1–4.5 szukały najlepszego rozwiązania i porównywały koszty. Tutaj niczego nie optymalizujemy. Pytanie brzmi: jak z prostych reguł, które każdy robot stosuje sam, może powstać zachowanie całej floty, którego żadna reguła wprost nie opisuje?
 
@@ -36,7 +36,7 @@ Symulowane ptaki nazwał *boidami* (od *bird-oid*). Uporządkowany ruch całego 
 
 Hala ma 20 × 12 m. Żeby ściany nie zaburzały reguł, które badamy, zamykamy ją w pętlę: robot, który wyjeżdża prawą ścianą, wjeżdża lewą, a ten, który wyjeżdża górną, wjeżdża dolną. Matematycznie to torus. Tak robi większość symulacji roju, także model Vicska z 1995 roku. W eksperymencie 5 zobaczysz, co się zmienia, gdy ściany są prawdziwe.
 
-W pętli odległość między robotami liczymy krótszą drogą, także przez ścianę. Robot w punkcie (19; 6) i robot w punkcie (1; 6) są od siebie o 2 m, a nie o 18 m: przesunięcie od pierwszego do drugiego to (2; 0). Całą geometrię załatwia obiekt `Hall`:
+W pętli odległość między robotami liczymy krótszą drogą, także przez ścianę. Robot w punkcie (19,5; 3) i robot w punkcie (0,5; 3) są od siebie o 1 m, a nie o 19 m: przesunięcie od pierwszego do drugiego to (1; 0). Całą geometrię załatwia obiekt `Hall`:
 
 - `hall.offset(p, q)` to najkrótsze przesunięcie od punktu *p* do punktu *q*;
 - `hall.distance(p, q)` to jego długość;
@@ -110,7 +110,7 @@ function POLARIZATION(fleet) returns a number
 
 W tym modelu żaden robot nie zna kierunku floty, jej środka ani liczby robotów. Każdy widzi kilku sąsiadów i stosuje te same trzy reguły. Mimo to po kilkudziesięciu krokach cała flota jedzie w jednym kierunku. Kierunku nikt nie wybrał: wynika z przypadkowego ustawienia na starcie, a przy innym ziarnie będzie inny.
 
-Vicsek i współpracownicy (1995) uprościli ten model do jednej reguły: każda cząstka jedzie ze stałą szybkością w średnim kierunku sąsiadów, z dodatkiem losowego szumu. Pokazali, że przy małym szumie powstaje uporządkowany ruch, a powyżej pewnego poziomu szumu znika. W eksperymencie 6 sprawdzisz to sam.
+Vicsek i współpracownicy (1995) zbadali jeszcze prostszy model z jedną regułą: każda cząstka jedzie ze stałą szybkością w średnim kierunku sąsiadów, z dodatkiem losowego szumu. Pokazali, że przy małym szumie powstaje uporządkowany ruch, a powyżej pewnego poziomu szumu znika. W eksperymencie 6 sprawdzisz to sam.
 
 Ten sam pomysł wykorzystuje **robotyka rojowa**: wiele prostych robotów, każdy z informacją tylko o sąsiadach, bez centralnego sterowania. Rubenstein, Cornejo i Nagpal (2014) zbudowali rój tysiąca małych robotów Kilobot, które same układały się w zadane kształty, komunikując się tylko z najbliższymi sąsiadami. Zwykle wymienia się ich zalety: awaria jednego robota nie zatrzymuje reszty, a rój łatwo powiększyć. Przegląd Brambilli i współautorów (2013) pokazuje jednak, że inżynierii rojów wciąż brakuje systematycznych metod projektowania i weryfikacji: z reguł lokalnych trudno przewidzieć i zagwarantować zachowanie całości. To, że flota z naszymi regułami zwykle jedzie w porządku, nie dowodzi, że zawsze tak będzie.
 
@@ -254,7 +254,7 @@ Zacznij od `neighbours` i trzech reguł, potem `new_velocity`, `step` i `polariz
 
 - **Tego, czy reguły dają ładny ruch.** Testy sprawdzają wzory z lekcji i to, że wyrównanie porządkuje flotę. Nie oceniają, czy flota na rysunku wygląda jak stado.
 - **Hali ze ścianami.** Reguły są testowane w pętli, a `hall.move` ze ścianami pochodzi z kursu.
-- **Szybkości.** Wolny kod przejdzie, jeśli zmieści się w limicie kroków.
+- **Szybkości działania kodu.** Wolny kod przejdzie, jeśli zmieści się w limicie kroków.
 - **Zrozumienia.** Przechodzące testy nie dowodzą, że umiesz wyjaśnić, skąd bierze się kierunek floty.
 - **Obejścia zakazu importu.** Test wykrywa zwykły import `introai.swarm.reference`, ale nie każdą sztuczkę.
 
@@ -276,7 +276,7 @@ Otwórz [experiments.pl.ipynb](experiments.pl.ipynb). Przed każdym eksperymente
 3. W jednym ziarnie flota z domyślnymi parametrami kończy z polaryzacją 0,56. Co mogło się stać na hali i jak to sprawdzić?
 4. Żaden robot nie wie, dokąd jedzie flota. Skąd w takim razie bierze się jej kierunek?
 5. Dlaczego bez separacji roboty zjeżdżają się tak, że po kilka stoi prawie w tym samym miejscu? Co to oznaczałoby dla prawdziwej floty?
-6. Boidy i PSO z lekcji 4.4 to „roje”. Czym się różnią: co jest celem, co porusza cząstkę lub robota i co każda z nich wie o reszcie roju?
+6. Jeśli znasz PSO z lekcji 4.4: boidy i PSO to „roje”. Czym się różnią: co jest celem, co porusza cząstkę lub robota i co każda z nich wie o reszcie roju?
 
 ## Jeśli utkniesz
 

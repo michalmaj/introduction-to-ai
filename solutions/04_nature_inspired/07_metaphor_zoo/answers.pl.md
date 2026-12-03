@@ -39,6 +39,8 @@ Obie tabele mają po dwie jedynki, ale na różnych funkcjach: „1, potem 2” 
 
 ### Ćwiczenie 2: FHO w notacji PSO
 
+FHO i jego artykuł wymyśliliśmy na potrzeby tej lekcji; nie ma takiej metody ani takiej publikacji.
+
 ```python
 FHO_AS_PSO = {
     "location": "x",
@@ -125,7 +127,7 @@ Dobra odpowiedź zawiera:
 
 ## Pomiary z notebooka
 
-Wersja wzorcowa (PSO kursu), 30 cząstek przez 200 iteracji, na tym samym komputerze co przy poprzednich lekcjach:
+FHO i artykuł są wymyślone, ale wszystkie liczby zmierzono na kodzie kursu. Wersja wzorcowa (PSO kursu), 30 cząstek przez 200 iteracji, na tym samym komputerze co przy poprzednich lekcjach:
 
 | Pomiar | Wynik |
 |---|---|

@@ -39,6 +39,8 @@ Both tables have two ones, but on different functions: "1, then 2" loses on 110 
 
 ### Exercise 2: FHO in PSO's notation
 
+FHO and its article were made up for this lesson; there is no such method and no such publication.
+
 ```python
 FHO_AS_PSO = {
     "location": "x",
@@ -125,7 +127,7 @@ A good answer includes:
 
 ## Measurements from the notebook
 
-The reference version (the course's PSO), 30 particles for 200 iterations, on the same computer as the earlier lessons:
+FHO and the article are made up, but all the numbers were measured on the course's code. The reference version (the course's PSO), 30 particles for 200 iterations, on the same computer as the earlier lessons:
 
 | Measurement | Result |
 |---|---|

@@ -64,7 +64,7 @@ Alternatives:
 
 ### 1. A robot among its own neighbours
 
-If a robot saw itself, its own velocity would enter the mean velocity of the neighbours, and the offset (0, 0) the mean of the offsets. Both means would shift towards the robot itself, so alignment and cohesion would be weaker: with *k* neighbours in sight, exactly *k* / (*k* + 1) times weaker. With one neighbour that is half the strength. Separation would not change, because a robot on the same spot is skipped.
+If a robot saw itself, its own velocity would enter the mean velocity of the neighbours, and the offset (0, 0) the mean of the offsets. Both means would shift towards the robot itself, so alignment and cohesion would be weaker: with *k* neighbours in sight, they would keep exactly *k* / (*k* + 1) of their strength. With one neighbour that is half the strength. Separation would not change, because a robot on the same spot is skipped.
 
 A good answer includes:
 
@@ -84,7 +84,7 @@ A good answer includes:
 
 ### 3. A polarization of 0.56
 
-This is seed 1. After 300 steps the fleet forms two groups of 14 and 26 robots. Each of them is ordered (polarization 0.98 within the group), but they head in directions about 110° apart. Robots of different groups do not see each other, so alignment cannot bring them together. The polarization after 100 and 200 steps was 0.60 and 0.59, so the state is lasting.
+This is seed 1. After 300 steps the fleet forms two groups of 14 and 26 robots. Each of them is ordered (polarization 0.98 within the group), but they head in directions about 120° apart. Robots of different groups do not see each other, so alignment cannot bring them together. The polarization after 100 and 200 steps was 0.60 and 0.59, so the state is lasting.
 
 How to check it:
 

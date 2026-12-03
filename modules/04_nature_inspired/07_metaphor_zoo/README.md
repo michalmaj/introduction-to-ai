@@ -19,7 +19,7 @@ A vendor of warehouse software offers a new method: **forklift herd optimization
 
 Should we buy FHO instead of the PSO of lesson 4.4? This lesson does not care whether the metaphor is pretty. It cares about what the method really does and whether the evidence of its advantage means anything.
 
-**FHO does not exist.** We made it up for this lesson, together with the article. The article's numbers are real, though: they are the results of the first 7 seeds, and how often the forklifts recharge was chosen so that FHO looks best. This is exactly how a careless author misleads themselves.
+**FHO does not exist.** We made it up for this lesson, together with the article. The article's numbers are real, though: they are the results of the first 7 seeds, and of several recharge periods we tried, we chose the one with which FHO beat PSO on both the best result and the median. This is exactly how a careless author misleads themselves.
 
 ## Intuition
 
@@ -35,7 +35,7 @@ Sörensen (2015) described the phenomenon directly: one "new" metaheuristic afte
 
 - Weyland (2010) analysed *harmony search* and compared it with evolution strategies, known since the 1960s. The title of his paper says that the research community was misled by a "novel" methodology;
 - Camacho-Villalón, Dorigo and Stützle (2023) took apart six algorithms named after animals: the grey wolf, moth-flame, whale, firefly, bat and antlion algorithms. Five of them use ideas of PSO, and the antlion algorithm those of evolution strategies. Earlier (2020) they showed the same for wolves, fireflies and bats;
-- Aranha and co-authors (2022) announced in the journal *Swarm Intelligence* that papers on new methods must use standard terminology, show useful novelty, justify the metaphor scientifically and compare the method fairly with the best known ones.
+- Aranha and co-authors (2022) announced in the journal *Swarm Intelligence* that papers on new metaphor-based methods must use standard terminology, show useful novelty, justify the metaphor scientifically and compare the method fairly with the best known ones.
 
 A metaphor in itself is not a mistake: ACO and PSO have metaphors too. The trouble starts when the metaphor replaces the description of the method and the evidence that it works.
 
@@ -75,7 +75,7 @@ So nothing but experimental data speaks for FHO being better than PSO. The theor
 - **Many seeds.** Random methods give different results with different seeds. Seven runs are too few to tell an advantage from chance.
 - **The whole distribution.** Show all the results, or at least the median and the spread. The best of a few results tells what happens at best, not what to expect.
 - **The same tuning effort.** If the new method got several tries with different parameters, the old one should get them too. Every setting that was tried should be reported.
-- **Removing components one at a time.** When a method consists of a known part and a new addition, compare it with the version without the addition. We removed the rules of boids the same way in lesson 4.6.
+- **Removing components one at a time.** When a method consists of a known part and a new addition, compare it with the version without the addition. The optional lesson 4.6 removes the rules of boids one at a time in the same way.
 
 ## Trace it by hand
 
@@ -134,7 +134,7 @@ Write in `task.py`:
 
 1. **Expecting a winner over all functions.** The means over all functions differ for the two algorithms. For algorithms that do not repeat points that is impossible: that is what no free lunch says.
 2. **Counting a point that was never evaluated.** The result of "1, then 2" is taken from the value at point 3. The algorithm only knows the values at the points it evaluated.
-3. **Copying a table that looks the same.** The table of "1, then 3" is a copy of the table of "1, then 2". Both have two ones, but on different functions.
+3. **Copying a table that looks the same.** The table of "1, then 3" is a copy of the table of "1, then 2". The algorithms evaluate different points, so they lose on different functions.
 4. **Mixing up the two classes.** The means over the non-increasing functions are taken over the non-decreasing ones. These are two different classes, and the means on them differ.
 5. **Whose best is which.** The favourite spot and the dispatcher's beacon are swapped. The favourite spot is the forklift's own best spot (*p*), and the beacon is the best spot of the whole herd (*g*).
 6. **Half of the constant.** `TWO_KAPPA` holds κ = 0.74809. The mood is multiplied by 2κ, not κ.
@@ -187,7 +187,7 @@ Open [experiments.ipynb](experiments.ipynb). Before each experiment write down y
 2. On smooth functions the spread-out order did better than local search. Why?
 3. Someone shows that their method won in 7 runs out of 7. What will you ask them before you believe it?
 4. What does recharging the forklifts add to FHO? How would you design an experiment that settles it?
-5. The ants of ACO and the flock of boids are metaphors too. How does their use differ from FHO's?
+5. The ants of ACO, and the flock of boids if you know lesson 4.6, are metaphors too. How does their use differ from FHO's?
 
 ## If you get stuck
 

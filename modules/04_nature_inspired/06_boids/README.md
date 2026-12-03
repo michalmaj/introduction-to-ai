@@ -16,7 +16,7 @@ After this lesson you will be able to:
 
 ## The problem
 
-Forty transport robots drive on the open hall of lesson 4.4. There is no dispatcher telling each of them where to go. Each robot only has sensors that see other robots within a few metres. We still want the fleet to drive in order: without collisions, in one direction and in one group.
+Forty transport robots drive on the open hall of the warehouse, the same as in the optional lesson 4.4. There is no dispatcher telling each of them where to go. Each robot only has sensors that see other robots within a few metres. We still want the fleet to drive in order: without collisions, in one direction and in one group.
 
 This lesson differs from the earlier lessons of the module. Lessons 4.1–4.5 looked for the best solution and compared costs. Here nothing is optimised. The question is: how can simple rules, which every robot applies on its own, produce a behaviour of the whole fleet that no rule describes directly?
 
@@ -36,7 +36,7 @@ He called the simulated birds *boids* (from *bird-oid*). The ordered motion of t
 
 The hall is 20 × 12 m. So that walls do not disturb the rules we study, we close it into a loop: a robot that leaves through the right wall comes in through the left one, and one that leaves through the top comes in through the bottom. Mathematically this is a torus. Most swarm simulations do this, including Vicsek's model of 1995. In experiment 5 you will see what changes when the walls are real.
 
-On the loop the distance between robots is measured the short way, possibly through a wall. A robot at (19, 6) and a robot at (1, 6) are 2 m apart, not 18 m: the offset from the first to the second is (2, 0). All the geometry goes through a `Hall` object:
+On the loop the distance between robots is measured the short way, possibly through a wall. A robot at (19.5, 3) and a robot at (0.5, 3) are 1 m apart, not 19 m: the offset from the first to the second is (1, 0). All the geometry goes through a `Hall` object:
 
 - `hall.offset(p, q)` is the shortest displacement from point *p* to point *q*;
 - `hall.distance(p, q)` is its length;
@@ -110,7 +110,7 @@ function POLARIZATION(fleet) returns a number
 
 In this model no robot knows the fleet's direction, its centre or the number of robots. Each one sees a few neighbours and applies the same three rules. Still, after a few dozen steps the whole fleet heads one way. Nobody chose the direction: it comes from the random arrangement at the start, and with another seed it is different.
 
-Vicsek and colleagues (1995) reduced this model to one rule: every particle moves at a constant speed in the mean direction of its neighbours, plus random noise. They showed that with little noise ordered motion appears, and above a certain level of noise it disappears. You will check this yourself in experiment 6.
+Vicsek and colleagues (1995) studied an even simpler model with a single rule: every particle moves at a constant speed in the mean direction of its neighbours, plus random noise. They showed that with little noise ordered motion appears, and above a certain level of noise it disappears. You will check this yourself in experiment 6.
 
 **Swarm robotics** uses the same idea: many simple robots, each with information only about its neighbours, and no central control. Rubenstein, Cornejo and Nagpal (2014) built a swarm of a thousand small Kilobot robots that arranged themselves into given shapes, communicating only with their nearest neighbours. The usual advantages named for such systems are that the failure of one robot does not stop the rest and that a swarm is easy to enlarge. The review by Brambilla and co-authors (2013) shows, however, that swarm engineering still lacks systematic methods for design and verification: from local rules it is hard to predict and guarantee the behaviour of the whole. That a fleet with our rules usually drives in order does not prove that it always will.
 
@@ -254,7 +254,7 @@ Start with `neighbours` and the three rules, then `new_velocity`, `step` and `po
 
 - **Whether the rules give nice motion.** The tests check the formulas of the lesson and that alignment orders the fleet. They do not judge whether the fleet in the picture looks like a flock.
 - **A hall with walls.** The rules are tested on the loop, and `hall.move` with walls comes from the course.
-- **Speed.** Slow code passes if it fits within the step limit.
+- **The speed of your code.** Slow code passes if it fits within the step limit.
 - **Understanding.** Passing tests do not prove that you can explain where the fleet's direction comes from.
 - **Ways around the import ban.** The test detects a plain import of `introai.swarm.reference`, but not every trick.
 
@@ -276,7 +276,7 @@ Open [experiments.ipynb](experiments.ipynb). Before each experiment write down y
 3. In one seed the fleet with default parameters ends with a polarization of 0.56. What could have happened on the hall, and how would you check it?
 4. No robot knows where the fleet is going. Where does its direction come from, then?
 5. Why do robots without separation close in until several of them stand almost on the same spot? What would that mean for a real fleet?
-6. Boids and the PSO of lesson 4.4 are both "swarms". How do they differ: what is the goal, what moves a particle or a robot, and what does each of them know about the rest of the swarm?
+6. If you know the PSO of lesson 4.4: boids and PSO are both "swarms". How do they differ: what is the goal, what moves a particle or a robot, and what does each of them know about the rest of the swarm?
 
 ## If you get stuck
 

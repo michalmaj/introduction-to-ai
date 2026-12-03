@@ -19,7 +19,7 @@ Dostawca oprogramowania dla magazynów proponuje nową metodę: **optymalizację
 
 Czy warto kupić FHO zamiast PSO z lekcji 4.4? Tej lekcji nie interesuje, czy metafora jest ładna. Interesuje ją, co metoda naprawdę robi i czy dowody jej przewagi coś znaczą.
 
-**FHO nie istnieje.** Wymyśliliśmy je na potrzeby tej lekcji, razem z artykułem. Liczby z artykułu są jednak prawdziwe: to wyniki pierwszych 7 ziaren, a co ile zmian wózki jadą na ładowanie, wybraliśmy tak, żeby FHO wyglądało najlepiej. Właśnie tak nieostrożny autor sam siebie wprowadza w błąd.
+**FHO nie istnieje.** Wymyśliliśmy je na potrzeby tej lekcji, razem z artykułem. Liczby z artykułu są jednak prawdziwe: to wyniki pierwszych 7 ziaren, a spośród kilku sprawdzonych okresów ładowania wybraliśmy ten, przy którym FHO wygrywało z PSO i najlepszym wynikiem, i medianą. Właśnie tak nieostrożny autor sam siebie wprowadza w błąd.
 
 ## Intuicja
 
@@ -35,7 +35,7 @@ Sörensen (2015) opisał zjawisko wprost: kolejne „nowe” metaheurystyki opis
 
 - Weyland (2010) przeanalizował *harmony search* i porównał je ze strategiami ewolucyjnymi, znanymi od lat 60. Tytuł jego pracy mówi, że społeczność badawczą zwiodła „nowa” metodologia;
 - Camacho-Villalón, Dorigo i Stützle (2023) rozebrali sześć algorytmów nazwanych od zwierząt: szarych wilków, ćmy i płomienia, wieloryba, świetlika, nietoperza i mrówkolwa. Pięć z nich korzysta z pomysłów PSO, a mrówkolew ze strategii ewolucyjnych. Wcześniej (2020) pokazali to samo dla wilków, świetlików i nietoperzy;
-- Aranha i współautorzy (2022) ogłosili w czasopiśmie *Swarm Intelligence*, że prace o nowych metodach muszą używać standardowej terminologii, pokazać użyteczną nowość, uzasadnić metaforę naukowo i uczciwie porównać metodę z najlepszymi znanymi.
+- Aranha i współautorzy (2022) ogłosili w czasopiśmie *Swarm Intelligence*, że prace o nowych metodach opartych na metaforze muszą używać standardowej terminologii, pokazać użyteczną nowość, uzasadnić metaforę naukowo i uczciwie porównać metodę z najlepszymi znanymi.
 
 Metafora sama w sobie nie jest błędem: ACO i PSO też mają metafory. Problem zaczyna się, gdy metafora zastępuje opis metody i dowód, że działa.
 
@@ -75,7 +75,7 @@ Za tym, że FHO jest lepsze od PSO, nie przemawia więc nic poza danymi z eksper
 - **Wiele ziaren.** Metody losowe dają różne wyniki przy różnych ziarnach. Siedem uruchomień to za mało, żeby odróżnić przewagę od przypadku.
 - **Cały rozkład.** Pokazuj wszystkie wyniki albo przynajmniej medianę i rozrzut. Najlepszy z kilku wyników mówi, co się zdarza w najlepszym razie, a nie czego się spodziewać.
 - **Ten sam wysiłek strojenia.** Jeśli nowa metoda dostała kilka prób różnych parametrów, stara też powinna je dostać. Każde ustawienie, które sprawdzono, należy zgłosić.
-- **Usuwanie składników po kolei.** Gdy metoda składa się ze znanej części i nowego dodatku, porównaj ją z wersją bez dodatku. Tak samo usuwaliśmy reguły boidów w lekcji 4.6.
+- **Usuwanie składników po kolei.** Gdy metoda składa się ze znanej części i nowego dodatku, porównaj ją z wersją bez dodatku. Tak samo w lekcji opcjonalnej 4.6 usuwa się po kolei reguły boidów.
 
 ## Prześledź ręcznie
 
@@ -134,7 +134,7 @@ Wpisz w `task.py`:
 
 1. **Szukanie zwycięzcy na wszystkich funkcjach.** Średnie po wszystkich funkcjach różnią się dla dwóch algorytmów. Dla algorytmów, które nie powtarzają punktów, to niemożliwe: na tym polega no free lunch.
 2. **Punkt, którego algorytm nie ocenił.** Wynik „1, potem 2” jest liczony z wartości w punkcie 3. Algorytm zna tylko wartości w punktach, które ocenił.
-3. **Przepisana tabela.** Tabela „1, potem 3” jest kopią tabeli „1, potem 2”. Obie mają po dwie jedynki, ale na różnych funkcjach.
+3. **Przepisana tabela.** Tabela „1, potem 3” jest kopią tabeli „1, potem 2”. Algorytmy oceniają różne punkty, więc przegrywają na różnych funkcjach.
 4. **Pomylone klasy.** Średnie po funkcjach nierosnących są liczone po niemalejących. To dwie różne klasy i średnie na nich są różne.
 5. **Czyje najlepsze miejsce.** Ulubione miejsce i sygnał dyspozytora są zamienione. Ulubione miejsce to najlepsze miejsce samego wózka (*p*), a sygnał to najlepsze miejsce całego stada (*g*).
 6. **Połowa stałej.** W `TWO_KAPPA` wpisane jest κ = 0,74809. Nastrój mnoży 2κ, nie κ.
@@ -187,7 +187,7 @@ Otwórz [experiments.pl.ipynb](experiments.pl.ipynb). Przed każdym eksperymente
 2. Na funkcjach gładkich lepsza okazała się kolejność rozproszona niż przeszukiwanie lokalne. Dlaczego?
 3. Ktoś pokazuje, że jego metoda wygrała w 7 uruchomieniach na 7. Jakie pytania mu zadasz, zanim w to uwierzysz?
 4. Co wnosi ładowanie wózków w FHO? Jak zaprojektować eksperyment, który to rozstrzygnie?
-5. Metafora mrówek w ACO i stada w boidach też jest metaforą. Czym różni się ich użycie od FHO?
+5. Mrówki w ACO, a jeśli znasz lekcję 4.6, także stado boidów, to też metafory. Czym różni się ich użycie od FHO?
 
 ## Jeśli utkniesz
 

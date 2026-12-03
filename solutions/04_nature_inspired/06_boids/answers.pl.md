@@ -64,7 +64,7 @@ Alternatywy:
 
 ### 1. Robot wśród własnych sąsiadów
 
-Gdyby robot widział siebie, jego własna prędkość weszłaby do średniej prędkości sąsiadów, a przesunięcie (0; 0) do średniej przesunięć. Średnia przesunęłaby się w stronę samego robota, więc wyrównanie i spójność byłyby słabsze: przy *k* widzianych sąsiadach dokładnie *k* / (*k* + 1) razy słabsze. Przy jednym sąsiedzie to połowa siły. Separacja by się nie zmieniła, bo robot w tym samym miejscu jest pomijany.
+Gdyby robot widział siebie, jego własna prędkość weszłaby do średniej prędkości sąsiadów, a przesunięcie (0; 0) do średniej przesunięć. Średnia przesunęłaby się w stronę samego robota, więc wyrównanie i spójność byłyby słabsze: przy *k* widzianych sąsiadach zostałoby im dokładnie *k* / (*k* + 1) siły. Przy jednym sąsiedzie to połowa siły. Separacja by się nie zmieniła, bo robot w tym samym miejscu jest pomijany.
 
 Dobra odpowiedź zawiera:
 
@@ -84,7 +84,7 @@ Dobra odpowiedź zawiera:
 
 ### 3. Polaryzacja 0,56
 
-To ziarno 1. Po 300 krokach flota tworzy dwie grupy: 14 i 26 robotów. Każda z nich jest uporządkowana (polaryzacja wewnątrz grupy 0,98), ale jadą w kierunkach różniących się o około 110°. Roboty z różnych grup się nie widzą, więc wyrównanie nie może ich połączyć. Polaryzacja po 100 i 200 krokach wynosiła 0,60 i 0,59, więc stan jest trwały.
+To ziarno 1. Po 300 krokach flota tworzy dwie grupy: 14 i 26 robotów. Każda z nich jest uporządkowana (polaryzacja wewnątrz grupy 0,98), ale jadą w kierunkach różniących się o około 120°. Roboty z różnych grup się nie widzą, więc wyrównanie nie może ich połączyć. Polaryzacja po 100 i 200 krokach wynosiła 0,60 i 0,59, więc stan jest trwały.
 
 Jak to sprawdzić:
 
