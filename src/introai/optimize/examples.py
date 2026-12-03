@@ -10,6 +10,7 @@ from collections.abc import Callable
 from dataclasses import dataclass, replace
 
 from introai.csp.schedule import DAYS_DIR, DeliveryDay
+from introai.optimize.nfl import all_functions, is_decreasing, is_increasing
 from introai.optimize.picking import DistanceTable, PickingProblem, TourProblem, picking_warehouse
 
 
@@ -184,6 +185,30 @@ class ScheduleCrossoverExample:
     weight: float
 
 
+@dataclass
+class NFLExample:
+    """Fixed probe orders on all functions from 3 points to the values 0/1 (lesson 4.7).
+
+    Points are numbered from 0 here; the lesson numbers them 1, 2, 3. ``m`` evaluations
+    per run; ``class_name`` names the class of functions the lesson averages over too.
+    """
+
+    algorithms: dict[str, list[int]]
+    class_name: str
+    n: int = 3
+    k: int = 2
+    m: int = 2
+
+    @property
+    def functions(self) -> list[tuple[int, ...]]:
+        return all_functions(self.n, self.k)
+
+    def members(self) -> list[tuple[int, ...]]:
+        """The functions of the class ``class_name``."""
+        test = {"increasing": is_increasing, "decreasing": is_decreasing}[self.class_name]
+        return [f for f in self.functions if test(f)]
+
+
 _HALL_BOUNDS = [(0, 20.0), (0, 12.0)]
 
 
@@ -234,6 +259,16 @@ def crossover_exercise() -> ScheduleCrossoverExample:
     )
 
 
+def nfl_worked() -> NFLExample:
+    """The worked example of lesson 4.7: point 3, then point 2."""
+    return NFLExample({"right": [2, 1]}, "increasing")
+
+
+def nfl_exercise() -> NFLExample:
+    """Part A of lesson 4.7: "1, then 2" and "1, then 3"."""
+    return NFLExample({"left": [0, 1], "jump": [0, 2]}, "decreasing")
+
+
 OPTIMIZE_EXAMPLES: dict[str, Callable[[], object]] = {
     "two_opt_worked": two_opt_worked,
     "two_opt_exercise": two_opt_exercise,
@@ -252,6 +287,8 @@ OPTIMIZE_EXAMPLES: dict[str, Callable[[], object]] = {
     "schedule_worked": schedule_worked,
     "schedule_exercise": schedule_exercise,
     "crossover_exercise": crossover_exercise,
+    "nfl_worked": nfl_worked,
+    "nfl_exercise": nfl_exercise,
 }
 
 OPTIMIZE_EXERCISES = {
@@ -264,4 +301,5 @@ OPTIMIZE_EXERCISES = {
     "pso_exercise",
     "schedule_exercise",
     "crossover_exercise",
+    "nfl_exercise",
 }
