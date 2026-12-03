@@ -141,6 +141,12 @@ def test_the_symbol_cap_stops_the_robot():
     run = explore(hall, describe_cell, dpll_entails, max_symbols=12)
     assert run.stopped == "too many symbols"
     assert max(q.symbols for q in run.questions) <= 12
+    # cells the robot did not ask about are not "unknown": they were never examined
+    assert run.unasked and not set(run.unasked) & set(run.unknown)
+    four = explore(
+        FloodedHall.from_file(HALLS_DIR / "flooded_4x4.txt"), describe_cell, dpll_entails
+    )
+    assert four.unasked == [] and four.unknown == [(2, 4), (3, 3)]
 
 
 def test_a_wrong_entailment_drives_into_water():

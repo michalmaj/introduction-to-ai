@@ -154,6 +154,7 @@ class Exploration:
     stopped: str = ""
     water_found: list[Cell] = field(default_factory=list)
     unknown: list[Cell] = field(default_factory=list)
+    unasked: list[Cell] = field(default_factory=list)
 
 
 def _frontier(hall: FloodedHall, visited: list[Cell]) -> list[Cell]:
@@ -172,7 +173,9 @@ def explore(
     row order and moves to the first one proved safe. It stops when no frontier cell
     can be proved safe, when a question would need more than ``max_symbols`` symbols,
     or when it drives into water (only a wrong ``entails`` can make it do that). At the
-    end it asks which frontier cells surely have water.
+    end it asks which frontier cells surely have water. ``unknown`` lists the frontier
+    cells it asked about and could not decide, ``unasked`` those it did not ask about
+    because the question was too large.
     """
     run = Exploration(hall, visited=[hall.start])
     sentences = list(describe_cell(hall, hall.start, hall.is_damp(hall.start)))
@@ -193,6 +196,7 @@ def explore(
 
     while not run.stopped:
         step = None
+        undecided = set()  # cells asked about in this round and not proved safe
         for cell in _frontier(hall, run.visited):
             if cell in proved_safe:
                 step = cell
@@ -205,6 +209,7 @@ def explore(
                 proved_safe.add(cell)
                 step = cell
                 break
+            undecided.add(cell)
         if run.stopped:
             break
         if step is None:
@@ -220,8 +225,11 @@ def explore(
         for cell in _frontier(hall, run.visited):
             if cell not in proved_safe and ask(water(cell), cell):
                 run.water_found.append(cell)
-        done = proved_safe | set(run.water_found)
-        run.unknown = [c for c in _frontier(hall, run.visited) if c not in done]
+        rest = [
+            c for c in _frontier(hall, run.visited) if c not in proved_safe | set(run.water_found)
+        ]
+        run.unknown = [c for c in rest if c in undecided]
+        run.unasked = [c for c in rest if c not in undecided]
     return run
 
 
