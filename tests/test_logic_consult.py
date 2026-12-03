@@ -86,3 +86,39 @@ def test_end_of_input_stops_the_consultation():
     user = Script(replies=["y", EOFError])
     assert run(user) is None
     assert user.written[-1] == "Consultation interrupted."
+
+
+def load_lesson_program():
+    import importlib.util
+    from pathlib import Path
+
+    path = (
+        Path(__file__).resolve().parents[1]
+        / "modules/05_knowledge_and_logic/03_backward_chaining/consult.py"
+    )
+    spec = importlib.util.spec_from_file_location("lesson_consult", path)
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
+def test_the_lesson_program_talks_to_the_course_version(monkeypatch, capsys):
+    replies = iter(["yes", "yes", "no", "yes"])  # light, slow charging, LED on, LED off
+    monkeypatch.setattr("builtins.input", lambda prompt: next(replies))
+    assert load_lesson_program().main(["--reference"]) == 0
+    assert "Diagnosis: repair_charger" in capsys.readouterr().out
+
+
+def test_the_lesson_program_reports_an_unwritten_task(monkeypatch, capsys):
+    import sys
+
+    import pytest
+
+    monkeypatch.setattr(sys, "path", list(sys.path))
+    monkeypatch.delitem(sys.modules, "task", raising=False)
+    monkeypatch.setattr("builtins.input", lambda prompt: pytest.fail("asked before task.py works"))
+    try:
+        assert load_lesson_program().main([]) == 1
+        assert "TODO: implement backward_chain" in capsys.readouterr().out
+    finally:
+        sys.modules.pop("task", None)

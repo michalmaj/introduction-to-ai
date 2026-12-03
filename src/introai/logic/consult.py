@@ -32,10 +32,15 @@ def consult(
     goals: list[str],
     backward_chain: Callable,
     explain: Callable,
-    read: Callable[[str], str] = input,
-    write: Callable[[str], None] = print,
+    read: Callable[[str], str] | None = None,
+    write: Callable[[str], None] | None = None,
 ) -> str | None:
-    """Run a consultation; return the diagnosis (the first goal proved) or None."""
+    """Run a consultation; return the diagnosis (the first goal proved) or None.
+
+    ``read`` and ``write`` default to ``input`` and ``print`` (looked up when called).
+    """
+    read = read or input
+    write = write or print
     answers: dict[str, bool] = {}
 
     def ask(observation: str, chain: list[str]) -> bool:
