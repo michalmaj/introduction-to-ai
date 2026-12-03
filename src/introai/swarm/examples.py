@@ -51,7 +51,7 @@ def boids_exercise() -> BoidsExample:
             Robot((15.0, 6.0), (-0.3, 0.0)),
         ],
         Rules(separation=0.1, alignment=0.5, cohesion=0.2, max_speed=0.3),
-        ["M", "P", "Q", "R", "S"],
+        ["M", "P", "Q", "R", "T"],
     )
 
 
