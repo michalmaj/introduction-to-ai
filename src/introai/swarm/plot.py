@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+import math
+from collections import Counter
 from collections.abc import Sequence
 from typing import TYPE_CHECKING
 
@@ -11,10 +13,16 @@ if TYPE_CHECKING:
     from matplotlib.axes import Axes
 
 LINE_COLOURS = [PATH, EXPANDED, SLOW, OBSTACLE]
+ARROW = 0.8
+"""The length of every robot's arrow, in metres."""
 
 
 def plot_fleet(hall, fleet, *, ax: Axes | None = None, title: str | None = None) -> Axes:
-    """Draw the hall and every robot as an arrow along its velocity; return the axes."""
+    """Draw the hall and every robot as an arrow along its heading; return the axes.
+
+    Robots standing on the same spot (to the centimetre) get their number written next
+    to them.
+    """
     import matplotlib.pyplot as plt
     from matplotlib.patches import Rectangle
 
@@ -27,10 +35,16 @@ def plot_fleet(hall, fleet, *, ax: Axes | None = None, title: str | None = None)
     )  # fmt: skip
     xs = [r.position[0] for r in fleet]
     ys = [r.position[1] for r in fleet]
-    us = [r.velocity[0] for r in fleet]
-    vs = [r.velocity[1] for r in fleet]
-    ax.quiver(xs, ys, us, vs, color=PATH, angles="xy", scale_units="xy", scale=0.4,
-              width=0.006, headwidth=4, headlength=4.5, zorder=3)  # fmt: skip
+    # every arrow has the same length: the picture shows headings, not speeds
+    speeds = [math.hypot(*r.velocity) or 1.0 for r in fleet]
+    us = [ARROW * r.velocity[0] / s for r, s in zip(fleet, speeds)]
+    vs = [ARROW * r.velocity[1] / s for r, s in zip(fleet, speeds)]
+    ax.quiver(xs, ys, us, vs, color=PATH, angles="xy", scale_units="xy", scale=1,
+              width=0.004, headwidth=3.5, headlength=4, headaxislength=3.5, zorder=3)  # fmt: skip
+    heaps = Counter((round(x, 2), round(y, 2)) for x, y in zip(xs, ys))
+    for (x, y), count in heaps.items():
+        if count > 1:
+            ax.text(x + 0.25, y + 0.25, f"×{count}", fontsize=8, color=INK, zorder=4)
     ax.set_xlim(-0.5, hall.width + 0.5)
     ax.set_ylim(-0.5, hall.height + 0.5)
     ax.set_aspect("equal")

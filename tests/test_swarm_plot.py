@@ -19,3 +19,20 @@ def test_plot_polarization_draws_one_line_per_history():
     assert len(ax.lines) == 2
     assert ax.get_ylim()[1] >= 1.0
     assert [t.get_text() for t in ax.get_legend().get_texts()] == ["alignment 0.1", "alignment 0"]
+
+
+def test_plot_fleet_draws_headings_of_equal_length_and_counts_heaps():
+    from introai.swarm import Robot
+
+    hall = Hall()
+    fleet = [
+        Robot((5.0, 5.0), (0.1, 0.0)),
+        Robot((5.0, 5.0), (0.3, 0.0)),
+        Robot((5.0, 5.0), (0.2, 0.0)),
+        Robot((12.0, 6.0), (0.0, 0.4)),
+    ]
+    ax = plot_fleet(hall, fleet)
+    quiver = ax.collections[-1]
+    lengths = {round((u * u + v * v) ** 0.5, 6) for u, v in zip(quiver.U, quiver.V)}
+    assert len(lengths) == 1
+    assert [t.get_text() for t in ax.texts] == ["×3"]
