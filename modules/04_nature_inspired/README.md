@@ -14,7 +14,7 @@ After this module you will be able to:
 - implement ant colony optimization and explain the role of pheromone and its evaporation;
 - compare random methods on the same problem, with the same budget and over many seeds, and explain why the result depends on how the budget is counted.
 
-The optional lessons also show how to solve a continuous problem with a particle swarm and how to turn hard constraints into a penalty in the cost function.
+The optional lessons also show how to solve a continuous problem with a particle swarm, how to turn hard constraints into a penalty in the cost function, how order appears in a fleet of robots from local rules, and how to judge a "new" method critically.
 
 ## Lessons
 
@@ -29,12 +29,12 @@ All three core lessons solve the same problem: the order of visiting the cells o
 Optional lessons, after lesson 4.3:
 
 - **4.4** takes the search into a continuous space: your particle swarm places charging stations on an open hall;
-- **4.5** returns to the delivery schedule of lessons 3.4–3.5 (it also needs lesson 3.5): a ready genetic algorithm with your functions and a penalty for broken rules builds a day on which trucks arrive at different times, so that they wait as little as possible.
-
-The other optional lessons are in preparation.
+- **4.5** returns to the delivery schedule of lessons 3.4–3.5 (it also needs lesson 3.5): a ready genetic algorithm with your functions and a penalty for broken rules builds a day on which trucks arrive at different times, so that they wait as little as possible;
+- **4.6** optimises nothing: forty robots on the same hall follow three local rules (separation, alignment and cohesion), and you measure how order appears in the fleet;
+- **4.7** (it needs lesson 4.4) takes apart a "new" algorithm, works out the no free lunch theorem and shows how to evaluate methods fairly. It has only Part A, and the notebook compares the made-up algorithm with your swarm from lesson 4.4.
 
 ## Where it leads
 
-- **The optional lesson 4.7, a critical look at the metaphor zoo** (in preparation). It returns to comparing methods fairly: the no free lunch theorem says that, averaged over all problems, no method is better than another.
+- **The optional lesson [4.7](07_metaphor_zoo/README.md), a critical look at the metaphor zoo.** It returns to comparing methods fairly: the no free lunch theorem says that, averaged over all problems, no method is better than another.
 - **Module 7, machine learning.** The optional lesson 7.7 chooses the weights of a perceptron with a genetic algorithm instead of a learning rule.
 - **Module 8, reinforcement learning.** The trade-off between exploration and exploitation, which in this module the temperature, mutation and pheromone evaporation control, returns there as the central problem of a learning agent.

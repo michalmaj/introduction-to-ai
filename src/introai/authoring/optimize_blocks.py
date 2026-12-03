@@ -9,7 +9,9 @@
   probabilities or a pheromone update;
 - ``pso-table example=NAME lang=pl|en [show=inputs]``: one particle's step, term by term;
 - ``schedule-table example=NAME lang=pl|en [show=inputs]``: a delivery schedule with its
-  waiting, conflicts and cost, or a uniform crossover of two schedules.
+  waiting, conflicts and cost, or a uniform crossover of two schedules;
+- ``nfl-table example=NAME lang=pl|en [show=inputs]``: every function from 3 points to
+  0/1, the best value each fixed probe order finds, and the means.
 
 For Part A exercises (``OPTIMIZE_EXERCISES``) lesson pages may show only the inputs:
 ``two-opt-table`` is refused, and the other two need ``show=inputs``.
@@ -22,6 +24,7 @@ from introai.optimize.examples import (
     OPTIMIZE_EXAMPLES,
     OPTIMIZE_EXERCISES,
     CrossoverExample,
+    NFLExample,
     PheromoneExample,
     PSOExample,
     RouletteExample,
@@ -31,6 +34,7 @@ from introai.optimize.examples import (
     TransitionExample,
     TwoOptExample,
 )
+from introai.optimize.nfl import best_after, fixed_order
 from introai.optimize.picking import PickingProblem
 
 
@@ -98,6 +102,13 @@ _TEXT = {
         "a w przeciwnym razie od Q. Waga {weight}.",
         "cross_header": "| Dostawa | P | Q | Losowanie |",
         "cross_more": " Od | Dziecko |",
+        "nfl_intro": "Punkty {points}, wartości 0 albo 1 (mniejsza jest lepsza), {m}.",
+        "nfl_m": {2: "dwie oceny", 3: "trzy oceny"},
+        "nfl_class": {"increasing": "Niemalejąca?", "decreasing": "Nierosnąca?"},
+        "nfl_class_plural": {"increasing": "niemalejących", "decreasing": "nierosnących"},
+        "nfl_label": "„{first}, potem {second}”",
+        "nfl_all": "- Średnia najlepszej wartości po wszystkich {n} funkcjach: {means}.",
+        "nfl_members": "- Średnia po {n} funkcjach {name}: {means}.",
     },
     "en": {
         "step": "**Step {k}.** Tour {tour}, length {length}.",
@@ -159,6 +170,13 @@ _TEXT = {
         "and from Q otherwise. Weight {weight}.",
         "cross_header": "| Delivery | P | Q | Draw |",
         "cross_more": " From | Child |",
+        "nfl_intro": "Points {points} with values 0 or 1 (lower is better), {m}.",
+        "nfl_m": {2: "two evaluations", 3: "three evaluations"},
+        "nfl_class": {"increasing": "Non-decreasing?", "decreasing": "Non-increasing?"},
+        "nfl_class_plural": {"increasing": "non-decreasing", "decreasing": "non-increasing"},
+        "nfl_label": '"{first}, then {second}"',
+        "nfl_all": "- Mean of the best value over all {n} functions: {means}.",
+        "nfl_members": "- Mean over the {n} {name} functions: {means}.",
     },
 }
 
@@ -169,7 +187,7 @@ def reveals_answers(kind: str, params: dict[str, str]) -> bool:
         return False
     if kind == "two-opt-table":
         return True
-    revealing = {"ga-table", "aco-table", "pso-table", "schedule-table"}
+    revealing = {"ga-table", "aco-table", "pso-table", "schedule-table", "nfl-table"}
     return kind in revealing and params.get("show") != "inputs"
 
 
@@ -560,6 +578,51 @@ def render_schedule_table(params: dict[str, str]) -> str:
     raise OptimizeBlockError(f"{name} is not a schedule example")
 
 
+def render_nfl_table(params: dict[str, str]) -> str:
+    name, example = _example(params)
+    text = _text(params)
+    inputs = _inputs_only(params)
+    if not isinstance(example, NFLExample):
+        raise OptimizeBlockError(f"{name} is not a no free lunch example")
+    ex = example
+    points = ", ".join(str(x + 1) for x in range(ex.n))
+    intro = text["nfl_intro"].format(points=points, m=text["nfl_m"][ex.m])
+    columns = [" ".join(f"f({x + 1})" for x in range(ex.n))]
+    labels = {
+        algorithm: text["nfl_label"].format(first=order[0] + 1, second=order[1] + 1)
+        for algorithm, order in ex.algorithms.items()
+    }
+    if not inputs:
+        columns += [text["nfl_class"][ex.class_name], *labels.values()]
+    lines = [_row(columns), _separator(len(columns))]
+    members = ex.members()
+    for f in ex.functions:
+        cells = [" ".join(str(v) for v in f)]
+        if not inputs:
+            cells.append(text["yes"] if f in members else text["no"])
+            cells += [best_after(fixed_order(order), f, ex.m) for order in ex.algorithms.values()]
+        lines.append(_row(cells))
+    table = "\n".join(lines)
+    if inputs:
+        return intro + "\n\n" + table
+
+    def means(functions) -> str:
+        parts = []
+        for algorithm, order in ex.algorithms.items():
+            total = sum(best_after(fixed_order(order), f, ex.m) for f in functions)
+            value = _num(total / len(functions), params)
+            parts.append(f"{labels[algorithm]} {total}/{len(functions)} = {value}")
+        return "; ".join(parts)
+
+    summary = [
+        text["nfl_all"].format(n=len(ex.functions), means=means(ex.functions)),
+        text["nfl_members"].format(
+            n=len(members), name=text["nfl_class_plural"][ex.class_name], means=means(members)
+        ),
+    ]
+    return intro + "\n\n" + table + "\n\n" + "\n".join(summary)
+
+
 RENDERERS = {
     "picking-map": render_picking_map,
     "distance-table": render_distance_table,
@@ -568,4 +631,5 @@ RENDERERS = {
     "aco-table": render_aco_table,
     "pso-table": render_pso_table,
     "schedule-table": render_schedule_table,
+    "nfl-table": render_nfl_table,
 }

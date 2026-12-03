@@ -261,6 +261,7 @@ Sprawdź po kolei: czy własne najlepsze pozycje są aktualizowane; czy najlepsz
 
 - Po własnej próbie porównaj się z rozwiązaniem i odpowiedziami w [solutions/04_nature_inspired/04_particle_swarm/](../../../solutions/04_nature_inspired/04_particle_swarm/).
 - Lekcja 4.5 wraca do harmonogramu dostaw z modułu 3 i układa go algorytmem genetycznym z karą za złamane ograniczenia.
+- Lekcja [4.7](../07_metaphor_zoo/README.pl.md) rozbiera „nowy” algorytm, który po przepisaniu okazuje się Twoim PSO.
 
 ## Bibliografia
 
