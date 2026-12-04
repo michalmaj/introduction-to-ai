@@ -77,6 +77,13 @@ def test_hall_models_of_the_worked_example():
     assert render("hall-models", example="hall_worked", lang="en") == HALL_WORKED_EN
 
 
+def test_hall_models_counts_assignments_in_correct_polish():
+    worked = render("hall-models", example="hall_worked", lang="pl")
+    exercise = render("hall-models", example="hall_exercise", lang="pl")
+    assert "może stać woda albo nie: 8 przypisań." in worked
+    assert "może stać woda albo nie: 32 przypisania." in exercise
+
+
 def test_hall_models_inputs_in_polish():
     inputs = render("hall-models", example="hall_exercise", lang="pl", show="inputs")
     assert inputs.startswith(

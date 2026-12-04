@@ -55,7 +55,7 @@ Hala 3 × 4. Robot odwiedził pola (1, 1), (1, 2), (2, 1), (2, 2) i (2, 3), w te
 | 2 | sucho | sucho | wilgotno | ? |
 | 3 | ? | ? | ? | |
 
-Na każdym z pól granicy (1, 3), (2, 4), (3, 1), (3, 2) i (3, 3) może stać woda albo nie: 32 przypisań.
+Na każdym z pól granicy (1, 3), (2, 4), (3, 1), (3, 2) i (3, 3) może stać woda albo nie: 32 przypisania.
 
 | W13 | W24 | W31 | W32 | W33 | Zgodne z obserwacjami? |
 |---|---|---|---|---|---|

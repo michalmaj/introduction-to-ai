@@ -13,6 +13,7 @@ from __future__ import annotations
 
 import re
 
+from introai.authoring.wording import plural
 from introai.csp import reference
 from introai.csp.examples import COLOURS, CSP_EXAMPLES, CSP_EXERCISES, EXAMPLE_GIVENS, VOIVODESHIPS
 from introai.trace import record
@@ -146,16 +147,6 @@ def render_neighbour_table(params: dict[str, str]) -> str:
     return "\n".join([f"| {text['voivodeship']} | {text['neighbours']} |", "|---|---|", *rows])
 
 
-def _plural(lang: str, count: int, one: str, few: str, many: str) -> str:
-    if lang == "en":
-        return f"{count} {one if count == 1 else few}"
-    if count == 1:
-        return f"{count} {one}"
-    if count % 10 in (2, 3, 4) and count % 100 not in (12, 13, 14):
-        return f"{count} {few}"
-    return f"{count} {many}"
-
-
 def render_fc_table(params: dict[str, str]) -> str:
     text = _lang(params)
     lang = params["lang"]
@@ -188,14 +179,14 @@ def render_fc_table(params: dict[str, str]) -> str:
         value = domains[var][0]
         unassigned = sum(1 for n in csp.neighbours(var) if n not in assignment)
         if lang == "pl":
-            values = _plural("pl", len(domains[var]), "wartość", "wartości", "wartości")
-            neighbours = _plural(
+            values = plural("pl", len(domains[var]), "wartość", "wartości", "wartości")
+            neighbours = plural(
                 "pl", unassigned, "nieprzypisany sąsiad", "nieprzypisanych sąsiadów",
                 "nieprzypisanych sąsiadów",
             )  # fmt: skip
         else:
-            values = _plural("en", len(domains[var]), "value", "values", "values")
-            neighbours = _plural(
+            values = plural("en", len(domains[var]), "value", "values", "values")
+            neighbours = plural(
                 "en", unassigned, "unassigned neighbour", "unassigned neighbours", ""
             )
         choices.append(f"{var} ({values}, {neighbours})")

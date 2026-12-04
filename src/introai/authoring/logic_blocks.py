@@ -15,6 +15,7 @@ from __future__ import annotations
 
 import itertools
 
+from introai.authoring.wording import plural
 from introai.logic.examples import (
     LOGIC_EXAMPLES,
     LOGIC_EXERCISES,
@@ -59,7 +60,8 @@ _TEXT = {
         "and": "i",
         "dry": "sucho",
         "damp": "wilgotno",
-        "frontier": "Na każdym z pól granicy {cells} może stać woda albo nie: {count} przypisań.",
+        "frontier": "Na każdym z pól granicy {cells} może stać woda albo nie: {count}.",
+        "assignment": ("przypisanie", "przypisania", "przypisań"),
         "agrees": "Zgodne z obserwacjami?",
         "safe": "- bezpieczne (bez wody we wszystkich zgodnych przypisaniach): {cells}",
         "water": "- na pewno woda: {cells}",
@@ -90,7 +92,8 @@ _TEXT = {
         "and": "and",
         "dry": "dry",
         "damp": "damp",
-        "frontier": "The frontier cells {cells} may each have water or not: {count} assignments.",
+        "frontier": "The frontier cells {cells} may each have water or not: {count}.",
+        "assignment": ("assignment", "assignments", "assignments"),
         "agrees": "Agrees with the percepts?",
         "safe": "- safe (no water in any agreeing assignment): {cells}",
         "water": "- surely water: {cells}",
@@ -220,7 +223,7 @@ def render_hall_models(params: dict[str, str]) -> str:
     parts.append(
         text["frontier"].format(
             cells=_listing([_cell(c) for c in result.frontier], text),
-            count=len(result.assignments),
+            count=plural(params["lang"], len(result.assignments), *text["assignment"]),
         )
     )
     header = [water(c).name for c in result.frontier] + [text["agrees"]]
