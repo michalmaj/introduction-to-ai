@@ -21,7 +21,7 @@ SENTENCES: dict[int, str | None] = {1: None, 2: None, 3: None, 4: None}
 
 # ---------------------------------------------------------------------------------------
 # Part A, exercise 2: a most general unifier for each of the six pairs, in order.
-# Write it as a dict {variable: term}, both as text, e.g. {"x": "Milk", "y": "Zone(Milk)"},
+# Write it as a dict {variable: term}, both as text, e.g. {"p": "Cable", "s": "AisleA1"},
 # or the string "failure" when the pair has no unifier.
 # ---------------------------------------------------------------------------------------
 

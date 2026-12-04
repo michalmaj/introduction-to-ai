@@ -244,7 +244,7 @@ Write in `task.py`, in the dict `SENTENCES`, the letter of the correct sentence 
 6. Stored(x, y) and Stored(z, z)
 <!-- /generated -->
 
-Write in `task.py` the list `MGU`: for each pair a dict {variable: term} written as text, e.g. `{"x": "Milk", "y": "Zone(Milk)"}`, or the string `"failure"` when there is no unifier. The tests accept any most general unifier, also a chained one or one with differently named variables.
+Write in `task.py` the list `MGU`: for each pair a dict {variable: term} written as text, e.g. `{"p": "Cable", "s": "AisleA1"}`, or the string `"failure"` when there is no unifier. The tests accept any most general unifier, also a chained one or one with differently named variables.
 
 ## Properties
 

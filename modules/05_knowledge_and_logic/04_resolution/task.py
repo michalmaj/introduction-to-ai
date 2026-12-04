@@ -25,7 +25,7 @@ CNF: list[set[str]] | None = None
 # The lesson numbers the clauses 1–13. Each step (i, j, resolvent) resolves clauses i and
 # j; the first step's resolvent gets the number 14, the next one 15, and so on, so later
 # steps can use it. The last resolvent must be the empty clause, set().
-# Example of one step: (3, 4, {"W11", "W13", "W22"}).
+# For example, (1, 2, {"A", "~C"}) would say that clauses 1 and 2 resolve into A ∨ ¬C.
 # ---------------------------------------------------------------------------------------
 
 PROOF: list[tuple[int, int, set[str]]] | None = None

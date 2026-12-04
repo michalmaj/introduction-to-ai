@@ -244,7 +244,7 @@ Wpisz w `task.py` w słowniku `SENTENCES` literę poprawnego zapisu dla każdego
 6. Stored(x, y) i Stored(z, z)
 <!-- /generated -->
 
-Wpisz w `task.py` listę `MGU`: dla każdej pary słownik {zmienna: term} zapisany tekstem, np. `{"x": "Milk", "y": "Zone(Milk)"}`, albo napis `"failure"`, gdy unifikatora nie ma. Testy przyjmą każdy najogólniejszy unifikator, także łańcuchowy albo z inaczej nazwanymi zmiennymi.
+Wpisz w `task.py` listę `MGU`: dla każdej pary słownik {zmienna: term} zapisany tekstem, np. `{"p": "Cable", "s": "AisleA1"}`, albo napis `"failure"`, gdy unifikatora nie ma. Testy przyjmą każdy najogólniejszy unifikator, także łańcuchowy albo z inaczej nazwanymi zmiennymi.
 
 ## Własności
 
