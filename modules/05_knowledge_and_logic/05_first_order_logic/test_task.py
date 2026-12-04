@@ -242,6 +242,8 @@ UNIFY_CASES = [
     ("Knows(John, x)", "Knows(z17, Elizabeth)", "after standardizing apart"),
     ("P(x, x)", "P(A, B)", "x is already bound to A"),
     ("P(x, y, x)", "P(y, z, A)", "a chain of bindings"),
+    ("P(x, y)", "P(y, x)", "the second variable is already bound to the first"),
+    ("P(x, x, y)", "P(y, y, x)", "the second variable is already bound to the first"),
     ("P(x)", "Q(x)", "different predicates"),
     ("P(x)", "P(x, y)", "different numbers of arguments"),
     ("P(A, x)", "P(A, B, C)", "different numbers of arguments"),
@@ -252,7 +254,21 @@ UNIFY_CASES = [
 ]
 
 
+def occurs_first(impl, user):
+    """Point at occurs when it is wrong, instead of blaming unify."""
+    for var, text, theta, _ in OCCURS_CASES:
+        got = run(impl, "occurs", var, T(text), dict(theta))
+        if got is not course_occurs(var, T(text), theta):
+            pytest.fail(
+                f"{user.capitalize()} uses your occurs, and "
+                f"occurs({var}, {text}, {show(theta)}) is wrong. "
+                "Fix occurs first (test_occurs_examples).",
+                pytrace=False,
+            )
+
+
 def test_unify_examples(impl):
+    occurs_first(impl, "unify")
     hint = (
         "Compare the predicate or function names and the numbers of arguments, handle a "
         "variable on either side, and look up a variable that θ already binds."
@@ -263,15 +279,7 @@ def test_unify_examples(impl):
 
 def unify_first(impl, user):
     """Point at occurs and the basic cases, instead of blaming the function that uses them."""
-    for var, text, theta, _ in OCCURS_CASES:
-        got = run(impl, "occurs", var, T(text), dict(theta))
-        if got is not course_occurs(var, T(text), theta):
-            pytest.fail(
-                f"{user.capitalize()} uses your occurs, and "
-                f"occurs({var}, {text}, {show(theta)}) is wrong. "
-                "Fix occurs first (test_occurs_examples).",
-                pytrace=False,
-            )
+    occurs_first(impl, user)
     for a, b, _ in UNIFY_CASES:
         got = unified(impl, T(a), T(b))
         expected = course_unify(T(a), T(b), {})
@@ -300,6 +308,7 @@ def test_unify_occurs_check(impl):
 
 
 def test_unify_finds_a_most_general_unifier(impl):
+    occurs_first(impl, "unify")
     rng = random.Random(6)
     for _ in range(300):
         a, b = random_term(rng), random_term(rng)

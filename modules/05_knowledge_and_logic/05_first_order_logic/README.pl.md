@@ -264,6 +264,7 @@ Wpisz w `task.py` listę `MGU`: dla każdej pary słownik {zmienna: term} zapisa
 5. **`zip` bez liczenia argumentów.** `zip` kończy na krótszej liście, więc P(*x*) unifikuje się z P(*x*, *y*).
 6. **Tylko argumenty.** Nazwy predykatów albo funkcji nie są porównywane, więc P(*x*) unifikuje się z Q(*x*).
 7. **Zmienna tylko po lewej.** UNIFY wiąże zmienną tylko z pierwszego wyrażenia. Wtedy John nie unifikuje się z *y*.
+8. **Wiązanie po drugiej stronie.** UNIFY-VAR sprawdza, czy związana jest zmienna *var*, ale nie, czy związane jest *x*, gdy też jest zmienną. W parze P(*x*, *y*) i P(*y*, *x*) najpierw powstaje *x*/*y*, potem *y* trafia na *x* i sprawdzanie wystąpień znajduje *y* w *x* przez *θ*. Unifikacja zawodzi, choć {*x*/*y*} wystarcza.
 
 Testy lekcji wykrywają każdy z tych błędów.
 

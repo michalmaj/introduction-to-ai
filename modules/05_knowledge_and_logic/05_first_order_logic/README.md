@@ -264,6 +264,7 @@ Write in `task.py` the list `MGU`: for each pair a dict {variable: term} written
 5. **`zip` without counting arguments.** `zip` stops at the shorter list, so P(*x*) unifies with P(*x*, *y*).
 6. **Only the arguments.** The names of predicates or functions are not compared, so P(*x*) unifies with Q(*x*).
 7. **A variable only on the left.** UNIFY binds a variable only from the first expression. Then John does not unify with *y*.
+8. **The other side's binding.** UNIFY-VAR checks whether *var* is bound, but not whether *x* is bound when it is a variable too. In the pair P(*x*, *y*) and P(*y*, *x*), first *x*/*y* is made, then *y* meets *x*, and the occurs check finds *y* in *x* through *θ*. Unification fails, although {*x*/*y*} is enough.
 
 The lesson's tests catch each of these mistakes.
 
