@@ -108,6 +108,12 @@ def test_part_a_proof(impl):
             pytest.fail(f"Part A: step {k + 1} of PROOF is not a tuple (i, j, resolvent)",
                         pytrace=False)  # fmt: skip
         i, j, resolvent = step
+        if isinstance(resolvent, dict) and not resolvent:
+            pytest.fail(
+                f"Part A: step {k + 1} of PROOF writes {{}}, which is an empty dict, not an "
+                "empty set. Write the empty clause as set().",
+                pytrace=False,
+            )
         (resolvent,) = literal_sets("each resolvent in PROOF", [resolvent])
         if not all(isinstance(n, int) and 1 <= n < number for n in (i, j)) or i == j:
             pytest.fail(
@@ -218,8 +224,10 @@ def resolve_first(impl):
 
 
 LOOP_HINT = (
-    "When the query does not follow, every round still produces resolvents, but only old "
-    "ones. Stop after a round that adds no clause that was not there before."
+    "Either it never stops, or it is very slow. When the query does not follow, the last "
+    "rounds still produce resolvents, but only old ones: stop after a round that adds no "
+    "clause that was not there before. To be faster, resolve each pair of clauses once "
+    "(itertools.combinations) and leave out resolvents with a pair like A and ~A."
 )
 
 
@@ -271,8 +279,8 @@ def test_pl_resolution_terminates(impl):
     for kb, query in [
         ("D11 & (D11 <=> (W12 | W21))", "W21"),
         ("P", "Q"),
-        (HALL_KB, "W31"),
         ("D12 & (D12 <=> (W11 | W13 | W22))", "W13"),
+        ("~D11 & (D11 <=> (W12 | W21)) & D12 & (D12 <=> (W11 | W13 | W22))", "W13"),
     ]:
         if entails(impl, parse(kb), parse(query)):
             pytest.fail(f"pl_resolution({kb}, {query}) returned True, but {query} does not "
@@ -283,12 +291,11 @@ def test_pl_resolution_terminates(impl):
 
 
 def test_the_robot_moves_with_resolution(impl):
-    hall = FloodedHall.from_text("R.W\n...\n")
+    hall = FloodedHall.from_text("R.\n.W\n")
     expected = explore(hall, course_describe, dpll_entails)
     resolve_first(impl)
     run(impl, "pl_resolution", parse("P"), parse("P"))  # a short traced call first
-    # one question in this hall takes about 1.4 million lines of the course's solution
-    got = explore(hall, course_describe, lambda kb, q: entails(impl, kb, q, budget=20_000_000))
+    got = explore(hall, course_describe, lambda kb, query: entails(impl, kb, query))
     if got.stopped == "drove into water":
         pytest.fail(
             f"the robot drove into water at {got.visited[-1]}: your pl_resolution proved a wet "

@@ -286,7 +286,7 @@ Zacznij od `resolve`: testy `pl_resolution` najpierw sprawdzają, czy `resolve` 
 
 - **Pomijania tautologii.** Pseudokod pomija rezolwenty z parą *A* i ¬*A*, ale testy przyjmą też wersję, która je zostawia. Działa ona poprawnie, tylko wolniej.
 - **Kolejności par i postaci CNF.** Każda kolejność rozwiązywania par jest dobra. W części A liczy się znaczenie klauzul, a nie ich zapis.
-- **Szybkości.** Wolny kod przejdzie, jeśli zmieści się w limicie kroków.
+- **Szybkości.** Wolny kod przejdzie, jeśli zmieści się w limicie kroków. Jeśli test zgłasza zbyt długie działanie, a warunek zakończenia jest dobry, bierz każdą parę klauzul tylko raz (`itertools.combinations`) i pomijaj tautologie.
 - **Zrozumienia.** Przechodzące testy nie dowodzą, że umiesz wyjaśnić, dlaczego rezolucja jest zupełna.
 - **Obejścia zakazu importu.** Test wykrywa zwykły import `introai.logic.reference`, ale nie każdą sztuczkę.
 

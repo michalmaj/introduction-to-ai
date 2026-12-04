@@ -286,7 +286,7 @@ Start with `resolve`: the tests of `pl_resolution` first check that `resolve` wo
 
 - **Leaving out tautologies.** The pseudocode leaves out resolvents with a pair *A* and ¬*A*, but the tests also accept a version that keeps them. It works correctly, only more slowly.
 - **The order of pairs and the form of the CNF.** Any order of resolving pairs is fine. In Part A what counts is the meaning of the clauses, not how they are written.
-- **Speed.** Slow code passes if it fits within the step limit.
+- **Speed.** Slow code passes if it fits within the step limit. If a test reports that it runs too long while the stopping rule is right, take each pair of clauses only once (`itertools.combinations`) and leave out tautologies.
 - **Understanding.** Passing tests do not prove that you can explain why resolution is complete.
 - **Working around the import ban.** The test detects a plain import of `introai.logic.reference`, but not every trick.
 
