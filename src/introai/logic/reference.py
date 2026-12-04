@@ -506,7 +506,7 @@ def resolution_stats(kb, query, max_clauses: int | None = None) -> ResolutionSta
 
     ``clauses`` is the number of distinct clauses when the search ended (when □ appears,
     the clauses of the round so far). With ``max_clauses`` the search stops with
-    ``answer=None`` as soon as a round ends with more clauses than that.
+    ``answer=None`` as soon as there are more clauses than that.
     """
     clauses = set(to_cnf(And(kb, Not(query))))
     rounds = 0
@@ -517,13 +517,13 @@ def resolution_stats(kb, query, max_clauses: int | None = None) -> ResolutionSta
         for c1, c2 in itertools.combinations(ordered, 2):
             resolvents = resolve(c1, c2)
             if frozenset() in resolvents:
-                return ResolutionStats(True, len(clauses | new) + 1, rounds)
-            new |= resolvents
-        if new <= clauses:
+                return ResolutionStats(True, len(clauses) + len(new) + 1, rounds)
+            new |= resolvents - clauses
+            if max_clauses is not None and len(clauses) + len(new) > max_clauses:
+                return ResolutionStats(None, len(clauses) + len(new), rounds)
+        if not new:  # nothing that was not there before
             return ResolutionStats(False, len(clauses), rounds)
         clauses |= new
-        if max_clauses is not None and len(clauses) > max_clauses:
-            return ResolutionStats(None, len(clauses), rounds)
 
 
 def pl_resolution(kb, query) -> bool:
