@@ -238,6 +238,23 @@ def test_describe_cell_examples(impl, cell, is_damp, where):
 # --- Part B: tt_entails ------------------------------------------------------------------
 
 
+EVALUATE_PROBES = ["~A", "A & B", "A & B & C", "A | B", "A | B | C", "A => B", "A <=> B"]
+
+
+def evaluate_first(impl, formulas, user):
+    """Point at evaluate when it is wrong, instead of blaming the function that uses it."""
+    for formula in [*map(parse, EVALUATE_PROBES), *formulas]:
+        names = sorted(symbols(formula))
+        for k in range(2 ** len(names)):
+            model = {n: bool(k >> i & 1) for i, n in enumerate(names)}
+            if truth_value(impl, formula, model) != course_evaluate(formula, model):
+                pytest.fail(
+                    f"{user} uses your evaluate, and evaluate({formula}) is wrong in the model "
+                    f"{model}. Fix evaluate first (test_evaluate_examples).",
+                    pytrace=False,
+                )
+
+
 def entails(impl, kb, query, **kwargs):
     got = run(impl, "tt_entails", kb, query, **kwargs)
     if not isinstance(got, bool):
@@ -255,6 +272,7 @@ def test_tt_entails_examples(impl):
         ("(A | B) & ~A", "B", "eliminating one alternative"),
         ("A <=> (B | C)", "~B | A", "an equivalence used one way"),
     ]
+    evaluate_first(impl, [parse(f) for kb, query, _ in cases for f in (kb, query)], "tt_entails")
     for kb, query, why in cases:
         expected = dpll_entails(parse(kb), parse(query))
         got = entails(impl, parse(kb), parse(query))
@@ -295,6 +313,7 @@ def test_tt_entails_stops_at_a_counter_model(impl):
 def test_the_robot_reaches_the_dry_cells(impl):
     hall = FloodedHall.from_text("R.W\n...\n")
     expected = explore(hall, course_describe, dpll_entails)
+    evaluate_first(impl, [parse("D12 <=> (W11 | W13 | W22)")], "the robot (through tt_entails)")
     run(impl, "tt_entails", parse("P"), parse("P"))  # a short traced call first
     run(impl, "describe_cell", hall, (1, 1), False)
     got = explore(hall, impl.describe_cell, impl.tt_entails)
