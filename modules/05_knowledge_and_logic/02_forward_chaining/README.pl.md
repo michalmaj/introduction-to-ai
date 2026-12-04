@@ -161,7 +161,7 @@ Wpisz w `task.py`:
 4. **Wnioski, które niczego nie uruchamiają.** Wniosek odpalonej reguły jest zapisany jako znany, ale nie trafia na agendę, więc nie odpala kolejnych reguł. Łańcuchy dłuższe niż jeden krok się urywają.
 5. **Zapomniane fakty startowe.** Wynik zawiera tylko fakty wyprowadzone, bez tych, od których zaczęliśmy.
 
-Testy lekcji wykrywają każdy z tych błędów.
+Testy lekcji wykrywają każdy z tych błędów, zarówno w `forward_chain`, jak i w `fc_entails`.
 
 ## Zadanie
 

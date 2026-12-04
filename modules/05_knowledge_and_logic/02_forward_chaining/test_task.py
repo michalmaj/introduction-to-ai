@@ -90,6 +90,17 @@ def compare(impl, rules, facts, label, hint=None):
         )
 
 
+def check_entails(impl, rules, facts, query, label, hint=None):
+    expected = course_entails(rules, facts, query)
+    got = run(impl, "fc_entails", list(rules), list(facts), query)
+    if got is not expected:
+        pytest.fail(
+            f"fc_entails for {label}, query {query!r}, returned {got!r}, expected {expected}. "
+            + (hint or "fc_entails follows the same agenda and counts as forward_chain."),
+            pytrace=False,
+        )
+
+
 # --- Part A -------------------------------------------------------------------------------
 
 
@@ -161,11 +172,15 @@ def test_a_fact_reached_twice_counts_once(impl):
     rules = rules_of("a => c\nb => c\nc & d => e")
     compare(impl, rules, ["a", "b"], "c reached by two rules (c & d => e must not fire)", twice)
     compare(impl, rules_of("a & x => y"), ["a", "a"], "the fact a given twice", twice)
+    check_entails(impl, rules, ["a", "b"], "e", "c reached by two rules", twice)
+    check_entails(impl, rules_of("a & x => y"), ["a", "a"], "y", "the fact a given twice", twice)
 
 
 def test_cyclic_rules_terminate(impl):
     rules = rules_of("a => b\nb => a\nb => c\nc & a => d")
     compare(impl, rules, ["a"], "rules with a cycle")
+    check_entails(impl, rules, ["a"], "d", "rules with a cycle")
+    check_entails(impl, rules, ["a"], "z", "rules with a cycle and a query they never reach")
 
 
 def test_forward_chain_on_random_rule_bases(impl):

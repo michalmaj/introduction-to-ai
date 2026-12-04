@@ -161,7 +161,7 @@ Write in `task.py`:
 4. **Conclusions that fire nothing.** A fired rule's conclusion is recorded as known but not put on the agenda, so it does not fire further rules. Chains longer than one step break off.
 5. **Forgetting the initial facts.** The result holds only the derived facts, without the ones we started from.
 
-The lesson's tests catch each of these mistakes.
+The lesson's tests catch each of these mistakes, in `forward_chain` and in `fc_entails` alike.
 
 ## Task
 
