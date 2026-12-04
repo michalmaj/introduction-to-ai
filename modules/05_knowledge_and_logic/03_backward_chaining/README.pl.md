@@ -32,18 +32,23 @@ To jest **wnioskowanie wstecz**: od celu do faktów, sterowane pytaniem.
 
 ### Drzewo AND-OR
 
-Żeby udowodnić cel, wystarczy **jedna** reguła, która go wnioskuje (rozgałęzienie LUB), ale ta reguła potrzebuje **wszystkich** swoich przesłanek (rozgałęzienie I). Dowodzenie celu to przeszukiwanie w głąb drzewa AND-OR, takiego jak w module 2, tylko węzłami są cele, a nie stany.
+Żeby udowodnić cel, wystarczy **jedna** reguła, która go wnioskuje: cel to węzeł LUB, z jedną gałęzią na każdą swoją regułę. Reguła potrzebuje **wszystkich** swoich przesłanek: reguła to węzeł I, z jedną gałęzią na każdą przesłankę. Dowodzenie celu to przeszukiwanie w głąb, jak w module 2, tylko po drzewie AND-OR, którego węzłami są cele i reguły, a nie stany.
+
+Rysunek pokazuje drzewo dla reguł z przykładu rozwiązanego niżej. Prostokąty to cele (węzły LUB), zaokrąglone węzły to reguły (węzły I). Cel *g* ma dwie reguły, więc wystarczy, że uda się jedna z nich; reguła *c* ∧ *d* ⇒ *g* potrzebuje zarówno *c*, jak i *d*.
 
 ```mermaid
 flowchart TD
-    G["replace_battery"] --> R1(("reguła<br/>LUB"))
-    R1 --> B["battery_worn"]
-    B --> R2(("reguła<br/>I"))
-    R2 --> P["power_fault"]
-    R2 --> L["charger_led_on ?"]
-    P --> R3(("reguła<br/>I"))
-    R3 --> O1["battery_light_red ?"]
-    R3 --> O2["charging_slow ?"]
+    G["g"] --> R1(["c ∧ d ⇒ g"])
+    G --> R2(["e ⇒ g"])
+    R1 --> C["c"]
+    R1 --> D["d"]
+    R2 --> E["e"]
+    C --> R3(["a ⇒ c"])
+    D --> R4(["b ⇒ d"])
+    E --> R5(["f ⇒ e"])
+    R3 --> A["a ?"]
+    R4 --> B["b ?"]
+    R5 --> F["f ?"]
 ```
 
 Znak zapytania oznacza obserwację: symbol, którego nie wnioskuje żadna reguła. O niego system pyta użytkownika.
@@ -109,7 +114,7 @@ function EXPLAIN(proof, depth = 0) returns lines
 
 - **Kruchość.** System wie tylko to, co jest w regułach. Poza nimi milczy albo myli się z pełną pewnością: w eksperymencie 3 jedna błędna obserwacja daje pewną, błędną diagnozę z przekonującym wyjaśnieniem.
 - **Wąskie gardło pozyskiwania wiedzy.** Każdą regułę ktoś musi wymyślić, zapisać i sprawdzić. Dla prawdziwych urządzeń to tysiące reguł, które trudno utrzymać w zgodzie.
-- **Brak niepewności.** Obserwacja jest prawdziwa albo fałszywa. Nie da się powiedzieć „czujnik zwykle ma rację”. Moduł 6 doda prawdopodobieństwo.
+- **Brak niepewności.** W czystej logice obserwacja jest prawdziwa albo fałszywa. Nie da się powiedzieć „czujnik zwykle ma rację”. MYCIN dodawał do reguł współczynniki pewności, a moduł 6 doda prawdopodobieństwo.
 - **Brak zdrowego rozsądku.** System nie wie rzeczy oczywistych dla człowieka, jeśli nikt ich nie zapisał.
 - **Monotoniczność.** Nowa informacja nie odbiera wniosków, więc wyjątki trzeba przewidzieć w regułach.
 

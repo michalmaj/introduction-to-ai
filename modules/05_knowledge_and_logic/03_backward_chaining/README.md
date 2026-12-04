@@ -32,18 +32,23 @@ This is **backward chaining**: from a goal to facts, driven by a question.
 
 ### An AND-OR tree
 
-To prove a goal, **one** rule that concludes it is enough (an OR branch), but that rule needs **all** its premises (an AND branch). Proving a goal is a depth-first search of an AND-OR tree, as in module 2, except that the nodes are goals rather than states.
+To prove a goal, **one** rule that concludes it is enough: a goal is an OR node, with one branch for each of its rules. A rule needs **all** its premises: a rule is an AND node, with one branch for each premise. Proving a goal is a depth-first search, as in module 2, but over an AND-OR tree whose nodes are goals and rules rather than states.
+
+The figure shows the tree for the rules of the worked example below. Rectangles are goals (OR nodes), rounded nodes are rules (AND nodes). Goal *g* has two rules, so it is enough that one of them succeeds; the rule *c* ∧ *d* ⇒ *g* needs both *c* and *d*.
 
 ```mermaid
 flowchart TD
-    G["replace_battery"] --> R1(("rule<br/>OR"))
-    R1 --> B["battery_worn"]
-    B --> R2(("rule<br/>AND"))
-    R2 --> P["power_fault"]
-    R2 --> L["charger_led_on ?"]
-    P --> R3(("rule<br/>AND"))
-    R3 --> O1["battery_light_red ?"]
-    R3 --> O2["charging_slow ?"]
+    G["g"] --> R1(["c ∧ d ⇒ g"])
+    G --> R2(["e ⇒ g"])
+    R1 --> C["c"]
+    R1 --> D["d"]
+    R2 --> E["e"]
+    C --> R3(["a ⇒ c"])
+    D --> R4(["b ⇒ d"])
+    E --> R5(["f ⇒ e"])
+    R3 --> A["a ?"]
+    R4 --> B["b ?"]
+    R5 --> F["f ?"]
 ```
 
 The question mark marks an observation: a symbol that no rule concludes. That is what the system asks the user about.
@@ -109,7 +114,7 @@ An **expert system** is a program that solves problems in a narrow domain from k
 
 - **Brittleness.** The system knows only what is in its rules. Outside them it is silent, or wrong with full certainty: in experiment 3 a single wrong observation gives a certain, wrong diagnosis with a convincing explanation.
 - **The knowledge-acquisition bottleneck.** Someone has to invent, write and check every rule. For real devices that means thousands of rules that are hard to keep consistent.
-- **No uncertainty.** An observation is true or false. There is no way to say "the sensor is usually right". Module 6 adds probability.
+- **No uncertainty.** In pure logic an observation is true or false. There is no way to say "the sensor is usually right". MYCIN added certainty factors to its rules, and module 6 adds probability.
 - **No common sense.** The system does not know things obvious to a person unless someone wrote them down.
 - **Monotonicity.** New information does not take conclusions away, so exceptions must be foreseen in the rules.
 
