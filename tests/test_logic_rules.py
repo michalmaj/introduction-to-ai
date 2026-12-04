@@ -3,6 +3,7 @@ import pytest
 from introai.logic.rules import (
     DIAGNOSES,
     Rule,
+    final_conclusions,
     observations,
     parse_rule,
     read_rules,
@@ -33,6 +34,12 @@ def test_read_rules_skips_comments_and_blank_lines(tmp_path):
 def test_observations_are_the_symbols_no_rule_concludes():
     rules = [Rule(("a", "b"), "c"), Rule(("c", "e"), "d")]
     assert observations(rules) == ["a", "b", "e"]
+
+
+def test_final_conclusions_are_the_conclusions_no_rule_uses_in_file_order():
+    rules = [Rule(("a",), "c"), Rule(("c",), "z"), Rule(("b",), "c"), Rule(("c", "b"), "y")]
+    assert final_conclusions(rules) == ["z", "y"]
+    assert final_conclusions(robot_diagnostics()) == DIAGNOSES
 
 
 def test_robot_diagnostics():

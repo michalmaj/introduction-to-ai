@@ -176,7 +176,7 @@ Po napisaniu części B porozmawiaj ze swoim systemem w terminalu:
 uv run python modules/05_knowledge_and_logic/03_backward_chaining/consult.py
 ```
 
-Pomyśl o robocie z jakąś usterką i odpowiadaj `yes` albo `no`; `why` pokaże, co system próbuje ustalić. Z flagą `--reference` rozmawiasz z wersją kursu.
+Pomyśl o robocie z jakąś usterką i odpowiadaj `yes` albo `no`; `why` pokaże, co system próbuje ustalić. Z flagą `--reference` rozmawiasz z wersją kursu. Z opcją `--rules PLIK` system używa reguł z Twojego pliku zamiast `data/rules/robot_diagnostics.txt`; celami są wtedy wnioski, których żadna reguła nie używa jako przesłanki, w kolejności z pliku.
 
 ## Własności
 

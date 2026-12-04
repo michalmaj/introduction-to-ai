@@ -109,6 +109,28 @@ def test_the_lesson_program_talks_to_the_course_version(monkeypatch, capsys):
     assert "Diagnosis: repair_charger" in capsys.readouterr().out
 
 
+def test_the_lesson_program_reads_other_rules(tmp_path, monkeypatch, capsys):
+    rules = tmp_path / "my_rules.txt"
+    rules.write_text("motor_hot & charging_slow => cable_overheated\n"
+                     "cable_overheated => replace_cable\n")  # fmt: skip
+    asked = []
+    monkeypatch.setattr("builtins.input", lambda prompt: asked.append(prompt) or "yes")
+    assert load_lesson_program().main(["--reference", "--rules", str(rules)]) == 0
+    assert "Diagnosis: replace_cable" in capsys.readouterr().out
+    assert len(asked) == 2
+
+
+def test_the_lesson_program_explains_a_bad_rule_file(tmp_path, monkeypatch, capsys):
+    import pytest
+
+    monkeypatch.setattr("builtins.input", lambda prompt: pytest.fail("asked without rules"))
+    bad = tmp_path / "bad.txt"
+    bad.write_text("a & => b\n")
+    for path in (tmp_path / "missing.txt", bad):
+        assert load_lesson_program().main(["--reference", "--rules", str(path)]) == 2
+        assert str(path.name) in capsys.readouterr().out
+
+
 def test_the_lesson_program_reports_an_unwritten_task(monkeypatch, capsys):
     import sys
 

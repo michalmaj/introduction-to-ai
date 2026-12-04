@@ -73,6 +73,20 @@ def observations(rules: list[Rule]) -> list[str]:
     return sorted({p for rule in rules for p in rule.premises} - concluded)
 
 
+def final_conclusions(rules: list[Rule]) -> list[str]:
+    """The conclusions that no rule uses as a premise, in file order.
+
+    For the robot diagnostics these are the recommendations (``DIAGNOSES``): the goals
+    a consultation tries.
+    """
+    used = {p for rule in rules for p in rule.premises}
+    found: list[str] = []
+    for rule in rules:
+        if rule.conclusion not in used and rule.conclusion not in found:
+            found.append(rule.conclusion)
+    return found
+
+
 def robot_diagnostics() -> list[Rule]:
     """The rules of ``data/rules/robot_diagnostics.txt``."""
     return read_rules(RULES_DIR / "robot_diagnostics.txt")

@@ -176,7 +176,7 @@ After writing Part B, talk to your system in the terminal:
 uv run python modules/05_knowledge_and_logic/03_backward_chaining/consult.py
 ```
 
-Think of a robot with some fault and answer `yes` or `no`; `why` shows what the system is trying to establish. With the flag `--reference` you talk to the course's version.
+Think of a robot with some fault and answer `yes` or `no`; `why` shows what the system is trying to establish. With the flag `--reference` you talk to the course's version. With the option `--rules FILE` the system uses the rules of your file instead of `data/rules/robot_diagnostics.txt`; the goals are then the conclusions that no rule uses as a premise, in file order.
 
 ## Properties
 
