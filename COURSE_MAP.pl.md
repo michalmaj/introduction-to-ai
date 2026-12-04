@@ -63,8 +63,8 @@ Plik generowany z `course.toml` — nie edytuj go ręcznie. Lekcje **core** twor
 | 5.1 | [Reprezentacja wiedzy i logika zdań](modules/05_knowledge_and_logic/01_propositional_logic/README.pl.md) | core | 1.3 | gotowa |
 | 5.2 | [Reguły i wnioskowanie w przód](modules/05_knowledge_and_logic/02_forward_chaining/README.pl.md) | core | 5.1 | gotowa |
 | 5.3 | [Wnioskowanie wstecz i system ekspertowy](modules/05_knowledge_and_logic/03_backward_chaining/README.pl.md) | core | 5.2 | gotowa |
-| 5.4 | Rezolucja | opcjonalna | 5.3 | w przygotowaniu |
-| 5.5 | Wprowadzenie do logiki pierwszego rzędu | opcjonalna | 5.3 | w przygotowaniu |
+| 5.4 | [Rezolucja](modules/05_knowledge_and_logic/04_resolution/README.pl.md) | opcjonalna | 5.3 | gotowa |
+| 5.5 | [Wprowadzenie do logiki pierwszego rzędu](modules/05_knowledge_and_logic/05_first_order_logic/README.pl.md) | opcjonalna | 5.3 | gotowa |
 
 ## M6 · Niepewność i prawdopodobieństwo
 

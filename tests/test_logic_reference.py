@@ -264,6 +264,9 @@ def test_examples_registry():
         "hall_exercise",
         "fc_exercise",
         "bc_exercise",
+        "cnf_exercise",
+        "resolution_exercise",
+        "mgu_exercise",
     }
     assert LOGIC_EXERCISES <= set(LOGIC_EXAMPLES)
     assert isinstance(water((1, 1)), Symbol) and isinstance(damp((1, 1)), Symbol)

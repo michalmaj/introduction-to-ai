@@ -1,20 +1,24 @@
 """Reference inference for module 5: model checking, forward and backward chaining.
 
 The lessons' tasks ask the student to write ``evaluate``, ``describe_cell`` and
-``tt_entails`` (5.1), ``forward_chain`` and ``fc_entails`` (5.2), and
-``backward_chain`` and ``explain`` (5.3). The rest is the course's machinery: the
-robot's loop in the flooded hall, the Horn version of its rules, DPLL for checking
-answers, and the steps that the generated tables show.
+``tt_entails`` (5.1), ``forward_chain`` and ``fc_entails`` (5.2), ``backward_chain``
+and ``explain`` (5.3), ``resolve`` and ``pl_resolution`` (5.4), and ``occurs`` and
+``unify`` (5.5). The rest is the course's machinery: the robot's loop in the flooded
+hall, the Horn version of its rules, DPLL and WalkSAT, and the steps that the
+generated tables show.
 """
 
 from __future__ import annotations
 
 import itertools
+import random
 import time
 from collections import deque
 from collections.abc import Callable
 from dataclasses import dataclass, field
 
+from introai.logic.cnf import negate, to_cnf
+from introai.logic.fol import Compound, Var
 from introai.logic.formula import And, Iff, Implies, Not, Or, Symbol, conjoin, symbols
 from introai.logic.hall import Cell, FloodedHall, damp, water
 from introai.logic.proof import Proof
@@ -464,3 +468,331 @@ def diagnose(rules: list[Rule], goals: list[str], ask: Callable) -> tuple[str, P
         if proof is not None:
             return goal, proof
     return None
+
+
+# --- 5.4: resolution --------------------------------------------------------------------
+
+
+def _is_tautology(clause) -> bool:
+    return any(negate(lit) in clause for lit in clause)
+
+
+def resolve(c1: frozenset, c2: frozenset) -> set[frozenset]:
+    """All resolvents of two clauses: one per complementary pair, tautologies dropped."""
+    resolvents = set()
+    for lit in c1:
+        if negate(lit) in c2:
+            resolvent = (c1 - {lit}) | (c2 - {negate(lit)})
+            if not _is_tautology(resolvent):
+                resolvents.add(frozenset(resolvent))
+    return resolvents
+
+
+def _clause_key(clause) -> tuple:
+    return (len(clause), sorted(clause))
+
+
+@dataclass
+class ResolutionStats:
+    """The answer of PL-RESOLUTION (None: stopped at the cap), the clauses and the rounds."""
+
+    answer: bool | None
+    clauses: int
+    rounds: int
+
+
+def resolution_stats(kb, query, max_clauses: int | None = None) -> ResolutionStats:
+    """PL-RESOLUTION with counts. Pairs are taken in a fixed order, so counts repeat.
+
+    ``clauses`` is the number of distinct clauses when the search ended (when □ appears,
+    the clauses of the round so far). With ``max_clauses`` the search stops with
+    ``answer=None`` as soon as there are more clauses than that.
+    """
+    clauses = set(to_cnf(And(kb, Not(query))))
+    rounds = 0
+    while True:
+        rounds += 1
+        new: set[frozenset] = set()
+        ordered = sorted(clauses, key=_clause_key)
+        for c1, c2 in itertools.combinations(ordered, 2):
+            resolvents = resolve(c1, c2)
+            if frozenset() in resolvents:
+                return ResolutionStats(True, len(clauses) + len(new) + 1, rounds)
+            new |= resolvents - clauses
+            if max_clauses is not None and len(clauses) + len(new) > max_clauses:
+                return ResolutionStats(None, len(clauses) + len(new), rounds)
+        if not new:  # nothing that was not there before
+            return ResolutionStats(False, len(clauses), rounds)
+        clauses |= new
+
+
+def pl_resolution(kb, query) -> bool:
+    """KB ⊨ query by resolution: KB ∧ ¬query in CNF leads to the empty clause."""
+    return bool(resolution_stats(kb, query).answer)
+
+
+@dataclass
+class ResolutionStep:
+    """Clause ``number`` is the resolvent of clauses ``left`` and ``right`` (numbered from 1)."""
+
+    number: int
+    left: int
+    right: int
+    resolvent: frozenset
+
+
+def refutation(clauses: list[frozenset]) -> list[ResolutionStep]:
+    """The steps that derive □ from ``clauses``, numbered after them; [] if there is none.
+
+    Saturation in rounds over the numbered clauses, pairs in order of their numbers;
+    the steps that □ depends on are kept and renumbered.
+    """
+    known = list(dict.fromkeys(clauses))
+    if len(known) != len(clauses):
+        raise ValueError("the clauses must be distinct")
+    parents: dict[int, tuple[int, int]] = {}
+    index = {c: i for i, c in enumerate(known)}
+    empty = None
+    while empty is None:
+        added = []
+        count = len(known)
+        for i, j in itertools.combinations(range(count), 2):
+            for resolvent in sorted(resolve(known[i], known[j]), key=_clause_key):
+                if resolvent in index or resolvent in added:
+                    continue
+                added.append(resolvent)
+                index[resolvent] = count + len(added) - 1
+                parents[index[resolvent]] = (i, j)
+                if not resolvent:
+                    empty = index[resolvent]
+                    break
+            if empty is not None:
+                break
+        if not added:
+            return []
+        known.extend(added)
+    needed: set[int] = set()
+    stack = [empty]
+    while stack:
+        k = stack.pop()
+        if k in parents and k not in needed:
+            needed.add(k)
+            stack.extend(parents[k])
+    number = {i: i + 1 for i in range(len(clauses))}
+    steps = []
+    for k in sorted(needed):
+        number[k] = len(clauses) + len(steps) + 1
+        left, right = parents[k]
+        steps.append(ResolutionStep(number[k], number[left], number[right], known[k]))
+    return steps
+
+
+# --- SAT: DPLL, WalkSAT and random 3-SAT ------------------------------------------------
+
+
+def _true_literal(lit: str, model: dict[str, bool]) -> bool | None:
+    name = lit.lstrip("~")
+    if name not in model:
+        return None
+    return model[name] != lit.startswith("~")
+
+
+def dpll(clauses) -> tuple[dict[str, bool] | None, int]:
+    """A model of the clauses (or None) and the number of DPLL calls.
+
+    Early termination, unit clauses and splitting on the first symbol of the first
+    open clause. Symbols the search did not need to set are False in the model.
+    """
+    clauses = [frozenset(c) for c in clauses]
+    names = sorted({lit.lstrip("~") for c in clauses for lit in c})
+    calls = 0
+
+    def search(open_clauses: list[frozenset], model: dict[str, bool]) -> dict | None:
+        nonlocal calls
+        calls += 1
+        while True:
+            remaining = []
+            for c in open_clauses:
+                values = [_true_literal(lit, model) for lit in c]
+                if any(v is True for v in values):
+                    continue
+                rest = frozenset(lit for lit, v in zip(c, values) if v is None)
+                if not rest:
+                    return None
+                remaining.append(rest)
+            open_clauses = remaining
+            if not open_clauses:
+                return model
+            unit = next((c for c in open_clauses if len(c) == 1), None)
+            if unit is None:
+                break
+            (lit,) = unit
+            model = {**model, lit.lstrip("~"): not lit.startswith("~")}
+        name = min(open_clauses[0], key=lambda lit: lit.lstrip("~")).lstrip("~")
+        return search(open_clauses, {**model, name: True}) or search(
+            open_clauses, {**model, name: False}
+        )
+
+    model = search(clauses, {})
+    if model is None:
+        return None, calls
+    return {name: model.get(name, False) for name in names}, calls
+
+
+def walksat(
+    clauses, p: float = 0.5, max_flips: int = 10_000, rng: random.Random | None = None
+) -> tuple[dict[str, bool] | None, int]:
+    """WalkSAT: a model (or None after ``max_flips``) and the number of flips made.
+
+    Start from a random model. While some clause is false, pick one at random and flip
+    one of its symbols: a random one with probability ``p``, otherwise the one that
+    leaves the fewest false clauses.
+    """
+    rng = rng or random.Random()
+    clauses = [frozenset(c) for c in clauses]
+    if any(not c for c in clauses):
+        return None, 0
+    names = sorted({lit.lstrip("~") for c in clauses for lit in c})
+    model = {name: rng.random() < 0.5 for name in names}
+
+    def false_clauses() -> list[frozenset]:
+        return [c for c in clauses if not any(_true_literal(lit, model) for lit in c)]
+
+    for flip in range(max_flips):
+        false = false_clauses()
+        if not false:
+            return model, flip
+        chosen = rng.choice(false)
+        if rng.random() < p:
+            name = rng.choice(sorted(chosen)).lstrip("~")
+        else:
+            best = None
+            for lit in sorted(chosen):
+                candidate = lit.lstrip("~")
+                model[candidate] = not model[candidate]
+                broken = len(false_clauses())
+                model[candidate] = not model[candidate]
+                if best is None or broken < best[0]:
+                    best = (broken, candidate)
+            name = best[1]
+        model[name] = not model[name]
+    return (model, max_flips) if not false_clauses() else (None, max_flips)
+
+
+def random_3sat(n: int, m: int, rng: random.Random) -> list[frozenset]:
+    """``m`` random clauses over ``X1 … Xn``: three distinct symbols each, random signs."""
+    names = [f"X{i}" for i in range(1, n + 1)]
+    clauses = []
+    for _ in range(m):
+        chosen = rng.sample(names, 3)
+        clauses.append(frozenset(name if rng.random() < 0.5 else "~" + name for name in chosen))
+    return clauses
+
+
+# --- 5.5: unification -------------------------------------------------------------------
+
+
+def occurs(var: Var, term, theta: dict) -> bool:
+    """Whether ``var`` occurs in ``term``, looking through the bindings of ``theta``."""
+    if term == var:
+        return True
+    if isinstance(term, Var) and term in theta:
+        return occurs(var, theta[term], theta)
+    if isinstance(term, Compound):
+        return any(occurs(var, arg, theta) for arg in term.args)
+    return False
+
+
+def unify(x, y, theta: dict) -> dict | None:
+    """A most general unifier of ``x`` and ``y`` that extends ``theta``, or None.
+
+    AIMA's UNIFY: ``theta`` is not changed; a new dict is returned when a binding is
+    added. The result may be triangular (a variable bound to a bound variable).
+    """
+    if theta is None:
+        return None
+    if x == y:
+        return theta
+    if isinstance(x, Var):
+        return _unify_var(x, y, theta)
+    if isinstance(y, Var):
+        return _unify_var(y, x, theta)
+    if isinstance(x, Compound) and isinstance(y, Compound):
+        if x.op != y.op or len(x.args) != len(y.args):
+            return None
+        for a, b in zip(x.args, y.args):
+            theta = unify(a, b, theta)
+            if theta is None:
+                return None
+        return theta
+    return None
+
+
+def _unify_var(var: Var, x, theta: dict) -> dict | None:
+    if var in theta:
+        return unify(theta[var], x, theta)
+    if isinstance(x, Var) and x in theta:
+        return unify(var, theta[x], theta)
+    if occurs(var, x, theta):
+        return None
+    return {**theta, var: x}
+
+
+@dataclass
+class UnifyStep:
+    """One comparison of UNIFY: the two expressions, what happened, and θ after it.
+
+    ``action`` is one of ``same`` (the same predicate or function: compare the
+    arguments), ``equal`` (identical), ``bind`` (a new binding), ``lookup`` (a bound
+    variable: compare its value instead), ``occurs`` (failure by the occurs check),
+    ``clash`` (different constants, predicates or functions), ``arity`` (different
+    numbers of arguments).
+    """
+
+    left: object
+    right: object
+    action: str
+    theta: dict | None
+
+
+def unify_steps(x, y) -> tuple[list[UnifyStep], dict | None]:
+    """UNIFY from an empty θ with every comparison recorded (for the lesson's tables)."""
+    steps: list[UnifyStep] = []
+
+    def go(a, b, theta):
+        if theta is None:
+            return None
+        if a == b:
+            steps.append(UnifyStep(a, b, "equal", theta))
+            return theta
+        if isinstance(a, Var) or isinstance(b, Var):
+            var, other = (a, b) if isinstance(a, Var) else (b, a)
+            if var in theta:
+                steps.append(UnifyStep(a, b, "lookup", theta))
+                return go(theta[var], other, theta)
+            if isinstance(other, Var) and other in theta:
+                steps.append(UnifyStep(a, b, "lookup", theta))
+                return go(var, theta[other], theta)
+            if occurs(var, other, theta):
+                steps.append(UnifyStep(a, b, "occurs", None))
+                return None
+            theta = {**theta, var: other}
+            steps.append(UnifyStep(a, b, "bind", theta))
+            return theta
+        if isinstance(a, Compound) and isinstance(b, Compound):
+            if a.op != b.op:
+                steps.append(UnifyStep(a, b, "clash", None))
+                return None
+            if len(a.args) != len(b.args):
+                steps.append(UnifyStep(a, b, "arity", None))
+                return None
+            steps.append(UnifyStep(a, b, "same", theta))
+            for p, q in zip(a.args, b.args):
+                theta = go(p, q, theta)
+                if theta is None:
+                    return None
+            return theta
+        steps.append(UnifyStep(a, b, "clash", None))
+        return None
+
+    return steps, go(x, y, {})
