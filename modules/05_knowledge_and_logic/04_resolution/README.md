@@ -99,7 +99,7 @@ function PL-RESOLVE(Ci, Cj) returns a set of clauses
     return resolvents
 ```
 
-Note the stopping rule. When *α* does not follow, every round still produces resolvents, only they are all in the set already. So we ask whether anything **new** appeared, not whether any resolvent was produced.
+Note the stopping rule. When *α* does not follow, the last round still produces resolvents, only they are all in the set already. So we ask whether anything **new** appeared, not whether any resolvent was produced.
 
 ### Soundness and completeness
 
@@ -238,7 +238,7 @@ Write in `task.py` the list `PROOF` with steps `(i, j, resolvent)`: the resolven
 2. **Half of the pair stays.** *L* is removed from one clause, but ¬*L* is not removed from the other. The resolvent then contains ¬*L* and is weaker than it should be. The proof does not reach □.
 3. **Forgetting to negate the query.** *α* goes into the clauses of KB instead of ¬*α*. Resolution then checks whether KB ∧ *α* is contradictory, which is a different thing altogether.
 4. **One round.** Resolvents are not resolved further with other clauses. That works only for one-step proofs.
-5. **Waiting for an empty round.** The loop ends only when a round produces no resolvent at all. When the conclusion does not follow, every round produces old resolvents and the loop never ends.
+5. **Waiting for an empty round.** The loop ends only when a round produces no resolvent at all. When the conclusion does not follow, after a while every round produces only old resolvents and the loop never ends.
 
 The lesson's tests catch each of these mistakes.
 

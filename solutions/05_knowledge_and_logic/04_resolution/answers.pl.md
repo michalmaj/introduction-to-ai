@@ -75,12 +75,12 @@ To ten sam dowód co w sekcji „Intuicja” lekcji, tylko z zaprzeczeniem pytan
 
 ## Część B
 
-Rozwiązanie wzorcowe odpowiada pseudokodowi z lekcji: `resolve` przechodzi po literałach pierwszej klauzuli i pomija tautologie, a `pl_resolution` rozwiązuje wszystkie pary klauzul runda po rundzie i kończy, gdy w rundzie nie pojawi się nic nowego.
+Rozwiązanie wzorcowe odpowiada pseudokodowi z lekcji: `resolve` przechodzi po literałach pierwszej klauzuli i pomija tautologie, a `pl_resolution` stosuje rezolucję do wszystkich par klauzul runda po rundzie i kończy, gdy w rundzie nie pojawi się nic nowego.
 
 Alternatywy:
 
 - [resolve_keeps_tautologies.py](alternatives/resolve_keeps_tautologies.py) zostawia rezolwenty z parą *A* i ¬*A*. Jest poprawna, ale wolniejsza: w małej hali robota jedno pytanie wymaga kilka razy więcej pracy;
-- [given_clause_loop.py](alternatives/given_clause_loop.py) bierze klauzule po kolei z kolejki i rozwiązuje każdą tylko z klauzulami wziętymi wcześniej, więc żadna para nie jest rozwiązywana dwa razy.
+- [given_clause_loop.py](alternatives/given_clause_loop.py) bierze klauzule po kolei z kolejki i stosuje rezolucję do każdej z nich tylko z klauzulami wziętymi wcześniej, więc żadnej pary nie sprawdza dwa razy.
 
 ## Pytania kontrolne
 
@@ -104,7 +104,7 @@ Dobra odpowiedź zawiera:
 
 ### 3. Wnioskowanie w przód jako rezolucja
 
-Reguła *a* ∧ *b* ⇒ *c* to klauzula Horna ¬*a* ∨ ¬*b* ∨ *c*, a fakt *a* to klauzula jednostkowa. Rezolucja faktu z regułą usuwa jedną przesłankę: ¬*b* ∨ *c*. Gdy usunie wszystkie, zostaje fakt *c*. Licznik przesłanek z lekcji 5.2 to właśnie liczba zaprzeczonych literałów (przesłanek), które jeszcze zostały w takiej klauzuli. Wnioskowanie w przód rozwiązuje tylko klauzule jednostkowe (fakty) z regułami, a każdy fakt odpala każdą regułę najwyżej raz. Dlatego jego praca jest proporcjonalna do rozmiaru bazy. Ogólna rezolucja rozwiązuje dowolne pary klauzul i może tworzyć coraz dłuższe klauzule, a tych jest wykładniczo wiele.
+Reguła *a* ∧ *b* ⇒ *c* to klauzula Horna ¬*a* ∨ ¬*b* ∨ *c*, a fakt *a* to klauzula jednostkowa. Rezolucja faktu z regułą usuwa jedną przesłankę: ¬*b* ∨ *c*. Gdy usunie wszystkie, zostaje fakt *c*. Licznik przesłanek z lekcji 5.2 to właśnie liczba zaprzeczonych literałów (przesłanek), które jeszcze zostały w takiej klauzuli. Wnioskowanie w przód stosuje rezolucję tylko do faktów (klauzul jednostkowych) i reguł, a każdy fakt odpala każdą regułę najwyżej raz. Dlatego jego praca jest proporcjonalna do rozmiaru bazy. Ogólna rezolucja łączy dowolne pary klauzul i może tworzyć coraz dłuższe klauzule, a tych jest wykładniczo wiele.
 
 Dobra odpowiedź zawiera:
 
@@ -144,4 +144,4 @@ Wersja wzorcowa, ten sam komputer co przy poprzednich lekcjach:
 | Eksperyment 3: DPLL w hali 5 × 5 | 12 z 21 suchych pól, woda na (2, 5) i (3, 3), pytania do 29 symboli, ok. 0,01 s |
 | Eksperyment 4: spełnialne formuły (40 symboli, po 20) | 20/20 do *m*/*n* = 3,5; 16/20 przy 4 i 4,25; 8/20 przy 4,5; 2/20 przy 5; 0/20 przy 6 i 7 |
 | Eksperyment 4: mediana wywołań DPLL | 18, 20, 38, 80, 80, 136, 100, 65, 44 dla *m*/*n* = 2, 3, 3,5, 4, 4,25, 4,5, 5, 6, 7 |
-| Eksperyment 4: WalkSAT | znalazł model każdej spełnialnej formuły |
+| Eksperyment 4: WalkSAT | znalazł model każdej spełnialnej formuły; mediana zmian 10, 30, 94, 86, 170, 296, 486 dla *m*/*n* = 2, 3, 3,5, 4, 4,25, 4,5, 5 |

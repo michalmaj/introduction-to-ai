@@ -73,7 +73,7 @@ Rezolucja nie wyprowadza każdego wniosku wprost. Z samego *A* nie da się na pr
 
 > KB ⊨ *α* wtedy i tylko wtedy, gdy KB ∧ ¬*α* nie ma żadnego modelu.
 
-Zapisujemy KB ∧ ¬*α* w postaci koniunkcyjnej i rozwiązujemy pary klauzul tak długo, aż pojawi się □. Wtedy KB ∧ ¬*α* jest sprzeczne, więc *α* wynika z KB. Jeśli nowe klauzule przestają się pojawiać, a □ nie ma, to *α* z KB nie wynika.
+Zapisujemy KB ∧ ¬*α* w postaci koniunkcyjnej i stosujemy rezolucję do par klauzul tak długo, aż pojawi się □. Wtedy KB ∧ ¬*α* jest sprzeczne, więc *α* wynika z KB. Jeśli nowe klauzule przestają się pojawiać, a □ nie ma, to *α* z KB nie wynika.
 
 Każda rezolwenta składa się z literałów, które już występowały, a *n* symboli daje skończenie wiele różnych klauzul. Nowe klauzule kiedyś więc się skończą i przeszukiwanie zawsze się zatrzymuje.
 
@@ -99,7 +99,7 @@ function PL-RESOLVE(Ci, Cj) returns a set of clauses
     return resolvents
 ```
 
-Zwróć uwagę na warunek zakończenia. Gdy *α* nie wynika, każda runda nadal tworzy rezolwenty, tyle że wszystkie już są w zbiorze. Dlatego pytamy, czy pojawiło się coś **nowego**, a nie czy powstała jakakolwiek rezolwenta.
+Zwróć uwagę na warunek zakończenia. Gdy *α* nie wynika, ostatnia runda nadal tworzy rezolwenty, tyle że wszystkie już są w zbiorze. Dlatego pytamy, czy pojawiło się coś **nowego**, a nie czy powstała jakakolwiek rezolwenta.
 
 ### Poprawność i zupełność
 
@@ -237,8 +237,8 @@ Wpisz w `task.py` listę `PROOF` z krokami `(i, j, rezolwenta)`: rezolwenta klau
 1. **Dwie pary naraz.** Gdy klauzule mają dwie pary przeciwnych literałów, obie znikają w jednej rezolwencie. Z (*A* ∨ *B*) oraz (¬*A* ∨ ¬*B*) wychodzi wtedy □, choć obie klauzule mogą być prawdziwe.
 2. **Połowa pary zostaje.** Z jednej klauzuli usuwamy *L*, ale z drugiej nie usuwamy ¬*L*. Rezolwenta zawiera wtedy ¬*L* i jest słabsza, niż powinna. Dowód nie dochodzi do □.
 3. **Zapomniane zaprzeczenie pytania.** Do klauzul KB trafia *α* zamiast ¬*α*. Rezolucja sprawdza wtedy, czy KB ∧ *α* jest sprzeczne, czyli zupełnie inną rzecz.
-4. **Jedna runda.** Rezolwenty nie są dalej rozwiązywane z innymi klauzulami. Działa to tylko przy dowodach w jednym kroku.
-5. **Czekanie na pustą rundę.** Pętla kończy się dopiero wtedy, gdy runda nie wytworzy żadnej rezolwenty. Gdy wniosek nie wynika, każda runda wytwarza stare rezolwenty i pętla nigdy się nie kończy.
+4. **Jedna runda.** Do rezolwent nie stosuje się już rezolucji z innymi klauzulami. Działa to tylko przy dowodach w jednym kroku.
+5. **Czekanie na pustą rundę.** Pętla kończy się dopiero wtedy, gdy runda nie wytworzy żadnej rezolwenty. Gdy wniosek nie wynika, po pewnym czasie każda runda wytwarza już tylko stare rezolwenty i pętla nigdy się nie kończy.
 
 Testy lekcji wykrywają każdy z tych błędów.
 
@@ -285,7 +285,7 @@ Zacznij od `resolve`: testy `pl_resolution` najpierw sprawdzają, czy `resolve` 
 ## Czego testy nie sprawdzają
 
 - **Pomijania tautologii.** Pseudokod pomija rezolwenty z parą *A* i ¬*A*, ale testy przyjmą też wersję, która je zostawia. Działa ona poprawnie, tylko wolniej.
-- **Kolejności par i postaci CNF.** Każda kolejność rozwiązywania par jest dobra. W części A liczy się znaczenie klauzul, a nie ich zapis.
+- **Kolejności par i postaci CNF.** Pary klauzul można brać w dowolnej kolejności. W części A liczy się znaczenie klauzul, a nie ich zapis.
 - **Szybkości.** Wolny kod przejdzie, jeśli zmieści się w limicie kroków. Jeśli test zgłasza zbyt długie działanie, a warunek zakończenia jest dobry, bierz każdą parę klauzul tylko raz (`itertools.combinations`) i pomijaj tautologie.
 - **Zrozumienia.** Przechodzące testy nie dowodzą, że umiesz wyjaśnić, dlaczego rezolucja jest zupełna.
 - **Obejścia zakazu importu.** Test wykrywa zwykły import `introai.logic.reference`, ale nie każdą sztuczkę.
