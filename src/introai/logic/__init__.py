@@ -1,5 +1,21 @@
-"""Knowledge, logic and inference (module 5): formulas, the flooded hall and rules."""
+"""Knowledge, logic and inference (module 5).
 
+Formulas, the flooded hall, rules, CNF, and first-order terms and rules.
+"""
+
+from introai.logic.cnf import cnf_steps, negate, show_clause, to_cnf
+from introai.logic.fol import (
+    WAREHOUSE,
+    Compound,
+    Const,
+    FolRule,
+    Var,
+    fol_forward_chain,
+    parse_fol_rule,
+    parse_term,
+    read_fol_rules,
+    subst,
+)
 from introai.logic.formula import (
     And,
     Iff,
@@ -27,6 +43,20 @@ from introai.logic.rules import (
 )
 
 __all__ = [
+    "WAREHOUSE",
+    "Compound",
+    "Const",
+    "FolRule",
+    "Var",
+    "cnf_steps",
+    "fol_forward_chain",
+    "negate",
+    "parse_fol_rule",
+    "parse_term",
+    "read_fol_rules",
+    "show_clause",
+    "subst",
+    "to_cnf",
     "DIAGNOSES",
     "HALLS_DIR",
     "RULES_DIR",

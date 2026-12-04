@@ -1,0 +1,62 @@
+# Storage in the warehouse (lesson 5.5): first-order rules and facts.
+# A rule: when all the atoms on the left hold, the atom on the right holds.
+# Variables start with a lower-case letter, constants and predicates with an upper-case one.
+
+# Where products are stored
+On(p, s) & ShelfIn(s, z) => Stored(p, z)
+
+# Storage rules: a chilled product outside the cold, a flammable one next to the chargers
+Chilled(p) & Stored(p, z) & Ambient(z) => Misplaced(p)
+Flammable(p) & Stored(p, z) & NearCharger(z) => Misplaced(p)
+
+# Which zones a robot can reach from the dock
+Door(a, b) => Door(b, a)
+Door(a, b) => Reachable(a, b)
+Reachable(a, b) & Door(b, c) => Reachable(a, c)
+Stored(p, z) & Reachable(Dock, z) => Pickable(p)
+
+# Zones and doors (the mezzanine has no door yet)
+Door(Dock, AisleA)
+Door(AisleA, AisleB)
+Door(AisleA, ColdRoom)
+Door(AisleB, ChargingBay)
+Ambient(AisleA)
+Ambient(AisleB)
+Ambient(ChargingBay)
+Ambient(Mezzanine)
+NearCharger(ChargingBay)
+
+# Shelves
+ShelfIn(AisleA1, AisleA)
+ShelfIn(AisleA2, AisleA)
+ShelfIn(AisleA3, AisleA)
+ShelfIn(AisleB1, AisleB)
+ShelfIn(AisleB2, AisleB)
+ShelfIn(AisleB3, AisleB)
+ShelfIn(ColdRoom1, ColdRoom)
+ShelfIn(ColdRoom2, ColdRoom)
+ShelfIn(ColdRoom3, ColdRoom)
+ShelfIn(ChargingBay1, ChargingBay)
+ShelfIn(ChargingBay2, ChargingBay)
+ShelfIn(ChargingBay3, ChargingBay)
+ShelfIn(Mezzanine1, Mezzanine)
+ShelfIn(Mezzanine2, Mezzanine)
+ShelfIn(Mezzanine3, Mezzanine)
+
+# Products
+Chilled(Milk)
+Chilled(Yogurt)
+Chilled(Cheese)
+Chilled(Ice)
+Flammable(Paint)
+Flammable(Solvent)
+On(Milk, ColdRoom1)
+On(Yogurt, ColdRoom2)
+On(Cheese, AisleB1)
+On(Paint, ChargingBay2)
+On(Solvent, AisleA3)
+On(Bolts, AisleB2)
+On(Boxes, Mezzanine1)
+On(Cable, AisleA1)
+On(Ice, ColdRoom3)
+On(Batteries, ChargingBay1)
