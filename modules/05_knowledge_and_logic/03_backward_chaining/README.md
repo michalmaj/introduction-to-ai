@@ -305,7 +305,7 @@ A loop `for premise in rule.premises:` with `break` when `prove(premise, chain +
 ## What next
 
 - After your own attempt, compare with the solution and answers in [solutions/05_knowledge_and_logic/03_backward_chaining/](../../../solutions/05_knowledge_and_logic/03_backward_chaining/).
-- This is the last core lesson of module 5. The optional lessons on resolution and first-order logic are in preparation.
+- This is the last core lesson of module 5. The optional lessons are [5.4 Resolution](../04_resolution/README.md) and [5.5 Introduction to first-order logic](../05_first_order_logic/README.md).
 
 ## References
 

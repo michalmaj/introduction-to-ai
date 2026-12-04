@@ -305,7 +305,7 @@ Pętla `for premise in rule.premises:` z `break`, gdy `prove(premise, chain + [f
 ## Co dalej
 
 - Po własnej próbie porównaj się z rozwiązaniem i odpowiedziami w [solutions/05_knowledge_and_logic/03_backward_chaining/](../../../solutions/05_knowledge_and_logic/03_backward_chaining/).
-- To ostatnia lekcja core modułu 5. Lekcje opcjonalne o rezolucji i logice pierwszego rzędu są w przygotowaniu.
+- To ostatnia lekcja core modułu 5. Lekcje opcjonalne to [5.4 Rezolucja](../04_resolution/README.pl.md) i [5.5 Wprowadzenie do logiki pierwszego rzędu](../05_first_order_logic/README.pl.md).
 
 ## Bibliografia
 

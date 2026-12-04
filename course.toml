@@ -277,7 +277,7 @@ id = "5.4"
 dir = "04_resolution"
 title = { pl = "Rezolucja", en = "Resolution" }
 kind = "optional"
-status = "planned"
+status = "ready"
 requires = ["5.3"]
 
 [[module.lesson]]
@@ -285,7 +285,7 @@ id = "5.5"
 dir = "05_first_order_logic"
 title = { pl = "Wprowadzenie do logiki pierwszego rzędu", en = "Introduction to first-order logic" }
 kind = "optional"
-status = "planned"
+status = "ready"
 requires = ["5.3"]
 
 [[module]]

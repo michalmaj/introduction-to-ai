@@ -14,7 +14,7 @@ Po tym module:
 - zbudujesz mały system ekspertowy, który pyta tylko o potrzebne obserwacje i odpowiada na „dlaczego?” i „jak?”;
 - wskażesz ograniczenia podejścia symbolicznego: koszt wnioskowania, kruchość i brak niepewności.
 
-Lekcje opcjonalne o rezolucji i logice pierwszego rzędu są w przygotowaniu.
+Po lekcjach opcjonalnych dodatkowo udowodnisz wniosek rezolucją, porównasz ją z DPLL i WalkSAT oraz zapiszesz wiedzę o magazynie w logice pierwszego rzędu, z unifikacją zamiast tysięcy reguł.
 
 ## Lekcje
 
@@ -25,6 +25,11 @@ Lekcje core rób po kolei:
 - **5.1** wymaga tylko lekcji 1.3. Twoje sprawdzanie modeli prowadzi robota po hali z ukrytymi kałużami;
 - **5.2** zapisuje wiedzę serwisanta jako reguły; Twoje wnioskowanie w przód stawia diagnozy i porusza robota w hali w ułamku milisekundy;
 - **5.3** odwraca kierunek: Twoje wnioskowanie wstecz pyta tylko o potrzebne objawy, a program `consult.py` pozwala z nim porozmawiać.
+
+Lekcje opcjonalne, po lekcji 5.3, w dowolnej kolejności:
+
+- **5.4** dowodzi wniosków jedną regułą, rezolucją: Twoja rezolucja prowadzi robota po hali, a DPLL i WalkSAT pokazują, jak szybciej sprawdzać spełnialność;
+- **5.5** przechodzi do logiki pierwszego rzędu: Twoja unifikacja napędza wnioskowanie w przód na faktach i regułach o magazynie.
 
 ## Dokąd to prowadzi
 
