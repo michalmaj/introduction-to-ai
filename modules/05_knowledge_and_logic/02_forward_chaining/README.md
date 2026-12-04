@@ -87,7 +87,7 @@ function FC-ENTAILS(rules, facts, q) returns true or false
 
 Horn rules cannot have a disjunction in the conclusion. The sentence "a damp cell ⇒ water on one of the neighbours" of lesson 5.1 is *D* ⇒ *W*<sub>1</sub> ∨ *W*<sub>2</sub> ∨ …, not a rule with a single conclusion. The safety of cells, however, can be written as Horn rules: "a visited dry cell ⇒ each of its neighbours is safe". In experiment 2 the robot on such rules gets as far as the robot with model checking, in a fraction of a millisecond, but it does not know where the water is.
 
-Horn rules are also **monotonic**: a new rule can only add conclusions. Exceptions such as "the robot works, unless…" cannot be written in them directly.
+Like all of classical logic, Horn rules are **monotonic**: a new fact or a new rule can only add conclusions. Exceptions such as "the robot works, unless…" cannot be written in them directly.
 
 ### Limitations
 

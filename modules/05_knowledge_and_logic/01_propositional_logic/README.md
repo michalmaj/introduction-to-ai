@@ -195,7 +195,9 @@ The frontier cells (2, 1), (2, 3) and (3, 2) may each have water or not: 8 assig
 - unknown: (3, 2)
 <!-- /generated -->
 
-The robot does not have to go through all symbols. The frontier cells are enough, because water on the remaining cells can be anything anyway. Cell (1, 3) is damp and the robot has stood on its neighbour (1, 2), so water must stand on (2, 3). Cell (2, 2) is damp, but the water on (2, 3) already explains that, so nothing is known about (3, 2). Cell (2, 1) is next to the dry (1, 1), so it is safe.
+We chose this route by hand to show all three cases. The robot of this lesson would go to (2, 1) after (1, 3), the first safe cell in row order, but here too each move was safe when it was made.
+
+The frontier cells are enough for the table. The other symbols of the base have forced values: the visited cells have no water, because the robot stood on them, and the robot measured how damp they are. Cells further from the frontier do not appear in the base. The function `tt_entails` goes through all symbols, but only the assignments with these forced values are models of the base. Cell (1, 3) is damp and the robot has stood on its neighbour (1, 2), so water must stand on (2, 3). Cell (2, 2) is damp, but the water on (2, 3) already explains that, so nothing is known about (3, 2). Cell (2, 1) is next to the dry (1, 1), so it is safe.
 
 ### Your turn
 

@@ -195,7 +195,9 @@ Na każdym z pól granicy (2, 1), (2, 3) i (3, 2) może stać woda albo nie: 8 p
 - nie wiadomo: (3, 2)
 <!-- /generated -->
 
-Robot nie musi przeglądać wszystkich symboli. Wystarczą pola z granicy, bo wodę na pozostałych polach i tak może mieć dowolnie. Pole (1, 3) jest wilgotne, a na jego sąsiedzie (1, 2) robot już stał, więc woda musi stać na (2, 3). Pole (2, 2) jest wilgotne, ale to już wyjaśnia woda na (2, 3), więc o (3, 2) nic nie wiadomo. Pole (2, 1) sąsiaduje z suchym (1, 1), więc jest bezpieczne.
+Tę trasę wybraliśmy ręcznie, żeby pokazać wszystkie trzy przypadki. Robot z tej lekcji po (1, 3) pojechałby na (2, 1), pierwsze bezpieczne pole w kolejności wierszy, ale i tutaj każdy ruch był bezpieczny w chwili wykonania.
+
+Do tabeli wystarczą pola z granicy. Pozostałe symbole bazy mają wartości wymuszone: na odwiedzonych polach nie ma wody, bo robot na nich stał, a ich wilgotność robot zmierzył. Pola dalej od granicy w bazie się nie pojawiają. Funkcja `tt_entails` przegląda wszystkie symbole, ale modelami bazy są tylko przypisania z tymi wymuszonymi wartościami. Pole (1, 3) jest wilgotne, a na jego sąsiedzie (1, 2) robot już stał, więc woda musi stać na (2, 3). Pole (2, 2) jest wilgotne, ale to już wyjaśnia woda na (2, 3), więc o (3, 2) nic nie wiadomo. Pole (2, 1) sąsiaduje z suchym (1, 1), więc jest bezpieczne.
 
 ### Twoja kolej
 

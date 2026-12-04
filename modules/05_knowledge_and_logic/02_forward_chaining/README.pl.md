@@ -87,7 +87,7 @@ function FC-ENTAILS(rules, facts, q) returns true or false
 
 Z regułami Horna nie da się zapisać alternatywy we wniosku. Zdanie „pole wilgotne ⇒ woda na którymś z sąsiadów” z lekcji 5.1 to *D* ⇒ *W*<sub>1</sub> ∨ *W*<sub>2</sub> ∨ …, a nie reguła z jednym wnioskiem. Bezpieczeństwo pól da się jednak zapisać regułami Horna: „pole odwiedzone i suche ⇒ każdy jego sąsiad jest bezpieczny”. W eksperymencie 2 robot na takich regułach dojeżdża tak samo daleko jak robot ze sprawdzaniem modeli, w ułamku milisekundy, ale nie wie, gdzie stoi woda.
 
-Reguły Horna są też **monotoniczne**: nowa reguła może tylko dodać wnioski. Wyjątków typu „robot jest sprawny, chyba że…” nie da się w nich wprost zapisać.
+Jak cała logika klasyczna, reguły Horna są **monotoniczne**: nowy fakt albo nowa reguła może tylko dodać wnioski. Wyjątków typu „robot jest sprawny, chyba że…” nie da się w nich wprost zapisać.
 
 ### Ograniczenia
 
