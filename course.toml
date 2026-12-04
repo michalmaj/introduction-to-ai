@@ -253,7 +253,7 @@ id = "5.1"
 dir = "01_propositional_logic"
 title = { pl = "Reprezentacja wiedzy i logika zdań", en = "Knowledge representation and propositional logic" }
 kind = "core"
-status = "planned"
+status = "ready"
 requires = ["1.3"]
 
 [[module.lesson]]
@@ -261,7 +261,7 @@ id = "5.2"
 dir = "02_forward_chaining"
 title = { pl = "Reguły i wnioskowanie w przód", en = "Rules and forward chaining" }
 kind = "core"
-status = "planned"
+status = "ready"
 requires = ["5.1"]
 
 [[module.lesson]]
@@ -269,7 +269,7 @@ id = "5.3"
 dir = "03_backward_chaining"
 title = { pl = "Wnioskowanie wstecz i system ekspertowy", en = "Backward chaining and an expert system" }
 kind = "core"
-status = "planned"
+status = "ready"
 requires = ["5.2"]
 
 [[module.lesson]]

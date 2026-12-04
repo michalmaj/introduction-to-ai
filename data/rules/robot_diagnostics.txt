@@ -1,0 +1,35 @@
+# Diagnostics of a warehouse robot (lessons 5.2 and 5.3).
+# One rule per line: when all the facts on the left hold, the fact on the right holds.
+# The facts that no rule concludes are observations: someone has to tell the system.
+
+# Power
+battery_light_red & charging_slow => power_fault
+power_fault & charger_led_on => battery_worn
+power_fault & charger_led_off => charger_fault
+battery_worn => replace_battery
+charger_fault => repair_charger
+
+# Motor
+robot_slow & motor_hot => motor_overload
+motor_overload & load_over_limit => cargo_too_heavy
+motor_overload & load_normal => motor_worn
+cargo_too_heavy => reduce_load
+motor_worn => repair_motor
+
+# Wheels
+drifts_sideways & wheel_noise => bearing_worn
+drifts_sideways & tyre_pressure_low => tyre_flat
+bearing_worn => replace_bearing
+tyre_flat => inflate_tyre
+
+# Lidar
+stops_without_obstacle & lidar_window_dirty => lidar_blocked
+stops_without_obstacle & lidar_errors => lidar_fault
+lidar_blocked => clean_lidar
+lidar_fault => replace_lidar
+
+# Radio
+wifi_drops & far_from_access_point => weak_signal
+wifi_drops & near_access_point => radio_fault
+weak_signal => improve_coverage
+radio_fault => replace_radio

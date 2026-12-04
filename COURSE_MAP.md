@@ -60,9 +60,9 @@ Generated from `course.toml` — do not edit by hand. **Core** lessons form the 
 
 | ID | Lesson | Type | Requires | Status |
 |---|---|---|---|---|
-| 5.1 | Knowledge representation and propositional logic | core | 1.3 | planned |
-| 5.2 | Rules and forward chaining | core | 5.1 | planned |
-| 5.3 | Backward chaining and an expert system | core | 5.2 | planned |
+| 5.1 | [Knowledge representation and propositional logic](modules/05_knowledge_and_logic/01_propositional_logic/README.md) | core | 1.3 | ready |
+| 5.2 | [Rules and forward chaining](modules/05_knowledge_and_logic/02_forward_chaining/README.md) | core | 5.1 | ready |
+| 5.3 | [Backward chaining and an expert system](modules/05_knowledge_and_logic/03_backward_chaining/README.md) | core | 5.2 | ready |
 | 5.4 | Resolution | optional | 5.3 | planned |
 | 5.5 | Introduction to first-order logic | optional | 5.3 | planned |
 
