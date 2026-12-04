@@ -144,4 +144,4 @@ The reference version, on the same computer as the earlier lessons:
 | Experiment 3: DPLL in the 5 × 5 hall | 12 of 21 dry cells, water on (2, 5) and (3, 3), questions of up to 29 symbols, about 0.01 s |
 | Experiment 4: satisfiable formulas (40 symbols, 20 each) | 20/20 up to *m*/*n* = 3.5; 16/20 at 4 and 4.25; 8/20 at 4.5; 2/20 at 5; 0/20 at 6 and 7 |
 | Experiment 4: median DPLL calls | 18, 20, 38, 80, 80, 136, 100, 65, 44 for *m*/*n* = 2, 3, 3.5, 4, 4.25, 4.5, 5, 6, 7 |
-| Experiment 4: WalkSAT | found a model of every satisfiable formula |
+| Experiment 4: WalkSAT | found a model of every satisfiable formula; median flips 10, 30, 94, 86, 170, 296, 486 for *m*/*n* = 2, 3, 3.5, 4, 4.25, 4.5, 5 |
