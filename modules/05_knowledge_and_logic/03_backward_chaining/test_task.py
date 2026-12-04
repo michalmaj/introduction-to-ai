@@ -242,6 +242,17 @@ def test_cyclic_rules_terminate(impl):
             f"{proof!r} after asking {asked}; expected no proof after asking only c (chain [a])",
             pytrace=False,
         )
+    rules = rules_of("a & b => g\nb => a\no => a\na => b")
+    proof, asked = prove(impl, rules, "g", {"o": True})
+    if proof is None:
+        pytest.fail(
+            "with the rules a ∧ b ⇒ g, b ⇒ a, o ⇒ a, a ⇒ b and o answered yes, g follows, but "
+            "backward_chain found no proof. While proving a, the goal b failed only because its "
+            "proof came back to a; later, with a proved from o, b succeeds. Remember the answers "
+            "to questions, not the goals that failed.",
+            pytrace=False,
+        )
+    check_proof(proof, rules, {"o": True})
 
 
 def test_the_proof_uses_rules_from_the_base(impl):

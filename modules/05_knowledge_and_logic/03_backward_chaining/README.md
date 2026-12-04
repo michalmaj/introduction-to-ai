@@ -197,6 +197,7 @@ Think of a robot with some fault and answer `yes` or `no`; `why` shows what the 
 5. **A chain without its top.** The chain passed to `ask` lacks the first goal, so "why?" does not say why the system started at all.
 6. **A proof without its premises.** The proof of a goal keeps the rule but not the proofs of its premises, so the "how?" explanation stops after one step.
 7. **A flat explanation.** `explain` writes the premises' lines without indenting them, so it is not clear what follows from what.
+8. **Remembered failures.** The system remembers not only the answers but also the goals it failed to prove. A goal that failed only because its proof led back to a goal higher on the chain is never tried again, although later, by another path, it could be proved.
 
 The lesson's tests catch each of these mistakes.
 

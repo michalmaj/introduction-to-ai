@@ -197,6 +197,7 @@ Pomyśl o robocie z jakąś usterką i odpowiadaj `yes` albo `no`; `why` pokaże
 5. **Łańcuch bez celu głównego.** Do `ask` trafia łańcuch bez pierwszego celu, więc „dlaczego?” nie mówi, po co system w ogóle zaczął.
 6. **Dowód bez przesłanek.** Dowód celu zapamiętuje regułę, ale nie dowody jej przesłanek, więc wyjaśnienie „jak?” urywa się po jednym kroku.
 7. **Płaskie wyjaśnienie.** `explain` wypisuje linie przesłanek bez wcięć, więc nie widać, co z czego wynika.
+8. **Zapamiętane porażki.** System zapamiętuje nie tylko odpowiedzi, ale też cele, których nie udało się udowodnić. Cel, który zawiódł tylko dlatego, że jego dowód wracał do celu wyżej w łańcuchu, nie jest już próbowany, choć później, inną drogą, dałby się udowodnić.
 
 Testy lekcji wykrywają każdy z tych błędów.
 
