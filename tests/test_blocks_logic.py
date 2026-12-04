@@ -197,3 +197,152 @@ def test_exercise_answers_are_refused_in_lessons(tmp_path: Path, line, refused):
     page = lesson / "README.md"
     page.write_text(f"<!-- generated:{line} -->\n<!-- /generated -->\n")
     assert bool(process_file(page, check=False, repo_root=tmp_path)) == refused
+
+
+# --- lesson 5.4 and 5.5 -------------------------------------------------------------------
+
+CNF_WORKED_PL = """\
+Formuła: D11 ⇔ (W12 ∨ W21).
+
+| Krok | Formuła po kroku |
+|---|---|
+| 1. usuń ⇔ | (D11 ⇒ (W12 ∨ W21)) ∧ ((W12 ∨ W21) ⇒ D11) |
+| 2. usuń ⇒ | (¬D11 ∨ W12 ∨ W21) ∧ (¬(W12 ∨ W21) ∨ D11) |
+| 3. przesuń ¬ do symboli | (¬D11 ∨ W12 ∨ W21) ∧ ((¬W12 ∧ ¬W21) ∨ D11) |
+| 4. rozdziel ∨ względem ∧ | (¬D11 ∨ W12 ∨ W21) ∧ (¬W12 ∨ D11) ∧ (¬W21 ∨ D11) |
+
+Klauzule (kolejność literałów w klauzuli nie ma znaczenia):
+
+1. ¬D11 ∨ W12 ∨ W21
+2. D11 ∨ ¬W12
+3. D11 ∨ ¬W21"""
+
+
+def test_cnf_steps_of_the_worked_example():
+    assert render("cnf-steps", example="cnf_worked", lang="pl") == CNF_WORKED_PL
+
+
+def test_cnf_steps_inputs_and_english():
+    assert render("cnf-steps", example="cnf_exercise", lang="en", show="inputs") == (
+        "The formula: (P ⇒ Q) ⇔ R."
+    )
+    full = render("cnf-steps", example="cnf_exercise", lang="en")
+    assert "| 4. distribute ∨ over ∧ | (P ∨ R) ∧ (¬Q ∨ R) ∧ (¬R ∨ ¬P ∨ Q) |" in full
+    assert full.endswith("1. P ∨ R\n2. ¬Q ∨ R\n3. ¬P ∨ Q ∨ ¬R")
+
+
+RESOLUTION_WORKED_EN = """\
+The knowledge base KB: ¬D11; D11 ⇔ (W12 ∨ W21). The query: ¬W21.
+
+The clauses of KB ∧ ¬(¬W21) in CNF:
+
+1. ¬D11
+2. ¬D11 ∨ W12 ∨ W21
+3. D11 ∨ ¬W12
+4. D11 ∨ ¬W21
+5. W21 (from the negated query)
+
+| Clause | Resolvent of | Resolvent |
+|---|---|---|
+| 6 | 4 and 5 | D11 |
+| 7 | 1 and 6 | □ |
+
+The empty clause □ is a contradiction, so KB ⊨ ¬W21."""
+
+
+def test_resolution_trace_of_the_worked_example():
+    assert render("resolution-trace", example="resolution_worked", lang="en") == (
+        RESOLUTION_WORKED_EN
+    )
+
+
+def test_resolution_trace_inputs_in_polish():
+    inputs = render("resolution-trace", example="resolution_exercise", lang="pl", show="inputs")
+    assert inputs.startswith("Baza wiedzy KB: ¬W11; ¬W22; D12; D12 ⇔ (W11 ∨ W13 ∨ W22);")
+    assert inputs.endswith("12. D21 ∨ ¬W31\n13. ¬W13 (z zaprzeczenia pytania)")
+    assert "□" not in inputs
+    full = render("resolution-trace", example="resolution_exercise", lang="pl")
+    assert full.endswith("Klauzula pusta □ to sprzeczność, więc KB ⊨ W13.")
+    assert full.count("\n| 1") == 4  # steps 14–17
+
+
+UNIFY_WORKED_PL_PAIR_3 = "\n".join(
+    [
+        "**3. Knows(John, x) i Knows(y, Mother(y))**",
+        "",
+        "| Porównanie | Co się dzieje | θ po porównaniu |",
+        "|---|---|---|",
+        "| Knows(John, x) i Knows(y, Mother(y)) "
+        "| ten sam symbol Knows i tyle samo argumentów: porównujemy je po kolei | {} |",
+        "| John i y | nowe wiązanie y/John | {y/John} |",
+        "| x i Mother(y) | nowe wiązanie x/Mother(y) | {y/John, x/Mother(y)} |",
+        "",
+        "Najogólniejszy unifikator: {y/John, x/Mother(John)}. "
+        "Oba wyrażenia przechodzą w Knows(John, Mother(John)).",
+    ]
+)
+
+
+def test_unify_trace_of_the_worked_pairs():
+    text = render("unify-trace", example="unify_worked", lang="pl")
+    assert UNIFY_WORKED_PL_PAIR_3 in text
+    assert text.endswith(
+        "| x i Elizabeth | x ma już wartość John, więc porównujemy John i Elizabeth "
+        "| {x/John} |\n"
+        "| John i Elizabeth | różne symbole John i Elizabeth: porażka | — |\n\n"
+        "Brak unifikatora."
+    )
+
+
+def test_unify_trace_reports_the_occurs_check_in_english():
+    text = render("unify-trace", example="mgu_exercise", lang="en")
+    assert (
+        "| Zone(x) and y "
+        "| y occurs in Zone(x), that is in Zone(y): failure (the occurs check) | — |" in text
+    )
+    inputs = render("unify-trace", example="mgu_exercise", lang="en", show="inputs")
+    assert inputs.startswith("1. Stored(x, ColdRoom) and Stored(Milk, z)\n")
+    assert inputs.endswith("6. Stored(x, y) and Stored(z, z)")
+
+
+def test_show_explicit_keeps_the_operands_apart():
+    from introai.authoring.logic_blocks import show_explicit
+    from introai.logic.formula import parse
+
+    assert show_explicit(parse("B => C")) == "B ⇒ C"
+    assert show_explicit(parse("(A <=> B) => ~(C | B)")) == "(A ⇔ B) ⇒ ¬(C ∨ B)"
+    assert show_explicit(parse("A & B | C")) == "(A ∧ B) ∨ C"
+
+
+@pytest.mark.parametrize(
+    "line, refused",
+    [
+        ("cnf-steps example=cnf_exercise lang=pl", True),
+        ("cnf-steps example=cnf_exercise lang=pl show=inputs", False),
+        ("cnf-steps example=cnf_worked lang=en", False),
+        ("resolution-trace example=resolution_exercise lang=en", True),
+        ("resolution-trace example=resolution_exercise lang=en show=inputs", False),
+        ("unify-trace example=mgu_exercise lang=pl", True),
+        ("unify-trace example=mgu_exercise lang=pl show=inputs", False),
+        ("unify-trace example=unify_worked lang=pl", False),
+    ],
+)
+def test_part_2_exercise_answers_are_refused_in_lessons(tmp_path: Path, line, refused):
+    lesson = tmp_path / "modules" / "05_x" / "05_y"
+    lesson.mkdir(parents=True)
+    page = lesson / "README.md"
+    page.write_text(f"<!-- generated:{line} -->\n<!-- /generated -->\n")
+    assert bool(process_file(page, check=False, repo_root=tmp_path)) == refused
+
+
+@pytest.mark.parametrize(
+    "kind, params",
+    [
+        ("cnf-steps", {"example": "resolution_worked", "lang": "pl"}),
+        ("resolution-trace", {"example": "cnf_worked", "lang": "pl"}),
+        ("unify-trace", {"example": "unify_worked", "lang": "de"}),
+    ],
+)
+def test_bad_part_2_blocks_are_refused(kind, params):
+    with pytest.raises(BlockError):
+        render_block(kind, params)

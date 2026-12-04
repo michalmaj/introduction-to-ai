@@ -6,7 +6,13 @@
   felt, then the assignments of water to the frontier and what follows;
 - ``fc-trace example=NAME lang=pl|en [show=inputs]``: forward chaining, fact by fact;
 - ``bc-trace example=NAME lang=pl|en [show=inputs]``: backward chaining's questions
-  with their chains of goals, and the proof.
+  with their chains of goals, and the proof;
+- ``cnf-steps example=NAME lang=pl|en [show=inputs]``: a formula after each step of
+  the conversion to CNF, then its clauses;
+- ``resolution-trace example=NAME lang=pl|en [show=inputs]``: the numbered clauses of
+  KB ∧ ¬query and a refutation, step by step;
+- ``unify-trace example=NAME lang=pl|en [show=inputs]``: every comparison of UNIFY for
+  each pair, with θ after it, and the most general unifier.
 
 For Part A exercises (``LOGIC_EXERCISES``) lesson pages may show only the inputs.
 """
@@ -16,15 +22,20 @@ from __future__ import annotations
 import itertools
 
 from introai.authoring.wording import plural
+from introai.logic.cnf import cnf_clause_list, cnf_steps, negate, show_clause
 from introai.logic.examples import (
     LOGIC_EXAMPLES,
     LOGIC_EXERCISES,
     BackwardExample,
+    CnfExample,
     ForwardExample,
     HallExample,
+    ResolutionExample,
     TruthTableExample,
+    UnifyExample,
 )
-from introai.logic.formula import show
+from introai.logic.fol import Var, subst
+from introai.logic.formula import And, Iff, Implies, Not, Or, Symbol, show
 from introai.logic.hall import water
 from introai.logic.reference import (
     backward_chain,
@@ -32,7 +43,9 @@ from introai.logic.reference import (
     explain,
     forward_chain_steps,
     frontier_models,
+    refutation,
     tt_entails,
+    unify_steps,
 )
 
 KINDS = {
@@ -40,6 +53,9 @@ KINDS = {
     "hall-models": HallExample,
     "fc-trace": ForwardExample,
     "bc-trace": BackwardExample,
+    "cnf-steps": CnfExample,
+    "resolution-trace": ResolutionExample,
+    "unify-trace": UnifyExample,
 }
 
 
@@ -79,6 +95,37 @@ _TEXT = {
         "proved": "Cel {goal} wynika z reguły {k}. Dowód („jak?”):",
         "observed": "Cel {goal} jest obserwacją potwierdzoną przez użytkownika.",
         "failed": "Celu {goal} nie da się udowodnić.",
+        "formula": "Formuła: {formula}.",
+        "cnf_header": "| Krok | Formuła po kroku |",
+        "cnf_steps": {
+            "iff": "1. usuń ⇔",
+            "implies": "2. usuń ⇒",
+            "not": "3. przesuń ¬ do symboli",
+            "distribute": "4. rozdziel ∨ względem ∧",
+        },
+        "clauses": "Klauzule (kolejność literałów w klauzuli nie ma znaczenia):",
+        "tautology": "Pominięte, bo prawdziwe w każdym modelu: {clauses}.",
+        "res_kb": "Baza wiedzy KB: {sentences}. Pytanie: {query}.",
+        "res_clauses": "Klauzule KB ∧ {negated} w postaci CNF:",
+        "from_query": " (z zaprzeczenia pytania)",
+        "res_header": "| Klauzula | Rezolwenta klauzul | Rezolwenta |",
+        "res_pair": "{i} i {j}",
+        "res_end": "Klauzula pusta □ to sprzeczność, więc KB ⊨ {query}.",
+        "res_none": "Rezolucja nie prowadzi do klauzuli pustej, więc KB ⊭ {query}.",
+        "pair": "{a} i {b}",
+        "unify_header": "| Porównanie | Co się dzieje | θ po porównaniu |",
+        "compare": "{a} i {b}",
+        "same": "ten sam symbol {op} i tyle samo argumentów: porównujemy je po kolei",
+        "equal": "identyczne",
+        "bind": "nowe wiązanie {var}/{term}",
+        "lookup": "{var} ma już wartość {value}, więc porównujemy {value} i {other}",
+        "occurs": "{var} występuje w {term}: porażka (sprawdzenie wystąpień)",
+        "occurs_via": "{var} występuje w {term}, czyli w {resolved}: porażka "
+        "(sprawdzenie wystąpień)",
+        "clash": "różne symbole {a} i {b}: porażka",
+        "arity": "różna liczba argumentów: porażka",
+        "mgu": "Najogólniejszy unifikator: {theta}. Oba wyrażenia przechodzą w {common}.",
+        "no_mgu": "Brak unifikatora.",
     },
     "en": {
         "kb": "The knowledge base KB consists of the sentences: {sentences}. Queries: {queries}.",
@@ -111,6 +158,36 @@ _TEXT = {
         "proved": 'Goal {goal} is proved by rule {k}. The proof ("how?"):',
         "observed": "Goal {goal} is an observation the user confirmed.",
         "failed": "Goal {goal} cannot be proved.",
+        "formula": "The formula: {formula}.",
+        "cnf_header": "| Step | The formula after the step |",
+        "cnf_steps": {
+            "iff": "1. remove ⇔",
+            "implies": "2. remove ⇒",
+            "not": "3. move ¬ inwards",
+            "distribute": "4. distribute ∨ over ∧",
+        },
+        "clauses": "The clauses (the order of literals in a clause does not matter):",
+        "tautology": "Left out, because true in every model: {clauses}.",
+        "res_kb": "The knowledge base KB: {sentences}. The query: {query}.",
+        "res_clauses": "The clauses of KB ∧ {negated} in CNF:",
+        "from_query": " (from the negated query)",
+        "res_header": "| Clause | Resolvent of | Resolvent |",
+        "res_pair": "{i} and {j}",
+        "res_end": "The empty clause □ is a contradiction, so KB ⊨ {query}.",
+        "res_none": "Resolution does not reach the empty clause, so KB ⊭ {query}.",
+        "pair": "{a} and {b}",
+        "unify_header": "| Comparison | What happens | θ after it |",
+        "compare": "{a} and {b}",
+        "same": "the same symbol {op} with as many arguments: compare them in turn",
+        "equal": "identical",
+        "bind": "a new binding {var}/{term}",
+        "lookup": "{var} is already bound to {value}, so compare {value} and {other}",
+        "occurs": "{var} occurs in {term}: failure (the occurs check)",
+        "occurs_via": "{var} occurs in {term}, that is in {resolved}: failure (the occurs check)",
+        "clash": "different symbols {a} and {b}: failure",
+        "arity": "different numbers of arguments: failure",
+        "mgu": "Most general unifier: {theta}. Both expressions become {common}.",
+        "no_mgu": "No unifier.",
     },
 }
 
@@ -310,9 +387,160 @@ def render_bc_trace(params: dict[str, str]) -> str:
     return "\n\n".join(parts)
 
 
+def show_explicit(f) -> str:
+    """A formula with ¬ ∧ ∨ ⇒ ⇔ and parentheses around every compound operand."""
+
+    def part(child) -> str:
+        inner = show_explicit(child)
+        simple = isinstance(child, Symbol) or isinstance(child, Not)
+        return inner if simple else f"({inner})"
+
+    if isinstance(f, Symbol):
+        return f.name
+    if isinstance(f, Not):
+        return "¬" + part(f.operand)
+    if isinstance(f, (And, Or)):
+        return (" ∧ " if isinstance(f, And) else " ∨ ").join(part(op) for op in f.operands)
+    if isinstance(f, Implies):
+        return f"{part(f.antecedent)} ⇒ {part(f.consequent)}"
+    if isinstance(f, Iff):
+        return f"{part(f.left)} ⇔ {part(f.right)}"
+    raise TypeError(f"not a formula: {f!r}")
+
+
+def _numbered(items: list[str]) -> str:
+    return "\n".join(f"{k}. {item}" for k, item in enumerate(items, 1))
+
+
+def render_cnf_steps(params: dict[str, str]) -> str:
+    ex, text, inputs = _setup("cnf-steps", params)
+    parts = [text["formula"].format(formula=show_explicit(ex.formula))]
+    if inputs:
+        return parts[0]
+    steps = cnf_steps(ex.formula)
+    lines = [text["cnf_header"], _separator(2)]
+    lines += [_row([text["cnf_steps"][name], show_explicit(f)]) for name, f in steps]
+    parts.append("\n".join(lines))
+    clauses = cnf_clause_list(ex.formula)
+    parts.append(text["clauses"])
+    parts.append(_numbered([show_clause(c) for c in clauses]))
+    last = steps[-1][1]
+    conjuncts = last.operands if isinstance(last, And) else (last,)
+    dropped = []
+    for conjunct in conjuncts:
+        literals = conjunct.operands if isinstance(conjunct, Or) else (conjunct,)
+        names = {
+            lit.name if isinstance(lit, Symbol) else "~" + lit.operand.name for lit in literals
+        }
+        if any(negate(lit) in names for lit in names):
+            dropped.append(show_explicit(conjunct))
+    if dropped:
+        parts.append(text["tautology"].format(clauses="; ".join(dropped)))
+    return "\n\n".join(parts)
+
+
+def _negated(query) -> str:
+    if isinstance(query, Symbol):
+        return "¬" + query.name
+    return f"¬({show_explicit(query)})"
+
+
+def render_resolution_trace(params: dict[str, str]) -> str:
+    ex, text, inputs = _setup("resolution-trace", params)
+    clauses = ex.clauses
+    kb_clauses = []
+    for sentence in ex.sentences:
+        kb_clauses.extend(cnf_clause_list(sentence))
+    listed = [show_clause(c) + ("" if c in kb_clauses else text["from_query"]) for c in clauses]
+    parts = [
+        text["res_kb"].format(
+            sentences="; ".join(show_explicit(s) for s in ex.sentences),
+            query=show_explicit(ex.query),
+        ),
+        text["res_clauses"].format(negated=_negated(ex.query)),
+        _numbered(listed),
+    ]
+    if inputs:
+        return "\n\n".join(parts)
+    steps = refutation(clauses)
+    if not steps:
+        parts.append(text["res_none"].format(query=show_explicit(ex.query)))
+        return "\n\n".join(parts)
+    lines = [text["res_header"], _separator(3)]
+    for step in steps:
+        pair = text["res_pair"].format(i=step.left, j=step.right)
+        lines.append(_row([step.number, pair, show_clause(step.resolvent)]))
+    parts.append("\n".join(lines))
+    parts.append(text["res_end"].format(query=show_explicit(ex.query)))
+    return "\n\n".join(parts)
+
+
+def _theta(theta: dict | None) -> str:
+    if theta is None:
+        return "—"
+    return "{" + ", ".join(f"{var}/{term}" for var, term in theta.items()) + "}"
+
+
+def _unify_action(step, text: dict, before: dict) -> str:
+    a, b = step.left, step.right
+    if step.action == "same":
+        return text["same"].format(op=a.op)
+    if step.action == "equal":
+        return text["equal"]
+    if step.action in ("bind", "occurs"):
+        var, other = (a, b) if isinstance(a, Var) else (b, a)
+        if step.action == "bind":
+            return text["bind"].format(var=var, term=other)
+        resolved = subst(before, other)
+        if resolved == other:
+            return text["occurs"].format(var=var, term=other)
+        return text["occurs_via"].format(var=var, term=other, resolved=resolved)
+    if step.action == "lookup":
+        theta = step.theta
+        if isinstance(a, Var) and a in theta:
+            var, other = a, b
+        elif isinstance(b, Var) and b in theta:
+            var, other = b, a
+        else:  # a is an unbound variable, b is a bound one
+            var, other = b, a
+        return text["lookup"].format(var=var, value=theta[var], other=other)
+    if step.action == "clash":
+        name = lambda t: t.op if hasattr(t, "op") else str(t)  # noqa: E731
+        return text["clash"].format(a=name(a), b=name(b))
+    return text["arity"]
+
+
+def render_unify_trace(params: dict[str, str]) -> str:
+    ex, text, inputs = _setup("unify-trace", params)
+    pairs = [text["pair"].format(a=a, b=b) for a, b in ex.pairs]
+    if inputs:
+        return _numbered(pairs)
+    parts = []
+    for k, ((a, b), title) in enumerate(zip(ex.pairs, pairs), 1):
+        steps, theta = unify_steps(a, b)
+        lines = [text["unify_header"], _separator(3)]
+        before: dict = {}
+        for step in steps:
+            compared = text["compare"].format(a=step.left, b=step.right)
+            action = _unify_action(step, text, before)
+            lines.append(_row([compared, action, _theta(step.theta)]))
+            before = step.theta if step.theta is not None else before
+        parts.append(f"**{k}. {title}**")
+        parts.append("\n".join(lines))
+        if theta is None:
+            parts.append(text["no_mgu"])
+        else:
+            resolved = {var: subst(theta, term) for var, term in theta.items()}
+            parts.append(text["mgu"].format(theta=_theta(resolved), common=subst(theta, a)))
+    return "\n\n".join(parts)
+
+
 RENDERERS = {
     "truth-table": render_truth_table,
     "hall-models": render_hall_models,
     "fc-trace": render_fc_trace,
     "bc-trace": render_bc_trace,
+    "cnf-steps": render_cnf_steps,
+    "resolution-trace": render_resolution_trace,
+    "unify-trace": render_unify_trace,
 }
