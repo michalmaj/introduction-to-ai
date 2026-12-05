@@ -63,9 +63,15 @@ jobs:
         run: uv run python tools/lesson_gate.py
 
   notebooks:
-    name: Notebooks
+    # Every shard runs every N-th notebook (tools/run_notebooks.py --shard), so new
+    # lessons are picked up without editing this file. Add a shard when one gets slow.
+    name: Notebooks (${{ matrix.shard }}/${{ strategy.job-total }})
     runs-on: ubuntu-latest
     timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [1, 2, 3, 4]
     steps:
       - uses: actions/checkout@v7
 
@@ -78,4 +84,4 @@ jobs:
         run: uv sync --locked
 
       - name: Notebooks run
-        run: uv run python tools/run_notebooks.py
+        run: uv run python tools/run_notebooks.py --shard ${{ matrix.shard }}/${{ strategy.job-total }}
