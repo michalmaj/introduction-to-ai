@@ -5,6 +5,7 @@ temporary Jupyter, IPython and matplotlib directories, so checks never touch
 the user's own configuration. ``INTROAI_IMPLEMENTATION`` tells the notebooks
 whether to use the student's ``task.py`` ("mine") or the reference code.
 Notebooks are never written back: committed notebooks stay without outputs.
+``--shard K/N`` runs every N-th notebook, so CI can split the run into parallel jobs.
 """
 
 from __future__ import annotations
@@ -12,6 +13,7 @@ from __future__ import annotations
 import argparse
 import os
 import tempfile
+import time
 from collections.abc import Iterator, Sequence
 from contextlib import contextmanager
 from pathlib import Path
@@ -44,6 +46,25 @@ def find_notebooks(repo_root: Path) -> list[Path]:
     if not modules.is_dir():
         return []
     return sorted(p for p in modules.rglob("*.ipynb") if ".ipynb_checkpoints" not in p.parts)
+
+
+def select_shard[T](notebooks: Sequence[T], index: int, total: int) -> list[T]:
+    """Notebooks of shard ``index`` (1-based) out of ``total``: every ``total``-th one.
+
+    Taking every ``total``-th notebook instead of a contiguous block spreads the slow
+    lessons of one module, and the two language versions of a lesson, across shards.
+    """
+    return list(notebooks[index - 1 :: total])
+
+
+def _shard(value: str) -> tuple[int, int]:
+    """Parse ``K/N`` with ``1 <= K <= N``."""
+    parts = value.split("/")
+    if len(parts) == 2 and all(part.isdigit() for part in parts):
+        index, total = int(parts[0]), int(parts[1])
+        if 1 <= index <= total:
+            return index, total
+    raise argparse.ArgumentTypeError(f"expected K/N with 1 <= K <= N, got {value!r}")
 
 
 @contextmanager
@@ -89,14 +110,25 @@ def main(argv: Sequence[str] | None = None) -> int:
     parser.add_argument("notebooks", nargs="*", type=Path, help="notebooks (default: all)")
     parser.add_argument("--repo-root", type=Path, default=Path.cwd())
     parser.add_argument("--implementation", choices=("reference", "mine"), default="reference")
+    parser.add_argument(
+        "--shard",
+        type=_shard,
+        metavar="K/N",
+        help="run only shard K of N (every N-th notebook, starting with the K-th)",
+    )
     args = parser.parse_args(argv)
 
     notebooks = args.notebooks or find_notebooks(args.repo_root)
+    if args.shard:
+        index, total = args.shard
+        print(f"shard {index}/{total} of {len(notebooks)} notebooks")
+        notebooks = select_shard(notebooks, index, total)
     failures = 0
     for notebook in notebooks:
+        start = time.perf_counter()
         try:
             run_notebook(notebook, implementation=args.implementation)
-            print(f"ok      {notebook}")
+            print(f"ok      {time.perf_counter() - start:5.1f} s  {notebook}")
         except NotebookFailed as failure:
             failures += 1
             print(f"FAILED  {failure}")
