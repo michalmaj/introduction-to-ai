@@ -54,6 +54,8 @@ def run(impl, name, *args):
             f"{name} looked up the state {error}, which is not there. Go over the states of "
             "the distribution and look each one up in the utility table."
         )
+    except RecursionError:
+        failure = f"{name} recursed too deeply. Does every recursive call get a smaller problem?"
     except StepBudgetExceeded:
         failure = (
             f"{name} ran for too long (over {STEP_BUDGET:,} lines of task.py in one call). Is "
@@ -298,13 +300,35 @@ def repair_utility_first(impl):
                 )
 
 
+BEST_PROBES = [
+    ({"open": 0.7, "blocked": 0.3}, {"safe": {"open": -9, "blocked": -9},
+                                     "shortcut": {"open": -5, "blocked": -20}}),
+    ({"dry": 0.8, "wet": 0.2}, {"stay": {"dry": 0, "wet": 0}, "enter": {"dry": 1, "wet": -20}}),
+]  # fmt: skip
+
+
+def best_action_first(impl):
+    for distribution, utilities in BEST_PROBES:
+        action, _ = choice(impl, distribution, utilities)
+        if action != course_best(distribution, utilities)[0]:
+            pytest.fail(
+                "the repair decision uses your best_action, and it chooses the wrong action on "
+                "a small example. Fix best_action first (test_best_action_examples).",
+                pytrace=False,
+            )
+
+
 def test_repair_decisions(impl):
     eu_first(impl, "the repair decision")
+    best_action_first(impl)
     repair_utility_first(impl)
     network = robot_diagnostics()
     for evidence in SYMPTOMS:
         dist = fault_distribution(network, FAULTS, evidence)
-        utilities = repair_table(REPAIRS, dist, DOWNTIME, impl.repair_utility)
+        utilities = {
+            action: {s: run(impl, "repair_utility", r, s, DOWNTIME) for s in dist}
+            for action, r in REPAIRS.items()
+        }
         expected = course_best(dist, repair_table(REPAIRS, dist, DOWNTIME))
         action, value = choice(impl, dist, utilities)
         if action != expected[0] or abs(value - expected[1]) > 1e-6:

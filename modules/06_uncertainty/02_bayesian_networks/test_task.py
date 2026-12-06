@@ -140,7 +140,8 @@ def check_probability(impl, network, variable, value, assignment, what):
     ):
         why = (
             f"The parents of {variable} are {node.parents}, in this order, and the table row "
-            "lists their values in the same order. Do not sort them."
+            "lists their values in the same order: not alphabetically and not in the order "
+            "of the assignment."
         )
     else:
         why = "Look up the row with the parents' values, in the order of node.parents."
@@ -178,11 +179,15 @@ def test_probability_examples(impl):
 
 # --- Part B: joint_probability -----------------------------------------------------------
 
+FULL = {"battery_worn": False, "charger_fault": False, "motor_overload": True,
+        "power_fault": False, "battery_light_red": False, "charging_slow": False,
+        "robot_slow": False, "motor_hot": False}  # fmt: skip
 PROBES = [
     ("battery_worn", True, {}),
     ("battery_worn", False, {}),
     ("robot_slow", True, {"power_fault": False, "motor_overload": True}),
     ("robot_slow", False, {"power_fault": True, "motor_overload": False}),
+    ("robot_slow", True, FULL),
 ]
 
 
