@@ -65,7 +65,10 @@ def run(impl, name, *args):
             "than 0 here. Divide by their sum."
         )
     except StepBudgetExceeded:
-        failure = f"{name} ran for too long. Is there a loop that never ends?"
+        failure = (
+            f"{name} ran for too long (over {STEP_BUDGET:,} lines of task.py in one call). Is "
+            "there a loop that never ends, or a loop over far more cases than it needs?"
+        )
     pytest.fail(failure, pytrace=False)
 
 
@@ -198,7 +201,10 @@ def test_normalize_rejects_all_zeros(impl):
     except NotImplementedError as error:
         failure = str(error)
     except StepBudgetExceeded:
-        failure = "normalize ran for too long. Is there a loop that never ends?"
+        failure = (
+            f"normalize ran for too long (over {STEP_BUDGET:,} lines of task.py in one call). "
+            "Is there a loop that never ends, or a loop over far more cases than it needs?"
+        )
     pytest.fail(failure, pytrace=False)
 
 
@@ -285,7 +291,10 @@ def test_impossible_observation_raises(impl):
     except NotImplementedError as error:
         failure = str(error)
     except StepBudgetExceeded:
-        failure = "posterior ran for too long. Is there a loop that never ends?"
+        failure = (
+            f"posterior ran for too long (over {STEP_BUDGET:,} lines of task.py in one call). "
+            "Is there a loop that never ends, or a loop over far more cases than it needs?"
+        )
     pytest.fail(failure, pytrace=False)
 
 

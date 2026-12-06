@@ -55,7 +55,10 @@ def run(impl, name, *args):
             "the distribution and look each one up in the utility table."
         )
     except StepBudgetExceeded:
-        failure = f"{name} ran for too long. Is there a loop that never ends?"
+        failure = (
+            f"{name} ran for too long (over {STEP_BUDGET:,} lines of task.py in one call). Is "
+            "there a loop that never ends, or a loop over far more cases than it needs?"
+        )
     pytest.fail(failure, pytrace=False)
 
 
