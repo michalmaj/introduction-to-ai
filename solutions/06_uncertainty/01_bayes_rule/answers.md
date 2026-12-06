@@ -140,10 +140,10 @@ The reference version, the same computer as for the earlier lessons. The whole n
 |---|---|
 | Experiment 1, 95% / 5% sensor, P(fault \| alarm) at base rates 0.001 / 0.01 / 0.05 / 0.2 / 0.5 | 0.019 / 0.161 / 0.500 / 0.826 / 0.950 |
 | Experiment 1, 99% / 1% sensor, the same base rates | 0.090 / 0.500 / 0.839 / 0.961 / 0.990 |
-| Experiment 1, 80% / 20% sensor, the same base rates | 0.004 / 0.039 / 0.174 / 0.500 / 0.800 |
-| Experiment 2, alarms needed for 0.99 at base rates 0.001 / 0.01 / 0.1 / 0.2 | 95% / 5%: 4 / 4 / 3 / 3; 99% / 1%: 3 / 2 / 2 / 2; 80% / 20%: 9 / 7 / 5 / 5; 70% / 30%: 14 / 11 / 9 / 8 |
+| Experiment 1, 70% / 30% sensor, the same base rates | 0.002 / 0.023 / 0.109 / 0.368 / 0.700 |
+| Experiment 2, alarms needed for 0.99 at base rates 0.001 / 0.01 / 0.1 / 0.2 | 95% / 5%: 4 / 4 / 3 / 3; 99% / 1%: 3 / 2 / 2 / 2; 70% / 30%: 14 / 11 / 9 / 8; 60% / 40%: 29 / 23 / 17 / 15 |
 | Experiment 3, measured false alarm rate of one reading | 0.144 |
 | Experiment 3, after 1 / 2 / 3 / 4 / 5 alarms: `update_all` | 0.247 / 0.672 / 0.927 / 0.988 / 0.998 |
 | Experiment 3, after 1 / 2 / 3 / 4 / 5 alarms: really faulty | 0.246 / 0.296 / 0.278 / 0.258 / 0.239 |
 
-In experiment 1 the 80% / 20% sensor at a base rate of 0.5 gives exactly 0.8: the prior ratio is 1, and an alarm multiplies it by 4, so the posterior is 4 / 5. In experiment 2 every alarm multiplies the ratio P(fault) / P(healthy) by hits divided by false alarms: 19 for the 95% / 5% sensor, 99 for 99% / 1%, 4 for 80% / 20%, and only 7/3 for 70% / 30%. In experiment 3 the two lines agree after the first alarm, because the false alarm rate was measured on single readings. After that `update_all` climbs to certainty, while the robots with a dirty lens, which raise every alarm, keep the real share of faults below 0.3.
+In experiment 1 the 70% / 30% sensor at a base rate of 0.5 gives exactly 0.7: the prior ratio is 1, and an alarm multiplies it by 7/3, so the posterior is 7 / 10. In experiment 2 every alarm multiplies the ratio P(fault) / P(healthy) by hits divided by false alarms: 19 for the 95% / 5% sensor, 99 for 99% / 1%, 7/3 for 70% / 30%, and only 1.5 for 60% / 40%. In experiment 3 the two lines agree after the first alarm, because the false alarm rate was measured on single readings. After that `update_all` climbs to certainty, while the robots with a dirty lens, which raise every alarm, keep the real share of faults below 0.3.

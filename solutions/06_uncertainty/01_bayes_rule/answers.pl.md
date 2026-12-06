@@ -140,10 +140,10 @@ Wersja wzorcowa, ten sam komputer co przy poprzednich lekcjach. Cały notebook w
 |---|---|
 | Eksperyment 1, czujnik 95% / 5%, P(usterka \| alarm) przy częstości bazowej 0,001 / 0,01 / 0,05 / 0,2 / 0,5 | 0,019 / 0,161 / 0,500 / 0,826 / 0,950 |
 | Eksperyment 1, czujnik 99% / 1%, te same częstości | 0,090 / 0,500 / 0,839 / 0,961 / 0,990 |
-| Eksperyment 1, czujnik 80% / 20%, te same częstości | 0,004 / 0,039 / 0,174 / 0,500 / 0,800 |
-| Eksperyment 2, alarmy potrzebne do 0,99 przy częstości bazowej 0,001 / 0,01 / 0,1 / 0,2 | 95% / 5%: 4 / 4 / 3 / 3; 99% / 1%: 3 / 2 / 2 / 2; 80% / 20%: 9 / 7 / 5 / 5; 70% / 30%: 14 / 11 / 9 / 8 |
+| Eksperyment 1, czujnik 70% / 30%, te same częstości | 0,002 / 0,023 / 0,109 / 0,368 / 0,700 |
+| Eksperyment 2, alarmy potrzebne do 0,99 przy częstości bazowej 0,001 / 0,01 / 0,1 / 0,2 | 95% / 5%: 4 / 4 / 3 / 3; 99% / 1%: 3 / 2 / 2 / 2; 70% / 30%: 14 / 11 / 9 / 8; 60% / 40%: 29 / 23 / 17 / 15 |
 | Eksperyment 3, zmierzony wskaźnik fałszywych alarmów jednego odczytu | 0,144 |
 | Eksperyment 3, po 1 / 2 / 3 / 4 / 5 alarmach: `update_all` | 0,247 / 0,672 / 0,927 / 0,988 / 0,998 |
 | Eksperyment 3, po 1 / 2 / 3 / 4 / 5 alarmach: naprawdę z usterką | 0,246 / 0,296 / 0,278 / 0,258 / 0,239 |
 
-W eksperymencie 1 czujnik 80% / 20% przy częstości 0,5 daje dokładnie 0,8: iloraz priorów to 1, a alarm mnoży go przez 4, więc posterior to 4 / 5. W eksperymencie 2 każdy alarm mnoży iloraz P(usterka) / P(sprawny) przez stosunek trafień do fałszywych alarmów: 19 dla czujnika 95% / 5%, 99 dla 99% / 1%, 4 dla 80% / 20% i tylko 7/3 dla 70% / 30%. W eksperymencie 3 po pierwszym alarmie obie linie się zgadzają, bo wskaźnik fałszywych alarmów zmierzono na pojedynczych odczytach. Potem `update_all` rośnie do pewności, a roboty z brudną soczewką, które podnoszą każdy alarm, utrzymują prawdziwy odsetek usterek poniżej 0,3.
+W eksperymencie 1 czujnik 70% / 30% przy częstości 0,5 daje dokładnie 0,7: iloraz priorów to 1, a alarm mnoży go przez 7/3, więc posterior to 7 / 10. W eksperymencie 2 każdy alarm mnoży iloraz P(usterka) / P(sprawny) przez stosunek trafień do fałszywych alarmów: 19 dla czujnika 95% / 5%, 99 dla 99% / 1%, 7/3 dla 70% / 30% i tylko 1,5 dla 60% / 40%. W eksperymencie 3 po pierwszym alarmie obie linie się zgadzają, bo wskaźnik fałszywych alarmów zmierzono na pojedynczych odczytach. Potem `update_all` rośnie do pewności, a roboty z brudną soczewką, które podnoszą każdy alarm, utrzymują prawdziwy odsetek usterek poniżej 0,3.
