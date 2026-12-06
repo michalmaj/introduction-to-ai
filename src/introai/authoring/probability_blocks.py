@@ -419,17 +419,19 @@ def render_enumeration_trace(params: dict[str, str]) -> str:
                 rows.append(cells)
             sums[value] = terms
         table = _table([query, *hidden, text["factors"], text["product"]], rows)
+        plain = lambda v: _plain(v, lang, 4)  # noqa: E731
         lines = [text["order"].format(order=", ".join(net.variables))]
         for value in (True, False):
             terms = sums[value]
-            total = " + ".join(map(n, terms))
+            total = " + ".join(map(plain, terms))
             if len(terms) > 1:
-                total += f" {_eq(sum(terms), lang, 4)}"
+                rounded = not all(_exact(v, 4) for v in [*terms, sum(terms)])
+                total += f" {'≈' if rounded else '='} {plain(sum(terms))}"
             lines.append(text["sum_for"].format(query=query, value=_tf(value), sum=total))
         t, f = sum(sums[True]), sum(sums[False])
         lines.append(
             text["normalized"].format(
-                query=query, given=given, t=n(t), f=n(f), answer=_eq(t / (t + f), lang)
+                query=query, given=given, t=plain(t), f=plain(f), answer=_eq(t / (t + f), lang)
             )
         )
         parts += [question, table, "\n".join(lines)]

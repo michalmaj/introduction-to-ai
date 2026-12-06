@@ -280,3 +280,14 @@ def test_exercise_answers_are_refused_in_lessons(tmp_path: Path, line, refused):
     page = lesson / "README.md"
     page.write_text(f"<!-- generated:{line} -->\n<!-- /generated -->\n")
     assert bool(process_file(page, check=False, repo_root=tmp_path)) == refused
+
+
+def test_enumeration_trace_marks_rounding_only_on_results():
+    trace = render("enumeration-trace", example="battery_exercise", lang="pl")
+    assert "| T | T | 0,1 · 0,05 · 0,95 | ≈ 0,0048 |" in trace
+    assert "- suma dla battery_worn = T: 0,0048 + 0,0855 ≈ 0,0903;" in trace
+    assert (
+        "- po normalizacji P(battery_worn = T | battery_light_red = T) = "
+        "0,0903 / (0,0903 + 0,0531) ≈ 0,63."
+    ) in trace
+    assert "= ≈" not in trace and "(≈" not in trace
