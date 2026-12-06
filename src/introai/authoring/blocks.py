@@ -19,7 +19,14 @@ import re
 from collections.abc import Callable, Sequence
 from pathlib import Path
 
-from introai.authoring import csp_blocks, game_blocks, logic_blocks, optimize_blocks, swarm_blocks
+from introai.authoring import (
+    csp_blocks,
+    game_blocks,
+    logic_blocks,
+    optimize_blocks,
+    probability_blocks,
+    swarm_blocks,
+)
 from introai.search import reference
 from introai.search.core import Node, expand
 from introai.search.examples import EXAMPLES, EXERCISE_EXAMPLES, HEURISTICS
@@ -313,6 +320,7 @@ def _game_block(render: Callable[[dict[str, str]], str]) -> Callable[[dict[str, 
             optimize_blocks.OptimizeBlockError,
             swarm_blocks.SwarmBlockError,
             logic_blocks.LogicBlockError,
+            probability_blocks.ProbabilityBlockError,
         ) as error:
             raise BlockError(str(error)) from None
 
@@ -332,6 +340,7 @@ _RENDERERS: dict[str, Callable[[dict[str, str]], str]] = {
     **{kind: _game_block(render) for kind, render in optimize_blocks.RENDERERS.items()},
     **{kind: _game_block(render) for kind, render in swarm_blocks.RENDERERS.items()},
     **{kind: _game_block(render) for kind, render in logic_blocks.RENDERERS.items()},
+    **{kind: _game_block(render) for kind, render in probability_blocks.RENDERERS.items()},
 }
 _REVEALING = {"trace-table", "tree-levels", "search-tree"}
 
@@ -442,6 +451,7 @@ def process_file(path: Path, *, check: bool, repo_root: Path) -> list[str]:
             revealing = revealing or optimize_blocks.reveals_answers(kind, params)
             revealing = revealing or swarm_blocks.reveals_answers(kind, params)
             revealing = revealing or logic_blocks.reveals_answers(kind, params)
+            revealing = revealing or probability_blocks.reveals_answers(kind, params)
             if revealing and in_lessons:
                 raise BlockError(
                     f"{kind} blocks for {params.get('example')!r} would reveal Part A answers"

@@ -298,7 +298,7 @@ id = "6.1"
 dir = "01_bayes_rule"
 title = { pl = "Prawdopodobieństwo warunkowe i twierdzenie Bayesa", en = "Conditional probability and Bayes' rule" }
 kind = "core"
-status = "planned"
+status = "ready"
 requires = ["0.1"]
 
 [[module.lesson]]
@@ -306,7 +306,7 @@ id = "6.2"
 dir = "02_bayesian_networks"
 title = { pl = "Wnioskowanie probabilistyczne i sieci bayesowskie", en = "Probabilistic inference and Bayesian networks" }
 kind = "core"
-status = "planned"
+status = "ready"
 requires = ["6.1"]
 
 [[module.lesson]]
@@ -314,7 +314,7 @@ id = "6.3"
 dir = "03_expected_utility"
 title = { pl = "Decyzje przy niepewności", en = "Decisions under uncertainty" }
 kind = "core"
-status = "planned"
+status = "ready"
 requires = ["6.2"]
 
 [[module.lesson]]

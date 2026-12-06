@@ -1,0 +1,46 @@
+# The faults and symptoms of a warehouse robot (lessons 6.2 and 6.3).
+#
+# A node without parents gives P(true). A node with parents gives P(true) for each
+# combination of its parents' values (T true, F false), in the order of the header.
+# The names follow data/rules/robot_diagnostics.txt where they overlap.
+
+# --- faults --------------------------------------------------------------------
+
+battery_worn
+    0.05
+
+charger_fault
+    0.02
+
+motor_overload
+    0.10
+
+# --- the power supply ------------------------------------------------------------
+
+power_fault | battery_worn charger_fault
+    T T 0.99
+    T F 0.90
+    F T 0.80
+    F F 0.01
+
+# --- symptoms ---------------------------------------------------------------------
+
+battery_light_red | power_fault
+    T 0.90
+    F 0.03
+
+charging_slow | battery_worn charger_fault
+    T T 0.95
+    T F 0.30
+    F T 0.90
+    F F 0.05
+
+robot_slow | power_fault motor_overload
+    T T 0.95
+    T F 0.70
+    F T 0.80
+    F F 0.05
+
+motor_hot | motor_overload
+    T 0.70
+    F 0.05

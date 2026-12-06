@@ -114,7 +114,7 @@ An **expert system** is a program that solves problems in a narrow domain from k
 
 - **Brittleness.** The system knows only what is in its rules. Outside them it is silent, or wrong with full certainty: in experiment 3 a single wrong observation gives a certain, wrong diagnosis with a convincing explanation.
 - **The knowledge-acquisition bottleneck.** Someone has to invent, write and check every rule. For real devices that means thousands of rules that are hard to keep consistent.
-- **No uncertainty.** In pure logic an observation is true or false. There is no way to say "the sensor is usually right". MYCIN added certainty factors to its rules, and module 6 adds probability.
+- **No uncertainty.** In pure logic an observation is true or false. There is no way to say "the sensor is usually right". MYCIN added certainty factors to its rules, and [module 6](../../06_uncertainty/README.md) adds probability.
 - **No common sense.** The system does not know things obvious to a person unless someone wrote them down.
 - **Monotonicity.** New information does not take conclusions away, so exceptions must be foreseen in the rules.
 
@@ -306,6 +306,7 @@ A loop `for premise in rule.premises:` with `break` when `prove(premise, chain +
 
 - After your own attempt, compare with the solution and answers in [solutions/05_knowledge_and_logic/03_backward_chaining/](../../../solutions/05_knowledge_and_logic/03_backward_chaining/).
 - This is the last core lesson of module 5. The optional lessons are [5.4 Resolution](../04_resolution/README.md) and [5.5 Introduction to first-order logic](../05_first_order_logic/README.md).
+- [Module 6](../../06_uncertainty/README.md) returns to the same faults of the robot, this time with probabilities instead of certainty.
 
 ## References
 
