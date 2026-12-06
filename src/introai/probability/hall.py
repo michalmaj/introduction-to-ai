@@ -120,7 +120,7 @@ def cautious_explore(
         if cell is None or round(probs[cell], 12) >= 1:
             run.outcome = "done"
             break
-        if probs[cell] > threshold:
+        if probs[cell] > threshold + 1e-12:  # equal up to rounding counts as equal
             run.outcome = "too risky"
             break
         run.visited.append(cell)

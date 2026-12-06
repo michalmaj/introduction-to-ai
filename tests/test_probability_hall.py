@@ -127,3 +127,13 @@ def test_random_flooded_halls():
     assert 0.22 < share < 0.28
     again = random_flooded_hall(5, 6, 0.25, random.Random(7))
     assert again.text() == halls[0].text()
+
+
+def test_a_risk_equal_to_the_threshold_up_to_rounding_is_taken():
+    hall = FloodedHall.from_text("R.\n")
+
+    def just_above(hall, visited, prior):
+        return {} if (1, 2) in visited else {(1, 2): 0.2 + 1e-15}
+
+    run = cautious_explore(hall, 0.2, 0.2, probabilities=just_above)
+    assert run.visited == [(1, 1), (1, 2)]

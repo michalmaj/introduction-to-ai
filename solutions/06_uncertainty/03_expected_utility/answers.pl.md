@@ -98,7 +98,7 @@ Wersja wzorcowa, ten sam komputer co przy poprzednich lekcjach.
 | Eksperyment 2, EU: `wait` / `replace_battery` / `repair_charger` / `reduce_load` / `full_service` | −188,0 / −138,4 / −165,3 / −191,7 / −150,0 |
 | Eksperyment 3, `best_action` dla wjazdu: wjeżdża, dopóki *p* ≤ … przy *C* = 2 / 5 / 20 / 100 | 0,333 / 0,166 / 0,047 / 0,009 (reguła 1 / (1 + *C*): 0,333 / 0,167 / 0,048 / 0,010) |
 | Eksperyment 3, 200 hal 5 × 5, próg 0 (albo 0,010–0,167) | 10,1 nowego pola, nie tonie |
-| Eksperyment 3, próg 0,2 / 0,333 / 0,5 / 1 | 11,2 / 14,1 / 14,5 / 14,6 pola; tonie w 14% / 44% / 52% / 64% hal |
+| Eksperyment 3, próg 0,2 / 0,333 / 0,5 / 1 | 11,5 / 14,1 / 14,5 / 14,6 pola; tonie w 16% / 44% / 52% / 64% hal |
 | Eksperyment 3, najlepszy wynik dla *C* = 2 / 5 / 20 / 100 | próg 0,5 (13,4) / 0,333 (11,9) / 0 (10,1) / 0 (10,1) |
 | Eksperyment 4, decyzja zmienia się w 200 sieciach zmienionych o ±20% | czerwona lampka 0; lampka i wolne ładowanie 28 (na `repair_charger` albo `full_service`); wolna jazda 0; wolna jazda i lampka 0; wszystkie cztery objawy 0 |
 | Czas wykonania notebooka | ok. 16 s na wersję językową |

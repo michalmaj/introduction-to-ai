@@ -98,7 +98,7 @@ The reference version, the same computer as for the earlier lessons.
 | Experiment 2, EU: `wait` / `replace_battery` / `repair_charger` / `reduce_load` / `full_service` | −188.0 / −138.4 / −165.3 / −191.7 / −150.0 |
 | Experiment 3, `best_action` for entering: enters while *p* ≤ … at *C* = 2 / 5 / 20 / 100 | 0.333 / 0.166 / 0.047 / 0.009 (the rule 1 / (1 + *C*): 0.333 / 0.167 / 0.048 / 0.010) |
 | Experiment 3, 200 halls 5 × 5, threshold 0 (or 0.010–0.167) | 10.1 new cells, never drowns |
-| Experiment 3, threshold 0.2 / 0.333 / 0.5 / 1 | 11.2 / 14.1 / 14.5 / 14.6 cells; drowns in 14% / 44% / 52% / 64% of the halls |
+| Experiment 3, threshold 0.2 / 0.333 / 0.5 / 1 | 11.5 / 14.1 / 14.5 / 14.6 cells; drowns in 16% / 44% / 52% / 64% of the halls |
 | Experiment 3, the best score for *C* = 2 / 5 / 20 / 100 | threshold 0.5 (13.4) / 0.333 (11.9) / 0 (10.1) / 0 (10.1) |
 | Experiment 4, the decision changes in 200 networks changed by ±20% | red light 0; the light and slow charging 28 (to `repair_charger` or `full_service`); slow robot 0; slow robot and the light 0; all four symptoms 0 |
 | Running time of the notebook | about 16 s per language version |
