@@ -50,7 +50,7 @@ Hipotezy i model czujnika:
 
 | Hipoteza | P(hipoteza) | P(alarm \\| hipoteza) | P(cisza \\| hipoteza) |
 |---|---|---|---|
-| awaria | 0,01 | 0,95 | 0,05 |
+| usterka | 0,01 | 0,95 | 0,05 |
 | sprawny | 0,99 | 0,05 | 0,95 |
 
 Odczyty po kolei: alarm, alarm.
@@ -59,23 +59,23 @@ Odczyty po kolei: alarm, alarm.
 
 | Hipoteza | Przed odczytem | P(alarm \\| hipoteza) | Iloczyn | Po odczycie |
 |---|---|---|---|---|
-| awaria | 0,01 | 0,95 | 0,0095 | ≈ 0,161 |
+| usterka | 0,01 | 0,95 | 0,0095 | ≈ 0,161 |
 | sprawny | 0,99 | 0,05 | 0,0495 | ≈ 0,839 |
 | Suma | | | 0,059 | 1 |
 
-Na 10 000 robotów 100 ma awarię i 95 z nich podnosi alarm. Sprawnych jest 9900 i 495 \
-z nich podnosi alarm. Alarm podnosi więc 95 + 495 = 590 robotów, a awarię ma 95 z nich: \
+Na 10 000 robotów 100 ma usterkę i 95 z nich podnosi alarm. Sprawnych jest 9900 i 495 \
+z nich podnosi alarm. Alarm podnosi więc 95 + 495 = 590 robotów, a usterkę ma 95 z nich: \
 95 / 590 ≈ 0,161.
 
 **Odczyt 2: alarm.**
 
 | Hipoteza | Przed odczytem | P(alarm \\| hipoteza) | Iloczyn | Po odczycie |
 |---|---|---|---|---|
-| awaria | ≈ 0,161 | 0,95 | ≈ 0,153 | ≈ 0,7848 |
+| usterka | ≈ 0,161 | 0,95 | ≈ 0,153 | ≈ 0,7848 |
 | sprawny | ≈ 0,839 | 0,05 | ≈ 0,0419 | ≈ 0,2152 |
 | Suma | | | ≈ 0,1949 | 1 |
 
-Po wszystkich odczytach P(awaria) ≈ 0,785."""
+Po wszystkich odczytach P(usterka) ≈ 0,785."""
 
 
 def test_bayes_update_of_the_worked_example():

@@ -67,7 +67,7 @@ _EVENTS = {
 
 _WORDS = {
     "pl": {
-        "fault": "awaria",
+        "fault": "usterka",
         "healthy": "sprawny",
         "alarm": "alarm",
         "silence": "cisza",
@@ -96,9 +96,9 @@ _TEXT = {
         "product": "Iloczyn",
         "after": "Po odczycie",
         "sum": "Suma",
-        "frequencies": "Na 10 000 robotów {fault} ma awarię i {fault_hit} z nich {verb}. "
+        "frequencies": "Na 10 000 robotów {fault} ma usterkę i {fault_hit} z nich {verb}. "
         "Sprawnych jest {healthy} i {healthy_hit} z nich {verb}. {Verb} więc "
-        "{fault_hit} + {healthy_hit} = {hits} robotów, a awarię ma {fault_hit} z nich: "
+        "{fault_hit} + {healthy_hit} = {hits} robotów, a usterkę ma {fault_hit} z nich: "
         "{fault_hit} / {hits} {answer}.",
         "verbs": {"alarm": ("podnosi alarm", "Alarm podnosi"), "silence": ("milczy", "Milczy")},
         "final": "Po wszystkich odczytach P({h}) {answer}.",
