@@ -44,7 +44,7 @@ Zasada MEU nie gwarantuje dobrego wyniku w każdym przypadku. Skrót czasem będ
 
 ## Wartość oczekiwana a użyteczność
 
-Użyteczność nie musi być proporcjonalna do minut ani do pieniędzy. Załóżmy, że robot wiezie części na linię produkcyjną, która stanie, jeśli dostawa spóźni się ponad 15 minut. Postój linii kosztuje tyle, co 100 minut pracy. Zablokowany skrót (20 minut) ma wtedy użyteczność −20 − 100 = −120:
+Użyteczność nie musi być proporcjonalna do minut ani do pieniędzy. Załóżmy, że robot wiezie części na linię produkcyjną, która stanie, jeśli jazda potrwa dłużej niż 15 minut. Postój linii kosztuje tyle, co 100 minut pracy. Zablokowany skrót (20 minut) ma wtedy użyteczność −20 − 100 = −120:
 
 $$EU(\text{skrót}) = 0{,}8 \cdot (-5) + 0{,}2 \cdot (-120) = -28 < -9 = EU(\text{bezpieczna}).$$
 
@@ -303,7 +303,7 @@ Usterki, które zostają po naprawie, to `faults - repair.fixes`. Jeśli ten zbi
 - Decyzja łączy prawdopodobieństwa ze skutkami: EU(*a*) = Σ P(*s*) *U*(*a*, *s*), a zasada MEU wybiera akcję o największej EU.
 - Najlepsza akcja nie musi być najlepsza dla najbardziej prawdopodobnego stanu. Rzadki, ale drogi stan też się liczy.
 - Użyteczność nie musi być proporcjonalna do minut ani pieniędzy. Wklęsła użyteczność oznacza niechęć do ryzyka.
-- Przy dwóch akcjach decyzja to porównanie prawdopodobieństwa z progiem, który wyznaczają same koszty.
+- Przy dwóch akcjach i dwóch stanach decyzja to porównanie prawdopodobieństwa z progiem, który wyznaczają same koszty.
 - Decyzja podejmowana ruch po ruchu nie widzi wartości przyszłych ruchów, a liczby w modelu ktoś musi ustalić i za nie odpowiadać.
 
 ## Co dalej
@@ -313,6 +313,6 @@ Usterki, które zostają po naprawie, to `faults - repair.fixes`. Jeśli ten zbi
 
 ## Bibliografia
 
-- S. Russell, P. Norvig, *Artificial Intelligence: A Modern Approach*, 4th ed., Pearson, 2020, rozdz. 15.1–15.5 (użyteczność, zasada MEU, postawa wobec ryzyka, sieci decyzyjne).
+- S. Russell, P. Norvig, *Artificial Intelligence: A Modern Approach*, 4th ed., Pearson, 2020, rozdz. 16.1–16.5 (użyteczność, zasada MEU, postawa wobec ryzyka, sieci decyzyjne).
 - J. von Neumann, O. Morgenstern, *Theory of Games and Economic Behavior*, Princeton University Press, 1944 (aksjomaty użyteczności).
 - D. Kahneman, A. Tversky, „Prospect theory: An analysis of decision under risk”, *Econometrica* 47(2), 1979, s. 263–291 (jak ludzie naprawdę decydują przy ryzyku).

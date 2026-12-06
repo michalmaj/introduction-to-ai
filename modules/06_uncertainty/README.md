@@ -2,7 +2,7 @@
 
 # Module 6 — Uncertainty and probability
 
-The agent of module 5 either knew for certain or did not know at all. Real sensors make mistakes, though, and faults and puddles are hidden. This module gives the agent a measure of belief: probability. A fault sensor raises an alarm, and the agent computes how much its belief has changed. The service team diagnoses a robot from several symptoms at once, and a Bayesian network writes down how faults and symptoms depend on each other without a huge table. Finally the agent combines probabilities with costs and chooses the repair or the route that loses the least on average.
+An agent that reasons only with logic (module 5) knows something for certain or does not know it at all. Real sensors make mistakes, though, and faults and puddles are hidden. This module gives the agent a measure of belief: probability. A fault sensor raises an alarm, and the agent computes how much its belief has changed. The service team diagnoses a robot from several symptoms at once, and a Bayesian network writes down how faults and symptoms depend on each other without a huge table. Finally the agent combines probabilities with costs and chooses the repair or the route that loses the least on average.
 
 ## Module goals
 

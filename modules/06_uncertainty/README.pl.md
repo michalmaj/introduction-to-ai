@@ -2,7 +2,7 @@
 
 # Moduł 6 — Niepewność i prawdopodobieństwo
 
-Agent z modułu 5 wiedział na pewno albo nie wiedział wcale. Prawdziwe czujniki się jednak mylą, a usterki i kałuże są ukryte. Ten moduł daje agentowi miarę przekonania: prawdopodobieństwo. Czujnik usterki podnosi alarm, a agent liczy, jak bardzo zmieniło się jego przekonanie. Serwis diagnozuje robota z kilku objawów naraz, a sieć bayesowska zapisuje zależności między usterkami i objawami bez ogromnej tabeli. Na końcu agent łączy prawdopodobieństwa z kosztami i wybiera naprawę albo trasę, która średnio traci najmniej.
+Agent, który rozumuje tylko logicznie (moduł 5), wie coś na pewno albo nie wie wcale. Prawdziwe czujniki się jednak mylą, a usterki i kałuże są ukryte. Ten moduł daje agentowi miarę przekonania: prawdopodobieństwo. Czujnik usterki podnosi alarm, a agent liczy, jak bardzo zmieniło się jego przekonanie. Serwis diagnozuje robota z kilku objawów naraz, a sieć bayesowska zapisuje zależności między usterkami i objawami bez ogromnej tabeli. Na końcu agent łączy prawdopodobieństwa z kosztami i wybiera naprawę albo trasę, która średnio traci najmniej.
 
 ## Cele modułu
 

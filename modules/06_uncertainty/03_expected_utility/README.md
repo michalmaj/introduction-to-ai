@@ -44,7 +44,7 @@ The MEU principle does not guarantee a good outcome in every case. Sometimes the
 
 ## Expected value and utility
 
-Utility does not have to be proportional to minutes or money. Suppose the robot carries parts to a production line that stops if the delivery is more than 15 minutes late. A stopped line costs as much as 100 minutes of work. A blocked shortcut (20 minutes) then has utility −20 − 100 = −120:
+Utility does not have to be proportional to minutes or money. Suppose the robot carries parts to a production line that stops if the trip takes more than 15 minutes. A stopped line costs as much as 100 minutes of work. A blocked shortcut (20 minutes) then has utility −20 − 100 = −120:
 
 $$EU(\text{shortcut}) = 0.8 \cdot (-5) + 0.2 \cdot (-120) = -28 < -9 = EU(\text{safe}).$$
 
@@ -303,7 +303,7 @@ The faults that remain after the repair are `faults - repair.fixes`. If that set
 - A decision combines probabilities with consequences: EU(*a*) = Σ P(*s*) *U*(*a*, *s*), and the MEU principle chooses the action with the highest EU.
 - The best action does not have to be the best for the most likely state. A rare but expensive state counts too.
 - Utility does not have to be proportional to minutes or money. A concave utility means risk aversion.
-- With two actions, a decision is a comparison of a probability with a threshold that the costs alone fix.
+- With two actions and two states, a decision is a comparison of a probability with a threshold that the costs alone fix.
 - A decision made one move at a time does not see the value of future moves, and someone has to set the numbers in the model and answer for them.
 
 ## What next
@@ -313,6 +313,6 @@ The faults that remain after the repair are `faults - repair.fixes`. If that set
 
 ## References
 
-- S. Russell, P. Norvig, *Artificial Intelligence: A Modern Approach*, 4th ed., Pearson, 2020, sec. 15.1–15.5 (utility, the MEU principle, attitudes to risk, decision networks).
+- S. Russell, P. Norvig, *Artificial Intelligence: A Modern Approach*, 4th ed., Pearson, 2020, sec. 16.1–16.5 (utility, the MEU principle, attitudes to risk, decision networks).
 - J. von Neumann, O. Morgenstern, *Theory of Games and Economic Behavior*, Princeton University Press, 1944 (the axioms of utility).
 - D. Kahneman, A. Tversky, "Prospect theory: An analysis of decision under risk", *Econometrica* 47(2), 1979, pp. 263–291 (how people actually decide under risk).

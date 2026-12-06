@@ -24,7 +24,7 @@ Jeśli robiłeś lekcje 5.2–5.3: reguła `battery_light_red & charging_slow =>
 
 ## Intuicja
 
-Lampka baterii świeci na czerwono. Serwisant myśli: „Lampka zapala się, gdy zasilanie szwankuje. Zasilanie szwankuje zwykle przez zużytą baterię, czasem przez ładowarkę. Baterie zużywają się częściej niż psują ładowarki, więc stawiam na baterię”. Potem sprawdza ładowanie: jest wolne. „Wolne ładowanie zdarza się przy zużytej baterii, ale dużo częściej przy uszkodzonej ładowarce. Teraz obie przyczyny są mniej więcej równie prawdopodobne”.
+Lampka baterii świeci na czerwono. Serwisant myśli: „Lampka zapala się, gdy zasilanie szwankuje. Zasilanie szwankuje zwykle przez zużytą baterię, czasem przez ładowarkę. Baterie zużywają się częściej, niż psują się ładowarki, więc stawiam na baterię”. Potem sprawdza ładowanie: jest wolne. „Wolne ładowanie zdarza się przy zużytej baterii, ale dużo częściej przy uszkodzonej ładowarce. Teraz obie przyczyny są mniej więcej równie prawdopodobne”.
 
 Serwisant rozumuje lokalnie: od usterki do zasilania, od zasilania do lampki. Nie wyobraża sobie wszystkich 256 kombinacji ośmiu zmiennych. Sieć bayesowska zapisuje właśnie taką lokalną wiedzę i pozwala z niej policzyć wszystko, co dałoby się policzyć z pełnej tabeli.
 
@@ -99,7 +99,7 @@ Iloczyn działa, bo sieć zakłada coś o niezależności: **każdy węzeł jest
 - **wspólna przyczyna** *motor_hot* ← *motor_overload* → *robot_slow*: gorący silnik zwiększa szansę wolnej jazdy, bo oba wskazują na przeciążenie. Gdy znamy stan silnika, objawy przestają od siebie zależeć;
 - **wspólny skutek** *battery_worn* → *power_fault* ← *charger_fault*: bateria i ładowarka psują się niezależnie. Gdy jednak zaobserwujemy usterkę zasilania (albo jej skutek, np. lampkę), stają się zależne: jeśli winna jest bateria, ładowarka prawdopodobnie jest w porządku.
 
-Ostatni układ to **wyjaśnianie przez inną przyczynę** (*explaining away*). P(*charger_fault* | *power_fault*) ≈ 0,233, ale gdy dowiemy się, że bateria jest zużyta, spada do około 0,022: zużyta bateria wyjaśnia usterkę zasilania i ładowarka przestaje być potrzebna jako wyjaśnienie. Logika z modułu 5 nie umie wyrazić takiego rozumowania, bo żadna z przyczyn nie wynika z obserwacji na pewno.
+Ostatni układ to **wyjaśnianie przez inną przyczynę** (*explaining away*). P(*charger_fault* | *power_fault*) ≈ 0,233, ale gdy dowiemy się, że bateria jest zużyta, spada do około 0,022: zużyta bateria wyjaśnia usterkę zasilania i ładowarka przestaje być potrzebna jako wyjaśnienie. Logika, w której zdanie jest tylko prawdziwe albo fałszywe, nie wyrazi takiego rozumowania, bo żadna z przyczyn nie wynika z obserwacji na pewno.
 
 Ogólne kryterium, które z grafu odczytuje każdą warunkową niezależność, to **d-separacja**. W tej lekcji wystarczą trzy powyższe układy.
 
@@ -148,7 +148,7 @@ Dlatego w dużych sieciach się **próbkuje**. Próbkowanie z odrzucaniem (*reje
 ### Ograniczenia
 
 - **Skąd tablice.** Liczby w sieci diagnostyki są wymyślone dla lekcji. W prawdziwym serwisie trzeba je oszacować z historii napraw albo od ekspertów, a od nich zależy każda diagnoza (eksperyment 6).
-- **Tylko zmienne binarne.** W tej lekcji każda zmienna ma dwie wartości. Sieci bayesowskie dopuszczają więcej wartości i zmienne ciągłe, ale wzory są te same.
+- **Tylko zmienne binarne.** W tej lekcji każda zmienna ma dwie wartości. Sieci bayesowskie dopuszczają więcej wartości, a nawet zmienne ciągłe. Idea jest ta sama, tylko tablice są większe, a dla zmiennych ciągłych sumy zastępują całki.
 - **Koszt.** Wyliczanie nadaje się do kilkunastu, najwyżej dwudziestu kilku zmiennych. Większe sieci wymagają eliminacji zmiennych albo próbkowania.
 - **Struktura to też założenie.** Brak strzałki to twierdzenie o niezależności. Jeśli jest fałszywe, sieć policzy złą odpowiedź bez ostrzeżenia.
 

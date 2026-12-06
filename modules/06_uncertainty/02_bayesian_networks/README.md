@@ -99,7 +99,7 @@ The product works because the network assumes something about independence: **ev
 - **a common cause** *motor_hot* ← *motor_overload* → *robot_slow*: a hot motor makes slow driving more likely, because both point to an overload. Once we know the state of the motor, the symptoms stop depending on each other;
 - **a common effect** *battery_worn* → *power_fault* ← *charger_fault*: the battery and the charger fail independently. But once we observe a power fault (or one of its effects, such as the light), they become dependent: if the battery is to blame, the charger is probably fine.
 
-The last structure is **explaining away**. P(*charger_fault* | *power_fault*) ≈ 0.233, but once we learn that the battery is worn, it drops to about 0.022: the worn battery explains the power fault, and the charger is no longer needed as an explanation. The logic of module 5 cannot express this reasoning, because neither cause follows from the observation for certain.
+The last structure is **explaining away**. P(*charger_fault* | *power_fault*) ≈ 0.233, but once we learn that the battery is worn, it drops to about 0.022: the worn battery explains the power fault, and the charger is no longer needed as an explanation. A logic in which a sentence is only true or false cannot express this reasoning, because neither cause follows from the observation for certain.
 
 The general criterion that reads every conditional independence off the graph is **d-separation**. In this lesson the three structures above are enough.
 
@@ -148,7 +148,7 @@ That is why large networks are **sampled**. Rejection sampling draws whole assig
 ### Limitations
 
 - **Where the tables come from.** The numbers of the diagnostics network are made up for the lesson. A real service team has to estimate them from the repair history or from experts, and every diagnosis depends on them (experiment 6).
-- **Binary variables only.** In this lesson every variable has two values. Bayesian networks allow more values and continuous variables, but the formulas are the same.
+- **Binary variables only.** In this lesson every variable has two values. Bayesian networks allow more values, and even continuous variables. The idea is the same, only the tables are larger, and for continuous variables integrals replace the sums.
 - **Cost.** Enumeration works for a dozen or at most twenty-odd variables. Larger networks need variable elimination or sampling.
 - **The structure is an assumption too.** A missing arrow is a claim of independence. If it is false, the network computes a wrong answer without warning.
 
