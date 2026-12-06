@@ -257,6 +257,7 @@ The readings are independent given the robot's state. Fill in `task.py` with the
 4. **Normalizing in place.** `normalize` changes the dict it was given. Code that still needs the old values, for example a prior to compare with, gets different numbers.
 5. **Zeros instead of an error.** When all values are zero, `normalize` returns zeros. Such a "distribution" does not sum to 1, and the program carries on as if nothing happened.
 6. **Starting every reading from the prior.** `update_all` computes the posterior of each reading from the prior instead of from the result of the previous reading. Only the last reading then counts.
+7. **Changing the prior.** `update_all` multiplies and divides the values of the `prior` dict it was given instead of a copy. The result is right, but the code that called the function loses its prior.
 
 The lesson's tests catch each of these mistakes.
 
@@ -272,7 +273,7 @@ Implement three functions in `task.py`, following the pseudocode:
 
 - `normalize(dist)`: a new dict with the same keys, in which every value is divided by the sum of the values. When all values are zero, it raises an error (`ValueError`, or the `ZeroDivisionError` of a plain division). It does not change `dist`;
 - `posterior(prior, likelihood, observation)`: Bayes' rule with normalization;
-- `update_all(prior, likelihood, observations)`: the belief after all readings, computed one reading at a time. With no readings it returns the prior's probabilities.
+- `update_all(prior, likelihood, observations)`: the belief after all readings, computed one reading at a time. With no readings it returns the prior's probabilities. It does not change the `prior` dict.
 
 A distribution is a dict {hypothesis: probability}, for example `{"fault": 0.01, "healthy": 0.99}`. Hypotheses can be any values that work as dict keys. A likelihood is a dict of dicts: `likelihood[h][e]` is P(*e* | *h*), for example `likelihood["fault"]["alarm"]`.
 
@@ -280,7 +281,7 @@ The tests check:
 
 - `normalize` on examples with one, two and three values, with a zero and with keys that are not strings, and that it raises an error for all zeros and does not change its argument;
 - `posterior` on examples with two and three hypotheses, including a reading equally likely under every hypothesis and a hypothesis with prior 0, and that a reading impossible under every hypothesis ends in an error;
-- `update_all` after several readings, with no readings and in every order of the same readings, and that it agrees with your `posterior` applied reading by reading.
+- `update_all` after several readings, with no readings and in every order of the same readings, that it agrees with your `posterior` applied reading by reading, and that it does not change the prior.
 
 `task.py` does not import `introai.probability.reference`.
 

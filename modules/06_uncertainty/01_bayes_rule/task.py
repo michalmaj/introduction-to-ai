@@ -67,7 +67,7 @@ def update_all(prior: dict, likelihood: dict, observations: list) -> dict:
     """The distribution after all observations, applying Bayes' rule one reading at a time.
 
     The posterior after one reading is the prior for the next one. With no observations,
-    return the prior's probabilities.
+    return the prior's probabilities. Do not change the prior dict you are given.
     """
     raise NotImplementedError(
         "TODO: implement update_all in task.py (or set IMPLEMENTATION = "

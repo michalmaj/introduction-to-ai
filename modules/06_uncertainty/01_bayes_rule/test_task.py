@@ -59,6 +59,8 @@ def run(impl, name, *args):
             f"{name} looked up the key {error}, which is not there. A distribution has one key "
             "per hypothesis; a likelihood maps each hypothesis to {reading: probability}."
         )
+    except RecursionError:
+        failure = f"{name} recursed too deeply. Does every recursive call get fewer readings?"
     except ZeroDivisionError:
         failure = (
             f"{name} divided by zero on an ordinary case: the values to normalize sum to more "
@@ -97,8 +99,12 @@ def same(got, expected):
     return all(abs(got[k] - expected[k]) <= TOLERANCE for k in expected)
 
 
-def rounded(dist):
-    return {k: round(v, 4) for k, v in dist.items()}
+def rounded(dist, other=None):
+    """The dict with 4 decimal places, or in full when that would hide a difference."""
+    short = {k: round(v, 4) for k, v in dist.items()}
+    if other is not None and short == {k: round(v, 4) for k, v in other.items()}:
+        return dict(dist)
+    return short
 
 
 # --- Part A -----------------------------------------------------------------------------
@@ -169,6 +175,8 @@ def test_normalize_examples(impl):
         ({"fault": 0.3, "healthy": 0.7}, "an already normalized distribution"),
         ({True: 3, False: 1}, "keys that are not strings"),
         ({"only": 0.25}, "a single value"),
+        ({"a": 1, "b": 2}, "thirds: no rounding"),
+        ({"x": 1, "y": 1, "z": 1}, "equal values"),
     ]
     for dist, what in cases:
         call = f"normalize({dist!r})"
@@ -178,10 +186,13 @@ def test_normalize_examples(impl):
             total = sum(got.values())
             if abs(total - 1) > TOLERANCE:
                 why = f"The values sum to {total:.4g}, not 1: divide each value by the sum."
+            elif all(abs(got[k] - expected[k]) < 1e-4 for k in expected):
+                why = "The values are close but not exact: do not round them."
             else:
                 why = "Each value must keep its proportion to the others."
             pytest.fail(
-                f"{call} ({what}) returned {rounded(got)}, expected {rounded(expected)}. {why}",
+                f"{call} ({what}) returned {rounded(got, expected)}, expected "
+                f"{rounded(expected, got)}. {why}",
                 pytrace=False,
             )
 
@@ -221,7 +232,7 @@ def test_normalize_does_not_change_its_input(impl):
 
 # --- Part B: posterior -------------------------------------------------------------------
 
-NORMALIZE_PROBES = [{"a": 1, "b": 3}, {"a": 0.0, "b": 0.2, "c": 0.6}]
+NORMALIZE_PROBES = [{"a": 1, "b": 3}, {"a": 0.0, "b": 0.2, "c": 0.6}, {"a": 1, "b": 2}]
 
 
 def normalize_first(impl, user):
@@ -252,7 +263,8 @@ def check_posterior(impl, prior, likelihood, observation, what):
     else:
         why = "Multiply each prior probability by P(observation | hypothesis), then normalize."
     pytest.fail(
-        f"{call} ({what}) returned {rounded(got)}, expected {rounded(expected)}. {why}",
+        f"{call} ({what}) returned {rounded(got, expected)}, expected "
+        f"{rounded(expected, got)}. {why}",
         pytrace=False,
     )
 
@@ -301,6 +313,17 @@ def test_impossible_observation_raises(impl):
 # --- Part B: update_all ------------------------------------------------------------------
 
 
+def test_update_all_does_not_change_its_input(impl):
+    prior = {"fault": 0.01, "healthy": 0.99}
+    run(impl, "update_all", prior, FAULT_SENSOR, ["alarm", "alarm"])
+    if prior != {"fault": 0.01, "healthy": 0.99}:
+        pytest.fail(
+            f"update_all changed the prior it was given into {rounded(prior)}. Start from a "
+            "copy, belief = dict(prior): the caller may still need the prior.",
+            pytrace=False,
+        )
+
+
 POSTERIOR_PROBES = [
     ({"fault": 0.01, "healthy": 0.99}, FAULT_SENSOR, "alarm"),
     (SLOW_PRIOR, SLOW_ROBOT, "hot"),
@@ -323,8 +346,9 @@ def posterior_first(impl, user):
 
 def check_update(impl, prior, likelihood, observations, what):
     call = f"update_all({prior!r}, …, {observations!r})"
-    got = checked(run(impl, "update_all", prior, likelihood, list(observations)), call, prior)
     expected = course_update_all(prior, likelihood, observations)
+    got = checked(run(impl, "update_all", dict(prior), likelihood, list(observations)), call,
+                  prior)  # fmt: skip
     if same(got, expected):
         return got
     one = course_update_all(prior, likelihood, observations[-1:])
@@ -336,7 +360,8 @@ def check_update(impl, prior, likelihood, observations, what):
     else:
         why = "Apply Bayes' rule once per reading, each time starting from the last result."
     pytest.fail(
-        f"{call} ({what}) returned {rounded(got)}, expected {rounded(expected)}. {why}",
+        f"{call} ({what}) returned {rounded(got, expected)}, expected "
+        f"{rounded(expected, got)}. {why}",
         pytrace=False,
     )
 
@@ -347,7 +372,7 @@ def test_update_all_examples(impl):
     check_update(impl, rare, FAULT_SENSOR, ["alarm", "alarm"], "two alarms")
     check_update(impl, rare, FAULT_SENSOR, ["alarm", "alarm", "alarm"], "three alarms")
     check_update(impl, {"fault": 0.3, "healthy": 0.7}, SYMMETRIC, ["alarm", "silence"],
-                 "an alarm and a silence of a symmetric sensor cancel out")  # fmt: skip
+                 "an alarm and then a silence")  # fmt: skip
     check_update(impl, dict(SLOW_PRIOR), SLOW_ROBOT, [], "no readings: the prior")
     check_update(impl, dict(SLOW_PRIOR), NEVER_HOT, ["hot", "cool"],
                  "a reading that rules out one hypothesis")  # fmt: skip

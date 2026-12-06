@@ -257,6 +257,7 @@ Odczyty są niezależne pod warunkiem stanu robota. Wpisz w `task.py` prawdopodo
 4. **Normalizacja w miejscu.** `normalize` zmienia słownik, który dostała. Kod, który jeszcze potrzebuje starych wartości, np. priora do porównania, dostaje już inne liczby.
 5. **Zera zamiast błędu.** Gdy wszystkie wartości są zerami, `normalize` zwraca same zera. Taki „rozkład” nie sumuje się do 1, a program liczy dalej, jakby nic się nie stało.
 6. **Każdy odczyt od priora.** `update_all` liczy posterior każdego odczytu z priora, a nie z wyniku poprzedniego odczytu. Liczy się wtedy tylko ostatni odczyt.
+7. **Zmieniony prior.** `update_all` mnoży i dzieli wartości słownika `prior`, który dostała, zamiast jego kopii. Wynik jest dobry, ale kod, który wywołał funkcję, traci swój prior.
 
 Testy lekcji wykrywają każdy z tych błędów.
 
@@ -272,7 +273,7 @@ Zaimplementuj w `task.py` trzy funkcje według pseudokodu:
 
 - `normalize(dist)`: nowy słownik z tymi samymi kluczami, w którym każda wartość jest podzielona przez sumę wartości. Gdy wszystkie wartości są zerami, funkcja zgłasza błąd (`ValueError` albo `ZeroDivisionError` ze zwykłego dzielenia). Nie zmienia słownika `dist`;
 - `posterior(prior, likelihood, observation)`: twierdzenie Bayesa z normalizacją;
-- `update_all(prior, likelihood, observations)`: przekonanie po wszystkich odczytach, liczone odczyt po odczycie. Bez odczytów zwraca prawdopodobieństwa priora.
+- `update_all(prior, likelihood, observations)`: przekonanie po wszystkich odczytach, liczone odczyt po odczycie. Bez odczytów zwraca prawdopodobieństwa priora. Nie zmienia słownika `prior`.
 
 Rozkład to słownik {hipoteza: prawdopodobieństwo}, np. `{"fault": 0.01, "healthy": 0.99}`. Hipotezami mogą być dowolne wartości, które da się użyć jako klucze słownika. Wiarygodność to słownik słowników: `likelihood[h][e]` to P(*e* | *h*), np. `likelihood["fault"]["alarm"]`.
 
@@ -280,7 +281,7 @@ Testy sprawdzają:
 
 - `normalize` na przykładach z jedną, dwiema i trzema wartościami, z zerem i z kluczami, które nie są napisami, a także to, że przy samych zerach zgłasza błąd i nie zmienia argumentu;
 - `posterior` na przykładach z dwiema i trzema hipotezami, w tym z odczytem równie prawdopodobnym przy każdej hipotezie i z hipotezą o priorze 0, oraz to, że odczyt niemożliwy przy każdej hipotezie kończy się błędem;
-- `update_all` po kilku odczytach, bez odczytów i w każdej kolejności tych samych odczytów, a także zgodność z Twoją funkcją `posterior` stosowaną odczyt po odczycie.
+- `update_all` po kilku odczytach, bez odczytów i w każdej kolejności tych samych odczytów, zgodność z Twoją funkcją `posterior` stosowaną odczyt po odczycie, a także to, że nie zmienia priora.
 
 `task.py` nie importuje `introai.probability.reference`.
 
