@@ -134,7 +134,7 @@ function DESCRIBE-CELL(hall, cell, damp) returns a list of sentences
 ### Ograniczenia
 
 - **Koszt wykładniczy.** Każde nowe pole dodaje symbole. Robot w hali 4 × 4 dochodzi do 22 symboli i pytania trwającego ponad 2 s; w hali 5 × 5 jedno pytanie potrzebowałoby kilku minut. Lekcja 5.2 pokaże wnioskowanie, które działa w czasie liniowym, choć tylko dla prostszych zdań.
-- **„Nie wiem” jest poprawną odpowiedzią.** Jeśli ani ¬*W*, ani *W* nie wynika z bazy, robot nie wie. W hali 4 × 4 zatrzymuje się, choć zostały jeszcze bezpieczne pola: z jego wiedzy nie da się tego udowodnić. Moduł 6 pokaże, jak w takiej sytuacji policzyć prawdopodobieństwo.
+- **„Nie wiem” jest poprawną odpowiedzią.** Jeśli ani ¬*W*, ani *W* nie wynika z bazy, robot nie wie. W hali 4 × 4 zatrzymuje się, choć zostały jeszcze bezpieczne pola: z jego wiedzy nie da się tego udowodnić. [Moduł 6](../../06_uncertainty/README.pl.md) pokaże, jak w takiej sytuacji policzyć prawdopodobieństwo.
 - **Tylko prawda i fałsz.** Logika zdań nie wyraża „prawdopodobnie” ani „czujnik czasem się myli”.
 
 ## Prześledź ręcznie

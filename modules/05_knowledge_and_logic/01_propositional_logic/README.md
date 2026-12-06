@@ -134,7 +134,7 @@ function DESCRIBE-CELL(hall, cell, damp) returns a list of sentences
 ### Limitations
 
 - **Exponential cost.** Every new cell adds symbols. The robot in a 4 × 4 hall reaches 22 symbols and a question that takes over 2 s; in a 5 × 5 hall a single question would need several minutes. Lesson 5.2 shows inference that runs in linear time, though only for simpler sentences.
-- **"I don't know" is a correct answer.** If neither ¬*W* nor *W* follows from the base, the robot does not know. In the 4 × 4 hall it stops although safe cells remain: its knowledge cannot prove them safe. Module 6 shows how to compute a probability in such a situation.
+- **"I don't know" is a correct answer.** If neither ¬*W* nor *W* follows from the base, the robot does not know. In the 4 × 4 hall it stops although safe cells remain: its knowledge cannot prove them safe. [Module 6](../../06_uncertainty/README.md) shows how to compute a probability in such a situation.
 - **Only true and false.** Propositional logic cannot say "probably" or "the sensor is sometimes wrong".
 
 ## Trace it by hand

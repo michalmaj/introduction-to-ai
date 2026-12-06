@@ -157,7 +157,7 @@ To nie jest wada tej jednej metody. Wynikanie w logice pierwszego rzędu jest **
 
 - **Wnioskowanie wstecz z unifikacją** to podstawa języka Prolog: program to zbiór klauzul określonych, a zapytanie jest dowodzone od celu, jak w lekcji 5.3.
 - **Rezolucja z unifikacją** (Robinson 1965) działa dla całej logiki pierwszego rzędu, nie tylko dla klauzul określonych. Na niej opierają się programy dowodzące twierdzeń.
-- **Granice modułu 5.** Logika mówi „tak”, „nie” albo „nie wiem”. Nie mówi „prawdopodobnie”, a reguły trzeba napisać ręcznie. Moduł 6 doda prawdopodobieństwo, a moduł 7 pokaże reguły wyuczone z danych.
+- **Granice modułu 5.** Logika mówi „tak”, „nie” albo „nie wiem”. Nie mówi „prawdopodobnie”, a reguły trzeba napisać ręcznie. [Moduł 6](../../06_uncertainty/README.pl.md) doda prawdopodobieństwo, a moduł 7 pokaże reguły wyuczone z danych.
 
 ## Prześledź ręcznie
 
@@ -370,7 +370,7 @@ Najpierw porównaj `x.op` z `y.op` i `len(x.args)` z `len(y.args)`. Dopiero pote
 ## Co dalej
 
 - Po własnej próbie porównaj się z rozwiązaniem i odpowiedziami w [solutions/05_knowledge_and_logic/05_first_order_logic/](../../../solutions/05_knowledge_and_logic/05_first_order_logic/).
-- To ostatnia lekcja modułu 5. Moduł 6 (niepewność i prawdopodobieństwo) jest w przygotowaniu.
+- To ostatnia lekcja modułu 5. Dalej jest [moduł 6](../../06_uncertainty/README.pl.md): niepewność i prawdopodobieństwo.
 
 ## Bibliografia
 

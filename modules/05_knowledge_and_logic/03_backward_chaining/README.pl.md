@@ -114,7 +114,7 @@ function EXPLAIN(proof, depth = 0) returns lines
 
 - **Kruchość.** System wie tylko to, co jest w regułach. Poza nimi milczy albo myli się z pełną pewnością: w eksperymencie 3 jedna błędna obserwacja daje pewną, błędną diagnozę z przekonującym wyjaśnieniem.
 - **Wąskie gardło pozyskiwania wiedzy.** Każdą regułę ktoś musi wymyślić, zapisać i sprawdzić. Dla prawdziwych urządzeń to tysiące reguł, które trudno utrzymać w zgodzie.
-- **Brak niepewności.** W czystej logice obserwacja jest prawdziwa albo fałszywa. Nie da się powiedzieć „czujnik zwykle ma rację”. MYCIN dodawał do reguł współczynniki pewności, a moduł 6 doda prawdopodobieństwo.
+- **Brak niepewności.** W czystej logice obserwacja jest prawdziwa albo fałszywa. Nie da się powiedzieć „czujnik zwykle ma rację”. MYCIN dodawał do reguł współczynniki pewności, a [moduł 6](../../06_uncertainty/README.pl.md) doda prawdopodobieństwo.
 - **Brak zdrowego rozsądku.** System nie wie rzeczy oczywistych dla człowieka, jeśli nikt ich nie zapisał.
 - **Monotoniczność.** Nowa informacja nie odbiera wniosków, więc wyjątki trzeba przewidzieć w regułach.
 
@@ -306,6 +306,7 @@ Pętla `for premise in rule.premises:` z `break`, gdy `prove(premise, chain + [f
 
 - Po własnej próbie porównaj się z rozwiązaniem i odpowiedziami w [solutions/05_knowledge_and_logic/03_backward_chaining/](../../../solutions/05_knowledge_and_logic/03_backward_chaining/).
 - To ostatnia lekcja core modułu 5. Lekcje opcjonalne to [5.4 Rezolucja](../04_resolution/README.pl.md) i [5.5 Wprowadzenie do logiki pierwszego rzędu](../05_first_order_logic/README.pl.md).
+- [Moduł 6](../../06_uncertainty/README.pl.md) wraca do tych samych usterek robota, tym razem z prawdopodobieństwami zamiast pewności.
 
 ## Bibliografia
 
