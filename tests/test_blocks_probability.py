@@ -424,7 +424,7 @@ Roboty uczące:
 | 7 | F | F | `wait` |
 | 8 | F | F | `wait` |
 
-Nowe roboty: (`light` = T, `slow` = T) i (`light` = F, `slow` = T).
+Nowe roboty: (`light` = T, `slow` = T) i (`light` = T, `slow` = F).
 
 Wygładzanie Laplace’a z α = 1: P(objaw | etykieta) = (roboty z objawem + 1) / \
 (roboty z etykietą + 2).
@@ -447,16 +447,16 @@ P(`slow` \\| etykieta) |
 
 Najbardziej prawdopodobna etykieta: `replace_battery`, P ≈ 0,607.
 
-**Nowy robot 2:** `light` = F, `slow` = T. Brak objawu wnosi 1 − P(objaw | etykieta).
+**Nowy robot 2:** `light` = T, `slow` = F. Brak objawu wnosi 1 − P(objaw | etykieta).
 
 | Etykieta | P(etykieta) · czynniki objawów | Iloczyn | P(etykieta \\| objawy) |
 |---|---|---|---|
-| `replace_battery` | 0,25 · (1 − 0,75) · 0,5 | ≈ 0,0313 | ≈ 0,129 |
-| `reduce_load` | 0,25 · (1 − 0,25) · 0,75 | ≈ 0,1406 | ≈ 0,583 |
-| `wait` | 0,5 · (1 − 0,1667) · 0,1667 | ≈ 0,0694 | ≈ 0,288 |
-| Suma | | ≈ 0,2413 | 1 |
+| `replace_battery` | 0,25 · 0,75 · (1 − 0,5) | ≈ 0,0938 | ≈ 0,524 |
+| `reduce_load` | 0,25 · 0,25 · (1 − 0,75) | ≈ 0,0156 | ≈ 0,087 |
+| `wait` | 0,5 · 0,1667 · (1 − 0,1667) | ≈ 0,0694 | ≈ 0,388 |
+| Suma | | ≈ 0,1788 | 1 |
 
-Najbardziej prawdopodobna etykieta: `reduce_load`, P ≈ 0,583."""
+Najbardziej prawdopodobna etykieta: `replace_battery`, P ≈ 0,524."""
 
 
 def test_nb_table_of_the_worked_example():
@@ -466,7 +466,7 @@ def test_nb_table_of_the_worked_example():
 def test_nb_table_in_english_and_the_exercise_inputs():
     english = render("nb-table", example="nb_worked", lang="en")
     assert english.startswith("Training robots:\n\n| Robot | `light` | `slow` | Label |")
-    assert "New robots: (`light` = T, `slow` = T) and (`light` = F, `slow` = T)." in english
+    assert "New robots: (`light` = T, `slow` = T) and (`light` = T, `slow` = F)." in english
     assert (
         "Laplace smoothing with α = 1: P(symptom | label) = (robots with the symptom + 1) / "
         "(robots with the label + 2)."
@@ -476,10 +476,10 @@ def test_nb_table_in_english_and_the_exercise_inputs():
         "P(`slow` \\| label) |"
     ) in english
     assert (
-        "**New robot 2:** `light` = F, `slow` = T. An absent symptom contributes "
+        "**New robot 2:** `light` = T, `slow` = F. An absent symptom contributes "
         "1 − P(symptom | label)."
     ) in english
-    assert english.endswith("The most likely label: `reduce_load`, P ≈ 0.583.")
+    assert english.endswith("The most likely label: `replace_battery`, P ≈ 0.524.")
     inputs = render("nb-table", example="nb_exercise", lang="pl", show="inputs")
     assert inputs.startswith("Roboty uczące:\n\n| Robot | `light` | `hot` | Etykieta |")
     assert "| 10 | F | T | `wait` |" in inputs

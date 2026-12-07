@@ -97,13 +97,13 @@ A good answer includes:
 
 ### 3. The light and the slow driving
 
-The naive classifier treats the light and the slow driving as two independent pieces of evidence and multiplies their factors. In the network both symptoms often have the same cause, a power fault. When one power fault explains both symptoms, the second symptom adds less than the classifier counts. So the classifier counts the same evidence twice and is overconfident. In experiment 3, with the light and slow driving (TFTF), it gives `replace_battery` the probability 0.768, and the network 0.664. The label changes where several power symptoms occur together and the labels are close: with the light and slow charging (TTFF and TTTF) the classifier chooses replacing the battery, and the network repairing the charger. Such robots are few, so both methods give the same label for 97.6% of the robots.
+The naive classifier treats the light and the slow driving as two independent pieces of evidence and multiplies their factors. In the network both symptoms often have the same cause, a power fault. When one power fault explains both symptoms, the second symptom adds less than the classifier counts. So the classifier counts the same evidence twice and is overconfident. In experiment 3, with the light and slow driving (TFTF), the classifier with exact numbers from the network gives `replace_battery` the probability 0.785, and the network 0.664. The assumption rarely changes the label, only when labels are close. Even the classifier with exact numbers chooses differently from the network for only two combinations of symptoms: with the light, slow charging and slow driving (TTTF) a battery replacement instead of a charger repair, and with slow charging and slow driving (FTTF) a charger repair instead of waiting. The other differences of the classifier trained on 2000 robots (TTFF and TFTT) disappear with the exact numbers, so they come from too few robots with rare labels, not from the assumption. The classifier with exact numbers gives the same label as the network for 98.7% of the test robots.
 
 A good answer includes:
 
 - that the classifier multiplies both factors as if the symptoms were independent, and counts the common cause twice;
 - that this gives overconfident probabilities;
-- that the label changes only when labels are close (an example from experiment 3).
+- that the label changes only when labels are close, and some differences in experiment 3 come from the small sample, not from the assumption.
 
 ### 4. Subtracting the largest score
 
@@ -136,8 +136,10 @@ Reference version, the same computer as for the earlier lessons.
 | Experiment 2, α = 1: 10 / 30 / 100 / 300 / 1000 / 2000 robots | 86.6% / 88.6% / 89.9% / 90.2% / 90.4% / 90.6% |
 | Experiment 2, α = 0 | 75.5% / 82.4% / 89.3% / 90.1% / 90.3% / 90.6% |
 | Experiment 2, no answer with α = 0 | 19.7% / 7.9% / 0.0% from 100 robots on (after rounding) |
-| Experiment 3, accuracy of the true network | 90.0%; the same label as naive Bayes for 97.6% of the robots |
-| Experiment 3, different labels | the light and slow charging, with or without slow driving (TTTF, TTFF): Bayes `replace_battery`, network `repair_charger`; the light, slow driving and a hot motor (TFTT): Bayes `full_service`, network `reduce_load` |
+| Experiment 3, accuracy | naive Bayes 90.6%; with exact numbers from the network 90.5%; the true network 90.0% |
+| Experiment 3, the same label as the network | naive Bayes for 97.6% of the robots; with exact numbers for 98.7% |
+| Experiment 3, differences from the small sample | the light and slow charging (TTFF): Bayes `replace_battery`, exact numbers and network `repair_charger`; the light, slow driving and a hot motor (TFTT): Bayes `full_service`, exact numbers and network `reduce_load` |
+| Experiment 3, differences from the independence assumption | TTTF: Bayes and exact numbers `replace_battery`, network `repair_charger`; FTTF: exact numbers `repair_charger`, Bayes and network `wait` |
 | Experiment 4, minutes lost per robot | always `wait` 31.0; the most likely label 18.4; the highest EU under the classifier's distribution 9.2; the same under the network's distribution 9.2 |
 | Experiment 4, repairs with the highest EU | `wait` 745, `reduce_load` 172, `replace_battery` 83 |
 | Experiment 5, without `motor_hot`, α = 1 | accuracy 90.0%; on broken robots 66.5% |

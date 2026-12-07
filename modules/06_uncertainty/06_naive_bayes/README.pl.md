@@ -51,7 +51,7 @@ flowchart TD
     L --> D["motor_hot"]
 ```
 
-W sieci diagnostyki z lekcji 6.2 to założenie jest fałszywe. Usterka zasilania wywołuje i czerwoną lampkę, i wolną jazdę, a nie pojawia się zawsze, nawet przy zużytej baterii. Przy etykiecie `replace_battery` lampka i wolna jazda nie są więc niezależne: obie zależą od tego, czy wystąpiła usterka zasilania. Do tego etykieta `full_service` łączy różne pary usterek. Eksperyment 3 sprawdza, ile kosztuje to uproszczenie.
+W sieci diagnostyki z lekcji 6.2 to założenie jest fałszywe. Usterka zasilania wywołuje i czerwoną lampkę, i wolną jazdę, a nie pojawia się zawsze, nawet przy zużytej baterii. Przy etykiecie `replace_battery` lampka i wolna jazda nie są więc niezależne: obie zależą od tego, czy wystąpiła usterka zasilania. Do tego etykieta `full_service` łączy różne pary usterek. Eksperyment 3 sprawdza, ile kosztuje to uproszczenie, i oddziela je od skutków małej liczby przykładów.
 
 ## Uczenie przez liczenie
 
@@ -65,7 +65,7 @@ Bez α (czyli przy α = 0) objaw, który nigdy nie wystąpił przy etykiecie *L*
 
 ## Logarytmy
 
-Przy wielu objawach iloczyn prawdopodobieństw szybko robi się bardzo mały. Iloczyn 600 czynników równych 0,2 to około 10<sup>−420</sup>, a najmniejsza liczba, jaką zapisze typ `float`, to około 10<sup>−308</sup>, więc wynik staje się zerem. Gdy tak się dzieje przy każdej etykiecie, normalizacja dzieli 0 przez 0. Dlatego zamiast mnożyć, dodajemy logarytmy:
+Przy wielu objawach iloczyn prawdopodobieństw szybko robi się bardzo mały. Iloczyn 600 czynników równych 0,2 to około 10<sup>−420</sup>, a najmniejsza dodatnia liczba, jaką zapisze typ `float`, to około 5 · 10<sup>−324</sup>, więc wynik staje się zerem. Gdy tak się dzieje przy każdej etykiecie, normalizacja dzieli 0 przez 0. Dlatego zamiast mnożyć, dodajemy logarytmy:
 
 $$\text{wynik}(L) = \log P(L) + \sum_i \log P(s_i \mid L),$$
 
@@ -97,7 +97,7 @@ Uczenie to jedno przejście po danych. Klasyfikacja jednego robota kosztuje O(*c
 
 ## Trafność i częstość bazowa
 
-**Trafność** to odsetek robotów testowych, którym klasyfikator dał właściwą etykietę. Na naszych danych naiwny Bayes trafia w 90,6% robotów. Brzmi dobrze, ale reguła „zawsze czekaj”, która nic nie liczy, trafia w 84,5%, bo tyle robotów jest sprawnych. Trafność trzeba więc porównywać z najczęstszą etykietą, a do tego sprawdzać osobno rzadkie etykiety. Wśród 155 zepsutych robotów klasyfikator rozpoznaje 46,5%. Najczęściej myli przeciążony silnik z brakiem usterki: przeciążenie często nie daje żadnego objawu (eksperyment 1).
+**Trafność** to odsetek robotów testowych, którym klasyfikator dał właściwą etykietę. Na naszych danych naiwny Bayes trafia w 90,6% robotów. Brzmi dobrze, ale reguła „zawsze czekaj”, która nic nie liczy, trafia w 84,5%, bo tyle robotów jest sprawnych. Trafność trzeba więc porównywać z najczęstszą etykietą, a do tego sprawdzać osobno rzadkie etykiety. Wśród 155 zepsutych robotów klasyfikator rozpoznaje 46,5%. Najczęściej myli przeciążony silnik z brakiem usterki. Przeciążenie często daje tylko jeden z dwóch swoich objawów, wolną jazdę albo gorący silnik, a jeden objaw nie przeważa tego, że sprawnych robotów jest dużo więcej (eksperyment 1).
 
 ## Etykieta a decyzja
 
@@ -105,9 +105,9 @@ Klasyfikator odpowiada na pytanie „co temu robotowi jest?”. Serwis potrzebuj
 
 ## Ograniczenia
 
-- **Założenie o niezależności.** Gdy objawy zależą od siebie, klasyfikator liczy ten sam dowód kilka razy i jego prawdopodobieństwa bywają zbyt pewne siebie. Wybór etykiety psuje się rzadziej niż same prawdopodobieństwa (eksperyment 3).
+- **Założenie o niezależności.** Gdy objawy zależą od siebie, klasyfikator liczy ten sam dowód kilka razy i jego prawdopodobieństwa bywają zbyt pewne siebie. Wybór etykiety psuje się rzadziej niż same prawdopodobieństwa: w eksperymencie 3 klasyfikator z dokładnymi liczbami z sieci wybiera inną etykietę niż sieć tylko dla 1,3% robotów testowych.
 - **Dane.** Nasze roboty wylosowano z modelu, więc dane są czyste. W prawdziwym rejestrze objawy bywają źle zapisane albo nieznane, a etykieta „właściwa naprawa” sama jest czyjąś oceną.
-- **Rzadkie etykiety.** `repair_charger` i `full_service` mają w danych uczących tylko 33 i 11 robotów, więc ich prawdopodobieństwa są oszacowane z niewielu przykładów. Na robotach testowych klasyfikator nie wybiera `repair_charger` ani razu, a `full_service` 7 razy na 1000 (eksperyment 1).
+- **Rzadkie etykiety.** `repair_charger` i `full_service` mają w danych uczących tylko 33 i 11 robotów, więc ich prawdopodobieństwa są oszacowane z niewielu przykładów. Na robotach testowych klasyfikator nie wybiera `repair_charger` ani razu, a `full_service` 7 razy na 1000 (eksperyment 1). Mała liczba przykładów odpowiada też za większość różnic z prawdziwą siecią w eksperymencie 3: przy dokładnych liczbach znika 15 z 24 takich różnic.
 - **Ten sam rozkład.** Klasyfikator zakłada, że nowe roboty są takie jak te z rejestru. Gdy zmieni się flota albo sposób pracy, trzeba uczyć go od nowa.
 
 Jeśli zajmujesz się tekstem: naiwny Bayes to klasyczny filtr antyspamowy. Objawami są słowa wiadomości, a etykietami „spam” i „nie spam”. Słów są tysiące, więc logarytmy i wygładzanie są tam niezbędne.
@@ -132,7 +132,7 @@ Roboty uczące:
 | 7 | F | F | `wait` |
 | 8 | F | F | `wait` |
 
-Nowe roboty: (`light` = T, `slow` = T) i (`light` = F, `slow` = T).
+Nowe roboty: (`light` = T, `slow` = T) i (`light` = T, `slow` = F).
 
 Wygładzanie Laplace’a z α = 1: P(objaw | etykieta) = (roboty z objawem + 1) / (roboty z etykietą + 2).
 
@@ -153,23 +153,23 @@ Wygładzanie Laplace’a z α = 1: P(objaw | etykieta) = (roboty z objawem + 1) 
 
 Najbardziej prawdopodobna etykieta: `replace_battery`, P ≈ 0,607.
 
-**Nowy robot 2:** `light` = F, `slow` = T. Brak objawu wnosi 1 − P(objaw | etykieta).
+**Nowy robot 2:** `light` = T, `slow` = F. Brak objawu wnosi 1 − P(objaw | etykieta).
 
 | Etykieta | P(etykieta) · czynniki objawów | Iloczyn | P(etykieta \| objawy) |
 |---|---|---|---|
-| `replace_battery` | 0,25 · (1 − 0,75) · 0,5 | ≈ 0,0313 | ≈ 0,129 |
-| `reduce_load` | 0,25 · (1 − 0,25) · 0,75 | ≈ 0,1406 | ≈ 0,583 |
-| `wait` | 0,5 · (1 − 0,1667) · 0,1667 | ≈ 0,0694 | ≈ 0,288 |
-| Suma | | ≈ 0,2413 | 1 |
+| `replace_battery` | 0,25 · 0,75 · (1 − 0,5) | ≈ 0,0938 | ≈ 0,524 |
+| `reduce_load` | 0,25 · 0,25 · (1 − 0,75) | ≈ 0,0156 | ≈ 0,087 |
+| `wait` | 0,5 · 0,1667 · (1 − 0,1667) | ≈ 0,0694 | ≈ 0,388 |
+| Suma | | ≈ 0,1788 | 1 |
 
-Najbardziej prawdopodobna etykieta: `reduce_load`, P ≈ 0,583.
+Najbardziej prawdopodobna etykieta: `replace_battery`, P ≈ 0,524.
 <!-- /generated -->
 
-Pierwszy nowy robot ma oba objawy. Wymiana baterii wygrywa, bo lampka przy niej jest częsta, a przy pozostałych etykietach rzadka. Drugi robot jeździ wolno, ale lampka mu nie świeci. Brak lampki obniża szansę wymiany baterii, a wolna jazda pasuje najlepiej do `reduce_load`. Etykieta `wait` jest dwa razy częstsza, ale wolna jazda zdarza się przy niej rzadko.
+Pierwszy nowy robot ma oba objawy. Wymiana baterii wygrywa, bo lampka przy niej jest częsta, a przy pozostałych etykietach rzadka. Drugi robot ma lampkę, ale jeździ normalnie. Brak wolnej jazdy mocno podnosi szansę `wait`, bo sprawne roboty rzadko jeżdżą wolno, a obniża szansę `reduce_load`. Przy wymianie baterii wolna jazda zdarza się w połowie przypadków, więc jej brak niczego tu nie zmienia. Wymiana baterii nadal wygrywa, ale już z prawdopodobieństwem 0,524 zamiast 0,607.
 
 ### Twoja kolej
 
-Dziesięć robotów z objawami `light` (czerwona lampka) i `hot` (gorący silnik). Ucz z wygładzaniem α = 1:
+Dziesięć robotów z objawami `light` (czerwona lampka) i `hot` (gorący silnik). Naucz klasyfikator z wygładzaniem α = 1:
 
 <!-- generated:nb-table example=nb_exercise lang=pl show=inputs -->
 Roboty uczące:
@@ -238,7 +238,7 @@ Przykład to para (objawy, etykieta): objawy to słownik {objaw: `True` albo `Fa
 
 Testy sprawdzają:
 
-- `train` na trzynastu robotach przy α = 1, 2 i 0, na pięciu robotach i na danych z jedną etykietą, w tym kolejność etykiet;
+- `train` na trzynastu robotach przy α = 1, 2 i 0, na dziewięciu z nich i na danych z jedną etykietą, w tym kolejność etykiet;
 - że wygładzanie daje objawowi, który nigdy nie wystąpił albo wystąpił zawsze, prawdopodobieństwo różne od 0 i 1, oraz że `train` bez przykładów zgłasza błąd;
 - `class_posterior` na przykładach, w tym z samymi nieobecnymi objawami i z objawem jednakowo prawdopodobnym przy każdej etykiecie;
 - `class_posterior` przy 600 objawach, gdzie zwykłe iloczyny dają zera;

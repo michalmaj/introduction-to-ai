@@ -191,12 +191,15 @@ def test_the_naive_bayes_examples():
     assert likelihoods["replace_battery"] == pytest.approx({"light": 0.75, "slow": 0.5})
     assert likelihoods["reduce_load"] == pytest.approx({"light": 0.25, "slow": 0.75})
     assert likelihoods["wait"] == pytest.approx({"light": 1 / 6, "slow": 1 / 6})
-    assert worked.queries == [{"light": True, "slow": True}, {"light": False, "slow": True}]
+    # the second query differs from the exercise's queries, so its label cannot be copied
+    assert worked.queries == [{"light": True, "slow": True}, {"light": True, "slow": False}]
     answers = [class_posterior(priors, likelihoods, q) for q in worked.queries]
     assert [{k: round(v, 3) for k, v in a.items()} for a in answers] == [
         {"replace_battery": 0.607, "reduce_load": 0.303, "wait": 0.09},
-        {"replace_battery": 0.129, "reduce_load": 0.583, "wait": 0.288},
+        {"replace_battery": 0.524, "reduce_load": 0.087, "wait": 0.388},
     ]
+    patterns = [tuple(q.values()) for q in exercise.queries]
+    assert tuple(worked.queries[1].values()) not in patterns
     assert exercise.examples == EXERCISE
     assert exercise.queries == [{"light": True, "hot": True}, {"light": False, "hot": True}]
 

@@ -51,7 +51,7 @@ flowchart TD
     L --> D["motor_hot"]
 ```
 
-In the diagnostics network of lesson 6.2 this assumption is false. A power fault causes both the red light and the slow driving, and it does not always occur, even with a worn battery. With the label `replace_battery` the light and the slow driving are therefore not independent: both depend on whether a power fault occurred. On top of that, the label `full_service` lumps different pairs of faults together. Experiment 3 checks what this simplification costs.
+In the diagnostics network of lesson 6.2 this assumption is false. A power fault causes both the red light and the slow driving, and it does not always occur, even with a worn battery. With the label `replace_battery` the light and the slow driving are therefore not independent: both depend on whether a power fault occurred. On top of that, the label `full_service` lumps different pairs of faults together. Experiment 3 checks what this simplification costs, and separates it from the effects of too few examples.
 
 ## Learning by counting
 
@@ -65,7 +65,7 @@ Without α (that is with α = 0), a symptom that never occurred with the label *
 
 ## Logarithms
 
-With many symptoms the product of probabilities quickly gets very small. The product of 600 factors of 0.2 is about 10<sup>−420</sup>, and the smallest number a `float` can hold is about 10<sup>−308</sup>, so the result becomes zero. When that happens for every label, normalizing divides 0 by 0. So instead of multiplying we add logarithms:
+With many symptoms the product of probabilities quickly gets very small. The product of 600 factors of 0.2 is about 10<sup>−420</sup>, and the smallest positive number a `float` can hold is about 5 · 10<sup>−324</sup>, so the result becomes zero. When that happens for every label, normalizing divides 0 by 0. So instead of multiplying we add logarithms:
 
 $$\text{score}(L) = \log P(L) + \sum_i \log P(s_i \mid L),$$
 
@@ -97,7 +97,7 @@ Learning is one pass over the data. Classifying one robot costs O(*c* · *k*) op
 
 ## Accuracy and the base rate
 
-**Accuracy** is the share of test robots the classifier gives the right label. On our data naive Bayes is right for 90.6% of the robots. That sounds good, but the rule "always wait", which computes nothing, is right for 84.5%, because that many robots are healthy. So accuracy has to be compared with the most common label, and the rare labels checked separately. Of the 155 broken robots the classifier recognizes 46.5%. Most often it mistakes an overloaded motor for no fault: an overload often gives no symptom at all (experiment 1).
+**Accuracy** is the share of test robots the classifier gives the right label. On our data naive Bayes is right for 90.6% of the robots. That sounds good, but the rule "always wait", which computes nothing, is right for 84.5%, because that many robots are healthy. So accuracy has to be compared with the most common label, and the rare labels checked separately. Of the 155 broken robots the classifier recognizes 46.5%. Most often it mistakes an overloaded motor for no fault. An overload often shows only one of its two symptoms, slow driving or a hot motor, and one symptom does not outweigh the fact that healthy robots are far more common (experiment 1).
 
 ## The label and the decision
 
@@ -105,9 +105,9 @@ The classifier answers the question "what is wrong with this robot?". The servic
 
 ## Limitations
 
-- **The independence assumption.** When symptoms depend on each other, the classifier counts the same evidence several times, and its probabilities can be overconfident. The choice of label breaks down less often than the probabilities themselves (experiment 3).
+- **The independence assumption.** When symptoms depend on each other, the classifier counts the same evidence several times, and its probabilities can be overconfident. The choice of label breaks down less often than the probabilities themselves: in experiment 3 the classifier with exact numbers from the network chooses a different label than the network for only 1.3% of the test robots.
 - **The data.** Our robots were drawn from a model, so the data are clean. In a real log symptoms are sometimes recorded wrongly or not known, and the label "the right repair" is itself someone's judgement.
-- **Rare labels.** `repair_charger` and `full_service` have only 33 and 11 robots in the training data, so their probabilities are estimated from few examples. On the test robots the classifier never chooses `repair_charger`, and chooses `full_service` 7 times in 1000 (experiment 1).
+- **Rare labels.** `repair_charger` and `full_service` have only 33 and 11 robots in the training data, so their probabilities are estimated from few examples. On the test robots the classifier never chooses `repair_charger`, and chooses `full_service` 7 times in 1000 (experiment 1). Too few examples also cause most of the differences from the true network in experiment 3: with exact numbers 15 of those 24 differences disappear.
 - **The same distribution.** The classifier assumes that new robots are like those in the log. When the fleet or the way of working changes, it has to be trained again.
 
 If you work with text: naive Bayes is the classic spam filter. The symptoms are the words of a message, and the labels "spam" and "not spam". There are thousands of words, so logarithms and smoothing are essential there.
@@ -132,7 +132,7 @@ Training robots:
 | 7 | F | F | `wait` |
 | 8 | F | F | `wait` |
 
-New robots: (`light` = T, `slow` = T) and (`light` = F, `slow` = T).
+New robots: (`light` = T, `slow` = T) and (`light` = T, `slow` = F).
 
 Laplace smoothing with α = 1: P(symptom | label) = (robots with the symptom + 1) / (robots with the label + 2).
 
@@ -153,23 +153,23 @@ Laplace smoothing with α = 1: P(symptom | label) = (robots with the symptom + 1
 
 The most likely label: `replace_battery`, P ≈ 0.607.
 
-**New robot 2:** `light` = F, `slow` = T. An absent symptom contributes 1 − P(symptom | label).
+**New robot 2:** `light` = T, `slow` = F. An absent symptom contributes 1 − P(symptom | label).
 
 | Label | P(label) · symptom factors | Product | P(label \| symptoms) |
 |---|---|---|---|
-| `replace_battery` | 0.25 · (1 − 0.75) · 0.5 | ≈ 0.0313 | ≈ 0.129 |
-| `reduce_load` | 0.25 · (1 − 0.25) · 0.75 | ≈ 0.1406 | ≈ 0.583 |
-| `wait` | 0.5 · (1 − 0.1667) · 0.1667 | ≈ 0.0694 | ≈ 0.288 |
-| Sum | | ≈ 0.2413 | 1 |
+| `replace_battery` | 0.25 · 0.75 · (1 − 0.5) | ≈ 0.0938 | ≈ 0.524 |
+| `reduce_load` | 0.25 · 0.25 · (1 − 0.75) | ≈ 0.0156 | ≈ 0.087 |
+| `wait` | 0.5 · 0.1667 · (1 − 0.1667) | ≈ 0.0694 | ≈ 0.388 |
+| Sum | | ≈ 0.1788 | 1 |
 
-The most likely label: `reduce_load`, P ≈ 0.583.
+The most likely label: `replace_battery`, P ≈ 0.524.
 <!-- /generated -->
 
-The first new robot has both symptoms. Replacing the battery wins, because the light is common with it and rare with the other labels. The second robot drives slowly, but its light is off. The missing light lowers the chance of a battery replacement, and slow driving fits `reduce_load` best. The label `wait` is twice as common, but slow driving is rare with it.
+The first new robot has both symptoms. Replacing the battery wins, because the light is common with it and rare with the other labels. The second robot has the light but drives normally. The absence of slow driving strongly raises the chance of `wait`, because healthy robots rarely drive slowly, and lowers the chance of `reduce_load`. With a battery replacement slow driving happens in half of the cases, so its absence changes nothing there. Replacing the battery still wins, but now with probability 0.524 instead of 0.607.
 
 ### Your turn
 
-Ten robots with the symptoms `light` (a red light) and `hot` (a hot motor). Learn with smoothing α = 1:
+Ten robots with the symptoms `light` (a red light) and `hot` (a hot motor). Train the classifier with smoothing α = 1:
 
 <!-- generated:nb-table example=nb_exercise lang=en show=inputs -->
 Training robots:
@@ -238,7 +238,7 @@ An example is a pair (symptoms, label): the symptoms are a dict {symptom: `True`
 
 The tests check:
 
-- `train` on thirteen robots with α = 1, 2 and 0, on five robots and on data with one label, including the order of the labels;
+- `train` on thirteen robots with α = 1, 2 and 0, on nine of them and on data with one label, including the order of the labels;
 - that smoothing gives a symptom that never or always occurred a probability other than 0 and 1, and that `train` with no examples raises an error;
 - `class_posterior` on examples, including only absent symptoms and a symptom equally likely for every label;
 - `class_posterior` with 600 symptoms, where plain products give zeros;

@@ -27,8 +27,8 @@ Do the core lessons in order:
 Optional lessons, after lesson 6.3, in any order:
 
 - **6.4** tracks a robot on a loop corridor: your Bayes filter combines an unreliable motion with an unreliable station sensor, and shows when the position cannot be found;
-- **6.5** asks whether a test pays off before a repair: your value of information chooses the test that can change the decision most relative to its cost;
-- **6.6** learns the diagnosis from data about 2000 robots: your naive Bayes classifier suggests a repair, and the experiments compare it with the true network.
+- **6.5** asks whether a test pays off before a repair: your `best_test` chooses the test whose value exceeds its cost the most;
+- **6.6** moves from a ready network to data: your naive Bayes classifier learns the diagnosis from 2000 robots and suggests a repair, and the experiments compare it with the true network.
 
 Modules 5 and 6 can be taken in either order. The lessons of module 6 introduce the world of the tasks themselves, and refer to module 5 only in notes for those who have done it.
 

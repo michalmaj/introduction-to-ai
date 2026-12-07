@@ -111,7 +111,7 @@ The lesson for design: landmarks must be distinguishable. What matters is their 
 
 ## A calibrated belief
 
-The filter says "cell 5 with probability 0.85". Is the robot really in cell 5 in 85% of such situations? Yes, if the motion and sensor models are true. The belief is then **calibrated**. In experiment 3, cells given a probability between 0.8 and 0.9 (0.84 on average) were right in 85% of the steps. A filter that trusts its sensor too much (it assumes 0.99 and 0.01 instead of 0.9 and 0.05) declares itself sure sooner. But its "0.85" means a hit in only 75% of the steps. A filter's certainty is worth as much as the models it is computed from.
+The filter says "cell 5 with probability 0.85". Is the robot really in cell 5 in 85% of such situations? Yes, if the motion and sensor models are true. The belief is then **calibrated**. In experiment 3, cells given a probability between 0.8 and 0.9 (0.84 on average) were right in 85% of the steps. A filter that trusts its sensor too much (it assumes 0.99 and 0.01 instead of 0.9 and 0.05) declares itself sure sooner: it exceeds 0.8 after a median of 10 steps instead of 15, but it is then wrong in 25% of the runs instead of 12%. Its "0.85" means a hit in only 75% of the steps. A filter's certainty is worth as much as the models it is computed from.
 
 ## Limitations
 
@@ -319,7 +319,7 @@ Work in a table with a column for each cell, as in the worked example. For the m
 ## What next
 
 - After your own attempt, compare with the solution and the answers in [solutions/06_uncertainty/04_bayes_filter/](../../../solutions/06_uncertainty/04_bayes_filter/).
-- Lesson 6.5 asks when it pays to get more information before making a decision, and lesson 6.6 learns to recognize faults from data.
+- Lesson 6.5 asks when it pays to get more information before making a decision, and in lesson 6.6 a classifier learns to recognize faults from data.
 
 ## References
 

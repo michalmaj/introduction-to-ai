@@ -258,7 +258,7 @@ def nb_worked() -> NaiveBayesExample:
         (False, False, "wait"),
     )
     return NaiveBayesExample(
-        examples, [{"light": True, "slow": True}, {"light": False, "slow": True}]
+        examples, [{"light": True, "slow": True}, {"light": True, "slow": False}]
     )
 
 

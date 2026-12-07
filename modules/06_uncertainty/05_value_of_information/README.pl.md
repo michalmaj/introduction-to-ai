@@ -18,9 +18,9 @@ Po tej lekcji:
 
 Serwisant stoi przy robocie, któremu świeci czerwona lampka. Wie już, jak wybrać naprawę przy niepewności: przy samej lampce najbardziej opłaca się wymiana baterii. Zanim jednak cokolwiek naprawi, może coś sprawdzić. Zmierzenie temperatury silnika zajmuje 2 minuty, jazda próbna 5, test baterii i test ładowarki po 10, a test ładowania 15. Każdy test kosztuje czas, a jego wynik może zmienić decyzję o naprawie. Który test zrobić? A może żaden?
 
-Zrobienie wszystkich testów daje pewność, ale kosztuje 42 minuty na każdego robota. Brak testów nic nie kosztuje, ale część robotów dostanie złą naprawę i straci zmianę. Potrzebna jest miara, która powie, ile jest wart wynik testu, zanim go poznamy.
+Zrobienie wszystkich testów prawie zawsze prowadzi do właściwej naprawy, ale kosztuje 42 minuty na każdego robota. Brak testów nic nie kosztuje, ale część robotów dostanie złą naprawę i straci zmianę. Potrzebna jest miara, która powie, ile jest wart wynik testu, zanim go poznamy.
 
-Jeśli robiłeś lekcję 5.3: system ekspertowy pytał tylko o obserwacje potrzebne do badanej reguły, w kolejności reguł z pliku. Nie liczył, ile odpowiedź jest warta ani ile kosztuje jej zdobycie. Wartość informacji wybiera pytanie na podstawie liczb: najpierw to, które najbardziej może zmienić decyzję w stosunku do swojego kosztu.
+Jeśli robiłeś lekcję 5.3: system ekspertowy pytał tylko o obserwacje potrzebne do badanej reguły, w kolejności reguł z pliku. Nie liczył, ile odpowiedź jest warta ani ile kosztuje jej zdobycie. Wartość informacji wybiera pytanie na podstawie liczb: najpierw to, którego wartość najbardziej przewyższa jego koszt.
 
 ## Intuicja
 
@@ -32,7 +32,7 @@ Kamera jest coś warta tylko dlatego, że czasem zmienia decyzję: przy zablokow
 
 ## Wartość informacji doskonałej
 
-Agent zna obserwacje **e** i ma podjąć decyzję. Najlepsza akcja teraz, α, ma oczekiwaną użyteczność EU(α | **e**) (lekcja 6.3). Może jednak najpierw poznać dokładną wartość zmiennej *X*. Gdyby poznał *X* = *x*, wybrałby najlepszą akcję α<sub>*x*</sub> przy obserwacjach **e** i *X* = *x*. Przed testem nie wie, jaki będzie wynik, więc uśrednia po możliwych wynikach, ważąc je ich prawdopodobieństwem przy tym, co już wie:
+Agent zna obserwacje **e** i ma podjąć decyzję. Gdyby zdecydował od razu, wybrałby najlepszą akcję α o oczekiwanej użyteczności EU(α | **e**) (lekcja 6.3). Może jednak najpierw poznać dokładną wartość zmiennej *X*. Gdyby poznał *X* = *x*, wybrałby najlepszą akcję α<sub>*x*</sub> przy obserwacjach **e** i *X* = *x*. Przed testem nie wie, jaki będzie wynik, więc uśrednia po możliwych wynikach, ważąc je ich prawdopodobieństwem przy tym, co już wie:
 
 $$VPI_{\mathbf{e}}(X) = \sum_{x} P(X = x \mid \mathbf{e}) \cdot EU(\alpha_x \mid \mathbf{e}, X = x) \;-\; EU(\alpha \mid \mathbf{e}).$$
 
@@ -262,7 +262,7 @@ Bez informacji policz oczekiwaną użyteczność rampy i windy i weź większą.
 ## Co dalej
 
 - Po własnej próbie porównaj się z rozwiązaniem i odpowiedziami w [solutions/06_uncertainty/05_value_of_information/](../../../solutions/06_uncertainty/05_value_of_information/).
-- Lekcja 6.6 uczy się rozpoznawać naprawę z danych o robotach zamiast z gotowej sieci.
+- W lekcji 6.6 klasyfikator uczy się rozpoznawać naprawę z danych o robotach zamiast z gotowej sieci.
 
 ## Bibliografia
 

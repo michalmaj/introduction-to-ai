@@ -70,7 +70,7 @@ Alternatives:
 
 ### 1. Prediction and the largest probability
 
-After a move each cell gets a weighted average of several cells: Σ P(step) · bel(*j* − step), and the weights P(step) sum to 1. A weighted average cannot exceed the largest of the averaged numbers, so the largest probability after a move is at most what it was before. An update can decrease it when the reading contradicts the peak. The belief [0.8, 0.2] and the likelihood [0.2, 0.8] give the products 0.16 and 0.16, that is the belief [0.5, 0.5]. Experiment 4 shows this on the loop with a moved station: between stations the largest probability drops, and at a station it rises again.
+After a move each cell gets a weighted average of several cells: Σ P(step) · bel(*j* − step), and the weights P(step) sum to 1. A weighted average cannot exceed the largest of the averaged numbers, so the largest probability after a move is at most what it was before. An update can decrease it when the reading contradicts the peak. The belief [0.8, 0.2] and the likelihood [0.2, 0.8] give the products 0.16 and 0.16, that is the belief [0.5, 0.5]. On the warehouse loop a false "station" reading does this when the filter is sure of a cell without a station: it lowers that peak and raises the cells by stations. The drops of the largest probability between stations in experiment 4, on the other hand, come mainly from prediction, which blurs the belief.
 
 A good answer includes:
 
@@ -89,7 +89,7 @@ A good answer includes:
 
 ### 3. A kidnapped robot
 
-After the move the true cell has a very small probability, because the earlier readings spoke for the old place. One reading can raise one cell against another at most 18 times (0.9 / 0.05), so the filter needs many readings before the belief moves to the new place. Until then it is sure and wrong. It helps to add to the motion model a small chance ε of being moved anywhere: after each move the new belief is (1 − ε) · prediction + ε / *n*. No cell then drops almost to zero, so the filter finds itself sooner. The cost is that the belief can never exceed 1 − ε + ε / *n*, and a single wrong reading moves it to a wrong place more easily.
+After the move the true cell has a very small probability, because the earlier readings spoke for the old place. One reading can raise one cell against another at most 18 times (0.9 / 0.05), so the filter needs many readings before the belief moves to the new place. Until then it is sure and wrong. It helps to add to the motion model a small chance ε of being moved anywhere: after each move the new belief is (1 − ε) · prediction + ε / *n*. No cell then drops almost to zero, so the filter finds itself sooner. The cost is that after each move the largest probability does not exceed 1 − ε + ε / *n*. A reading can raise it afterwards, but the next move lowers it again, so the filter is always a little less sure, and a single wrong reading moves the belief to a wrong place more easily.
 
 A good answer includes:
 
@@ -129,6 +129,7 @@ Reference version, the same computer as for the earlier lessons.
 | Experiment 2, slips 20%, sensor 0.8 / 0.1 | 445/500; median 74 steps; 16% wrong |
 | Experiment 3, the filter knows the sensor: mean P in a range → hits | 0.33 → 30%; 0.50 → 51%; 0.71 → 71%; 0.84 → 85%; 0.93 → 94% |
 | Experiment 3, the filter assumes a sensor 0.99 / 0.01 | 0.34 → 25%; 0.50 → 46%; 0.71 → 62%; 0.85 → 75%; 0.95 → 88% |
+| Experiment 3, above 0.8 after (median) / wrong then | the filter that knows the sensor: 15 steps / 12%; the overconfident filter: 10 steps / 25% |
 | Experiment 4, a station every 5 cells | 0/200 runs above 0.8; the largest probability never exceeds 0.25 |
 | Experiment 4, one station moved by one cell | 200/200; median 28 steps; 10% wrong |
 | Experiment 5, the default corridor `..S.......S.S.......` | 200/200; median 17 steps; 10% wrong |

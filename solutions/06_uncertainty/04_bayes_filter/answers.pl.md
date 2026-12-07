@@ -70,7 +70,7 @@ Alternatywy:
 
 ### 1. Przewidywanie a największe prawdopodobieństwo
 
-Po ruchu każde pole dostaje średnią ważoną kilku pól: Σ P(krok) · bel(*j* − krok), a wagi P(krok) sumują się do 1. Średnia ważona nie może przekroczyć największej ze średniowanych liczb, więc największe prawdopodobieństwo po ruchu jest co najwyżej takie jak przed nim. Aktualizacja może je zmniejszyć, gdy odczyt przeczy szczytowi. Przekonanie [0,8; 0,2] i wiarygodność [0,2; 0,8] dają iloczyny 0,16 i 0,16, czyli przekonanie [0,5; 0,5]. W eksperymencie 4 widać to na przesuniętej pętli: między stacjami największe prawdopodobieństwo spada, a przy stacji znowu rośnie.
+Po ruchu każde pole dostaje średnią ważoną kilku pól: Σ P(krok) · bel(*j* − krok), a wagi P(krok) sumują się do 1. Średnia ważona nie może przekroczyć największej ze średniowanych liczb, więc największe prawdopodobieństwo po ruchu jest co najwyżej takie jak przed nim. Aktualizacja może je zmniejszyć, gdy odczyt przeczy szczytowi. Przekonanie [0,8; 0,2] i wiarygodność [0,2; 0,8] dają iloczyny 0,16 i 0,16, czyli przekonanie [0,5; 0,5]. Na pętli magazynu tak działa fałszywy odczyt „stacja”, gdy filtr jest pewny pola bez stacji: obniża ten szczyt i podnosi pola przy stacjach. Spadki największego prawdopodobieństwa między stacjami w eksperymencie 4 to natomiast głównie skutek przewidywania, które rozmywa przekonanie.
 
 Dobra odpowiedź zawiera:
 
@@ -89,7 +89,7 @@ Dobra odpowiedź zawiera:
 
 ### 3. Porwany robot
 
-Po przeniesieniu prawdopodobieństwo prawdziwego pola jest bardzo małe, bo wcześniejsze odczyty przemawiały za starym miejscem. Jeden odczyt może podnieść jedno pole względem innego najwyżej 18 razy (0,9 / 0,05), więc filtr potrzebuje wielu odczytów, zanim przekonanie przeniesie się na nowe miejsce. Do tego czasu jest pewny i się myli. Pomaga dodanie do modelu ruchu małej szansy ε na przeniesienie w dowolne miejsce: po każdym ruchu nowe przekonanie to (1 − ε) · przewidywanie + ε / *n*. Żadne pole nie spada wtedy prawie do zera, więc filtr szybciej się odnajduje. Kosztem jest to, że przekonanie nigdy nie przekroczy 1 − ε + ε / *n*, a pojedynczy błędny odczyt łatwiej przesuwa je w złe miejsce.
+Po przeniesieniu prawdopodobieństwo prawdziwego pola jest bardzo małe, bo wcześniejsze odczyty przemawiały za starym miejscem. Jeden odczyt może podnieść jedno pole względem innego najwyżej 18 razy (0,9 / 0,05), więc filtr potrzebuje wielu odczytów, zanim przekonanie przeniesie się na nowe miejsce. Do tego czasu jest pewny i się myli. Pomaga dodanie do modelu ruchu małej szansy ε na przeniesienie w dowolne miejsce: po każdym ruchu nowe przekonanie to (1 − ε) · przewidywanie + ε / *n*. Żadne pole nie spada wtedy prawie do zera, więc filtr szybciej się odnajduje. Kosztem jest to, że po każdym ruchu największe prawdopodobieństwo nie przekracza 1 − ε + ε / *n*. Odczyt może je potem podnieść, ale następny ruch znów je obniża, więc filtr jest stale trochę mniej pewny, a pojedynczy błędny odczyt łatwiej przesuwa przekonanie w złe miejsce.
 
 Dobra odpowiedź zawiera:
 
@@ -129,6 +129,7 @@ Wersja wzorcowa, ten sam komputer co przy poprzednich lekcjach.
 | Eksperyment 2, poślizg 20%, czujnik 0,8 / 0,1 | 445/500; mediana 74 kroki; 16% pomyłek |
 | Eksperyment 3, filtr zna czujnik: średnie P w przedziale → trafienia | 0,33 → 30%; 0,50 → 51%; 0,71 → 71%; 0,84 → 85%; 0,93 → 94% |
 | Eksperyment 3, filtr zakłada czujnik 0,99 / 0,01 | 0,34 → 25%; 0,50 → 46%; 0,71 → 62%; 0,85 → 75%; 0,95 → 88% |
+| Eksperyment 3, powyżej 0,8 po (mediana) / pomyłki wtedy | filtr znający czujnik: 15 kroków / 12%; filtr zbyt ufny: 10 kroków / 25% |
 | Eksperyment 4, stacje co 5 pól | 0/200 przejazdów powyżej 0,8; największe prawdopodobieństwo nie przekracza 0,25 |
 | Eksperyment 4, jedna stacja przesunięta o pole | 200/200; mediana 28 kroków; 10% pomyłek |
 | Eksperyment 5, korytarz domyślny `..S.......S.S.......` | 200/200; mediana 17 kroków; 10% pomyłek |

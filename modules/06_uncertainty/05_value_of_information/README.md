@@ -18,9 +18,9 @@ After this lesson you will be able to:
 
 A technician stands next to a robot whose battery light is red. They already know how to choose a repair under uncertainty: with the light alone, replacing the battery pays off best. Before repairing anything, though, they can check something. Measuring the motor's temperature takes 2 minutes, a test drive 5, a battery test and a charger test 10 each, and a charging test 15. Each test costs time, and its result may change the repair decision. Which test should they run? Or none?
 
-Running every test gives certainty, but costs 42 minutes per robot. Running none costs nothing, but some robots get the wrong repair and lose a shift. We need a measure that says what a test's result is worth before we learn it.
+Running every test almost always leads to the right repair, but costs 42 minutes per robot. Running none costs nothing, but some robots get the wrong repair and lose a shift. We need a measure that says what a test's result is worth before we learn it.
 
-If you did lesson 5.3: the expert system asked only about the observations needed by the rule under study, in the order of the rules in the file. It did not compute what an answer was worth or what getting it cost. The value of information chooses the question from numbers: first the one that can change the decision most relative to its cost.
+If you did lesson 5.3: the expert system asked only about the observations needed by the rule under study, in the order of the rules in the file. It did not compute what an answer was worth or what getting it cost. The value of information chooses the question from numbers: first the one whose value exceeds its cost the most.
 
 ## Intuition
 
@@ -32,7 +32,7 @@ The camera is worth something only because it sometimes changes the decision: wi
 
 ## The value of perfect information
 
-The agent knows the observations **e** and has to make a decision. The best action now, α, has the expected utility EU(α | **e**) (lesson 6.3). But it can first learn the exact value of a variable *X*. If it learned *X* = *x*, it would choose the best action α<sub>*x*</sub> given the observations **e** and *X* = *x*. Before the test it does not know the result, so it averages over the possible results, weighting them by their probability given what it already knows:
+The agent knows the observations **e** and has to make a decision. If it decided at once, it would choose the best action α, with the expected utility EU(α | **e**) (lesson 6.3). But it can first learn the exact value of a variable *X*. If it learned *X* = *x*, it would choose the best action α<sub>*x*</sub> given the observations **e** and *X* = *x*. Before the test it does not know the result, so it averages over the possible results, weighting them by their probability given what it already knows:
 
 $$VPI_{\mathbf{e}}(X) = \sum_{x} P(X = x \mid \mathbf{e}) \cdot EU(\alpha_x \mid \mathbf{e}, X = x) \;-\; EU(\alpha \mid \mathbf{e}).$$
 
@@ -262,7 +262,7 @@ Without information, compute the expected utility of the ramp and of the lift an
 ## What next
 
 - After your own attempt, compare with the solution and the answers in [solutions/06_uncertainty/05_value_of_information/](../../../solutions/06_uncertainty/05_value_of_information/).
-- Lesson 6.6 learns to recognize the repair from data about robots instead of from a ready network.
+- In lesson 6.6 a classifier learns to recognize the repair from data about robots instead of from a ready network.
 
 ## References
 

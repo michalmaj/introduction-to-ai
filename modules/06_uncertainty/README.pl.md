@@ -27,8 +27,8 @@ Lekcje core rób po kolei:
 Lekcje opcjonalne, po lekcji 6.3, w dowolnej kolejności:
 
 - **6.4** śledzi robota na pętli korytarza: Twój filtr Bayesa łączy zawodny ruch z zawodnym czujnikiem stacji i pokazuje, kiedy położenia nie da się ustalić;
-- **6.5** pyta, czy przed naprawą opłaca się test: Twoja wartość informacji wybiera test, który najbardziej może zmienić decyzję w stosunku do swojego kosztu;
-- **6.6** uczy się diagnozy z danych o 2000 robotach: Twój naiwny klasyfikator Bayesa podpowiada naprawę, a eksperymenty porównują go z prawdziwą siecią.
+- **6.5** pyta, czy przed naprawą opłaca się test: Twoja funkcja `best_test` wybiera test, którego wartość najbardziej przewyższa jego koszt;
+- **6.6** przechodzi od gotowej sieci do danych: Twój naiwny klasyfikator Bayesa uczy się diagnozy z 2000 robotów i podpowiada naprawę, a eksperymenty porównują go z prawdziwą siecią.
 
 Moduły 5 i 6 można przerabiać w dowolnej kolejności. Lekcje modułu 6 same przedstawiają świat zadań, a do modułu 5 odwołują się tylko w uwagach dla tych, którzy go już zrobili.
 

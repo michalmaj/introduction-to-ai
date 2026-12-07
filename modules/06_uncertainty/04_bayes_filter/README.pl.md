@@ -111,7 +111,7 @@ Wniosek dla projektu: punkty orientacyjne muszą być rozróżnialne. Liczy się
 
 ## Skalibrowane przekonanie
 
-Filtr mówi „pole 5 z prawdopodobieństwem 0,85”. Czy w 85% takich sytuacji robot naprawdę stoi na polu 5? Tak, jeśli modele ruchu i czujnika są prawdziwe. Przekonanie jest wtedy **skalibrowane**. W eksperymencie 3 pola wskazane z prawdopodobieństwem od 0,8 do 0,9 (średnio 0,84) były prawdziwe w 85% kroków. Filtr, który zbyt mocno ufa czujnikowi (zakłada 0,99 i 0,01 zamiast 0,9 i 0,05), szybciej ogłasza pewność. Jego „0,85” oznacza jednak trafienie tylko w 75% kroków. Pewność filtru jest warta tyle, ile modele, z których ją liczy.
+Filtr mówi „pole 5 z prawdopodobieństwem 0,85”. Czy w 85% takich sytuacji robot naprawdę stoi na polu 5? Tak, jeśli modele ruchu i czujnika są prawdziwe. Przekonanie jest wtedy **skalibrowane**. W eksperymencie 3 pola wskazane z prawdopodobieństwem od 0,8 do 0,9 (średnio 0,84) były prawdziwe w 85% kroków. Filtr, który zbyt mocno ufa czujnikowi (zakłada 0,99 i 0,01 zamiast 0,9 i 0,05), szybciej ogłasza pewność: przekracza 0,8 średnio po 10 krokach zamiast po 15, ale myli się wtedy w 25% przejazdów zamiast w 12%. Jego „0,85” oznacza trafienie tylko w 75% kroków. Pewność filtru jest warta tyle, ile modele, z których ją liczy.
 
 ## Ograniczenia
 
@@ -319,7 +319,7 @@ Licz w tabeli z kolumną na każde pole, jak w przykładzie rozwiązanym. Przy r
 ## Co dalej
 
 - Po własnej próbie porównaj się z rozwiązaniem i odpowiedziami w [solutions/06_uncertainty/04_bayes_filter/](../../../solutions/06_uncertainty/04_bayes_filter/).
-- Lekcja 6.5 pyta, kiedy opłaca się zdobyć więcej informacji, zanim podejmie się decyzję, a lekcja 6.6 uczy się rozpoznawać usterki z danych.
+- Lekcja 6.5 pyta, kiedy opłaca się zdobyć więcej informacji, zanim podejmie się decyzję, a w lekcji 6.6 klasyfikator uczy się rozpoznawać usterki z danych.
 
 ## Bibliografia
 

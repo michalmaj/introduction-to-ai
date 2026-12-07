@@ -97,13 +97,13 @@ Dobra odpowiedź zawiera:
 
 ### 3. Lampka i wolna jazda
 
-Naiwny klasyfikator traktuje lampkę i wolną jazdę jak dwa niezależne dowody i mnoży ich czynniki. W sieci oba objawy często mają tę samą przyczynę, usterkę zasilania. Gdy jedna usterka zasilania tłumaczy oba objawy, drugi objaw dodaje mniej, niż liczy klasyfikator. Klasyfikator liczy więc ten sam dowód dwa razy i jest zbyt pewny siebie. W eksperymencie 3 przy lampce i wolnej jeździe (TFTF) daje `replace_battery` prawdopodobieństwo 0,768, a sieć 0,664. Etykieta zmienia się tam, gdzie kilka objawów zasilania występuje razem, a etykiety są bliskie: przy lampce i wolnym ładowaniu (TTFF i TTTF) klasyfikator wybiera wymianę baterii, a sieć naprawę ładowarki. Takich robotów jest mało, więc obie metody dają tę samą etykietę dla 97,6% robotów.
+Naiwny klasyfikator traktuje lampkę i wolną jazdę jak dwa niezależne dowody i mnoży ich czynniki. W sieci oba objawy często mają tę samą przyczynę, usterkę zasilania. Gdy jedna usterka zasilania tłumaczy oba objawy, drugi objaw dodaje mniej, niż liczy klasyfikator. Klasyfikator liczy więc ten sam dowód dwa razy i jest zbyt pewny siebie. W eksperymencie 3 przy lampce i wolnej jeździe (TFTF) klasyfikator z dokładnymi liczbami z sieci daje `replace_battery` prawdopodobieństwo 0,785, a sieć 0,664. Etykietę założenie zmienia rzadko, tylko gdy etykiety są bliskie. Nawet klasyfikator z dokładnymi liczbami wybiera inaczej niż sieć tylko przy dwóch kombinacjach objawów: przy lampce, wolnym ładowaniu i wolnej jeździe (TTTF) wymianę baterii zamiast naprawy ładowarki, a przy wolnym ładowaniu i wolnej jeździe (FTTF) naprawę ładowarki zamiast czekania. Pozostałe różnice klasyfikatora nauczonego z 2000 robotów (TTFF i TFTT) znikają przy dokładnych liczbach, więc biorą się z małej liczby robotów z rzadkimi etykietami, a nie z założenia. Klasyfikator z dokładnymi liczbami daje tę samą etykietę co sieć dla 98,7% robotów testowych.
 
 Dobra odpowiedź zawiera:
 
 - że klasyfikator mnoży oba czynniki, jakby objawy były niezależne, i liczy wspólną przyczynę dwa razy;
 - że daje to zbyt pewne prawdopodobieństwa;
-- że etykieta zmienia się tylko przy bliskich etykietach (przykład z eksperymentu 3).
+- że etykieta zmienia się tylko przy bliskich etykietach, a część różnic z eksperymentu 3 wynika z małej próby, nie z założenia.
 
 ### 4. Odjęcie największego wyniku
 
@@ -136,8 +136,10 @@ Wersja wzorcowa, ten sam komputer co przy poprzednich lekcjach.
 | Eksperyment 2, α = 1: 10 / 30 / 100 / 300 / 1000 / 2000 robotów | 86,6% / 88,6% / 89,9% / 90,2% / 90,4% / 90,6% |
 | Eksperyment 2, α = 0 | 75,5% / 82,4% / 89,3% / 90,1% / 90,3% / 90,6% |
 | Eksperyment 2, brak odpowiedzi przy α = 0 | 19,7% / 7,9% / 0,0% od 100 robotów (po zaokrągleniu) |
-| Eksperyment 3, trafność prawdziwej sieci | 90,0%; ta sama etykieta co naiwny Bayes u 97,6% robotów |
-| Eksperyment 3, różne etykiety | lampka i wolne ładowanie, z wolną jazdą albo bez (TTTF, TTFF): Bayes `replace_battery`, sieć `repair_charger`; lampka, wolna jazda i gorący silnik (TFTT): Bayes `full_service`, sieć `reduce_load` |
+| Eksperyment 3, trafność | naiwny Bayes 90,6%; z dokładnymi liczbami z sieci 90,5%; prawdziwa sieć 90,0% |
+| Eksperyment 3, ta sama etykieta co sieć | naiwny Bayes u 97,6% robotów; z dokładnymi liczbami u 98,7% |
+| Eksperyment 3, różnice z małej próby | lampka i wolne ładowanie (TTFF): Bayes `replace_battery`, z dokładnymi liczbami i sieć `repair_charger`; lampka, wolna jazda i gorący silnik (TFTT): Bayes `full_service`, z dokładnymi liczbami i sieć `reduce_load` |
+| Eksperyment 3, różnice z założenia o niezależności | TTTF: Bayes i z dokładnymi liczbami `replace_battery`, sieć `repair_charger`; FTTF: z dokładnymi liczbami `repair_charger`, Bayes i sieć `wait` |
 | Eksperyment 4, stracone minuty na robota | zawsze `wait` 31,0; najbardziej prawdopodobna etykieta 18,4; największa EU przy rozkładzie z klasyfikatora 9,2; to samo przy rozkładzie z sieci 9,2 |
 | Eksperyment 4, naprawy przy największej EU | `wait` 745, `reduce_load` 172, `replace_battery` 83 |
 | Eksperyment 5, bez `motor_hot`, α = 1 | trafność 90,0%; na zepsutych robotach 66,5% |
