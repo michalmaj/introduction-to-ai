@@ -24,7 +24,11 @@ Do the core lessons in order:
 - **6.2** builds the robot diagnostics network with eight variables. Your enumeration makes diagnoses from symptoms and computes where water probably stands in the flooded hall;
 - **6.3** turns a diagnosis into a decision: your expected utility chooses the robot's repair, and the robot in the hall takes a risk only when it pays off.
 
-The optional lessons 6.4 (robot localization with a Bayes filter), 6.5 (the value of information) and 6.6 (the naive Bayes classifier) are in preparation.
+Optional lessons, after lesson 6.3, in any order:
+
+- **6.4** tracks a robot on a loop corridor: your Bayes filter combines an unreliable motion with an unreliable station sensor, and shows when the position cannot be found;
+- **6.5** asks whether a test pays off before a repair: your value of information chooses the test that can change the decision most relative to its cost;
+- **6.6** learns the diagnosis from data about 2000 robots: your naive Bayes classifier suggests a repair, and the experiments compare it with the true network.
 
 Modules 5 and 6 can be taken in either order. The lessons of module 6 introduce the world of the tasks themselves, and refer to module 5 only in notes for those who have done it.
 

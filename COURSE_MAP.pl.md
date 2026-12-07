@@ -73,9 +73,9 @@ Plik generowany z `course.toml` — nie edytuj go ręcznie. Lekcje **core** twor
 | 6.1 | [Prawdopodobieństwo warunkowe i twierdzenie Bayesa](modules/06_uncertainty/01_bayes_rule/README.pl.md) | core | 0.1 | gotowa |
 | 6.2 | [Wnioskowanie probabilistyczne i sieci bayesowskie](modules/06_uncertainty/02_bayesian_networks/README.pl.md) | core | 6.1 | gotowa |
 | 6.3 | [Decyzje przy niepewności](modules/06_uncertainty/03_expected_utility/README.pl.md) | core | 6.2 | gotowa |
-| 6.4 | Lokalizacja robota filtrem Bayesa | opcjonalna | 6.3 | w przygotowaniu |
-| 6.5 | Wartość informacji | opcjonalna | 6.3 | w przygotowaniu |
-| 6.6 | Naiwny klasyfikator Bayesa | opcjonalna | 6.3 | w przygotowaniu |
+| 6.4 | [Lokalizacja robota filtrem Bayesa](modules/06_uncertainty/04_bayes_filter/README.pl.md) | opcjonalna | 6.3 | gotowa |
+| 6.5 | [Wartość informacji](modules/06_uncertainty/05_value_of_information/README.pl.md) | opcjonalna | 6.3 | gotowa |
+| 6.6 | [Naiwny klasyfikator Bayesa](modules/06_uncertainty/06_naive_bayes/README.pl.md) | opcjonalna | 6.3 | gotowa |
 
 ## M7 · Podstawy uczenia maszynowego i sieci neuronowych
 

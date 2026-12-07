@@ -73,9 +73,9 @@ Generated from `course.toml` — do not edit by hand. **Core** lessons form the 
 | 6.1 | [Conditional probability and Bayes' rule](modules/06_uncertainty/01_bayes_rule/README.md) | core | 0.1 | ready |
 | 6.2 | [Probabilistic inference and Bayesian networks](modules/06_uncertainty/02_bayesian_networks/README.md) | core | 6.1 | ready |
 | 6.3 | [Decisions under uncertainty](modules/06_uncertainty/03_expected_utility/README.md) | core | 6.2 | ready |
-| 6.4 | Robot localization with a Bayes filter | optional | 6.3 | planned |
-| 6.5 | Value of information | optional | 6.3 | planned |
-| 6.6 | Naive Bayes classifier | optional | 6.3 | planned |
+| 6.4 | [Robot localization with a Bayes filter](modules/06_uncertainty/04_bayes_filter/README.md) | optional | 6.3 | ready |
+| 6.5 | [Value of information](modules/06_uncertainty/05_value_of_information/README.md) | optional | 6.3 | ready |
+| 6.6 | [Naive Bayes classifier](modules/06_uncertainty/06_naive_bayes/README.md) | optional | 6.3 | ready |
 
 ## M7 · Machine learning and neural network basics
 
