@@ -322,7 +322,7 @@ id = "6.4"
 dir = "04_bayes_filter"
 title = { pl = "Lokalizacja robota filtrem Bayesa", en = "Robot localization with a Bayes filter" }
 kind = "optional"
-status = "planned"
+status = "ready"
 requires = ["6.3"]
 
 [[module.lesson]]
@@ -330,7 +330,7 @@ id = "6.5"
 dir = "05_value_of_information"
 title = { pl = "Wartość informacji", en = "Value of information" }
 kind = "optional"
-status = "planned"
+status = "ready"
 requires = ["6.3"]
 
 [[module.lesson]]
@@ -338,7 +338,7 @@ id = "6.6"
 dir = "06_naive_bayes"
 title = { pl = "Naiwny klasyfikator Bayesa", en = "Naive Bayes classifier" }
 kind = "optional"
-status = "planned"
+status = "ready"
 requires = ["6.3"]
 
 [[module]]

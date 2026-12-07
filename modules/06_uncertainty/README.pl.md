@@ -24,7 +24,11 @@ Lekcje core rób po kolei:
 - **6.2** buduje sieć diagnostyki robota z ośmioma zmiennymi. Twoje wyliczanie stawia diagnozy z objawów i liczy, gdzie w hali z kałużami prawdopodobnie stoi woda;
 - **6.3** zamienia diagnozę w decyzję: Twoja oczekiwana użyteczność wybiera naprawę robota, a robot w hali ryzykuje tylko wtedy, gdy się to opłaca.
 
-Lekcje opcjonalne 6.4 (lokalizacja robota filtrem Bayesa), 6.5 (wartość informacji) i 6.6 (naiwny klasyfikator Bayesa) są w przygotowaniu.
+Lekcje opcjonalne, po lekcji 6.3, w dowolnej kolejności:
+
+- **6.4** śledzi robota na pętli korytarza: Twój filtr Bayesa łączy zawodny ruch z zawodnym czujnikiem stacji i pokazuje, kiedy położenia nie da się ustalić;
+- **6.5** pyta, czy przed naprawą opłaca się test: Twoja funkcja `best_test` wybiera test, którego wartość najbardziej przewyższa jego koszt;
+- **6.6** przechodzi od gotowej sieci do danych: Twój naiwny klasyfikator Bayesa uczy się diagnozy z 2000 robotów i podpowiada naprawę, a eksperymenty porównują go z prawdziwą siecią.
 
 Moduły 5 i 6 można przerabiać w dowolnej kolejności. Lekcje modułu 6 same przedstawiają świat zadań, a do modułu 5 odwołują się tylko w uwagach dla tych, którzy go już zrobili.
 

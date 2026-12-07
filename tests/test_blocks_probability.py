@@ -291,3 +291,236 @@ def test_enumeration_trace_marks_rounding_only_on_results():
         "0,0903 / (0,0903 + 0,0531) ≈ 0,63."
     ) in trace
     assert "= ≈" not in trace and "(≈" not in trace
+
+
+# --- part 2: filter-trace, vpi-table, nb-table --------------------------------------------
+
+FILTER_WORKED_PL = """\
+Korytarz to pętla 6 pól, od 0 do 5; po polu 5 jest znowu pole 0. „S” oznacza stację ładowania.
+
+| Pole | 0 | 1 | 2 | 3 | 4 | 5 |
+|---|---|---|---|---|---|---|
+| Stacja | S | | | | | |
+
+- model ruchu: P(krok = 0) = 0,2, P(krok = 1) = 0,8;
+- model czujnika: P(„stacja” | pole ze stacją) = 0,9, P(„stacja” | pole bez stacji) = 0,1;
+- zdarzenia po kolei: odczyt „stacja”, ruch, odczyt „brak stacji”;
+- na początku robot może być na każdym polu z tym samym prawdopodobieństwem.
+
+**Zdarzenie 1: odczyt „stacja”.**
+
+| | 0 | 1 | 2 | 3 | 4 | 5 | Suma |
+|---|---|---|---|---|---|---|---|
+| Przed odczytem | ≈ 0,1667 | ≈ 0,1667 | ≈ 0,1667 | ≈ 0,1667 | ≈ 0,1667 | ≈ 0,1667 | 1 |
+| P(„stacja” \\| pole) | 0,9 | 0,1 | 0,1 | 0,1 | 0,1 | 0,1 | |
+| Iloczyn | 0,15 | ≈ 0,0167 | ≈ 0,0167 | ≈ 0,0167 | ≈ 0,0167 | ≈ 0,0167 | ≈ 0,2333 |
+| Po odczycie | ≈ 0,6429 | ≈ 0,0714 | ≈ 0,0714 | ≈ 0,0714 | ≈ 0,0714 | ≈ 0,0714 | 1 |
+
+**Zdarzenie 2: ruch.**
+
+| | 0 | 1 | 2 | 3 | 4 | 5 | Suma |
+|---|---|---|---|---|---|---|---|
+| Przed ruchem | ≈ 0,6429 | ≈ 0,0714 | ≈ 0,0714 | ≈ 0,0714 | ≈ 0,0714 | ≈ 0,0714 | 1 |
+| Po ruchu | ≈ 0,1857 | ≈ 0,5286 | ≈ 0,0714 | ≈ 0,0714 | ≈ 0,0714 | ≈ 0,0714 | 1 |
+
+Na przykład pole 1 po ruchu: 0,2 · 0,0714 (robot był na polu 1 i został) + 0,8 · 0,6429 \
+(był na polu 0 i przesunął się o 1) ≈ 0,529.
+
+**Zdarzenie 3: odczyt „brak stacji”.**
+
+| | 0 | 1 | 2 | 3 | 4 | 5 | Suma |
+|---|---|---|---|---|---|---|---|
+| Przed odczytem | ≈ 0,1857 | ≈ 0,5286 | ≈ 0,0714 | ≈ 0,0714 | ≈ 0,0714 | ≈ 0,0714 | 1 |
+| P(„brak stacji” \\| pole) | 0,1 | 0,9 | 0,9 | 0,9 | 0,9 | 0,9 | |
+| Iloczyn | ≈ 0,0186 | ≈ 0,4757 | ≈ 0,0643 | ≈ 0,0643 | ≈ 0,0643 | ≈ 0,0643 | ≈ 0,7514 |
+| Po odczycie | ≈ 0,0247 | ≈ 0,6331 | ≈ 0,0856 | ≈ 0,0856 | ≈ 0,0856 | ≈ 0,0856 | 1 |
+
+Po wszystkich zdarzeniach najbardziej prawdopodobne jest pole 1, P ≈ 0,633."""
+
+
+def test_filter_trace_of_the_worked_example():
+    assert render("filter-trace", example="corridor_worked", lang="pl") == FILTER_WORKED_PL
+
+
+def test_filter_trace_in_english_and_the_exercise_inputs():
+    english = render("filter-trace", example="corridor_worked", lang="en")
+    assert english.startswith(
+        "The corridor is a loop of 6 cells, 0 to 5; after cell 5 comes cell 0 again. "
+        "“S” marks a charging station.\n\n| Cell | 0 | 1 | 2 | 3 | 4 | 5 |"
+    )
+    assert "- motion model: P(step = 0) = 0.2, P(step = 1) = 0.8;" in english
+    assert (
+        "- sensor model: P(“station” | a cell with a station) = 0.9, "
+        "P(“station” | a cell without a station) = 0.1;"
+    ) in english
+    assert "**Event 2: move.**" in english
+    assert "| P(“no station” \\| cell) | 0.1 | 0.9 |" in english
+    assert (
+        "For example, cell 1 after the move: 0.2 · 0.0714 (the robot was in cell 1 and stayed) "
+        "+ 0.8 · 0.6429 (it was in cell 0 and moved 1) ≈ 0.529."
+    ) in english
+    assert english.endswith("After all events the most likely cell is 1, P ≈ 0.633.")
+    inputs = render("filter-trace", example="corridor_exercise", lang="pl", show="inputs")
+    assert inputs.startswith("Korytarz to pętla 5 pól, od 0 do 4;")
+    assert "| Stacja | | S | S | | |" in inputs
+    assert "- model ruchu: P(krok = 1) = 0,7, P(krok = 2) = 0,3;" in inputs
+    assert "P(„stacja” | pole ze stacją) = 0,8, P(„stacja” | pole bez stacji) = 0,1;" in inputs
+    assert "Zdarzenie" not in inputs and "≈" not in inputs
+
+
+VPI_WORKED_PL = """\
+| Stan | P(stan) | `safe` | `shortcut` |
+|---|---|---|---|
+| `open` | 0,8 | −9 | −5 |
+| `blocked` | 0,2 | −9 | −20 |
+| EU | | −9 | −8 |
+
+Bez informacji: najlepsza akcja `shortcut`, EU = −8.
+
+Z informacją doskonałą najpierw poznajemy stan, a potem wybieramy najlepszą akcję dla tego stanu:
+
+| Stan | P(stan) | Najlepsza akcja | Użyteczność |
+|---|---|---|---|
+| `open` | 0,8 | `shortcut` | −5 |
+| `blocked` | 0,2 | `safe` | −9 |
+
+EU z informacją = 0,8 · (−5) + 0,2 · (−9) = −5,8.
+
+VPI = EU z informacją − EU bez informacji = −5,8 − (−8) = 2,2."""
+
+
+def test_vpi_table_of_the_worked_example():
+    assert render("vpi-table", example="vpi_worked", lang="pl") == VPI_WORKED_PL
+
+
+def test_vpi_table_in_english_and_the_exercise_inputs():
+    english = render("vpi-table", example="vpi_worked", lang="en")
+    assert "Without information: the best action is `shortcut`, EU = −8." in english
+    assert (
+        "With perfect information we first learn the state, then choose the best action "
+        "for that state:\n\n| State | P(state) | Best action | Utility |"
+    ) in english
+    assert "EU with information = 0.8 · (−5) + 0.2 · (−9) = −5.8." in english
+    assert english.endswith(
+        "VPI = EU with information − EU without information = −5.8 − (−8) = 2.2."
+    )
+    assert render("vpi-table", example="vpi_exercise", lang="pl", show="inputs") == (
+        "| Stan | P(stan) | `ramp` | `lift` |\n|---|---|---|---|\n"
+        "| `dry` | 0,7 | −4 | −12 |\n| `slippery` | 0,3 | −30 | −12 |"
+    )
+
+
+NB_WORKED_PL = """\
+Roboty uczące:
+
+| Robot | `light` | `slow` | Etykieta |
+|---|---|---|---|
+| 1 | T | T | `replace_battery` |
+| 2 | F | T | `reduce_load` |
+| 3 | F | F | `wait` |
+| 4 | T | F | `replace_battery` |
+| 5 | F | F | `wait` |
+| 6 | F | T | `reduce_load` |
+| 7 | F | F | `wait` |
+| 8 | F | F | `wait` |
+
+Nowe roboty: (`light` = T, `slow` = T) i (`light` = T, `slow` = F).
+
+Wygładzanie Laplace’a z α = 1: P(objaw | etykieta) = (roboty z objawem + 1) / \
+(roboty z etykietą + 2).
+
+| Etykieta | Roboty | P(etykieta) | z `light` | P(`light` \\| etykieta) | z `slow` | \
+P(`slow` \\| etykieta) |
+|---|---|---|---|---|---|---|
+| `replace_battery` | 2 | 0,25 | 2 | (2 + 1) / (2 + 2) = 0,75 | 1 | (1 + 1) / (2 + 2) = 0,5 |
+| `reduce_load` | 2 | 0,25 | 0 | (0 + 1) / (2 + 2) = 0,25 | 2 | (2 + 1) / (2 + 2) = 0,75 |
+| `wait` | 4 | 0,5 | 0 | (0 + 1) / (4 + 2) ≈ 0,1667 | 0 | (0 + 1) / (4 + 2) ≈ 0,1667 |
+
+**Nowy robot 1:** `light` = T, `slow` = T.
+
+| Etykieta | P(etykieta) · czynniki objawów | Iloczyn | P(etykieta \\| objawy) |
+|---|---|---|---|
+| `replace_battery` | 0,25 · 0,75 · 0,5 | ≈ 0,0938 | ≈ 0,607 |
+| `reduce_load` | 0,25 · 0,25 · 0,75 | ≈ 0,0469 | ≈ 0,303 |
+| `wait` | 0,5 · 0,1667 · 0,1667 | ≈ 0,0139 | ≈ 0,09 |
+| Suma | | ≈ 0,1545 | 1 |
+
+Najbardziej prawdopodobna etykieta: `replace_battery`, P ≈ 0,607.
+
+**Nowy robot 2:** `light` = T, `slow` = F. Brak objawu wnosi 1 − P(objaw | etykieta).
+
+| Etykieta | P(etykieta) · czynniki objawów | Iloczyn | P(etykieta \\| objawy) |
+|---|---|---|---|
+| `replace_battery` | 0,25 · 0,75 · (1 − 0,5) | ≈ 0,0938 | ≈ 0,524 |
+| `reduce_load` | 0,25 · 0,25 · (1 − 0,75) | ≈ 0,0156 | ≈ 0,087 |
+| `wait` | 0,5 · 0,1667 · (1 − 0,1667) | ≈ 0,0694 | ≈ 0,388 |
+| Suma | | ≈ 0,1788 | 1 |
+
+Najbardziej prawdopodobna etykieta: `replace_battery`, P ≈ 0,524."""
+
+
+def test_nb_table_of_the_worked_example():
+    assert render("nb-table", example="nb_worked", lang="pl") == NB_WORKED_PL
+
+
+def test_nb_table_in_english_and_the_exercise_inputs():
+    english = render("nb-table", example="nb_worked", lang="en")
+    assert english.startswith("Training robots:\n\n| Robot | `light` | `slow` | Label |")
+    assert "New robots: (`light` = T, `slow` = T) and (`light` = T, `slow` = F)." in english
+    assert (
+        "Laplace smoothing with α = 1: P(symptom | label) = (robots with the symptom + 1) / "
+        "(robots with the label + 2)."
+    ) in english
+    assert (
+        "| Label | Robots | P(label) | with `light` | P(`light` \\| label) | with `slow` | "
+        "P(`slow` \\| label) |"
+    ) in english
+    assert (
+        "**New robot 2:** `light` = T, `slow` = F. An absent symptom contributes "
+        "1 − P(symptom | label)."
+    ) in english
+    assert english.endswith("The most likely label: `replace_battery`, P ≈ 0.524.")
+    inputs = render("nb-table", example="nb_exercise", lang="pl", show="inputs")
+    assert inputs.startswith("Roboty uczące:\n\n| Robot | `light` | `hot` | Etykieta |")
+    assert "| 10 | F | T | `wait` |" in inputs
+    assert inputs.endswith("Nowe roboty: (`light` = T, `hot` = T) i (`light` = F, `hot` = T).")
+    assert "Laplace" not in inputs
+
+
+@pytest.mark.parametrize(
+    "kind, params",
+    [
+        ("filter-trace", {"example": "nope", "lang": "pl"}),
+        ("filter-trace", {"example": "vpi_worked", "lang": "pl"}),
+        ("vpi-table", {"example": "corridor_worked", "lang": "en"}),
+        ("vpi-table", {"example": "vpi_worked", "lang": "de"}),
+        ("nb-table", {"example": "nb_worked", "lang": "en", "show": "some"}),
+        ("nb-table", {"example": "repair_worked", "lang": "en"}),
+    ],
+)
+def test_bad_part_2_blocks_are_refused(kind, params):
+    with pytest.raises(BlockError):
+        render_block(kind, params)
+
+
+@pytest.mark.parametrize(
+    "line, refused",
+    [
+        ("filter-trace example=corridor_exercise lang=pl", True),
+        ("filter-trace example=corridor_exercise lang=pl show=inputs", False),
+        ("filter-trace example=corridor_worked lang=en", False),
+        ("vpi-table example=vpi_exercise lang=en", True),
+        ("vpi-table example=vpi_exercise lang=en show=inputs", False),
+        ("eu-table example=vpi_exercise lang=en", True),
+        ("vpi-table example=vpi_worked lang=pl", False),
+        ("nb-table example=nb_exercise lang=pl", True),
+        ("nb-table example=nb_exercise lang=pl show=inputs", False),
+        ("nb-table example=nb_worked lang=en", False),
+    ],
+)
+def test_part_2_exercise_answers_are_refused_in_lessons(tmp_path: Path, line, refused):
+    lesson = tmp_path / "modules" / "06_x" / "04_y"
+    lesson.mkdir(parents=True)
+    page = lesson / "README.md"
+    page.write_text(f"<!-- generated:{line} -->\n<!-- /generated -->\n")
+    assert bool(process_file(page, check=False, repo_root=tmp_path)) == refused

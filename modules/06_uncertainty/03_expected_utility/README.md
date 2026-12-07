@@ -309,7 +309,11 @@ The faults that remain after the repair are `faults - repair.fixes`. If that set
 ## What next
 
 - After your own attempt, compare with the solution and answers in [solutions/06_uncertainty/03_expected_utility/](../../../solutions/06_uncertainty/03_expected_utility/).
-- This is the last core lesson of module 6. The optional lessons 6.4–6.6 (the Bayes filter, the value of information, the naive Bayes classifier) are in preparation. Next, module 7 shows learning from data, and module 8 decisions made one after another, step by step.
+- This is the last core lesson of module 6. The optional lessons can be taken in any order:
+  - [6.4 Robot localization with a Bayes filter](../04_bayes_filter/README.md): a robot finds out where it is from an unreliable motion and an unreliable sensor;
+  - [6.5 Value of information](../05_value_of_information/README.md): when a test pays off before a repair;
+  - [6.6 Naive Bayes classifier](../06_naive_bayes/README.md): a diagnosis learned from data instead of a ready network.
+- Next, module 7 shows learning from data, and module 8 decisions made one after another, step by step.
 
 ## References
 

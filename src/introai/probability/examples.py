@@ -8,6 +8,8 @@ from __future__ import annotations
 from collections.abc import Callable
 from dataclasses import dataclass
 
+from introai.probability import reference
+from introai.probability.corridor import Corridor, Sensor
 from introai.probability.decision import DOWNTIME, FAULTS, REPAIRS, fault_distribution, repair_table
 from introai.probability.network import BayesNet, Node, parent_rows, robot_diagnostics
 
@@ -55,6 +57,39 @@ class DecisionExample:
 
     distribution: dict
     utilities: dict[str, dict]
+
+
+@dataclass
+class CorridorExample:
+    """A corridor, motion and sensor models, and events: "station" and "no station"
+    (readings) or "move". The belief starts uniform."""
+
+    corridor: Corridor
+    motion: dict[int, float]
+    sensor: Sensor
+    events: list[str]
+
+    def beliefs(
+        self, predict: Callable = reference.predict, update: Callable = reference.update
+    ) -> list[list[float]]:
+        """The uniform start, then the belief after each event."""
+        belief = [1 / self.corridor.n] * self.corridor.n
+        found = [belief]
+        for event in self.events:
+            if event == "move":
+                belief = predict(belief, self.motion)
+            else:
+                belief = update(belief, self.corridor.likelihood(event == "station", self.sensor))
+            found.append(belief)
+        return found
+
+
+@dataclass
+class NaiveBayesExample:
+    """Training robots (symptoms, label) and query robots (symptoms)."""
+
+    examples: list[tuple[dict[str, bool], str]]
+    queries: list[dict[str, bool]]
 
 
 def _sensor(prior: float, hit: float, false_alarm: float, readings: list[str]) -> SensorExample:
@@ -176,6 +211,77 @@ def repair_worked() -> DecisionExample:
     return DecisionExample(dist, repair_table(REPAIRS, dist, DOWNTIME))
 
 
+def corridor_worked() -> CorridorExample:
+    """Six cells with a station at cell 0: a station seen, a move, no station seen."""
+    return CorridorExample(
+        Corridor.from_text("S....."), {0: 0.2, 1: 0.8}, Sensor(0.9, 0.1),
+        ["station", "move", "no station"],
+    )  # fmt: skip
+
+
+def corridor_exercise() -> CorridorExample:
+    """Part A of lesson 6.4: five cells, stations at 1 and 2, the same three events."""
+    return CorridorExample(
+        Corridor.from_text(".SS.."), {1: 0.7, 2: 0.3}, Sensor(0.8, 0.1),
+        ["station", "move", "no station"],
+    )  # fmt: skip
+
+
+def vpi_worked() -> DecisionExample:
+    """The shortcut of lesson 6.3: is it worth knowing whether it is blocked?"""
+    return shortcut_worked()
+
+
+def vpi_exercise() -> DecisionExample:
+    """Part A of lesson 6.5: a ramp, slippery after cleaning with p = 0.3, or the lift."""
+    return DecisionExample(
+        {"dry": 0.7, "slippery": 0.3},
+        {"ramp": {"dry": -4, "slippery": -30}, "lift": {"dry": -12, "slippery": -12}},
+    )
+
+
+def _robots(names: tuple[str, str], *rows: tuple[bool, bool, str]) -> list:
+    return [({names[0]: a, names[1]: b}, label) for a, b, label in rows]
+
+
+def nb_worked() -> NaiveBayesExample:
+    """Eight robots with a red light and slow driving."""
+    examples = _robots(
+        ("light", "slow"),
+        (True, True, "replace_battery"),
+        (False, True, "reduce_load"),
+        (False, False, "wait"),
+        (True, False, "replace_battery"),
+        (False, False, "wait"),
+        (False, True, "reduce_load"),
+        (False, False, "wait"),
+        (False, False, "wait"),
+    )
+    return NaiveBayesExample(
+        examples, [{"light": True, "slow": True}, {"light": True, "slow": False}]
+    )
+
+
+def nb_exercise() -> NaiveBayesExample:
+    """Part A of lesson 6.6: ten robots with a red light and a hot motor."""
+    examples = _robots(
+        ("light", "hot"),
+        (True, False, "replace_battery"),
+        (False, True, "reduce_load"),
+        (False, False, "wait"),
+        (True, False, "replace_battery"),
+        (False, True, "reduce_load"),
+        (False, False, "wait"),
+        (True, True, "replace_battery"),
+        (False, False, "wait"),
+        (False, True, "reduce_load"),
+        (False, True, "wait"),
+    )
+    return NaiveBayesExample(
+        examples, [{"light": True, "hot": True}, {"light": False, "hot": True}]
+    )
+
+
 PROBABILITY_EXAMPLES: dict[str, Callable[[], object]] = {
     "joint_worked": joint_worked,
     "joint_exercise": joint_exercise,
@@ -187,6 +293,12 @@ PROBABILITY_EXAMPLES: dict[str, Callable[[], object]] = {
     "shortcut_worked": shortcut_worked,
     "shortcut_exercise": shortcut_exercise,
     "repair_worked": repair_worked,
+    "corridor_worked": corridor_worked,
+    "corridor_exercise": corridor_exercise,
+    "vpi_worked": vpi_worked,
+    "vpi_exercise": vpi_exercise,
+    "nb_worked": nb_worked,
+    "nb_exercise": nb_exercise,
 }
 
 PROBABILITY_EXERCISES = {
@@ -195,6 +307,9 @@ PROBABILITY_EXERCISES = {
     "battery_exercise",
     "joint_exercise_assignment",
     "shortcut_exercise",
+    "corridor_exercise",
+    "vpi_exercise",
+    "nb_exercise",
 }
 
 NETWORKS: dict[str, Callable[[], BayesNet]] = {

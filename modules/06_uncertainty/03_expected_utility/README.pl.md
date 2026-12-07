@@ -309,7 +309,11 @@ Usterki, które zostają po naprawie, to `faults - repair.fixes`. Jeśli ten zbi
 ## Co dalej
 
 - Po własnej próbie porównaj się z rozwiązaniem i odpowiedziami w [solutions/06_uncertainty/03_expected_utility/](../../../solutions/06_uncertainty/03_expected_utility/).
-- To ostatnia lekcja core modułu 6. Opcjonalne lekcje 6.4–6.6 (filtr Bayesa, wartość informacji, naiwny klasyfikator Bayesa) są w przygotowaniu. Dalej moduł 7 pokazuje uczenie z danych, a moduł 8 decyzje podejmowane po kolei, krok po kroku.
+- To ostatnia lekcja core modułu 6. Opcjonalne lekcje można robić w dowolnej kolejności:
+  - [6.4 Lokalizacja robota filtrem Bayesa](../04_bayes_filter/README.pl.md): robot ustala, gdzie jest, z zawodnego ruchu i zawodnego czujnika;
+  - [6.5 Wartość informacji](../05_value_of_information/README.pl.md): kiedy przed naprawą opłaca się test;
+  - [6.6 Naiwny klasyfikator Bayesa](../06_naive_bayes/README.pl.md): diagnoza nauczona z danych zamiast z gotowej sieci.
+- Dalej moduł 7 pokazuje uczenie z danych, a moduł 8 decyzje podejmowane po kolei, krok po kroku.
 
 ## Bibliografia
 

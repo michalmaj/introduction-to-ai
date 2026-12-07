@@ -1,4 +1,5 @@
-"""Drawing for module 6: the risk on the hall's frontier and expected utilities."""
+"""Drawing for module 6: the risk on the hall's frontier, expected utilities, and the
+belief of the Bayes filter on a loop corridor."""
 
 from __future__ import annotations
 
@@ -103,4 +104,70 @@ def plot_eu_lines(
     ax.tick_params(colors=OBSTACLE)
     ax.grid(axis="y", color=VISITED, linewidth=0.8)
     ax.legend(frameon=False, fontsize=8)
+    return ax
+
+
+def _cell_ticks(ax: Axes, corridor) -> None:
+    """Cell numbers on the x axis, with "S" above the cells that have a station."""
+    stations = set(corridor.stations)
+    ax.set_xticks(range(corridor.n), [f"S\n{i}" if i in stations else str(i)
+                                      for i in range(corridor.n)])  # fmt: skip
+    ax.tick_params(axis="x", length=0, colors=OBSTACLE, labelsize=8)
+
+
+def plot_belief(
+    corridor,
+    belief: Sequence[float],
+    *,
+    ax: Axes | None = None,
+    true_position: int | None = None,
+    title: str | None = None,
+) -> Axes:
+    """Draw a belief over the corridor's cells as bars; stations are marked "S" under
+    their cell, and ``true_position`` (if given) by an orange triangle above its bar."""
+    import matplotlib.pyplot as plt
+
+    if ax is None:
+        _, ax = plt.subplots(figsize=(max(4.0, 0.35 * corridor.n + 1), 2.6))
+    ax.bar(range(corridor.n), belief, width=0.8, color=EXPANDED)
+    if true_position is not None:
+        top = belief[true_position] + 0.07
+        ax.plot([true_position], [top], marker="v", markersize=9, color=PATH, linestyle="",
+                label="robot")  # fmt: skip
+        ax.legend(frameon=False, fontsize=8, loc="upper right")
+    _cell_ticks(ax, corridor)
+    ax.set_xlim(-0.6, corridor.n - 0.4)
+    ax.set_ylim(0, 1.05)
+    ax.set_ylabel("P", color=INK)
+    ax.tick_params(axis="y", colors=OBSTACLE, labelsize=8)
+    ax.grid(axis="y", color=VISITED, linewidth=0.8)
+    ax.set_axisbelow(True)
+    for side in ("top", "right"):
+        ax.spines[side].set_visible(False)
+    if title is not None:
+        ax.set_title(title, fontsize=10, color=INK)
+    return ax
+
+
+def plot_belief_history(corridor, run, *, ax: Axes | None = None) -> Axes:
+    """Draw every belief of a ``FilterRun``: one row per step, one column per cell, the
+    darker the more likely; orange dots mark where the robot really was."""
+    import matplotlib.pyplot as plt
+    from matplotlib.colors import LinearSegmentedColormap
+
+    if ax is None:
+        _, ax = plt.subplots(figsize=(max(4.0, 0.35 * corridor.n + 1.5),
+                                      min(9.0, 1.2 + 0.12 * len(run.beliefs))))  # fmt: skip
+    blues = LinearSegmentedColormap.from_list("belief", [SURFACE, EXPANDED, "#0d366b"])
+    image = ax.imshow(run.beliefs, aspect="auto", cmap=blues, vmin=0, vmax=1,
+                      interpolation="nearest")  # fmt: skip
+    ax.plot(run.positions, range(len(run.positions)), marker="o", markersize=3, linestyle="",
+            color=PATH, label="robot")  # fmt: skip
+    _cell_ticks(ax, corridor)
+    ax.set_ylabel("step", color=INK)
+    ax.tick_params(axis="y", colors=OBSTACLE, labelsize=8)
+    ax.legend(frameon=False, fontsize=8, loc="upper left", bbox_to_anchor=(1.0, -0.02))
+    bar = ax.figure.colorbar(image, ax=ax, fraction=0.04, pad=0.02)
+    bar.ax.tick_params(labelsize=8, colors=OBSTACLE)
+    bar.set_label("P", color=INK)
     return ax
