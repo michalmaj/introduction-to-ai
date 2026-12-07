@@ -233,15 +233,15 @@ def check_update(impl, belief, likelihood, what):
     if same(got, expected):
         return
     products = [b * lik for b, lik in zip(belief, likelihood)]
-    if abs(sum(got) - 1) > TOLERANCE:
+    if max(products) > 0 and same(got, [x / max(products) for x in products]):
+        why = "Divide by the sum of the products, not by the largest one."
+    elif abs(sum(got) - 1) > TOLERANCE:
         why = (
             f"The result sums to {sum(got):.4g}, not 1: divide each product by the sum of "
             "the products."
         )
     elif sum(likelihood) > 0 and same(got, [lik / sum(likelihood) for lik in likelihood]):
         why = "This is the normalized likelihood alone: multiply by the belief first."
-    elif max(products) > 0 and same(got, [x / max(products) for x in products]):
-        why = "Divide by the sum of the products, not by the largest one."
     else:
         why = "Multiply belief[i] by likelihood[i] for each cell, then normalize."
     pytest.fail(

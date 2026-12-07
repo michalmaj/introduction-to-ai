@@ -210,7 +210,7 @@ def test_train_examples(impl):
     check_train(impl, ROBOTS, 1.0, "thirteen robots, alpha = 1")
     check_train(impl, ROBOTS, 2.0, "the same robots, alpha = 2")
     check_train(impl, ROBOTS, 0.0, "the same robots, alpha = 0: plain shares")
-    check_train(impl, ROBOTS[:5], 1.0, "the first five robots")
+    check_train(impl, ROBOTS[3:12], 1.0, "nine of the robots")
     same_label = rows(("wait", True, False), ("wait", False, False), ("wait", False, True))
     check_train(impl, same_label, 1.0, "one label only")
 

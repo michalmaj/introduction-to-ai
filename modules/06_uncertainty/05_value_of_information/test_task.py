@@ -49,11 +49,18 @@ def run(impl, name, *args):
             "{True: p, False: 1 - p}; tests map a name to (variable, cost)."
         )
     except (TypeError, ValueError) as error:
-        failure = (
-            f"{name} stopped with {type(error).__name__}: {error}. Check how you call ask "
-            "and decide: ask(network, variable, evidence) gives {True: p, False: 1 - p}, "
-            "and decide(evidence) gives (action, expected utility)."
-        )
+        if "is also in the evidence" in str(error):
+            failure = (
+                f"{name} asked ask about a variable that is already known ({error}). Skip "
+                "the tests whose variable is in the evidence: their result is known, so they "
+                "are worth nothing."
+            )
+        else:
+            failure = (
+                f"{name} stopped with {type(error).__name__}: {error}. Check how you call ask "
+                "and decide: ask(network, variable, evidence) gives {True: p, False: 1 - p}, "
+                "and decide(evidence) gives (action, expected utility)."
+            )
     except RecursionError:
         failure = f"{name} recursed too deeply. A loop is all it needs."
     except StepBudgetExceeded:
