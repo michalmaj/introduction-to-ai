@@ -1,0 +1,4 @@
+# The loop corridor of lesson 6.4: 20 cells numbered 0 … 19, after cell 19 comes cell 0.
+# '.' is floor and 'S' a charging station (here at cells 3, 4 and 10).
+
+...SS.....S.........

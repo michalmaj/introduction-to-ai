@@ -1,3 +1,5 @@
+import random
+
 import matplotlib
 
 matplotlib.use("Agg")
@@ -6,8 +8,14 @@ import matplotlib.pyplot as plt  # noqa: E402
 import pytest  # noqa: E402
 
 from introai.logic.hall import FloodedHall  # noqa: E402
+from introai.probability.corridor import Corridor, Sensor, simulate, warehouse_loop  # noqa: E402
 from introai.probability.hall import water_probabilities  # noqa: E402
-from introai.probability.plot import plot_eu_lines, plot_water_probabilities  # noqa: E402
+from introai.probability.plot import (  # noqa: E402
+    plot_belief,
+    plot_belief_history,
+    plot_eu_lines,
+    plot_water_probabilities,
+)
 
 
 @pytest.fixture(autouse=True)
@@ -41,3 +49,28 @@ def test_plot_eu_lines_draws_one_line_per_action():
     assert len({line.get_color() for line in ax.get_lines()}) == 3
     with pytest.raises(ValueError, match="at most"):
         plot_eu_lines(xs, {str(k): [0, 0, 0] for k in range(7)})
+
+
+def test_plot_belief_draws_one_bar_per_cell():
+    corridor = Corridor.from_text(".S..S.")
+    belief = [0.05, 0.4, 0.1, 0.05, 0.3, 0.1]
+    ax = plot_belief(corridor, belief, true_position=4, title="belief")
+    bars = ax.patches
+    assert [round(b.get_height(), 6) for b in bars] == belief
+    assert ax.get_title() == "belief"
+    labels = [t.get_text() for t in ax.get_xticklabels()]
+    assert labels == ["0", "S\n1", "2", "3", "S\n4", "5"]
+    assert any(line.get_label() == "robot" for line in ax.get_lines())
+    ax = plot_belief(corridor, belief)
+    assert not any(line.get_label() == "robot" for line in ax.get_lines())
+
+
+def test_plot_belief_history_shows_every_step():
+    corridor = warehouse_loop()
+    run = simulate(corridor, {1: 1.0}, Sensor(0.9, 0.05), 12, random.Random(1))
+    ax = plot_belief_history(corridor, run)
+    image = ax.get_images()[0].get_array()
+    assert image.shape == (13, 20)
+    assert image[5].tolist() == pytest.approx(run.beliefs[5])
+    robot = [line for line in ax.get_lines() if line.get_label() == "robot"][0]
+    assert list(robot.get_xdata()) == run.positions
