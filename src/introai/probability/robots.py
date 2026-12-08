@@ -11,7 +11,8 @@ the symptoms as 0 or 1, then the label::
     battery_light_red,charging_slow,robot_slow,motor_hot,repair
     1,0,0,0,replace_battery
 
-Module 7 reuses the same files.
+Module 7 draws robots from the same network, measured instead of described by symptoms
+(``introai.learning.robots``).
 """
 
 from __future__ import annotations
