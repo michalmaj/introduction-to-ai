@@ -25,12 +25,12 @@ The history of AI is several cycles of great expectations and disappointments. M
 | 1950 | Turing publishes *Computing Machinery and Intelligence* | the question "can machines think?" and the Turing test | lesson 1.1 |
 | 1956 | the Dartmouth workshop | the birth of AI as a field; the name "artificial intelligence" appears in the proposal for the workshop | — |
 | 1956–1959 | Logic Theorist and General Problem Solver (Newell, Simon, Shaw) | problem solving as search | module 2 |
-| 1958 | Rosenblatt's perceptron | a machine that learns from examples | module 7 |
+| 1958 | Rosenblatt's perceptron | a machine that learns from examples | lesson 7.3 |
 | 1966 | ELIZA (Weizenbaum) | simple rules create the illusion of talking to a person | module 9 |
 | 1969 | *Perceptrons* (Minsky, Papert) | show the limits of a single-layer perceptron, such as the XOR problem | lesson 7.3 |
 | 1973 | the Lighthill report in the UK | a critical assessment of AI's results and funding cuts | — |
 | 1970s and 1980s | expert systems, such as MYCIN (diagnosing infections) and XCON (configuring computers) | experts' knowledge written down as rules; a commercial boom in the 1980s | module 5 |
-| 1986 | backpropagation popularized (Rumelhart, Hinton, Williams) | multi-layer networks can be trained | module 7 |
+| 1986 | backpropagation popularized (Rumelhart, Hinton, Williams) | multi-layer networks can be trained | lesson 7.3 |
 | 1990s | probabilistic methods and machine learning grow | reasoning under uncertainty, learning from data | modules 6 and 7 |
 | 1997 | Deep Blue wins a match against Kasparov | game-tree search at a huge scale | module 3 |
 | 2012 | AlexNet wins the ImageNet competition by a wide margin | the start of the deep learning era | module 7 |

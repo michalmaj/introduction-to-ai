@@ -118,7 +118,7 @@ An **expert system** is a program that solves problems in a narrow domain from k
 - **No common sense.** The system does not know things obvious to a person unless someone wrote them down.
 - **Monotonicity.** New information does not take conclusions away, so exceptions must be foreseen in the rules.
 
-Module 7 shows the other approach: rules and models learned from data.
+[Module 7](../../07_machine_learning/README.md) shows the other approach: rules and models learned from data.
 
 ## Trace it by hand
 

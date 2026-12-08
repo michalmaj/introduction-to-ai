@@ -25,12 +25,12 @@ Historia AI to kilka cykli wielkich oczekiwań i rozczarowań. Metody uznane za 
 | 1950 | Turing publikuje *Computing Machinery and Intelligence* | pytanie „czy maszyny mogą myśleć?” i test Turinga | lekcja 1.1 |
 | 1956 | warsztaty w Dartmouth | narodziny AI jako dziedziny; nazwa „artificial intelligence” pojawia się we wniosku o te warsztaty | — |
 | 1956–1959 | Logic Theorist i General Problem Solver (Newell, Simon, Shaw) | rozwiązywanie problemów jako przeszukiwanie | moduł 2 |
-| 1958 | perceptron Rosenblatta | maszyna, która uczy się z przykładów | moduł 7 |
+| 1958 | perceptron Rosenblatta | maszyna, która uczy się z przykładów | lekcja 7.3 |
 | 1966 | ELIZA (Weizenbaum) | proste reguły dają złudzenie rozmowy z człowiekiem | moduł 9 |
 | 1969 | *Perceptrons* (Minsky, Papert) | pokazują ograniczenia jednowarstwowego perceptronu, na przykład problem XOR | lekcja 7.3 |
 | 1973 | raport Lighthilla w Wielkiej Brytanii | krytyczna ocena dorobku AI i cięcia finansowania | — |
 | lata 70. i 80. | systemy ekspertowe, na przykład MYCIN (diagnoza zakażeń) i XCON (konfiguracja komputerów) | wiedza ekspertów zapisana jako reguły; komercyjny boom w latach 80. | moduł 5 |
-| 1986 | spopularyzowanie propagacji wstecznej (Rumelhart, Hinton, Williams) | da się trenować sieci wielowarstwowe | moduł 7 |
+| 1986 | spopularyzowanie propagacji wstecznej (Rumelhart, Hinton, Williams) | da się trenować sieci wielowarstwowe | lekcja 7.3 |
 | lata 90. | rozwój metod probabilistycznych i uczenia maszynowego | rozumowanie przy niepewności, uczenie z danych | moduły 6 i 7 |
 | 1997 | Deep Blue wygrywa mecz z Kasparowem | przeszukiwanie drzewa gry na ogromną skalę | moduł 3 |
 | 2012 | AlexNet wygrywa konkurs ImageNet z dużą przewagą | początek ery głębokiego uczenia | moduł 7 |

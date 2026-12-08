@@ -19,7 +19,7 @@ After this lesson you will be able to:
 
 In lesson 6.2 the diagnostics network was ready: someone had drawn the dependencies and filled in all the tables. In a real warehouse it is more often different. The service keeps a repair log: for each robot it recorded the symptoms and which repair turned out to be the right one. Nobody knows the network's tables, but there are thousands of robots in the log. Can such data teach us to suggest a repair?
 
-In this lesson the log has 2000 robots for learning and 1000 others for checking. Each robot has four symptoms (a red light, slow charging, slow driving, a hot motor) and a label: the right repair of lesson 6.3. The label is `wait` when the robot is healthy, the repair of its only fault when it has one, or `full_service` when it has two or more. The data were drawn once from the diagnostics network and saved in `data/robots/`, so that module 7 can come back to them. This also lets us compare the classifier with the true network.
+In this lesson the log has 2000 robots for learning and 1000 others for checking. Each robot has four symptoms (a red light, slow charging, slow driving, a hot motor) and a label: the right repair of lesson 6.3. The label is `wait` when the robot is healthy, the repair of its only fault when it has one, or `full_service` when it has two or more. The data were drawn once from the diagnostics network and saved in `data/robots/`. This lets us compare the classifier with the true network.
 
 ## Intuition
 
@@ -326,7 +326,7 @@ Compute the distribution with `class_posterior`. Go over the labels in the order
 ## What next
 
 - After your own attempt, compare with the solution and the answers in [solutions/06_uncertainty/06_naive_bayes/](../../../solutions/06_uncertainty/06_naive_bayes/).
-- This is the last lesson of module 6. Module 7 starts with learning from data and the kNN method, and the robot data of this lesson are saved so that one can come back to them.
+- This is the last lesson of module 6. [Module 7](../../07_machine_learning/README.md) starts with learning from data and the kNN method. It comes back to robots drawn from the same network, but described by four measurements instead of yes-or-no symptoms.
 
 ## References
 

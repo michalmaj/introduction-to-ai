@@ -34,4 +34,4 @@ Optional lessons, after lesson 5.3, in any order:
 ## Where it leads
 
 - **[Module 6](../06_uncertainty/README.md), uncertainty and probability.** The robot of lesson 5.1 gets stuck because logic cannot say which cell is "probably" dry, and the system of lesson 5.3 is just as certain of a diagnosis after a wrong sensor reading. Probability answers both problems.
-- **Module 7, machine learning.** The diagnostic rules had to be invented and written by hand. Module 7 returns to the same robot faults and shows a model learned from data.
+- **[Module 7](../07_machine_learning/README.md), machine learning.** The diagnostic rules had to be invented and written by hand. Module 7 returns to the same robot faults and shows a model learned from data.

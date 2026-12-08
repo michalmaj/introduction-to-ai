@@ -81,9 +81,9 @@ Plik generowany z `course.toml` — nie edytuj go ręcznie. Lekcje **core** twor
 
 | ID | Lekcja | Rodzaj | Wymaga | Status |
 |---|---|---|---|---|
-| 7.1 | Uczenie z danych i kNN | core | 5.3 | w przygotowaniu |
-| 7.2 | Generalizacja i przeuczenie | core | 7.1 | w przygotowaniu |
-| 7.3 | Perceptron i mała sieć neuronowa | core | 7.2 | w przygotowaniu |
+| 7.1 | [Uczenie z danych i kNN](modules/07_machine_learning/01_learning_from_data/README.pl.md) | core | 5.3 | gotowa |
+| 7.2 | [Generalizacja i przeuczenie](modules/07_machine_learning/02_generalization/README.pl.md) | core | 7.1 | gotowa |
+| 7.3 | [Perceptron i mała sieć neuronowa](modules/07_machine_learning/03_perceptron/README.pl.md) | core | 7.2 | gotowa |
 | 7.4 | Grupowanie k-means | opcjonalna | 7.3 | w przygotowaniu |
 | 7.5 | Drzewa decyzyjne | opcjonalna | 7.3 | w przygotowaniu |
 | 7.6 | Regresja liniowa | opcjonalna | 7.3 | w przygotowaniu |

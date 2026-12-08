@@ -1,0 +1,204 @@
+"""Drawing for module 7: robots by label, decision regions, accuracy curves, the
+perceptron's boundary and training losses.
+
+Labels have a colour and a marker each, so a plot can be read without telling colours
+apart. The colours are the categorical palette of module 6 (``LINE_COLOURS``), with
+yellow replaced by plum: in a scatter plot every pair of labels can meet, and yellow
+next to orange is too hard to tell apart.
+"""
+
+from __future__ import annotations
+
+from collections.abc import Callable, Mapping, Sequence
+from typing import TYPE_CHECKING
+
+from introai.learning.robots import LABELS
+from introai.logic.plot import VISITED
+from introai.probability.plot import LINE_COLOURS, MARKERS, _mix
+from introai.world.plot import INK, OBSTACLE, SURFACE
+
+if TYPE_CHECKING:
+    from matplotlib.axes import Axes
+
+PLUM = "#b04fb0"
+LABEL_COLORS = dict(zip(LABELS, [*LINE_COLOURS[:4], PLUM], strict=True))
+"""wait is neutral grey; the four repairs are blue, orange, green and plum."""
+LABEL_MARKERS = dict(zip(LABELS, MARKERS, strict=True))
+
+_OTHER = ["#2a78d6", "#eb6834"]  # classes 0 and 1 of the perceptron: blue, orange
+
+
+def _axes(ax: Axes | None, size: tuple[float, float]) -> Axes:
+    import matplotlib.pyplot as plt
+
+    if ax is None:
+        _, ax = plt.subplots(figsize=size)
+    ax.tick_params(colors=OBSTACLE)
+    for spine in ax.spines.values():
+        spine.set_color(VISITED)
+    return ax
+
+
+def _colour(label: str, k: int) -> str:
+    return LABEL_COLORS.get(label, LINE_COLOURS[k % len(LINE_COLOURS)])
+
+
+def _marker(label: str, k: int) -> str:
+    return LABEL_MARKERS.get(label, MARKERS[k % len(MARKERS)])
+
+
+def _names(ax: Axes, names: Sequence[str] | None) -> None:
+    if names is not None:
+        ax.set_xlabel(names[0], color=INK)
+        ax.set_ylabel(names[1], color=INK)
+
+
+def _ordered(labels: set[str]) -> list[str]:
+    return [lab for lab in LABELS if lab in labels] + sorted(labels - set(LABELS))
+
+
+def plot_robots(
+    examples: Sequence,
+    i: int,
+    j: int,
+    *,
+    ax: Axes | None = None,
+    title: str | None = None,
+    names: Sequence[str] | None = None,
+) -> Axes:
+    """Robots as points: feature ``i`` across, feature ``j`` up; colour and marker by label."""
+    ax = _axes(ax, (6, 4.5))
+    present = _ordered({label for _, label in examples})
+    for k, label in enumerate(present):
+        xs = [f[i] for f, lab in examples if lab == label]
+        ys = [f[j] for f, lab in examples if lab == label]
+        small = label == "wait"
+        ax.scatter(xs, ys, s=12 if small else 22, color=_colour(label, k),
+                   marker=_marker(label, k), alpha=0.45 if small else 0.9,
+                   edgecolors=SURFACE, linewidths=0.4, label=label)  # fmt: skip
+    _names(ax, names)
+    if title is not None:
+        ax.set_title(title, loc="left", color=INK)
+    ax.legend(frameon=False, fontsize=8, markerscale=1.4)
+    return ax
+
+
+def plot_decision_regions(
+    classify: Callable[[tuple], str],
+    examples: Sequence,
+    i: int,
+    j: int,
+    *,
+    ax: Axes | None = None,
+    grid: int = 40,
+    title: str | None = None,
+    names: Sequence[str] | None = None,
+) -> Axes:
+    """Colour a grid by ``classify``'s label, with the robots on top.
+
+    Features ``i`` and ``j`` run over the range of the examples; any other feature is held
+    at the examples' mean.
+    """
+    from matplotlib.colors import ListedColormap
+
+    ax = _axes(ax, (6, 4.5))
+    width = len(examples[0][0])
+    means = [sum(f[m] for f, _ in examples) / len(examples) for m in range(width)]
+    lo_x, hi_x = min(f[i] for f, _ in examples), max(f[i] for f, _ in examples)
+    lo_y, hi_y = min(f[j] for f, _ in examples), max(f[j] for f, _ in examples)
+    xs = [lo_x + (hi_x - lo_x) * (c + 0.5) / grid for c in range(grid)]
+    ys = [lo_y + (hi_y - lo_y) * (r + 0.5) / grid for r in range(grid)]
+    labels = _ordered({label for _, label in examples})
+    cells = []
+    for y in ys:
+        row = []
+        for x in xs:
+            point = list(means)
+            point[i], point[j] = x, y
+            label = classify(tuple(point))
+            if label not in labels:
+                labels.append(label)
+            row.append(label)
+        cells.append(row)
+    index = {label: k for k, label in enumerate(labels)}
+    colours = [_mix(_colour(label, k), 0.25) for k, label in enumerate(labels)]
+    ax.imshow([[index[label] for label in row] for row in cells], origin="lower",
+              extent=(lo_x, hi_x, lo_y, hi_y), aspect="auto", interpolation="nearest",
+              cmap=ListedColormap(colours), vmin=-0.5, vmax=len(labels) - 0.5)  # fmt: skip
+    plot_robots(examples, i, j, ax=ax, title=title, names=names)
+    return ax
+
+
+def plot_accuracy_curves(
+    xs: Sequence[float],
+    curves: Mapping[str, Sequence[float]],
+    *,
+    ax: Axes | None = None,
+    xlabel: str | None = None,
+    baseline: float | None = None,
+    baseline_label: str = "always wait",
+    log_x: bool = False,
+) -> Axes:
+    """Accuracy curves against ``xs`` (at most five), with an optional baseline."""
+    ax = _axes(ax, (7, 3.8))
+    for k, (name, values) in enumerate(curves.items()):
+        ax.plot(xs, values, color=LINE_COLOURS[(k + 1) % len(LINE_COLOURS)],
+                marker=MARKERS[(k + 1) % len(MARKERS)], markersize=5, linewidth=2,
+                label=name)  # fmt: skip
+    if baseline is not None:
+        ax.axhline(baseline, color=OBSTACLE, linestyle="--", linewidth=1.2, label=baseline_label)
+    if log_x:
+        ax.set_xscale("log")
+        ax.set_xticks(list(xs), [f"{x:g}" for x in xs])
+        ax.minorticks_off()
+    if xlabel is not None:
+        ax.set_xlabel(xlabel, color=INK)
+    ax.grid(axis="y", color=VISITED, linewidth=0.8)
+    ax.legend(frameon=False, fontsize=8)
+    return ax
+
+
+def plot_perceptron(
+    examples: Sequence,
+    weights: Sequence[float],
+    bias: float,
+    *,
+    ax: Axes | None = None,
+    title: str | None = None,
+    names: Sequence[str] | None = None,
+) -> Axes:
+    """Two-feature examples with targets 0 and 1, and the line w₁x + w₂y + b = 0."""
+    ax = _axes(ax, (5, 4))
+    for target, marker in ((0, "o"), (1, "^")):
+        xs = [x[0] for x, y in examples if y == target]
+        ys = [x[1] for x, y in examples if y == target]
+        ax.scatter(xs, ys, s=30, color=_OTHER[target], marker=marker,
+                   edgecolors=SURFACE, linewidths=0.4, label=str(target))  # fmt: skip
+    w1, w2 = weights
+    ax.margins(0.2)  # room around the points, so the boundary is visible near them
+    lo_x, hi_x = ax.get_xlim()
+    lo_y, hi_y = ax.get_ylim()
+    if w2 != 0:
+        ax.plot([lo_x, hi_x], [-(w1 * lo_x + bias) / w2, -(w1 * hi_x + bias) / w2], color=INK,
+                linewidth=1.5)  # fmt: skip
+    elif w1 != 0:
+        ax.plot([-bias / w1] * 2, [lo_y, hi_y], color=INK, linewidth=1.5)
+    ax.set_xlim(lo_x, hi_x)
+    ax.set_ylim(lo_y, hi_y)
+    _names(ax, names)
+    if title is not None:
+        ax.set_title(title, loc="left", color=INK)
+    ax.legend(frameon=False, fontsize=8)
+    return ax
+
+
+def plot_losses(runs: Mapping[str, Sequence[float]], *, ax: Axes | None = None) -> Axes:
+    """The training loss of each run against the epoch."""
+    ax = _axes(ax, (7, 3.8))
+    for k, (name, losses) in enumerate(runs.items()):
+        ax.plot(range(1, len(losses) + 1), losses, color=LINE_COLOURS[(k + 1) % 5],
+                linewidth=2, label=name)  # fmt: skip
+    ax.set_xlabel("epoch", color=INK)
+    ax.grid(axis="y", color=VISITED, linewidth=0.8)
+    ax.legend(frameon=False, fontsize=8)
+    return ax

@@ -34,4 +34,4 @@ Lekcje opcjonalne, po lekcji 5.3, w dowolnej kolejności:
 ## Dokąd to prowadzi
 
 - **[Moduł 6](../06_uncertainty/README.pl.md), niepewność i prawdopodobieństwo.** Robot z lekcji 5.1 utyka, bo logika nie mówi, które pole jest „prawdopodobnie” suche, a system z lekcji 5.3 jest równie pewny diagnozy po błędnym odczycie czujnika. Prawdopodobieństwo odpowiada na oba problemy.
-- **Moduł 7, uczenie maszynowe.** Reguły diagnostyczne trzeba było wymyślić i zapisać ręcznie. Moduł 7 wraca do tych samych usterek robota i pokazuje model wyuczony z danych.
+- **[Moduł 7](../07_machine_learning/README.pl.md), uczenie maszynowe.** Reguły diagnostyczne trzeba było wymyślić i zapisać ręcznie. Moduł 7 wraca do tych samych usterek robota i pokazuje model wyuczony z danych.

@@ -351,7 +351,7 @@ id = "7.1"
 dir = "01_learning_from_data"
 title = { pl = "Uczenie z danych i kNN", en = "Learning from data and kNN" }
 kind = "core"
-status = "planned"
+status = "ready"
 requires = ["5.3"]
 
 [[module.lesson]]
@@ -359,7 +359,7 @@ id = "7.2"
 dir = "02_generalization"
 title = { pl = "Generalizacja i przeuczenie", en = "Generalization and overfitting" }
 kind = "core"
-status = "planned"
+status = "ready"
 requires = ["7.1"]
 
 [[module.lesson]]
@@ -367,7 +367,7 @@ id = "7.3"
 dir = "03_perceptron"
 title = { pl = "Perceptron i mała sieć neuronowa", en = "The perceptron and a small neural network" }
 kind = "core"
-status = "planned"
+status = "ready"
 requires = ["7.2"]
 
 [[module.lesson]]

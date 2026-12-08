@@ -157,7 +157,7 @@ This is not a flaw of this one method. Entailment in first-order logic is **semi
 
 - **Backward chaining with unification** is the basis of the Prolog language: a program is a set of definite clauses, and a query is proved from the goal, as in lesson 5.3.
 - **Resolution with unification** (Robinson 1965) works for the whole of first-order logic, not only for definite clauses. Theorem provers are built on it.
-- **The limits of module 5.** Logic says "yes", "no" or "I don't know". It does not say "probably", and the rules have to be written by hand. [Module 6](../../06_uncertainty/README.md) adds probability, and module 7 shows rules learned from data.
+- **The limits of module 5.** Logic says "yes", "no" or "I don't know". It does not say "probably", and the rules have to be written by hand. [Module 6](../../06_uncertainty/README.md) adds probability, and [module 7](../../07_machine_learning/README.md) shows rules learned from data.
 
 ## Trace it by hand
 

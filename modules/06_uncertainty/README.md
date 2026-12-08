@@ -34,6 +34,6 @@ Modules 5 and 6 can be taken in either order. The lessons of module 6 introduce 
 
 ## Where it leads
 
-- **Module 7, machine learning.** The tables of the diagnostics network had to be made up. Module 7 learns models from data and returns to the question of lesson 6.1: what accuracy means when a fault is rare.
+- **[Module 7](../07_machine_learning/README.md), machine learning.** The tables of the diagnostics network had to be made up. Module 7 learns models from data and returns to the question of lesson 6.1: what accuracy means when a fault is rare.
 - **Module 8, reinforcement learning.** Lesson 6.3 chooses one action. But the robot in the hall decides move by move, and the value of a move depends on the moves that follow. Module 8 deals with such sequences of decisions.
 - **Module 9, modern AI and responsibility.** A language model predicts the next word from conditional probabilities. The question of who sets the utilities and who bears the risk of a decision returns there in full.

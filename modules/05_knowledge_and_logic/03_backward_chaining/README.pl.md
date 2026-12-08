@@ -118,7 +118,7 @@ function EXPLAIN(proof, depth = 0) returns lines
 - **Brak zdrowego rozsądku.** System nie wie rzeczy oczywistych dla człowieka, jeśli nikt ich nie zapisał.
 - **Monotoniczność.** Nowa informacja nie odbiera wniosków, więc wyjątki trzeba przewidzieć w regułach.
 
-Moduł 7 pokaże drugie podejście: reguły i modele uczone z danych.
+[Moduł 7](../../07_machine_learning/README.pl.md) pokazuje drugie podejście: reguły i modele uczone z danych.
 
 ## Prześledź ręcznie
 
