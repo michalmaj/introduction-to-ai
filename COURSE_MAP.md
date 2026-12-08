@@ -81,9 +81,9 @@ Generated from `course.toml` — do not edit by hand. **Core** lessons form the 
 
 | ID | Lesson | Type | Requires | Status |
 |---|---|---|---|---|
-| 7.1 | Learning from data and kNN | core | 5.3 | planned |
-| 7.2 | Generalization and overfitting | core | 7.1 | planned |
-| 7.3 | The perceptron and a small neural network | core | 7.2 | planned |
+| 7.1 | [Learning from data and kNN](modules/07_machine_learning/01_learning_from_data/README.md) | core | 5.3 | ready |
+| 7.2 | [Generalization and overfitting](modules/07_machine_learning/02_generalization/README.md) | core | 7.1 | ready |
+| 7.3 | [The perceptron and a small neural network](modules/07_machine_learning/03_perceptron/README.md) | core | 7.2 | ready |
 | 7.4 | k-means clustering | optional | 7.3 | planned |
 | 7.5 | Decision trees | optional | 7.3 | planned |
 | 7.6 | Linear regression | optional | 7.3 | planned |

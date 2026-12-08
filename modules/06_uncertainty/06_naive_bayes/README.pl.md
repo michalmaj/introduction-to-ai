@@ -19,7 +19,7 @@ Po tej lekcji:
 
 W lekcji 6.2 sieć diagnostyki była gotowa: ktoś narysował zależności i wpisał wszystkie tablice. W prawdziwym magazynie częściej jest inaczej. Serwis ma rejestr napraw: przy każdym robocie zapisano objawy i to, która naprawa okazała się właściwa. Nikt nie zna tablic sieci, ale robotów w rejestrze są tysiące. Czy z takich danych można nauczyć się podpowiadać naprawę?
 
-W tej lekcji rejestr ma 2000 robotów do uczenia i 1000 innych do sprawdzenia. Każdy robot ma cztery objawy (czerwona lampka, wolne ładowanie, wolna jazda, gorący silnik) i etykietę: właściwą naprawę z lekcji 6.3. Etykieta to `wait`, gdy robot jest sprawny, naprawa jego jedynej usterki, gdy ma jedną, albo `full_service`, gdy ma dwie lub więcej. Dane wylosowano raz z sieci diagnostyki i zapisano w `data/robots/`, żeby moduł 7 mógł do nich wrócić. Dzięki temu możemy też porównać klasyfikator z prawdziwą siecią.
+W tej lekcji rejestr ma 2000 robotów do uczenia i 1000 innych do sprawdzenia. Każdy robot ma cztery objawy (czerwona lampka, wolne ładowanie, wolna jazda, gorący silnik) i etykietę: właściwą naprawę z lekcji 6.3. Etykieta to `wait`, gdy robot jest sprawny, naprawa jego jedynej usterki, gdy ma jedną, albo `full_service`, gdy ma dwie lub więcej. Dane wylosowano raz z sieci diagnostyki i zapisano w `data/robots/`. Dzięki temu możemy porównać klasyfikator z prawdziwą siecią.
 
 ## Intuicja
 
@@ -326,7 +326,7 @@ Policz rozkład przez `class_posterior`. Przejdź po etykietach w kolejności `p
 ## Co dalej
 
 - Po własnej próbie porównaj się z rozwiązaniem i odpowiedziami w [solutions/06_uncertainty/06_naive_bayes/](../../../solutions/06_uncertainty/06_naive_bayes/).
-- To ostatnia lekcja modułu 6. Moduł 7 zaczyna od uczenia z danych i metody kNN, a dane robotów z tej lekcji są zapisane tak, żeby można było do nich wrócić.
+- To ostatnia lekcja modułu 6. [Moduł 7](../../07_machine_learning/README.pl.md) zaczyna od uczenia z danych i metody kNN. Wraca do robotów wylosowanych z tej samej sieci, ale opisanych czterema pomiarami zamiast objawów „tak albo nie”.
 
 ## Bibliografia
 

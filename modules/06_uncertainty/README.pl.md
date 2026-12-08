@@ -34,6 +34,6 @@ Moduły 5 i 6 można przerabiać w dowolnej kolejności. Lekcje modułu 6 same p
 
 ## Dokąd to prowadzi
 
-- **Moduł 7, uczenie maszynowe.** Tablice sieci diagnostyki trzeba było wymyślić. Moduł 7 uczy modele z danych i wraca do pytania z lekcji 6.1: co znaczy trafność, gdy usterka jest rzadka.
+- **[Moduł 7](../07_machine_learning/README.pl.md), uczenie maszynowe.** Tablice sieci diagnostyki trzeba było wymyślić. Moduł 7 uczy modele z danych i wraca do pytania z lekcji 6.1: co znaczy trafność, gdy usterka jest rzadka.
 - **Moduł 8, uczenie ze wzmocnieniem.** Lekcja 6.3 wybiera jedną akcję. Robot w hali decyduje jednak ruch po ruchu, a wartość ruchu zależy od kolejnych. Moduł 8 zajmuje się takimi ciągami decyzji.
 - **Moduł 9, współczesna AI i odpowiedzialność.** Model językowy przewiduje następne słowo z prawdopodobieństw warunkowych. Pytanie, kto ustala użyteczności i kto ponosi ryzyko decyzji, wraca tam w pełnej wersji.
