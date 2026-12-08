@@ -331,7 +331,7 @@ Policz głosy w słowniku `{etykieta: liczba}`. Znajdź największą liczbę gł
 ## Co dalej
 
 - Po własnej próbie porównaj się z rozwiązaniem i odpowiedziami w [solutions/07_machine_learning/01_learning_from_data/](../../../solutions/07_machine_learning/01_learning_from_data/).
-- Następna lekcja: 7.2 Generalizacja i przeuczenie. Jak dobrać *k* bez zaglądania do zbioru testowego i czy dziennik bije reguły technika.
+- Następna lekcja: [7.2 Generalizacja i przeuczenie](../02_generalization/README.pl.md). Jak dobrać *k* bez zaglądania do zbioru testowego i czy dziennik bije reguły technika.
 
 ## Bibliografia
 

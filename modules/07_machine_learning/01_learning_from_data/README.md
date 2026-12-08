@@ -331,7 +331,7 @@ Count the votes in a dict `{label: count}`. Find the largest count. Then go thro
 ## What next
 
 - After your own attempt, compare with the solution and the answers in [solutions/07_machine_learning/01_learning_from_data/](../../../solutions/07_machine_learning/01_learning_from_data/).
-- Next lesson: 7.2 Generalization and overfitting. How to choose *k* without looking at the test set, and whether the log beats the technician's rules.
+- Next lesson: [7.2 Generalization and overfitting](../02_generalization/README.md). How to choose *k* without looking at the test set, and whether the log beats the technician's rules.
 
 ## References
 
