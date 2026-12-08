@@ -377,7 +377,7 @@ In `cross_validate`, for each split build `part = [examples[i] for i in training
 ## What next
 
 - After your own attempt, compare with the solution and the answers in [solutions/07_machine_learning/02_generalization/](../../../solutions/07_machine_learning/02_generalization/).
-- Next lesson: 7.3 The perceptron and a small neural network. A model that learns a few weights instead of remembering the whole log.
+- Next lesson: [7.3 The perceptron and a small neural network](../03_perceptron/README.md). A model that learns a few weights instead of remembering the whole log.
 
 ## References
 

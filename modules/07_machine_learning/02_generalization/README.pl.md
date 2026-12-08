@@ -377,7 +377,7 @@ W `cross_validate` dla każdego podziału zbuduj `part = [examples[i] for i in t
 ## Co dalej
 
 - Po własnej próbie porównaj się z rozwiązaniem i odpowiedziami w [solutions/07_machine_learning/02_generalization/](../../../solutions/07_machine_learning/02_generalization/).
-- Następna lekcja: 7.3 Perceptron i mała sieć neuronowa. Model, który zamiast pamiętać cały dziennik, uczy się kilku wag.
+- Następna lekcja: [7.3 Perceptron i mała sieć neuronowa](../03_perceptron/README.pl.md). Model, który zamiast pamiętać cały dziennik, uczy się kilku wag.
 
 ## Bibliografia
 
