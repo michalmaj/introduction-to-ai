@@ -133,7 +133,7 @@ Wersja wzorcowa, ten sam komputer co przy poprzednich lekcjach.
 | Eksperyment 3, 50 robotów uczących, *k* = 1 / 15 | 87,3% / 83,9%; na zepsutych 41,9% / 0,6% |
 | Eksperyment 3, 200 robotów | 89,0% / 89,1%; na zepsutych 55,7% / 35,0% |
 | Eksperyment 3, 2000 robotów | 89,7% / 92,1%; na zepsutych 63,6% / 58,6% |
-| Eksperyment 4, 600 robotów, 5 części, *k* = 1 / 5 / 15 | 0,893 / 0,913 / 0,912; `choose_k` wybiera 9 |
+| Eksperyment 4, 500 robotów, 5 części, *k* = 1 / 5 / 15 | 0,902 / 0,910 / 0,908; `choose_k` wybiera 5 |
 | Eksperyment 4, 2000 robotów, *k* = 1 / 5 / 9 / 15 / 51 | 0,892 / 0,914 / 0,9165 / 0,919 / 0,903; wybrane *k* = 15 |
 | Eksperyment 4, wybrane *k* na robotach testowych | 92,1%; na zepsutych 58,6% |
 | Eksperyment 5, technik | 88,7%; na zepsutych 51,9%; 35 sprawnych robotów wysłanych do naprawy |
@@ -141,4 +141,4 @@ Wersja wzorcowa, ten sam komputer co przy poprzednich lekcjach.
 | Eksperyment 6, próg `motor_temp > 53`, dziennik uczący | 87,9%; rozpoznane przeciążenia 145 z 203; 120 z 1668 sprawnych wysłanych do naprawy |
 | Czas notebooka | ok. 13 s na wersję językową |
 
-Na 600 robotach walidacja wybiera *k* = 9, a na 2000 robotach *k* = 15. Przy większej liczbie danych opłaca się więcej sąsiadów, zgodnie z krzywą uczenia z eksperymentu 3. W eksperymencie 6 niższy próg temperatury łapie więcej przeciążeń, ale wysyła do naprawy dużo więcej sprawnych robotów, więc trafność spada. Z oryginalnym progiem 56 °C reguły technika mają na dzienniku uczącym 89,1%, rozpoznają 126 z 203 przeciążeń i wysyłają do naprawy 79 sprawnych robotów.
+Na 500 robotach walidacja wybiera *k* = 5, a na 2000 robotach *k* = 15. Przy większej liczbie danych opłaca się więcej sąsiadów, zgodnie z krzywą uczenia z eksperymentu 3. W eksperymencie 6 niższy próg temperatury łapie więcej przeciążeń, ale wysyła do naprawy dużo więcej sprawnych robotów, więc trafność spada. Z oryginalnym progiem 56 °C reguły technika mają na dzienniku uczącym 89,1%, rozpoznają 126 z 203 przeciążeń i wysyłają do naprawy 79 sprawnych robotów.

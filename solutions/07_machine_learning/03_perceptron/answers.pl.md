@@ -99,7 +99,7 @@ Dobra odpowiedź zawiera:
 
 ### 5. Sieć zamiast kNN albo reguł
 
-Sieć jest trafniejsza i bardziej czuła na usterki, a do tego mała i szybka. Zanim się ją wdroży, trzeba wybrać liczbę neuronów walidacją, a nie na zbiorze testowym. Trzeba też sprawdzić rzadkie naprawy (jak w lekcji 7.2 przy `full_service`), koszty pomyłek i działanie na danych z miejsca wdrożenia. Tracimy wyjaśnienie: 45 wag nie mówi mechanikowi, dlaczego robot ma iść do serwisu. Odpowiedzialność za decyzję zostaje po stronie serwisu, który powinien móc odrzucić podpowiedź. Rozsądna odpowiedź może być „tak, ale razem z regułami technika dla najdroższych przypadków”.
+Sieć jest trafniejsza i bardziej czuła na usterki, a do tego mała i szybka. Zanim się ją wdroży, trzeba wybrać liczbę neuronów walidacją, a nie na zbiorze testowym. Trzeba też sprawdzić rzadkie naprawy (jak w lekcji 7.2 przy `full_service`), koszty pomyłek i działanie na danych z miejsca wdrożenia. Tracimy wyjaśnienie: 45 liczb nie mówi mechanikowi, dlaczego robot ma iść do serwisu. Odpowiedzialność za decyzję zostaje po stronie serwisu, który powinien móc odrzucić podpowiedź. Rozsądna odpowiedź może być „tak, ale razem z regułami technika dla najdroższych przypadków”.
 
 Dobra odpowiedź zawiera:
 
@@ -113,13 +113,13 @@ Wersja wzorcowa, ten sam komputer co przy poprzednich lekcjach.
 | Pomiar | Wynik |
 |---|---|
 | Eksperyment 1, epoki do nauczenia AND / OR / NAND / XOR (najwyżej 50) | 6 / 4 / 6 / nigdy |
-| Eksperyment 1, wagi po uczeniu AND / OR / NAND | (2, 1), *b* = −2 / (1, 1), *b* = 0 / (−2, −1), *b* = 3 |
+| Eksperyment 1, wagi po uczeniu AND / OR / NAND (tylko w trybie `mine`, tu z rozwiązaniem wzorcowym) | (2, 1), *b* = −2 / (1, 1), *b* = 0 / (−2, −1), *b* = 3 |
 | Eksperyment 2, trafność na przeciążeniach po 1 / 3 / 5 / 20 epokach | 94,2% / 91,6% / 94,5% / 93,3% |
 | Eksperyment 2, zakres w epokach 1–20; „zawsze 0” | 91,6–94,8%; 89,8% |
 | Eksperyment 4, XOR nauczony na 100 startów, *h* = 2 / 3 / 4 | 77 / 99 / 100 |
 | Eksperyment 4, mediana epok do nauczenia | 248 / 225 / 186 |
 | Eksperyment 4, wyjścia utkniętej sieci *h* = 2 | (0, 0,5, 1, 0,5) |
-| Eksperyment 5, sieć 4–4–5 (45 wag) | 92,7%; na zepsutych robotach 64,2% |
+| Eksperyment 5, sieć 4–4–5 (45 parametrów) | 92,7%; na zepsutych robotach 64,2% |
 | Eksperyment 5, kNN, *k* = 15 | 92,1%; na zepsutych robotach 58,6% |
 | Eksperyment 6, *h* = 8, krok 1, 3000 epok | 92,9%; na zepsutych robotach 64,8% |
 | Czas notebooka | ok. 15 s na wersję językową |

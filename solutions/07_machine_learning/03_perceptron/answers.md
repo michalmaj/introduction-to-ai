@@ -99,7 +99,7 @@ A good answer includes:
 
 ### 5. A network instead of kNN or rules
 
-The network is more accurate and more sensitive to faults, and it is small and fast. Before deploying it, the number of neurons has to be chosen by validation, not on the test set. The rare repairs have to be checked too (as with `full_service` in lesson 7.2), as well as the costs of mistakes and how it works on data from the place of deployment. We lose the explanation: 45 weights do not tell a mechanic why a robot should go to the service. The responsibility for the decision stays with the service, which should be able to reject a recommendation. A sensible answer may be "yes, but together with the technician's rules for the most expensive cases".
+The network is more accurate and more sensitive to faults, and it is small and fast. Before deploying it, the number of neurons has to be chosen by validation, not on the test set. The rare repairs have to be checked too (as with `full_service` in lesson 7.2), as well as the costs of mistakes and how it works on data from the place of deployment. We lose the explanation: 45 numbers do not tell a mechanic why a robot should go to the service. The responsibility for the decision stays with the service, which should be able to reject a recommendation. A sensible answer may be "yes, but together with the technician's rules for the most expensive cases".
 
 A good answer includes:
 
@@ -113,13 +113,13 @@ Reference version, the same computer as for the earlier lessons.
 | Measurement | Result |
 |---|---|
 | Experiment 1, epochs to learn AND / OR / NAND / XOR (at most 50) | 6 / 4 / 6 / never |
-| Experiment 1, weights after learning AND / OR / NAND | (2, 1), *b* = −2 / (1, 1), *b* = 0 / (−2, −1), *b* = 3 |
+| Experiment 1, weights after learning AND / OR / NAND (only in mode `mine`, here with the reference solution) | (2, 1), *b* = −2 / (1, 1), *b* = 0 / (−2, −1), *b* = 3 |
 | Experiment 2, accuracy on overloads after 1 / 3 / 5 / 20 epochs | 94.2% / 91.6% / 94.5% / 93.3% |
 | Experiment 2, range over epochs 1–20; "always 0" | 91.6–94.8%; 89.8% |
 | Experiment 4, XOR learned in 100 starts, *h* = 2 / 3 / 4 | 77 / 99 / 100 |
 | Experiment 4, median epochs to learn | 248 / 225 / 186 |
 | Experiment 4, outputs of a stuck network, *h* = 2 | (0, 0.5, 1, 0.5) |
-| Experiment 5, network 4–4–5 (45 weights) | 92.7%; on broken robots 64.2% |
+| Experiment 5, network 4–4–5 (45 parameters) | 92.7%; on broken robots 64.2% |
 | Experiment 5, kNN, *k* = 15 | 92.1%; on broken robots 58.6% |
 | Experiment 6, *h* = 8, rate 1, 3000 epochs | 92.9%; on broken robots 64.8% |
 | Notebook running time | about 15 s per language |

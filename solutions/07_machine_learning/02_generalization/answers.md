@@ -133,7 +133,7 @@ Reference version, the same computer as for the earlier lessons.
 | Experiment 3, 50 training robots, *k* = 1 / 15 | 87.3% / 83.9%; on broken 41.9% / 0.6% |
 | Experiment 3, 200 robots | 89.0% / 89.1%; on broken 55.7% / 35.0% |
 | Experiment 3, 2000 robots | 89.7% / 92.1%; on broken 63.6% / 58.6% |
-| Experiment 4, 600 robots, 5 folds, *k* = 1 / 5 / 15 | 0.893 / 0.913 / 0.912; `choose_k` chooses 9 |
+| Experiment 4, 500 robots, 5 folds, *k* = 1 / 5 / 15 | 0.902 / 0.910 / 0.908; `choose_k` chooses 5 |
 | Experiment 4, 2000 robots, *k* = 1 / 5 / 9 / 15 / 51 | 0.892 / 0.914 / 0.9165 / 0.919 / 0.903; chosen *k* = 15 |
 | Experiment 4, the chosen *k* on the test robots | 92.1%; on broken 58.6% |
 | Experiment 5, the technician | 88.7%; on broken 51.9%; 35 healthy robots sent for a repair |
@@ -141,4 +141,4 @@ Reference version, the same computer as for the earlier lessons.
 | Experiment 6, threshold `motor_temp > 53`, training log | 87.9%; overloads recognized 145 of 203; 120 of 1668 healthy robots sent for a repair |
 | Notebook running time | about 13 s per language |
 
-With 600 robots, validation chooses *k* = 9, and with 2000 robots *k* = 15. With more data more neighbours pay off, as the learning curve of experiment 3 shows. In experiment 6 a lower temperature threshold catches more overloads but sends many more healthy robots for a repair, so the accuracy drops. With the original threshold of 56 °C the technician's rules get 89.1% on the training log, recognize 126 of 203 overloads and send 79 healthy robots for a repair.
+With 500 robots, validation chooses *k* = 5, and with 2000 robots *k* = 15. With more data more neighbours pay off, as the learning curve of experiment 3 shows. In experiment 6 a lower temperature threshold catches more overloads but sends many more healthy robots for a repair, so the accuracy drops. With the original threshold of 56 °C the technician's rules get 89.1% on the training log, recognize 126 of 203 overloads and send 79 healthy robots for a repair.
