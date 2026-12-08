@@ -80,7 +80,7 @@ Przy dwóch cechach to zwykła odległość na płaszczyźnie, z twierdzenia Pit
 Potrzebne są dwie reguły remisów, bo inaczej dwie poprawne implementacje mogłyby odpowiadać różnie:
 
 - dwa roboty w tej samej odległości zachowują kolejność, jaką mają w dzienniku;
-- gdy dwie etykiety mają tyle samo głosów, wygrywa ta, której sąsiad jest bliżej.
+- gdy kilka etykiet ma po równo najwięcej głosów, wygrywa ta spośród nich, której sąsiad stoi najbliżej. Etykiety z mniejszą liczbą głosów nie biorą udziału w tym rozstrzygnięciu.
 
 Nie ma tu osobnej fazy uczenia. „Nauczenie się” to zapamiętanie dziennika, a cała praca odbywa się przy pytaniu: dla każdego nowego robota trzeba policzyć odległość do każdego z *n* robotów w dzienniku. Dlatego kNN nazywa się metodą leniwą.
 
@@ -223,6 +223,7 @@ Wpisz w `task.py`:
 4. **Remisy w złej kolejności.** `nearest` przy równych odległościach stawia wcześniej robota, który w dzienniku jest dalej.
 5. **Remis rozstrzygany nazwą.** `knn_classify` przy równej liczbie głosów wybiera etykietę pierwszą w alfabecie, a nie etykietę bliższego sąsiada.
 6. **Sortowanie listy wywołującego.** `nearest` wywołuje `examples.sort(...)` i zmienia kolejność dziennika, który dostała. Kod, który z niego korzysta, dostaje potem inne dane.
+7. **Etykieta najbliższego sąsiada przy każdym remisie.** `knn_classify` przy remisie od razu zwraca etykietę pierwszego sąsiada. Przy głosach 1 : 2 : 2 ta etykieta może w ogóle nie remisować: wygrać powinna jedna z dwóch etykiet z dwoma głosami.
 
 Testy lekcji wykrywają każdy z tych błędów.
 
@@ -230,7 +231,7 @@ Testy lekcji wykrywają każdy z tych błędów.
 
 ### Część A: ręcznie
 
-Wypełnij w `task.py` stałe z sekcji „Twoja kolej”. Numery robotów wpisz jako liczby całkowite, odległość zaokrąglij do trzech miejsc po przecinku i zapisz z kropką dziesiętną, a etykiety jako napisy, np. `"wait"`. Testy przyjmują błąd odległości do 0,002.
+Wypełnij w `task.py` stałe z sekcji „Twoja kolej”. Numery robotów wpisz jako liczby całkowite, odległość zaokrąglij do trzech miejsc po przecinku i zapisz z kropką dziesiętną, a etykiety jako napisy, np. `"full_service"`. Testy przyjmują błąd odległości do 0,002.
 
 ### Część B: implementacja
 
@@ -250,7 +251,7 @@ Testy sprawdzają:
 - `feature_stats` na trzech robotach i na 200 robotach z dziennika, w tym stałą cechę, z odchyleniem liczonym przez *n* albo *n* − 1, oraz błąd przy zbyt małej liczbie przykładów;
 - `standardize`, w tym odchylenie 0;
 - `nearest` dla kilku *k*, kolejność od najbliższego, kolejność przy równych odległościach i błąd przy złym *k*;
-- `knn_classify` na przykładach i na 300 standaryzowanych robotach z dziennika dla *k* = 1, 5 i 15, porównane z wersją wzorcową, oraz remisy w głosowaniu;
+- `knn_classify` na przykładach i na 300 standaryzowanych robotach z dziennika dla *k* = 1, 5 i 15, porównane z wersją wzorcową, oraz remisy w głosowaniu, także taki, w którym najbliższy sąsiad ma etykietę spoza remisu;
 - że funkcje nie zmieniają argumentów.
 
 `task.py` nie importuje `introai.learning.reference`.
@@ -276,6 +277,7 @@ Zacznij od `distance`, potem napisz `feature_stats` i `standardize`, a na końcu
 
 - **Sposobu liczenia.** `sorted`, `heapq.nsmallest` i `collections.Counter` dają ten sam wynik. Testy przyjmują każdy sposób, który zachowuje reguły remisów.
 - **Remisów odległości na prawdziwych danych.** Pomiary mają po kilka cyfr, więc dwa roboty w identycznej odległości od nowego zdarzają się w dzienniku bardzo rzadko. Regułę sprawdzają małe przykłady.
+- **Skąd pochodzą statystyki.** `standardize` dostaje średnie i odchylenia jako argumenty, więc testy nie sprawdzą, czy policzyłeś je z dziennika uczącego. Tego musisz pilnować sam, np. w notebooku.
 - **Tego, czy dane są dobre.** Dane pochodzą z modelu. Czy kNN byłby równie dobry na prawdziwym dzienniku, testy nie powiedzą.
 - **Zrozumienia.** Przechodzące testy nie dowodzą, że umiesz wyjaśnić, czym trafność różni się od użyteczności klasyfikatora.
 - **Obejścia zakazu importu.** Test wykrywa zwykły import `introai.learning.reference`, ale nie każdą sztuczkę.

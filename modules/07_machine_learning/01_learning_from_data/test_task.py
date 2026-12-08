@@ -144,7 +144,7 @@ def test_part_a(impl):
         value = getattr(impl, name)
         if value is None:
             pytest.fail(f"Part A: fill in {name}", pytrace=False)
-        if value not in names:
+        if not isinstance(value, str) or value not in names:
             pytest.fail(f"Part A: {name} is one of the labels {sorted(names)}", pytrace=False)
         wrong += value != expected
     if wrong:
@@ -413,7 +413,7 @@ def check_knn(impl, examples, query, k, what):
         pytest.fail(
             f"knn_classify(…, {query!r}, {k}) ({what}) returned {got!r}, expected {expected!r}. "
             f"The labels of the {k} nearest, closest first, are {votes}: take the most common "
-            "one; on a tie, the one whose neighbour is closest.",
+            "one; on a tie, the tied label whose neighbour is closest.",
             pytrace=False,
         )
 
@@ -441,6 +441,10 @@ def test_knn_classify_breaks_vote_ties(impl):
     swapped = [((0.0,), "fix"), ((1.0,), "wait"), ((2.0,), "wait"), ((3.0,), "fix")]
     for query in ((0.4,), (1.4,)):
         check_knn(impl, swapped, query, 4, "a 2 : 2 vote, labels swapped")
+    # 1 : 2 : 2 — the nearest neighbour's label is not one of the tied labels
+    three = [((0.0,), "a"), ((1.0,), "b"), ((2.0,), "b"), ((3.0,), "c"), ((4.0,), "c")]
+    check_knn(impl, three, (0.0,), 5, "a 1 : 2 : 2 vote: only the tied labels compete")
+    check_knn(impl, three, (4.0,), 5, "a 1 : 2 : 2 vote, from the other end")
 
 
 def test_inputs_unchanged(impl):

@@ -12,7 +12,7 @@ Check your work from the repository root:
 
 # ---------------------------------------------------------------------------------------
 # Part A: the robots in "Your turn". Robot numbers as integers, e.g. 2; the distance
-# rounded to three decimal places, e.g. 1.234; labels as strings, e.g. "wait".
+# rounded to three decimal places, e.g. 1.234; labels as strings, e.g. "full_service".
 # ---------------------------------------------------------------------------------------
 
 NEAREST_RAW: int | None = None  # the nearest robot in measurement units

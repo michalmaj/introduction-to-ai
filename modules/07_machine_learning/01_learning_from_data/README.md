@@ -80,7 +80,7 @@ To classify a new robot *q*, kNN:
 Two tie rules are needed, otherwise two correct implementations could answer differently:
 
 - two robots at the same distance keep the order they have in the log;
-- when two labels have the same number of votes, the one whose neighbour is closer wins.
+- when several labels share the largest number of votes, the one among them whose neighbour is closest wins. Labels with fewer votes take no part in this decision.
 
 There is no separate training phase. "Learning" means keeping the log, and all the work happens when a question comes: for every new robot, the distance to each of the *n* robots in the log has to be computed. That is why kNN is called a lazy method.
 
@@ -223,6 +223,7 @@ Fill in `task.py`:
 4. **Ties in the wrong order.** For equal distances, `nearest` puts first the robot that comes later in the log.
 5. **A tie decided by the name.** With equal votes, `knn_classify` chooses the label that comes first alphabetically, not the label of the closer neighbour.
 6. **Sorting the caller's list.** `nearest` calls `examples.sort(...)` and changes the order of the log it was given. Code that uses the log afterwards gets different data.
+7. **The nearest neighbour's label on any tie.** On a tie, `knn_classify` returns the first neighbour's label straight away. With votes 1 : 2 : 2 that label may not be tied at all: one of the two labels with two votes should win.
 
 The lesson's tests catch each of these mistakes.
 
@@ -230,7 +231,7 @@ The lesson's tests catch each of these mistakes.
 
 ### Part A: by hand
 
-Fill in the constants from "Your turn" in `task.py`. Write robot numbers as integers, round the distance to three decimal places and write it with a decimal point, and write labels as strings, e.g. `"wait"`. The tests accept a distance error of up to 0.002.
+Fill in the constants from "Your turn" in `task.py`. Write robot numbers as integers, round the distance to three decimal places and write it with a decimal point, and write labels as strings, e.g. `"full_service"`. The tests accept a distance error of up to 0.002.
 
 ### Part B: implementation
 
@@ -250,7 +251,7 @@ The tests check:
 - `feature_stats` on three robots and on 200 robots of the log, including a constant feature, with the deviation divided by *n* or *n* − 1, and the error with too few examples;
 - `standardize`, including a deviation of 0;
 - `nearest` for several *k*, the order from the closest, the order for equal distances and the error for a bad *k*;
-- `knn_classify` on examples and on 300 standardized robots of the log for *k* = 1, 5 and 15, against the reference, and ties in the vote;
+- `knn_classify` on examples and on 300 standardized robots of the log for *k* = 1, 5 and 15, against the reference, and ties in the vote, including one where the nearest neighbour's label is not among the tied labels;
 - that the functions do not change their arguments.
 
 `task.py` does not import `introai.learning.reference`.
@@ -276,6 +277,7 @@ Start with `distance`, then write `feature_stats` and `standardize`, and finally
 
 - **How you compute.** `sorted`, `heapq.nsmallest` and `collections.Counter` give the same result. The tests accept any way that keeps the tie rules.
 - **Distance ties on real data.** Measurements have several digits, so two robots at exactly the same distance from a new one are very rare in the log. Small examples check the rule.
+- **Where the statistics come from.** `standardize` gets the means and deviations as arguments, so the tests cannot check that you computed them from the training log. You have to watch that yourself, e.g. in the notebook.
 - **Whether the data are good.** The data come from a model. Whether kNN would do as well on a real log, the tests cannot tell.
 - **Understanding.** Passing tests do not prove that you can explain how accuracy differs from a classifier's usefulness.
 - **Ways around the import ban.** The test detects a plain import of `introai.learning.reference`, not every trick.

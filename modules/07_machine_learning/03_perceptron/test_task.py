@@ -131,7 +131,11 @@ def test_part_a(impl):
         value = getattr(impl, name)
         if value is None:
             pytest.fail(f"Part A: fill in {name}", pytrace=False)
-        if not isinstance(value, tuple | list) or len(value) != 3:
+        if (
+            not isinstance(value, tuple | list)
+            or len(value) != 3
+            or any(isinstance(v, bool) or not isinstance(v, int | float) for v in value)
+        ):
             pytest.fail(f"Part A: {name} is a tuple of three numbers (w1, w2, b)", pytrace=False)
         wrong += any(abs(v - e) > 0.002 for v, e in zip(value, expected))
     if impl.EPOCHS is None:
@@ -281,6 +285,9 @@ def test_forward_rejects_wrong_sizes(impl):
         ([[((1.0, 1.0, 1.0), 0.0)]], (1.0, 2.0), "a neuron with 3 weights gets 2 inputs"),
         ([[((1.0, 1.0), 0.0)], [((1.0, 1.0), 0.0)]], (1.0, 2.0),
          "the second layer gets 1 input but its neuron has 2 weights"),
+        ([[((1.0,), 0.0)]], (1.0, 2.0), "a neuron with 1 weight gets 2 inputs"),
+        ([[((1.0, 1.0), 0.0), ((1.0, 1.0), 0.0)], [((1.0,), 0.0)]], (1.0, 2.0),
+         "the second layer gets 2 inputs but its neuron has 1 weight"),
     ]  # fmt: skip
     for network, x, why in cases:
         failure = None
