@@ -78,7 +78,7 @@ def plot_robots(
                    edgecolors=SURFACE, linewidths=0.4, label=label)  # fmt: skip
     _names(ax, names)
     if title is not None:
-        ax.set_title(title, color=INK)
+        ax.set_title(title, loc="left", color=INK)
     ax.legend(frameon=False, fontsize=8, markerscale=1.4)
     return ax
 
@@ -149,6 +149,8 @@ def plot_accuracy_curves(
         ax.axhline(baseline, color=OBSTACLE, linestyle="--", linewidth=1.2, label=baseline_label)
     if log_x:
         ax.set_xscale("log")
+        ax.set_xticks(list(xs), [f"{x:g}" for x in xs])
+        ax.minorticks_off()
     if xlabel is not None:
         ax.set_xlabel(xlabel, color=INK)
     ax.grid(axis="y", color=VISITED, linewidth=0.8)
@@ -184,7 +186,7 @@ def plot_perceptron(
     ax.set_ylim(lo_y, hi_y)
     _names(ax, names)
     if title is not None:
-        ax.set_title(title, color=INK)
+        ax.set_title(title, loc="left", color=INK)
     ax.legend(frameon=False, fontsize=8)
     return ax
 

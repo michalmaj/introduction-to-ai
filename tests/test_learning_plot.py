@@ -42,7 +42,7 @@ def test_plot_robots_has_one_legend_entry_per_label_present():
     ax = plot_robots(rows, 0, 1, title="log", names=("motor_temp", "speed"))
     present = [lab for lab in LABELS if any(label == lab for _, label in rows)]
     assert [t.get_text() for t in ax.get_legend().get_texts()] == present
-    assert ax.get_title() == "log"
+    assert ax.get_title(loc="left") == "log"
     assert ax.get_xlabel() == "motor_temp" and ax.get_ylabel() == "speed"
 
 
@@ -80,6 +80,13 @@ def test_plot_accuracy_curves_and_baseline():
     assert ax.get_xlabel() == "k"
     texts = [t.get_text() for t in ax.get_legend().get_texts()]
     assert texts[:2] == ["training", "test"] and len(texts) == 3
+    ax = plot_accuracy_curves([1, 5, 15], {"test": [0.9, 0.92, 0.92]}, log_x=True)
+    assert [t.get_text() for t in ax.get_xticklabels()] == ["1", "5", "15"]
+
+
+def test_titles_are_on_the_left():
+    ax = plot_robots(two_features(measurements_train()[:50]), 0, 1, title="log")
+    assert ax.get_title(loc="left") == "log"
 
 
 def test_plot_perceptron_draws_the_boundary():
