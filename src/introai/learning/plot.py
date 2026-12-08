@@ -175,6 +175,7 @@ def plot_perceptron(
         ax.scatter(xs, ys, s=30, color=_OTHER[target], marker=marker,
                    edgecolors=SURFACE, linewidths=0.4, label=str(target))  # fmt: skip
     w1, w2 = weights
+    ax.margins(0.2)  # room around the points, so the boundary is visible near them
     lo_x, hi_x = ax.get_xlim()
     lo_y, hi_y = ax.get_ylim()
     if w2 != 0:

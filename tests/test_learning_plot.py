@@ -93,6 +93,8 @@ def test_plot_perceptron_draws_the_boundary():
     examples = [((-2, -1), 0), ((1, -2), 1), ((0, -1), 0), ((1, 0), 1)]
     ax = plot_perceptron(examples, [2.0, 0.0], 0.0)
     assert len(ax.lines) >= 1
+    low, high = ax.get_xlim()
+    assert low < -2 - 0.5 and high > 1 + 0.5  # room around the points to see the boundary
     ax = plot_perceptron(examples, [0.0, 0.0], 0.0)  # no boundary: nothing to draw
     assert len(ax.lines) == 0
 
