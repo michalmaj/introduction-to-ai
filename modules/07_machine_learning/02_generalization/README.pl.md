@@ -95,7 +95,7 @@ funkcja CHOOSE-K(przykłady, podziały, lista k, knn):
 
 Części to kolejne bloki indeksów. Nasz dziennik jest zapisany w losowej kolejności, bo każdy robot był losowany niezależnie. Prawdziwe dane bywają uporządkowane (np. według daty), więc przed podziałem trzeba je przetasować.
 
-Na dzienniku uczącym pięciokrotna walidacja krzyżowa daje średnią trafność 0,892 dla *k* = 1, 0,914 dla *k* = 5, 0,919 dla *k* = 15 i 0,903 dla *k* = 51. Wybiera więc *k* = 15. Dopiero teraz otwieramy zbiór testowy: 92,1%. Tym razem ta liczba jest uczciwą oceną, bo zbiór testowy nie brał udziału w wyborze.
+Na dzienniku uczącym pięciokrotna walidacja krzyżowa daje średnią trafność 0,892 dla *k* = 1, 0,914 dla *k* = 5, 0,919 dla *k* = 15 i 0,903 dla *k* = 51. Wybiera więc *k* = 15. Dopiero teraz otwieramy zbiór testowy: 92,1%. Tym razem ta liczba jest uczciwą oceną, bo zbiór testowy nie brał udziału w wyborze. Krzywe testowe z lekcji 7.1 i z eksperymentów 1–3 tej lekcji służą tylko pokazaniu zjawisk. W prawdziwym projekcie byłyby krzywymi walidacyjnymi.
 
 Jedno uproszczenie: w tej lekcji standaryzujemy cały dziennik uczący przed podziałem na części, więc średnie i odchylenia „widzą” też roboty walidacyjne. To mały przeciek informacji. W ścisłej wersji statystyki liczy się w każdym podziale osobno, tylko z części uczącej. Przy 1600 robotach w części uczącej różnica jest znikoma, ale przy małych danych bywa widoczna.
 

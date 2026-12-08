@@ -106,14 +106,14 @@ Gradient dla wszystkich wag naraz liczy algorytm **propagacji wstecznej** (*back
 
 Spadek gradientu przypomina przeszukiwanie lokalne z lekcji 4.1. Idzie zawsze w dół, więc może utknąć w **minimum lokalnym**. Sieć z dwoma neuronami ukrytymi uczy się XOR w 77 na 100 losowych startów, a w pozostałych utyka z wyjściami w rodzaju (0, 0,5, 1, 0,5). Z czterema neuronami ukrytymi udaje się w 100 na 100 (eksperyment 4). Większa sieć ma więcej dróg do dobrego rozwiązania.
 
-Sieć 4–4–5 (cztery pomiary, cztery neurony ukryte, po jednym wyjściu na każdą naprawę) nauczona na dzienniku serwisu ma 45 wag. Na robotach testowych trafia w 92,7% robotów i rozpoznaje 64,2% zepsutych. kNN z *k* = 15 trafia w 92,1% i rozpoznaje 58,6%, choć pamięta cały dziennik: 2000 robotów po cztery pomiary (eksperyment 5).
+Sieć 4–4–5 (cztery pomiary, cztery neurony ukryte, po jednym wyjściu na każdą naprawę) nauczona na dzienniku serwisu ma 45 parametrów: 36 wag i 9 wyrazów wolnych. Na robotach testowych trafia w 92,7% robotów i rozpoznaje 64,2% zepsutych. kNN z *k* = 15 trafia w 92,1% i rozpoznaje 58,6%, choć pamięta cały dziennik: 2000 robotów po cztery pomiary (eksperyment 5).
 
 ## Ograniczenia
 
 - **Jeden neuron, jedna prosta.** Perceptron rozdziela tylko dane liniowo separowalne. Na danych, które się nakładają, reguła uczenia nigdy się nie zatrzymuje, a wynik zależy od tego, kiedy przerwiemy.
 - **Ile neuronów.** Liczba neuronów ukrytych, krok uczenia i liczba epok to parametry, które trzeba wybrać walidacją, jak *k* w lekcji 7.2.
 - **Minima lokalne.** Spadek gradientu nie gwarantuje najlepszych wag. Wynik zależy od losowego startu.
-- **Wyjaśnienie.** 45 wag trudno przełożyć na zdanie w rodzaju „bo silnik jest gorący”. Sieć jest trafna, ale nie umie się wytłumaczyć tak jak reguły technika.
+- **Wyjaśnienie.** 45 liczb trudno przełożyć na zdanie w rodzaju „bo silnik jest gorący”. Sieć jest trafna, ale nie umie się wytłumaczyć tak jak reguły technika.
 - **Zakres lekcji.** Głębokie sieci, propagacja wsteczna krok po kroku i sposoby ich trenowania to osobny, obszerny temat, który wykracza poza ten kurs.
 
 ## Prześledź ręcznie
@@ -175,7 +175,7 @@ Wpisz w `task.py` wagi i wyraz wolny po pierwszej epoce (`AFTER_EPOCH_1`) i na k
 3. **Poprawki raz na epokę.** `train_perceptron` sumuje poprawki całej epoki i stosuje je na końcu. To inny algorytm: reguła perceptronu poprawia wagi zaraz po pomyłce.
 4. **Każda warstwa czyta wejścia.** `forward` podaje każdej warstwie wejścia sieci zamiast wyjść poprzedniej warstwy.
 5. **Brak aktywacji na wyjściu.** `forward` stosuje funkcję aktywacji w warstwach ukrytych, ale nie w ostatniej.
-6. **Niesprawdzone rozmiary.** `forward` nie sprawdza, czy neuron ma tyle wag, ile jego warstwa wejść. `zip` po cichu ucina nadmiar i sieć liczy coś innego, niż miała.
+6. **Niesprawdzone rozmiary.** `forward` nie sprawdza, czy neuron ma tyle wag, ile jego warstwa wejść, albo sprawdza tylko jeden kierunek (za dużo wag, ale nie za mało). `zip` po cichu ucina nadmiar i sieć liczy coś innego, niż miała.
 
 Testy lekcji wykrywają każdy z tych błędów.
 
@@ -201,7 +201,7 @@ Testy sprawdzają:
 - `train_perceptron` na przykładzie rozwiązanym, na bramkach AND, OR i NAND, ze współczynnikiem uczenia 0,5 i 0,25 oraz po jednej epoce, w porównaniu z wersją wzorcową;
 - że `train_perceptron` na XOR kończy po zadanej liczbie epok (1, 2 i 10);
 - `forward` na sieci pasma, na sieci z trzema warstwami, z funkcją skoku, sigmoidą i bez spłaszczania, a także na sieci 4–4–5 nauczonej przez pakiet na 300 robotach z dziennika;
-- że `forward` zgłasza błąd przy złych rozmiarach;
+- że `forward` zgłasza błąd przy złych rozmiarach, gdy wag jest za dużo i gdy jest ich za mało;
 - że funkcje nie zmieniają argumentów.
 
 `task.py` nie importuje `introai.learning.reference`.
@@ -227,6 +227,7 @@ Zacznij od `perceptron_output`, potem napisz `train_perceptron`, a na końcu `fo
 
 - **Które wagi wybrałeś w części A.** Każda bramka i sieć XOR, która daje dobre wyjścia, jest poprawna, niezależnie od liczby neuronów i warstw.
 - **Sposobu liczenia.** Pętla, `zip` z `sum` albo funkcja pomocnicza dają ten sam wynik. `forward` można też napisać rekurencyjnie.
+- **Zatrzymania po epoce bez pomyłek.** Epoka bez pomyłek niczego nie zmienia, więc wynik jest ten sam z zatrzymaniem i bez niego. Zatrzymanie oszczędza tylko czas.
 - **Uczenia sieci.** Spadek gradientu i propagację wsteczną daje pakiet kursu. Testy nie sprawdzają, czy rozumiesz, jak działają.
 - **Zrozumienia.** Przechodzące testy nie dowodzą, że umiesz wyjaśnić, czym jest granica liniowa.
 - **Obejścia zakazu importu.** Test wykrywa zwykły import `introai.learning.reference`, ale nie każdą sztuczkę.
@@ -248,7 +249,7 @@ Otwórz [experiments.pl.ipynb](experiments.pl.ipynb). Przed każdym eksperymente
 2. Jak warstwa ukryta pozwala obliczyć XOR? Co robi każdy neuron ukryty, a co neuron wyjściowy?
 3. Perceptron uczony na przeciążeniach ma po 1 epoce trafność 94,2%, po 3 epokach 91,6%, a po 20 epokach 93,3%, i nigdy się nie zatrzymuje. Dlaczego? Którą wersję wag byś wybrał i jak?
 4. Sieć z dwoma neuronami ukrytymi uczy się XOR w 77 na 100 losowych startów, a z czterema w 100 na 100. Co dzieje się w nieudanych startach? Co z modułu 4 przypomina to zjawisko i co tam pomagało?
-5. Sieć 4–4–5 z 45 wagami rozpoznaje 64,2% zepsutych robotów, a kNN z *k* = 15 tylko 58,6%. Czy wdrożyłbyś sieć zamiast kNN albo reguł technika? Co musiałbyś jeszcze sprawdzić i co tracisz?
+5. Sieć 4–4–5 z 45 parametrami rozpoznaje 64,2% zepsutych robotów, a kNN z *k* = 15 tylko 58,6%. Czy wdrożyłbyś sieć zamiast kNN albo reguł technika? Co musiałbyś jeszcze sprawdzić i co tracisz?
 
 ## Jeśli utkniesz
 

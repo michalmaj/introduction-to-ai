@@ -106,14 +106,14 @@ The gradient for all weights at once is computed by the **backpropagation** algo
 
 Gradient descent resembles the local search of lesson 4.1. It always goes downhill, so it can get stuck in a **local minimum**. A network with two hidden neurons learns XOR in 77 of 100 random starts, and in the others it gets stuck with outputs like (0, 0.5, 1, 0.5). With four hidden neurons it succeeds in 100 of 100 (experiment 4). A larger network has more paths to a good solution.
 
-A 4–4–5 network (four measurements, four hidden neurons, one output per repair) trained on the service log has 45 weights. On the test robots it is right about 92.7% of the robots and recognizes 64.2% of the broken ones. kNN with *k* = 15 gets 92.1% and recognizes 58.6%, although it remembers the whole log: 2000 robots with four measurements each (experiment 5).
+A 4–4–5 network (four measurements, four hidden neurons, one output per repair) trained on the service log has 45 parameters: 36 weights and 9 biases. On the test robots it is right about 92.7% of the robots and recognizes 64.2% of the broken ones. kNN with *k* = 15 gets 92.1% and recognizes 58.6%, although it remembers the whole log: 2000 robots with four measurements each (experiment 5).
 
 ## Limitations
 
 - **One neuron, one line.** A perceptron separates only linearly separable data. On data that overlap, the learning rule never stops, and the result depends on when we interrupt it.
 - **How many neurons.** The number of hidden neurons, the learning rate and the number of epochs are parameters that have to be chosen by validation, like *k* in lesson 7.2.
 - **Local minima.** Gradient descent does not guarantee the best weights. The result depends on the random start.
-- **Explanation.** 45 weights are hard to turn into a sentence like "because the motor is hot". The network is accurate, but it cannot explain itself the way the technician's rules can.
+- **Explanation.** 45 numbers are hard to turn into a sentence like "because the motor is hot". The network is accurate, but it cannot explain itself the way the technician's rules can.
 - **The scope of this lesson.** Deep networks, backpropagation step by step and how to train them are a separate, large topic beyond this course.
 
 ## Trace it by hand
@@ -175,7 +175,7 @@ Fill in `task.py` with the weights and the bias after the first epoch (`AFTER_EP
 3. **Corrections once per epoch.** `train_perceptron` sums the corrections of a whole epoch and applies them at the end. That is a different algorithm: the perceptron rule corrects right after a mistake.
 4. **Every layer reads the inputs.** `forward` gives every layer the network's inputs instead of the previous layer's outputs.
 5. **No activation at the output.** `forward` applies the activation function in the hidden layers but not in the last one.
-6. **Sizes left unchecked.** `forward` does not check whether a neuron has as many weights as its layer has inputs. `zip` silently cuts off the excess, and the network computes something other than it should.
+6. **Sizes left unchecked.** `forward` does not check whether a neuron has as many weights as its layer has inputs, or checks only one direction (too many weights, but not too few). `zip` silently cuts off the excess, and the network computes something other than it should.
 
 The lesson's tests catch each of these mistakes.
 
@@ -201,7 +201,7 @@ The tests check:
 - `train_perceptron` on the worked example, on the gates AND, OR and NAND, with learning rates 0.5 and 0.25 and after a single epoch, against the reference;
 - that `train_perceptron` on XOR stops after the given number of epochs (1, 2 and 10);
 - `forward` on the band network, on a network with three layers, with the step function, the sigmoid and no squashing, and on a 4–4–5 network trained by the package on 300 robots of the log;
-- that `forward` raises an error for wrong sizes;
+- that `forward` raises an error for wrong sizes, with too many weights and with too few;
 - that the functions do not change their arguments.
 
 `task.py` does not import `introai.learning.reference`.
@@ -227,6 +227,7 @@ Start with `perceptron_output`, then write `train_perceptron`, and finally `forw
 
 - **Which weights you chose in Part A.** Every gate and XOR network that gives the right outputs is correct, whatever its number of neurons and layers.
 - **How you compute.** A loop, `zip` with `sum`, or a helper function give the same result. `forward` can also be written recursively.
+- **Stopping after an epoch without mistakes.** Such an epoch changes nothing, so the result is the same with and without stopping. Stopping only saves time.
 - **Training networks.** The course package provides gradient descent and backpropagation. The tests do not check whether you understand how they work.
 - **Understanding.** Passing tests do not prove that you can explain what a linear boundary is.
 - **Ways around the import ban.** The test detects a plain import of `introai.learning.reference`, not every trick.
@@ -248,7 +249,7 @@ Open [experiments.ipynb](experiments.ipynb). Before each experiment write down y
 2. How does a hidden layer make it possible to compute XOR? What does each hidden neuron do, and what does the output neuron do?
 3. A perceptron trained on overloads has an accuracy of 94.2% after 1 epoch, 91.6% after 3 epochs and 93.3% after 20 epochs, and it never stops. Why? Which version of the weights would you choose, and how?
 4. A network with two hidden neurons learns XOR in 77 of 100 random starts, and with four in 100 of 100. What happens in the failed starts? What from module 4 does this resemble, and what helped there?
-5. A 4–4–5 network with 45 weights recognizes 64.2% of the broken robots, kNN with *k* = 15 only 58.6%. Would you deploy the network instead of kNN or the technician's rules? What would you still have to check, and what do you lose?
+5. A 4–4–5 network with 45 parameters recognizes 64.2% of the broken robots, kNN with *k* = 15 only 58.6%. Would you deploy the network instead of kNN or the technician's rules? What would you still have to check, and what do you lose?
 
 ## If you get stuck
 

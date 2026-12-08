@@ -95,7 +95,7 @@ function CHOOSE-K(examples, splits, list of k, knn):
 
 The folds are consecutive blocks of indices. Our log is stored in random order, because each robot was drawn independently. Real data are often ordered (by date, for example), so they have to be shuffled before splitting.
 
-On the training log, five-fold cross-validation gives a mean accuracy of 0.892 for *k* = 1, 0.914 for *k* = 5, 0.919 for *k* = 15 and 0.903 for *k* = 51. So it chooses *k* = 15. Only now do we open the test set: 92.1%. This time the number is a fair grade, because the test set took no part in the choice.
+On the training log, five-fold cross-validation gives a mean accuracy of 0.892 for *k* = 1, 0.914 for *k* = 5, 0.919 for *k* = 15 and 0.903 for *k* = 51. So it chooses *k* = 15. Only now do we open the test set: 92.1%. This time the number is a fair grade, because the test set took no part in the choice. The test curves of lesson 7.1 and of experiments 1–3 of this lesson only illustrate the phenomena. In a real project they would be validation curves.
 
 One simplification: in this lesson we standardize the whole training log before splitting it into folds, so the means and deviations also "see" the validation robots. That is a small information leak. In the strict version the statistics are computed in each split separately, from the training part only. With 1600 robots in the training part the difference is negligible, but with small data it can show.
 
