@@ -120,6 +120,8 @@ def test_plot_picks_with_clusters_and_stations():
     assert ax.texts == [] or len(ax.texts) == 0
     with pytest.raises(ValueError):
         plot_picks(warehouse, rows, [i % 6 for i in range(200)])
+    with pytest.raises(ValueError):  # k = 6 with one empty cluster: the sixth would repeat a colour
+        plot_picks(warehouse, rows, [(0, 1, 2, 3, 5)[i % 5] for i in range(200)])
 
 
 def test_plot_elbow():

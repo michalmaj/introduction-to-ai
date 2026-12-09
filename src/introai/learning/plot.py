@@ -224,7 +224,7 @@ def plot_picks(
     import matplotlib.pyplot as plt
     from matplotlib.colors import ListedColormap
 
-    if labels is not None and len(set(labels)) > len(CLUSTER_COLORS):
+    if labels is not None and len(labels) > 0 and max(labels) >= len(CLUSTER_COLORS):
         raise ValueError(f"plot_picks draws at most {len(CLUSTER_COLORS)} clusters")
     if ax is None:
         _, ax = plt.subplots(figsize=(0.3 * warehouse.cols + 1, 0.3 * warehouse.rows + 0.6))
