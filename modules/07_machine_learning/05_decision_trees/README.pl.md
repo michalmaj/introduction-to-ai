@@ -35,7 +35,7 @@ Drzewo składa się z węzłów dwóch rodzajów:
 
 ## Entropia
 
-Żeby wybrać najlepsze pytanie, trzeba zmierzyć, jak bardzo grupa robotów jest „wymieszana”. Taką miarą jest **entropia** Shannona. Dla etykiet, z których *p*<sub>1</sub>, …, *p*<sub>*m*</sub> to udziały kolejnych etykiet,
+Żeby wybrać najlepsze pytanie, trzeba zmierzyć, jak bardzo grupa robotów jest „wymieszana”. Taką miarą jest **entropia** Shannona. Jeśli etykiety mają udziały *p*<sub>1</sub>, …, *p*<sub>*m*</sub>, to
 
 $$H = -\sum_{i} p_i \log_2 p_i.$$
 
@@ -59,7 +59,7 @@ Drzewo buduje się od góry. W każdym węźle wybiera się pytanie o największ
 
 Reguły, które muszą być ustalone, żeby dwie poprawne implementacje budowały to samo drzewo:
 
-- progi to połowy między kolejnymi różnymi wartościami pomiaru;
+- progi leżą w połowie między kolejnymi różnymi wartościami pomiaru;
 - pomiary sprawdza się po kolei, a progi od najmniejszego, i najlepszy podział zmienia się tylko przy ściśle większym zysku: przy równym zysku wygrywa wcześniejszy pomiar, a potem mniejszy próg;
 - węzeł staje się liściem, gdy skończył się limit głębokości, wszystkie roboty mają tę samą etykietę albo żaden podział nie ma zysku większego od 0;
 - liść dostaje najczęstszą etykietę, a przy remisie tę, która pierwsza pojawia się w danych.
@@ -70,7 +70,7 @@ Reguły, które muszą być ustalone, żeby dwie poprawne implementacje budował
 funkcja BEST-SPLIT(przykłady):
     najlepszy ← brak
     dla każdego pomiaru f, po kolei:
-        dla każdego progu t (połowy między kolejnymi różnymi wartościami f), od najmniejszego:
+        dla każdego progu t (w połowie między kolejnymi różnymi wartościami f), od najmniejszego:
             g ← ZYSK(przykłady, f, t)
             jeśli g > 0 i (najlepszy = brak albo g > zysk najlepszego): najlepszy ← (f, t, g)
     zwróć najlepszy
@@ -208,6 +208,7 @@ Wpisz w `task.py`:
 4. **Ostatni z równych podziałów.** `best_split` zmienia najlepszy podział także przy równym zysku, więc wygrywa ostatni, a nie wcześniejszy pomiar i mniejszy próg.
 5. **Brak limitu głębokości.** `build_tree` rośnie, aż liście są czyste, i nie patrzy na `max_depth`.
 6. **Remis rozstrzygany nazwą.** Przy równej liczbie robotów liść wybiera etykietę pierwszą w alfabecie, a nie tę, która pierwsza pojawia się w danych.
+7. **Podział bez zysku.** `best_split` zwraca `None` tylko wtedy, gdy wszystkie etykiety są równe, a poza tym oddaje najlepszy podział, nawet z zyskiem 0. Dla XOR drzewo zadaje wtedy pytania, które niczego nie porządkują, zamiast zwrócić liść.
 
 Testy lekcji wykrywają każdy z tych błędów.
 
@@ -234,8 +235,8 @@ Testy sprawdzają:
 - `information_gain` na przykładach, w tym robota dokładnie na progu i podział, który niczego nie dzieli;
 - `best_split` na przykładach i na czterech podzbiorach dziennika, w których najlepszy podział wygrywa wyraźnie, w porównaniu z wersją wzorcową;
 - remisy w `best_split`: dwa identyczne pomiary, równe zyski dwóch progów i ten sam podział przez dwa pomiary;
-- że `best_split` zwraca `None`, gdy nie ma czego dzielić;
-- `build_tree` dla głębokości 0–3 na przykładach i 1–3 na dwóch podzbiorach dziennika, remisy w liściach i błąd bez przykładów;
+- że `best_split` zwraca `None`, gdy nie ma czego dzielić albo żaden podział nie ma zysku (XOR);
+- `build_tree` dla głębokości 0–3 na przykładach i 1–3 na dwóch podzbiorach dziennika, remisy w liściach, XOR i błąd bez przykładów;
 - że funkcje nie zmieniają argumentów.
 
 `task.py` nie importuje `introai.learning.reference`.

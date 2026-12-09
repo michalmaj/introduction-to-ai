@@ -22,6 +22,7 @@ from introai.learning.clustering import k_means_plus_plus
 from introai.learning.examples import kmeans_exercise, kmeans_worked
 from introai.learning.reference import assign as course_assign
 from introai.learning.reference import k_means as course_k_means
+from introai.learning.reference import kmeans_steps as course_kmeans_steps
 from introai.learning.reference import sse as course_sse
 from introai.learning.reference import update_centroids as course_update
 from introai.learning.stations import picks
@@ -229,11 +230,16 @@ def check_sse(impl, points, centroids, labels, what):
         sum((a - b) ** 2 for a, b in zip(p, centroids[label])) ** 0.5
         for p, label in zip(points, labels)
     )
-    why = (
-        "These are plain distances: SSE adds the squared distances."
-        if abs(got - plain) <= TOLERANCE
-        else "Add the squared distance from each point to its own station."
-    )
+    nearest = sum(min(sum((a - b) ** 2 for a, b in zip(p, c)) for c in centroids) for p in points)
+    if abs(got - plain) <= TOLERANCE:
+        why = "These are plain distances: SSE adds the squared distances."
+    elif abs(got - nearest) <= TOLERANCE:
+        why = (
+            "This measures each point to the nearest station. Use labels: a point counts "
+            "with its own station, even when another one is nearer."
+        )
+    else:
+        why = "Add the squared distance from each point to its own station."
     pytest.fail(f"{call} returned {got!r}, expected {expected!r}. {why}", pytrace=False)
 
 
@@ -242,6 +248,12 @@ def test_sse_examples(impl):
               "hand case")  # fmt: skip
     check_sse(impl, [(0.0, 3.0), (4.0, 0.0)], [(0.0, 0.0)], [0, 0], "one station")
     check_sse(impl, [(1.0, 1.0)], [(1.0, 1.0)], [0], "a point on its station")
+    check_sse(impl, [(0.0, 0.0), (3.0, 0.0)], [(0.0, 0.0), (4.0, 0.0)], [0, 0],
+              "a point labelled to the farther station")  # fmt: skip
+    worked = kmeans_worked()
+    step = course_kmeans_steps(list(worked.points), list(worked.centroids))[0]
+    check_sse(impl, list(worked.points), step.centroids, step.labels,
+              "the worked example after update 1: point 8 is still with station 2")  # fmt: skip
 
 
 # --- Part B: k_means ------------------------------------------------------------------------
@@ -281,6 +293,11 @@ def check_k_means(impl, points, start, what, max_iterations=100):
                 "after max_iterations updates, return the assignment that the last update "
                 "used: assign, then update, and the loop ends."
             )
+        elif any(j not in expected_l for j in range(len(start))):
+            why = (
+                "A station that gets no points keeps its place (update_centroids copies it); "
+                "it must not vanish or move."
+            )
         else:
             why = "Return the last assignment, the one the last update used."
         pytest.fail(f"{call}: the labels differ from the reference. {why}", pytrace=False)
@@ -305,6 +322,8 @@ def test_k_means_examples(impl):
     line = [(0.0, 0.0), (2.0, 0.0), (10.0, 0.0), (12.0, 0.0)]
     check_k_means(impl, line, [(1.0, 0.0), (11.0, 0.0)], "stations already at the means")
     check_k_means(impl, line, [(0.0, 0.0), (2.0, 0.0)], "two updates on a line")
+    check_k_means(impl, line, [(1.0, 0.0), (11.0, 0.0), (100.0, 100.0)],
+                  "a station far from all points stays where it is")  # fmt: skip
     rows = picks()
     for seed, k in ((0, 3), (1, 4)):
         start = k_means_plus_plus(rows, k, random.Random(seed))

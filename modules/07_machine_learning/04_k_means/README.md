@@ -74,7 +74,7 @@ The number of updates is the number of times the stations moved. The first assig
 
 k-means stops when neither step improves anything. But that is only a **local minimum**, like the peak that hill climbing reaches in lesson 4.1. From other starting stations the algorithm can end in another grouping, with a higher SSE. For *k* = 4 and 50 starts from random points, only 8 end within 1% of the best SSE found (experiment 3).
 
-That is why k-means is run many times and the run with the smallest SSE is kept, like the restarts in module 4. A better choice of start helps too. **k-means++** chooses the first station at random, and each next one with a probability proportional to the squared distance from the nearest station already chosen, so the starting stations are spread out. In our measurement k-means++ succeeds more often (13 of 50 for *k* = 4 and 18 of 50 for *k* = 5, against 8 and 13 for random starts), but most starts still end in a worse minimum. A better start reduces the number of restarts needed, but it does not replace them.
+That is why k-means is run many times and the run with the smallest SSE is kept, like the restarts in module 4. A better choice of start helps too. **k-means++** chooses the first station at random, and each next one with a probability proportional to the squared distance from the nearest station already chosen, so the starting stations are spread out. In our measurement k-means++ succeeds more often (13 of 50 for *k* = 4 and 18 of 50 for *k* = 5, against 8 and 13 for random starts), but most starts still end in a worse minimum. Nor does it always help: for *k* = 4 the worst k-means++ run (SSE 14,801) is worse than the worst random start (14,389). A better start reduces the number of restarts needed, but it does not replace them.
 
 ## How many groups? The elbow
 
@@ -212,6 +212,7 @@ Make one assignment and one update, then check the second assignment. Fill in `t
 4. **Distances instead of squares.** `sse` adds plain distances. The objective of k-means is the sum of squares.
 5. **One update too many.** `k_means` also counts the last assignment, the unchanged one, as an update.
 6. **Stations changed in place.** `update_centroids` writes the new stations into the list it was given. Code that uses that list loses the starting stations.
+7. **The nearest station instead of its own.** `sse` measures each point to the nearest station, not to the one from the assignment. After an update these differ: a point can be nearer to another station, but until the next assignment it belongs to its own group.
 
 The lesson's tests catch each of these mistakes.
 
@@ -236,9 +237,9 @@ The tests check:
 
 - `assign` on examples, including ties of two and three stations in both orders;
 - `update_centroids`: the means, a group with one point, empty groups and three coordinates;
-- `sse` on examples;
-- `k_means` on the worked example (2 updates), for stations already at the means (1 update) and on the 600 picks from k-means++ starts, against the reference, including the number of updates;
-- that `k_means` honours `max_iterations` and that its result is stable (the returned assignment is the nearest of the returned stations);
+- `sse` on examples, including a point assigned to the farther station (as after an update);
+- `k_means` on the worked example (2 updates), for stations already at the means (1 update), with a station far from all points (it stays in place) and on the 600 picks from k-means++ starts, against the reference, including the number of updates;
+- that `k_means` honours `max_iterations` and that its result is stable (every point is assigned to the nearest of the returned stations);
 - that the functions do not change their arguments.
 
 `task.py` does not import `introai.learning.reference`.
@@ -292,7 +293,7 @@ Open [experiments.ipynb](experiments.ipynb). Before each experiment write down y
 <details>
 <summary>Hint 1: assign and sse</summary>
 
-For each point start with `best = 0` and go through the stations `1, 2, …`. Change `best` only when the squared distance is strictly smaller; then a tie stays with the smaller index. `sse` is the sum of `squared_distance(p, centroids[label])` over the pairs of `zip(points, labels)`.
+For each point start with `best = 0` and go through the stations `1, 2, …`. Change `best` only when the squared distance is strictly smaller; then a tie stays with the smaller index. A small helper `squared_distance(a, b)`, which you write yourself, comes in handy. `sse` is the sum of `squared_distance(p, centroids[label])` over the pairs of `zip(points, labels)`.
 
 </details>
 

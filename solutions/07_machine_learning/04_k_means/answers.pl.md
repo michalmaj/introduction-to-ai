@@ -120,8 +120,8 @@ Wersja wzorcowa, ten sam komputer co przy poprzednich lekcjach.
 | Dane | 600 pobrań na 207 różnych polach (272 pola przy regałach) |
 | Eksperyment 1, *k* = 3 (najlepszy z 10 startów k-means++) | stanowiska (5,58; 7,58), (10,8; 30,53), (7,84; 20,03); 5 aktualizacji; SSE 16 572; 203, 202 i 195 pobrań |
 | Eksperyment 2, najmniejsze SSE z 10 startów, *k* = 1…8 | 72 824 / 26 315 / 16 572 / 13 829 / 11 181 / 9 411 / 8 066 / 7 012 |
-| Eksperyment 3, *k* = 4, w 1% od najlepszego | losowe starty 8 z 50, k-means++ 13 z 50 |
-| Eksperyment 3, *k* = 5, w 1% od najlepszego | losowe starty 13 z 50, k-means++ 18 z 50 |
+| Eksperyment 3, *k* = 4, SSE najwyżej o 1% większe od najlepszego | losowe starty 8 z 50, k-means++ 13 z 50 |
+| Eksperyment 3, *k* = 5, SSE najwyżej o 1% większe od najlepszego | losowe starty 13 z 50, k-means++ 18 z 50 |
 | Eksperyment 4, stanowisko na regale | (7,84; 20,03) |
 | Eksperyment 4, stanowiska przesunięte na wolne pola | linia prosta 4,76, droga 6,27 pola |
 | Eksperyment 4, pola wybrane po drodze | linia prosta 4,84, droga 6,05 pola |

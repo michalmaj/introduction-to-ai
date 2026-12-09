@@ -34,6 +34,7 @@ STEP_BUDGET = 3_000_000  # lines executed in task.py during one call
 TOLERANCE = 1e-9
 
 LINE = [((1.0,), "a"), ((2.0,), "a"), ((3.0,), "b"), ((4.0,), "b")]
+XOR = [((0.0, 0.0), "no"), ((0.0, 1.0), "yes"), ((1.0, 0.0), "yes"), ((1.0, 1.0), "no")]
 
 
 def run(impl, name, *args):
@@ -85,6 +86,21 @@ def clear_margin(examples):
         reverse=True,
     )  # fmt: skip
     return len(gains) < 2 or gains[0] - gains[1] > 1e-6
+
+
+def clear_margins(examples, max_depth):
+    """True when every split of the course's tree (to max_depth) wins by a clear margin."""
+    split = course_best_split(examples) if max_depth > 0 else None
+    if split is None or len({label for _, label in examples}) == 1:
+        return True
+    feature, threshold, _ = split
+    left = [e for e in examples if e[0][feature] <= threshold]
+    right = [e for e in examples if e[0][feature] > threshold]
+    return (
+        clear_margin(examples)
+        and clear_margins(left, max_depth - 1)
+        and clear_margins(right, max_depth - 1)
+    )
 
 
 # --- Part A -----------------------------------------------------------------------------
@@ -272,6 +288,7 @@ def test_best_split_returns_none_without_gain(impl):
     gain_first(impl, "best_split")
     check_best_split(impl, [((1.0, 2.0), "a"), ((3.0, 4.0), "a")], "one label")
     check_best_split(impl, [((1.0, 2.0), "a"), ((1.0, 2.0), "b")], "identical robots")
+    check_best_split(impl, XOR, "XOR: two labels, but every split has a gain of 0")
 
 
 # --- Part B: build_tree ---------------------------------------------------------------------
@@ -326,12 +343,14 @@ def test_build_tree_examples(impl):
     rows = measurements_train()
     for start in (0, 100):
         subset = rows[start : start + 50]
+        assert clear_margins(subset, 3), "course data problem: a split without a clear margin"
         for depth in (1, 2, 3):
             check_tree(impl, subset, depth, f"robots {start}–{start + 49} of the log")
     check_tree(impl, [((1.0,), "b"), ((1.0,), "a")], 2, "a 1 : 1 leaf: the label seen first")
     check_tree(impl, [((1.0,), "a"), ((1.0,), "b")], 2, "a 1 : 1 leaf, the other order")
     check_tree(impl, [((1.0,), "x"), ((1.0,), "y"), ((1.0,), "y"), ((1.0,), "x")], 2,
                "a 2 : 2 leaf")  # fmt: skip
+    check_tree(impl, XOR, 2, "XOR: no split has a gain, so a single leaf")
 
 
 def test_build_tree_needs_examples(impl):

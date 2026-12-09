@@ -208,6 +208,7 @@ Fill in `task.py`:
 4. **The last of equal splits.** `best_split` replaces the best split on an equal gain too, so the last one wins instead of the earlier measurement and the smaller threshold.
 5. **No depth limit.** `build_tree` grows until the leaves are pure and ignores `max_depth`.
 6. **A tie decided by the name.** On an equal number of robots a leaf picks the label first in the alphabet, not the one that appears first in the data.
+7. **A split without gain.** `best_split` returns `None` only when all labels are equal, and otherwise returns the best split even with a gain of 0. For XOR the tree then asks questions that put nothing in order, instead of returning a leaf.
 
 The lesson's tests catch each of these mistakes.
 
@@ -234,8 +235,8 @@ The tests check:
 - `information_gain` on examples, including a robot exactly at the threshold and a split that splits nothing;
 - `best_split` on examples and on four subsets of the log where the best split wins clearly, against the reference version;
 - ties in `best_split`: two identical measurements, equal gains of two thresholds and the same split by two measurements;
-- that `best_split` returns `None` when there is nothing to split;
-- `build_tree` at depths 0–3 on examples and 1–3 on two subsets of the log, ties in leaves and the error with no examples;
+- that `best_split` returns `None` when there is nothing to split or no split has a gain (XOR);
+- `build_tree` at depths 0–3 on examples and 1–3 on two subsets of the log, ties in leaves, XOR and the error with no examples;
 - that the functions do not change their arguments.
 
 `task.py` does not import `introai.learning.reference`.

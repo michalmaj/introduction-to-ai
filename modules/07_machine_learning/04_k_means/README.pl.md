@@ -72,9 +72,9 @@ Liczba aktualizacji to liczba przesunięć stanowisk. Pierwsze przypisanie zawsz
 
 ## Minima lokalne i wiele startów
 
-k-means kończy, gdy żaden z dwóch kroków niczego nie poprawia. To jednak tylko **minimum lokalne**, tak jak szczyt, na który wchodzi wspinaczka w lekcji 4.1. Z innych stanowisk startowych algorytm może skończyć w innym podziale, z wyższym SSE. Dla *k* = 4 i 50 startów z losowych punktów tylko 8 kończy się w odległości 1% od najlepszego znalezionego SSE (eksperyment 3).
+k-means kończy, gdy żaden z dwóch kroków niczego nie poprawia. To jednak tylko **minimum lokalne**, tak jak szczyt, na który wchodzi wspinaczka w lekcji 4.1. Z innych stanowisk startowych algorytm może skończyć w innym podziale, z wyższym SSE. Dla *k* = 4 i 50 startów z losowych punktów tylko 8 daje SSE najwyżej o 1% większe od najlepszego znalezionego (eksperyment 3).
 
-Dlatego k-means uruchamia się wiele razy i bierze przebieg o najmniejszym SSE, jak restarty w module 4. Pomaga też lepszy wybór startu. **k-means++** wybiera pierwsze stanowisko losowo, a każde następne z prawdopodobieństwem proporcjonalnym do kwadratu odległości od najbliższego już wybranego, więc stanowiska startowe są rozrzucone. W naszym pomiarze k-means++ trafia częściej (13 na 50 przy *k* = 4 i 18 na 50 przy *k* = 5, wobec 8 i 13 dla losowych startów), ale większość startów i tak kończy w gorszym minimum. Lepszy start zmniejsza liczbę potrzebnych restartów, ale ich nie zastępuje.
+Dlatego k-means uruchamia się wiele razy i bierze przebieg o najmniejszym SSE, jak restarty w module 4. Pomaga też lepszy wybór startu. **k-means++** wybiera pierwsze stanowisko losowo, a każde następne z prawdopodobieństwem proporcjonalnym do kwadratu odległości od najbliższego już wybranego, więc stanowiska startowe są rozrzucone. W naszym pomiarze k-means++ trafia częściej (13 na 50 przy *k* = 4 i 18 na 50 przy *k* = 5, wobec 8 i 13 dla losowych startów), ale większość startów i tak kończy w gorszym minimum. Nie zawsze też pomaga: przy *k* = 4 najgorszy przebieg z k-means++ (SSE 14 801) jest gorszy od najgorszego z losowych startów (14 389). Lepszy start zmniejsza liczbę potrzebnych restartów, ale ich nie zastępuje.
 
 ## Ile grup? Łokieć
 
@@ -212,6 +212,7 @@ Wykonaj jedno przypisanie i jedną aktualizację, a potem sprawdź drugie przypi
 4. **Odległości zamiast kwadratów.** `sse` dodaje zwykłe odległości. Funkcja celu k-means to suma kwadratów.
 5. **O jedną aktualizację za dużo.** `k_means` liczy też ostatnie przypisanie, to bez zmian, jako aktualizację.
 6. **Stanowiska zmieniane w miejscu.** `update_centroids` wpisuje nowe stanowiska do listy, którą dostała. Kod, który z niej korzysta, traci stanowiska startowe.
+7. **Najbliższe stanowisko zamiast własnego.** `sse` mierzy każdy punkt do najbliższego stanowiska, a nie do tego z przypisania. Po aktualizacji to nie to samo: punkt może mieć bliżej do innego stanowiska, ale do kolejnego przypisania należy do swojej grupy.
 
 Testy lekcji wykrywają każdy z tych błędów.
 
@@ -236,9 +237,9 @@ Testy sprawdzają:
 
 - `assign` na przykładach, w tym remisy dwóch i trzech stanowisk w obu kolejnościach;
 - `update_centroids`: średnie, grupę z jednym punktem, puste grupy i trzy współrzędne;
-- `sse` na przykładach;
-- `k_means` na przykładzie rozwiązanym (2 aktualizacje), dla stanowisk już na średnich (1 aktualizacja) i na 600 pobraniach ze startów k-means++, porównane z wersją wzorcową, w tym liczbę aktualizacji;
-- że `k_means` przestrzega `max_iterations` i że jego wynik jest stabilny (zwrócone przypisanie to najbliższe zwrócone stanowiska);
+- `sse` na przykładach, w tym z punktem przypisanym do dalszego stanowiska (jak po aktualizacji);
+- `k_means` na przykładzie rozwiązanym (2 aktualizacje), dla stanowisk już na średnich (1 aktualizacja), ze stanowiskiem daleko od wszystkich punktów (zostaje na miejscu) i na 600 pobraniach ze startów k-means++, porównane z wersją wzorcową, w tym liczbę aktualizacji;
+- że `k_means` przestrzega `max_iterations` i że jego wynik jest stabilny (każdy punkt jest przypisany do najbliższego ze zwróconych stanowisk);
 - że funkcje nie zmieniają argumentów.
 
 `task.py` nie importuje `introai.learning.reference`.
@@ -282,7 +283,7 @@ Otwórz [experiments.pl.ipynb](experiments.pl.ipynb). Przed każdym eksperymente
 ## Pytania kontrolne
 
 1. Dlaczego SSE nigdy nie rośnie w czasie działania k-means? Dlaczego algorytm kończy po skończonej liczbie kroków?
-2. Dla *k* = 4 tylko 8 z 50 losowych startów i 13 z 50 startów k-means++ kończy w odległości 1% od najlepszego SSE. Co zrobiłbyś w praktyce? Z czym z modułu 4 to się łączy?
+2. Dla *k* = 4 tylko 8 z 50 losowych startów i 13 z 50 startów k-means++ daje SSE najwyżej o 1% większe od najlepszego. Co zrobiłbyś w praktyce? Z czym z modułu 4 to się łączy?
 3. SSE maleje z każdym stanowiskiem, aż do zera. Dlaczego nie wybieramy *k* o najmniejszym SSE? Jak zdecydowałbyś, ile postawić stanowisk?
 4. Jedno ze stanowisk wypada na regale, a średnia droga (6,27 pola) jest dłuższa niż odległość w linii prostej (4,76 pola). Skąd ta różnica? Jak poprawić wybór stanowisk, żeby liczyła się droga?
 5. Pięć grup robotów z dziennika serwisu nie odpowiada pięciu naprawom. Dlaczego? Do czego takie grupy mogłyby się mimo to przydać?
@@ -292,7 +293,7 @@ Otwórz [experiments.pl.ipynb](experiments.pl.ipynb). Przed każdym eksperymente
 <details>
 <summary>Podpowiedź 1: assign i sse</summary>
 
-Dla każdego punktu zacznij od `best = 0` i przejdź po stanowiskach `1, 2, …`. Zmieniaj `best` tylko wtedy, gdy kwadrat odległości jest ściśle mniejszy, wtedy remis zostaje przy mniejszym indeksie. `sse` to suma `squared_distance(p, centroids[label])` po parach z `zip(points, labels)`.
+Dla każdego punktu zacznij od `best = 0` i przejdź po stanowiskach `1, 2, …`. Zmieniaj `best` tylko wtedy, gdy kwadrat odległości jest ściśle mniejszy, wtedy remis zostaje przy mniejszym indeksie. Przyda się mała funkcja pomocnicza `squared_distance(a, b)`, którą napiszesz sam. `sse` to suma `squared_distance(p, centroids[label])` po parach z `zip(points, labels)`.
 
 </details>
 
