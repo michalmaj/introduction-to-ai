@@ -320,7 +320,7 @@ Keep `labels = None` and a counter `updates = 0`. In a loop `while updates < max
 ## What next
 
 - After your own attempt, compare with the solution and the answers in [solutions/07_machine_learning/04_k_means/](../../../solutions/07_machine_learning/04_k_means/).
-- Lesson 7.5 goes back to the service log and learns a decision tree from it: rules like the ones the technician wrote.
+- [Lesson 7.5](../05_decision_trees/README.md) goes back to the service log and learns a decision tree from it: rules like the ones the technician wrote.
 
 ## References
 

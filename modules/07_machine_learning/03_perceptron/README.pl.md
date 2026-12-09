@@ -284,7 +284,10 @@ Trzymaj listę `values`, na początku równą `list(x)`. Dla każdej warstwy pol
 ## Co dalej
 
 - Po własnej próbie porównaj się z rozwiązaniem i odpowiedziami w [solutions/07_machine_learning/03_perceptron/](../../../solutions/07_machine_learning/03_perceptron/).
-- To ostatnia lekcja core modułu 7. Lekcje opcjonalne 7.4–7.7 (grupowanie k-means, drzewa decyzyjne, regresja liniowa i neuroewolucja) są w przygotowaniu. Neuroewolucja wróci do sieci z tej lekcji i dobierze jej wagi algorytmem genetycznym z modułu 4.
+- To ostatnia lekcja core modułu 7. Dalej możesz wybrać lekcje opcjonalne, w dowolnej kolejności:
+  - [7.4 Grupowanie k-means](../04_k_means/README.pl.md) uczy się bez etykiet i wybiera miejsca stanowisk pakowania w hali;
+  - [7.5 Drzewa decyzyjne](../05_decision_trees/README.pl.md) wraca do dziennika serwisu i uczy się reguł, które technik może przeczytać.
+- Lekcje 7.6 (regresja liniowa) i 7.7 (neuroewolucja) są w przygotowaniu. Neuroewolucja wróci do sieci z tej lekcji i dobierze jej wagi algorytmem genetycznym z modułu 4.
 
 ## Bibliografia
 

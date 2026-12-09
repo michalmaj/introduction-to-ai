@@ -24,11 +24,18 @@ Lekcje core rób po kolei:
 - **7.2** pyta, jak uczciwie ocenić model: Twoja walidacja krzyżowa dobiera *k* bez zaglądania do zbioru testowego, a eksperymenty porównują kNN z regułami technika zapisanymi jak w lekcji 5.2;
 - **7.3** buduje model z kilku wag: Twój perceptron uczy się bramek logicznych i rozpoznaje przeciążony silnik, a Twoje przejście w przód uruchamia sieć, która rozwiązuje XOR.
 
-Lekcje opcjonalne są w przygotowaniu: grupowanie k-means (7.4), drzewa decyzyjne (7.5), regresja liniowa (7.6) i neuroewolucja (7.7), która wymaga też lekcji 4.2.
+Lekcje opcjonalne, po lekcji 7.3, w dowolnej kolejności:
+
+- **7.4** uczy się bez etykiet: Twój k-means grupuje 600 pobrań towaru z hali i wybiera miejsca stanowisk pakowania, a eksperymenty pokazują minima lokalne, łokieć i różnicę między linią prostą a drogą między regałami;
+- **7.5** wraca do dziennika serwisu: Twoje drzewo decyzyjne uczy się reguł w rodzaju tych, które pisał technik, a eksperymenty zapisują je w jego formacie i porównują z kNN.
+
+Lekcje regresji liniowej (7.6) i neuroewolucji (7.7, która wymaga też lekcji 4.2) są w przygotowaniu.
 
 ## Dziennik serwisu
 
 Dane leżą w `data/robots/`: `measurements_train.csv` (2000 robotów do uczenia), `measurements_test.csv` (1000 innych do sprawdzenia) i `technician.txt` (reguły technika). Roboty wylosowano raz z sieci diagnostyki z lekcji 6.2, z tymi samymi usterkami i naprawami co w lekcji 6.6, a pomiary zależą od usterek z losowym szumem. Dzięki temu da się sprawdzać wyniki, ale prawdziwy dziennik byłby bardziej nieporządny: z błędami pomiaru, brakami i pomyłkami w etykietach. Lekcje modułu 7 same przedstawiają roboty i ich usterki, więc moduł 6 nie jest wymagany.
+
+Lekcja 7.4 używa innego dziennika: `data/picks/picks.csv` to 600 pobrań towaru na mapie hali `picking` z modułu 4. Pobrania też wylosowano raz, z kilkoma miejscami, w których towar pobiera się częściej.
 
 ## Czego ten moduł nie obejmuje
 
