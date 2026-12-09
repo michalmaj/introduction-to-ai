@@ -54,6 +54,24 @@ class PerceptronExample:
     rate: float = 1.0
 
 
+@dataclass(frozen=True)
+class KMeansExample:
+    """Pick points and the starting stations, as (row, col)."""
+
+    points: tuple[tuple[float, float], ...]
+    centroids: tuple[tuple[float, float], ...]
+
+
+@dataclass(frozen=True)
+class SplitExample:
+    """Robots with two measurements, their names, and the candidate splits to compare,
+    as (feature, threshold) pairs."""
+
+    examples: tuple[tuple[tuple[float, float], str], ...]
+    feature_names: tuple[str, str]
+    candidates: tuple[tuple[int, float], ...]
+
+
 def knn_worked() -> KnnExample:
     """Motor temperature and speed: raw units pick a healthy robot, standardized ones not."""
     return KnnExample(
@@ -184,6 +202,58 @@ def band_worked() -> list:
     return [[((1.0,), -50.0), ((1.0,), -60.0)], [((1.0, -1.0), -0.5)]]
 
 
+def kmeans_worked() -> KMeansExample:
+    """Two stations: a tie in the first assignment, a change in the second."""
+    points = ((1, 1), (2, 1), (1, 3), (5, 5), (6, 6), (6, 4), (1, 5), (2, 5))
+    return KMeansExample(
+        points=tuple((float(r), float(c)) for r, c in points),
+        centroids=((1.0, 1.0), (5.0, 5.0)),
+    )
+
+
+def kmeans_exercise() -> KMeansExample:
+    """Part A of lesson 7.4."""
+    points = ((1, 1), (1, 3), (2, 2), (2, 7), (5, 5), (6, 6), (5, 7), (6, 2))
+    return KMeansExample(
+        points=tuple((float(r), float(c)) for r, c in points),
+        centroids=((1.0, 2.0), (6.0, 5.0)),
+    )
+
+
+def split_worked() -> SplitExample:
+    """Speed and charging time of six robots."""
+    return SplitExample(
+        examples=(
+            ((1.50, 58.0), "wait"),
+            ((1.38, 104.0), "repair_charger"),
+            ((1.47, 62.0), "wait"),
+            ((1.33, 96.0), "repair_charger"),
+            ((1.52, 66.0), "wait"),
+            ((1.36, 60.0), "replace_battery"),
+        ),
+        feature_names=("speed", "charge_minutes"),
+        candidates=((0, 1.425), (1, 81.0)),
+    )
+
+
+def split_exercise() -> SplitExample:
+    """Part A of lesson 7.5: motor temperature and voltage of eight robots."""
+    return SplitExample(
+        examples=(
+            ((45.0, 25.2), "wait"),
+            ((62.0, 25.0), "reduce_load"),
+            ((48.0, 24.0), "replace_battery"),
+            ((64.0, 25.1), "reduce_load"),
+            ((44.0, 25.3), "wait"),
+            ((50.0, 24.1), "replace_battery"),
+            ((47.0, 25.0), "wait"),
+            ((63.0, 24.9), "wait"),
+        ),
+        feature_names=("motor_temp", "voltage"),
+        candidates=((0, 56.0), (1, 24.5)),
+    )
+
+
 LEARNING_EXAMPLES: dict[str, Callable[[], object]] = {
     "knn_worked": knn_worked,
     "knn_exercise": knn_exercise,
@@ -194,7 +264,18 @@ LEARNING_EXAMPLES: dict[str, Callable[[], object]] = {
     "perceptron_worked": perceptron_worked,
     "perceptron_exercise": perceptron_exercise,
     "band_worked": band_worked,
+    "kmeans_worked": kmeans_worked,
+    "kmeans_exercise": kmeans_exercise,
+    "split_worked": split_worked,
+    "split_exercise": split_exercise,
 }
 
-LEARNING_EXERCISES = {"knn_exercise", "evaluation_exercise", "cv_exercise", "perceptron_exercise"}
+LEARNING_EXERCISES = {
+    "knn_exercise",
+    "evaluation_exercise",
+    "cv_exercise",
+    "perceptron_exercise",
+    "kmeans_exercise",
+    "split_exercise",
+}
 """Examples whose results are Part A answers: blocks show them only with ``show=inputs``."""

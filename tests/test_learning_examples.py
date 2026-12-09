@@ -140,10 +140,17 @@ def test_registries():
         "evaluation_exercise",
         "cv_exercise",
         "perceptron_exercise",
+        "kmeans_exercise",
+        "split_exercise",
     }
     assert set(LEARNING_EXERCISES) < set(LEARNING_EXAMPLES)
-    assert {"knn_worked", "evaluation_worked", "cv_worked", "perceptron_worked"} < set(
-        LEARNING_EXAMPLES
-    )
+    assert {
+        "knn_worked",
+        "evaluation_worked",
+        "cv_worked",
+        "perceptron_worked",
+        "kmeans_worked",
+        "split_worked",
+    } < set(LEARNING_EXAMPLES)
     for make in LEARNING_EXAMPLES.values():
         assert make() == make()

@@ -79,6 +79,16 @@ def test_technician_on_the_test_log():
     assert 0.85 < right / len(rows) < 0.92
 
 
+def test_observations_with_or_equal():
+    tech = parse_technician(
+        "cool: motor_temp <= 56\nslow: speed >= 1.45\ncool & slow => wait_more\n"
+    )
+    assert tech.thresholds[0] == Threshold("cool", "motor_temp", "<=", 56.0)
+    assert observations_of(tech, (25.0, 60.0, 1.45, 56.0)) == ["cool", "slow"]
+    assert observations_of(tech, (25.0, 60.0, 1.44, 56.1)) == []
+    assert str(tech.thresholds[1]) == "slow: speed >= 1.45"
+
+
 def test_parse_technician_ignores_comments_and_blank_lines():
     text = "# a comment\n\nhot: motor_temp > 60  # very hot\n\nhot => reduce_load\n"
     tech = parse_technician(text)
@@ -91,7 +101,7 @@ def test_parse_technician_ignores_comments_and_blank_lines():
     "text, message",
     [
         ("hot: temperature > 60\nhot => reduce_load\n", "line 1"),
-        ("hot: motor_temp >= 60\nhot => reduce_load\n", "line 1"),
+        ("hot: motor_temp == 60\nhot => reduce_load\n", "line 1"),
         ("hot: motor_temp > sixty\nhot => reduce_load\n", "line 1"),
         ("hot: motor_temp > 60\nhot: speed < 1\nhot => reduce_load\n", "line 2"),
         ("hot: motor_temp > 60\n\nhot =>\n", "line 3"),
