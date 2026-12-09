@@ -22,7 +22,8 @@ Point = tuple[float, ...]
 
 
 def random_centroids(points: Sequence[Point], k: int, rng: random.Random) -> list[Point]:
-    """``k`` points of the data at distinct positions in the list."""
+    """``k`` points of the data, drawn without replacement from the list (two of them can
+    share a cell when the data repeat a point)."""
     if not 1 <= k <= len(points):
         raise ValueError(f"k must be between 1 and {len(points)}, got {k}")
     return [tuple(points[i]) for i in rng.sample(range(len(points)), k)]

@@ -37,7 +37,7 @@ Point = tuple[float, float]
 
 
 def picking_map() -> WarehouseMap:
-    """The ``picking`` map of module 2."""
+    """The ``picking`` map of module 4."""
     return WarehouseMap.from_file(MAPS_DIR / "picking.txt")
 
 
