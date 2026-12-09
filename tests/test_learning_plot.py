@@ -10,12 +10,15 @@ from introai.learning.plot import (  # noqa: E402
     LABEL_MARKERS,
     plot_accuracy_curves,
     plot_decision_regions,
+    plot_elbow,
     plot_losses,
     plot_perceptron,
+    plot_picks,
     plot_robots,
 )
 from introai.learning.reference import knn_classify  # noqa: E402
 from introai.learning.robots import LABELS, measurements_train  # noqa: E402
+from introai.learning.stations import picking_map, picks  # noqa: E402
 from introai.probability.plot import LINE_COLOURS  # noqa: E402
 
 
@@ -102,3 +105,25 @@ def test_plot_perceptron_draws_the_boundary():
 def test_plot_losses():
     ax = plot_losses({"stuck": [0.7, 0.69, 0.69], "solved": [0.7, 0.3, 0.05]})
     assert len(ax.lines) == 2
+
+
+def test_plot_picks_with_clusters_and_stations():
+    warehouse = picking_map()
+    rows = picks()[:200]
+    labels = [i % 3 for i in range(200)]
+    ax = plot_picks(warehouse, rows, labels, [(5.0, 8.0), (11.0, 31.0), (8.0, 19.0)], title="k = 3")
+    assert len(ax.images) == 1  # the shelves
+    assert ax.get_title(loc="left") == "k = 3"
+    texts = [t.get_text() for t in ax.texts]
+    assert texts == ["1", "2", "3"]  # stations numbered from 1
+    ax = plot_picks(warehouse, rows)
+    assert ax.texts == [] or len(ax.texts) == 0
+    with pytest.raises(ValueError):
+        plot_picks(warehouse, rows, [i % 6 for i in range(200)])
+    with pytest.raises(ValueError):  # k = 6 with one empty cluster: the sixth would repeat a colour
+        plot_picks(warehouse, rows, [(0, 1, 2, 3, 5)[i % 5] for i in range(200)])
+
+
+def test_plot_elbow():
+    ax = plot_elbow([1, 2, 3], [100.0, 40.0, 30.0])
+    assert len(ax.lines) == 1 and ax.get_xlabel() == "k"

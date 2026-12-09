@@ -4,7 +4,10 @@
 - 7.2: ``accuracy``, ``confusion_matrix``, ``k_fold_splits``, ``cross_validate``,
   ``choose_k``;
 - 7.3: ``perceptron_output``, ``train_perceptron`` (with ``perceptron_steps``, its trace,
-  and ``epochs_used``), ``forward``.
+  and ``epochs_used``), ``forward``;
+- 7.4: ``assign``, ``update_centroids``, ``sse``, ``k_means`` (with ``kmeans_steps``, its
+  trace);
+- 7.5: ``entropy``, ``information_gain``, ``thresholds``, ``best_split``, ``build_tree``.
 
 An example is a pair ``(features, label)``: a tuple of numbers and a string. Lesson
 ``task.py`` files never import the function the student writes from here; tests and
@@ -17,6 +20,8 @@ import math
 from collections import Counter
 from collections.abc import Callable, Sequence
 from dataclasses import dataclass
+
+from introai.learning.tree import Leaf, Split
 
 Example = tuple[Sequence[float], str]
 Knn = Callable[[Sequence[Example], Sequence[float], int], str]
@@ -225,3 +230,143 @@ def forward(
             outputs.append(activation(sum(w * v for w, v in zip(weights, values)) + bias))
         values = outputs
     return values
+
+
+# --- 7.4: k-means -----------------------------------------------------------------------
+
+Point = Sequence[float]
+
+
+def _squared(a: Point, b: Point) -> float:
+    return sum((x - y) ** 2 for x, y in zip(a, b, strict=True))
+
+
+def assign(points: Sequence[Point], centroids: Sequence[Point]) -> list[int]:
+    """For each point, the index of the nearest centroid; on a tie, the smaller index."""
+    return [
+        min(range(len(centroids)), key=lambda j: (_squared(p, centroids[j]), j)) for p in points
+    ]
+
+
+def update_centroids(
+    points: Sequence[Point], labels: Sequence[int], centroids: Sequence[Point]
+) -> list[tuple[float, ...]]:
+    """The mean of each cluster's points; a cluster without points keeps its centroid."""
+    result = []
+    for j, old in enumerate(centroids):
+        members = [p for p, label in zip(points, labels) if label == j]
+        if members:
+            result.append(tuple(sum(values) / len(members) for values in zip(*members)))
+        else:
+            result.append(tuple(old))
+    return result
+
+
+def sse(points: Sequence[Point], centroids: Sequence[Point], labels: Sequence[int]) -> float:
+    """The sum of squared distances from each point to its cluster's centroid."""
+    return sum(_squared(p, centroids[label]) for p, label in zip(points, labels))
+
+
+@dataclass(frozen=True)
+class KMeansStep:
+    """One update: the assignment it used, the new centroids and their SSE."""
+
+    labels: list[int]
+    centroids: list[tuple[float, ...]]
+    sse: float
+
+
+def kmeans_steps(
+    points: Sequence[Point], centroids: Sequence[Point], max_iterations: int = 100
+) -> list[KMeansStep]:
+    """Lloyd's algorithm step by step (see ``k_means``)."""
+    current = [tuple(c) for c in centroids]
+    previous = None
+    steps = []
+    for _ in range(max_iterations):
+        labels = assign(points, current)
+        if labels == previous:
+            break
+        current = update_centroids(points, labels, current)
+        steps.append(KMeansStep(labels, current, sse(points, current, labels)))
+        previous = labels
+    return steps
+
+
+def k_means(
+    points: Sequence[Point], centroids: Sequence[Point], max_iterations: int = 100
+) -> tuple[list[tuple[float, ...]], list[int], int]:
+    """Assign, and stop if the assignment did not change; otherwise update the centroids.
+    Returns (centroids, labels, number of updates)."""
+    steps = kmeans_steps(points, centroids, max_iterations)
+    if not steps:
+        current = [tuple(c) for c in centroids]
+        return current, assign(points, current), 0
+    return steps[-1].centroids, steps[-1].labels, len(steps)
+
+
+# --- 7.5: decision trees ----------------------------------------------------------------
+
+
+def entropy(labels: Sequence[str]) -> float:
+    """In bits; 0.0 for an empty list. Summed over the counts in increasing order."""
+    n = len(labels)
+    if n == 0:
+        return 0.0
+    counts = sorted(Counter(labels).values())
+    return -sum(c / n * math.log2(c / n) for c in counts)
+
+
+def information_gain(examples: Sequence[Example], feature: int, threshold: float) -> float:
+    """H(all) − (|L| / n · H(L) + |R| / n · H(R)), with L: features[feature] <= threshold."""
+    left = [label for f, label in examples if f[feature] <= threshold]
+    right = [label for f, label in examples if f[feature] > threshold]
+    n = len(examples)
+    whole = entropy([label for _, label in examples])
+    return whole - (len(left) / n * entropy(left) + len(right) / n * entropy(right))
+
+
+def thresholds(examples: Sequence[Example], feature: int) -> list[float]:
+    """The midpoints between consecutive distinct values of a feature, increasing."""
+    values = sorted({f[feature] for f, _ in examples})
+    return [(a + b) / 2 for a, b in zip(values, values[1:])]
+
+
+def best_split(examples: Sequence[Example]) -> tuple[int, float, float] | None:
+    """(feature, threshold, gain) with the largest gain; features in order, thresholds from
+    the smallest, only a strictly larger gain replaces the best. None if no gain is > 0."""
+    best = None
+    for feature in range(len(examples[0][0])):
+        for threshold in thresholds(examples, feature):
+            gain = information_gain(examples, feature, threshold)
+            if gain > 0 and (best is None or gain > best[2]):
+                best = (feature, threshold, gain)
+    return best
+
+
+def _majority(labels: Sequence[str]) -> str:
+    counts = Counter(labels)
+    most = max(counts.values())
+    return next(label for label in labels if counts[label] == most)
+
+
+def build_tree(examples: Sequence[Example], max_depth: int) -> Leaf | Split:
+    """A leaf when max_depth is 0, all labels are equal or no split helps; otherwise a
+    split on ``best_split`` with both children built one level shallower."""
+    if not examples:
+        raise ValueError("build_tree needs at least one example")
+    labels = [label for _, label in examples]
+    if max_depth == 0 or len(set(labels)) == 1:
+        return Leaf(_majority(labels))
+    split = best_split(examples)
+    if split is None:
+        return Leaf(_majority(labels))
+    feature, threshold, _ = split
+    left = [e for e in examples if e[0][feature] <= threshold]
+    right = [e for e in examples if e[0][feature] > threshold]
+    return Split(
+        feature,
+        threshold,
+        build_tree(left, max_depth - 1),
+        build_tree(right, max_depth - 1),
+    )

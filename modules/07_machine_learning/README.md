@@ -24,11 +24,18 @@ Do the core lessons in order:
 - **7.2** asks how to evaluate a model fairly: your cross-validation chooses *k* without looking at the test set, and the experiments compare kNN with the technician's rules, written as in lesson 5.2;
 - **7.3** builds a model from a few weights: your perceptron learns logic gates and recognizes an overloaded motor, and your forward pass runs a network that solves XOR.
 
-The optional lessons are in preparation: k-means clustering (7.4), decision trees (7.5), linear regression (7.6) and neuroevolution (7.7), which also requires lesson 4.2.
+Optional lessons, after lesson 7.3, in any order:
+
+- **7.4** learns without labels: your k-means groups 600 picks of goods in the hall and chooses where to put the packing stations, and the experiments show local minima, the elbow and the difference between a straight line and the walk between shelves;
+- **7.5** goes back to the service log: your decision tree learns rules like the ones the technician wrote, and the experiments write them in the technician's format and compare them with kNN.
+
+The lessons on linear regression (7.6) and neuroevolution (7.7, which also requires lesson 4.2) are in preparation.
 
 ## The service log
 
 The data are in `data/robots/`: `measurements_train.csv` (2000 robots for learning), `measurements_test.csv` (1000 others for checking) and `technician.txt` (the technician's rules). The robots were drawn once from the diagnostics network of lesson 6.2, with the same faults and repairs as in lesson 6.6, and the measurements depend on the faults with random noise. This makes results checkable, but a real log would be messier: with measurement errors, gaps and mistakes in the labels. The lessons of module 7 introduce the robots and their faults themselves, so module 6 is not required.
+
+Lesson 7.4 uses another log: `data/picks/picks.csv` holds 600 picks of goods on the hall map `picking` from module 4. The picks were also drawn once, with a few places where goods are picked more often.
 
 ## What this module does not cover
 

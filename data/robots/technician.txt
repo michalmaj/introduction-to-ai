@@ -1,8 +1,8 @@
 # The technician's rules for the service log (lesson 7.2).
 #
-# An observation: name: measurement < value (or >). It holds when the inequality
-# holds; at exactly the value it does not. The measurements are voltage [V],
-# charge_minutes [min], speed [m/s] and motor_temp [°C].
+# An observation: name: measurement < value (or <=, >, >=). It holds when the
+# inequality holds: voltage < 24.3 does not hold at exactly 24.3. The measurements
+# are voltage [V], charge_minutes [min], speed [m/s] and motor_temp [°C].
 # A rule: as in lesson 5.2. The technician's repair is the first of full_service,
 # replace_battery, repair_charger, reduce_load that the rules conclude, or wait.
 

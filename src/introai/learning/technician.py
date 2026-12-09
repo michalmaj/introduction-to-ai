@@ -4,9 +4,9 @@ A technician who knows the robots wrote down a few thresholds and the rules of l
 5.2. The file ``data/robots/technician.txt`` has two kinds of lines; ``#`` starts a
 comment and blank lines are skipped:
 
-- an observation, ``name: feature < value`` or ``name: feature > value``, where
-  ``feature`` is one of the four measurements; it holds when the inequality holds
-  (strictly: ``voltage < 24.3`` does not hold at 24.3);
+- an observation, ``name: feature op value`` with ``op`` one of ``<``, ``<=``, ``>``,
+  ``>=``, where ``feature`` is one of the four measurements; it holds when the
+  inequality holds (``voltage < 24.3`` does not hold at 24.3, ``voltage <= 24.3`` does);
 - a rule, ``a & b => c``, as in lesson 5.2.
 
 The technician's label for a robot is the first of ``REPAIR_ORDER`` that forward
@@ -27,12 +27,19 @@ from introai.logic.rules import Rule, parse_rule
 REPAIR_ORDER = ("full_service", "replace_battery", "repair_charger", "reduce_load")
 """The repairs the technician's rules conclude, the first one found wins."""
 
+_COMPARE = {
+    "<": lambda x, v: x < v,
+    "<=": lambda x, v: x <= v,
+    ">": lambda x, v: x > v,
+    ">=": lambda x, v: x >= v,
+}
+
 _OBSERVATION = re.compile(r"([A-Za-z_][A-Za-z0-9_]*)\s*:\s*(\S+)\s*(\S+)\s*(\S+)\Z")
 
 
 @dataclass(frozen=True)
 class Threshold:
-    """The observation ``name``: holds when ``feature op value`` (``op`` is < or >)."""
+    """The observation ``name``: holds when ``feature op value`` (``op``: <, <=, >, >=)."""
 
     name: str
     feature: str
@@ -41,7 +48,7 @@ class Threshold:
 
     def holds(self, features: Sequence[float]) -> bool:
         x = features[FEATURES.index(self.feature)]
-        return x < self.value if self.op == "<" else x > self.value
+        return _COMPARE[self.op](x, self.value)
 
     def __str__(self) -> str:
         return f"{self.name}: {self.feature} {self.op} {self.value:g}"
@@ -64,8 +71,8 @@ def _threshold(line: str, number: int) -> Threshold:
         raise ValueError(
             f"line {number}: unknown measurement {feature!r}; expected one of {', '.join(FEATURES)}"
         )
-    if op not in ("<", ">"):
-        raise ValueError(f"line {number}: the comparison must be < or >, got {op!r}")
+    if op not in _COMPARE:
+        raise ValueError(f"line {number}: the comparison must be <, <=, > or >=, got {op!r}")
     try:
         bound = float(value)
     except ValueError:

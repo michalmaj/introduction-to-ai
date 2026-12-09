@@ -12,7 +12,15 @@
   k, the means and the best k (``show=inputs``: without the means and the best k);
 - ``perceptron-trace example=NAME lang=pl|en [show=inputs]``: the examples, the learning
   rate and the start; one row per example and epoch; the result
-  (``show=inputs``: the first paragraph only).
+  (``show=inputs``: the first paragraph only);
+- ``kmeans-step example=NAME lang=pl|en [show=inputs]``: the points and the starting
+  stations; for each update the squared distances with the chosen station (ties and
+  changes marked), the new stations as means and the SSE; when it stops
+  (``show=inputs``: the points and the starting stations);
+- ``split-table example=NAME lang=pl|en [show=inputs]``: the robots and the candidate
+  splits; the node's label counts and entropy; for each candidate both sides, their
+  entropies, the weighted mean and the gain; the better candidate
+  (``show=inputs``: the robots and the candidates).
 
 Numbers in tables are rounded to four decimal places and final answers to three;
 "≈" marks a rounded number. ``lang=pl`` writes decimals with a comma. For Part A
@@ -21,19 +29,24 @@ exercises (``LEARNING_EXERCISES``) lesson pages may show only the inputs.
 
 from __future__ import annotations
 
-from introai.authoring.probability_blocks import _eq, _num, _plain, _table
+from introai.authoring.probability_blocks import _eq, _exact, _num, _plain, _table
 from introai.learning.examples import (
     LEARNING_EXAMPLES,
     LEARNING_EXERCISES,
     CvExample,
     EvaluationExample,
+    KMeansExample,
     KnnExample,
     PerceptronExample,
+    SplitExample,
 )
 from introai.learning.reference import (
     accuracy,
     confusion_matrix,
     distance,
+    entropy,
+    information_gain,
+    kmeans_steps,
     knn_classify,
     nearest,
     perceptron_steps,
@@ -46,6 +59,8 @@ KINDS = {
     "confusion-table": EvaluationExample,
     "cv-table": CvExample,
     "perceptron-trace": PerceptronExample,
+    "kmeans-step": KMeansExample,
+    "split-table": SplitExample,
 }
 _EPOCHS = 20
 
@@ -96,6 +111,36 @@ _TEXT = {
         "converged": "Epoka {epoch} mija bez pomyłki, więc uczenie się kończy: w = {w}, b = {b}, "
         "po {updates}.",
         "not_converged": "Po {epochs} epokach wciąż są pomyłki: w = {w}, b = {b}.",
+        "km_intro": "Punkty kompletacji (wiersz; kolumna) i stanowiska na start:",
+        "km_point": "Punkt",
+        "km_row": "Wiersz",
+        "km_col": "Kolumna",
+        "km_station": "Stanowisko {k}: {point}.",
+        "km_update": "**Aktualizacja {k}.** Kwadraty odległości od stanowisk i najbliższe "
+        "stanowisko:",
+        "km_to": "Do stanowiska {k}",
+        "km_chosen": "Stanowisko",
+        "km_tie": "remis",
+        "km_change": "zmiana",
+        "km_means": "Nowe stanowiska to średnie ich punktów:",
+        "km_mean": "stanowisko {k}, punkty {members}: {formula}",
+        "km_empty": "stanowisko {k} nie ma punktów, więc zostaje w {point}",
+        "km_stop": "Kolejne przypisanie jest takie samo, więc algorytm kończy po {n}.",
+        "km_updates": ("aktualizacji", "aktualizacjach"),
+        "sep": "; ",
+        "sp_candidates": "Podziały do porównania: {first} i {second}.",
+        "sp_node": "W węźle jest {n} robotów: {counts}. H = −({terms}) {value}.",
+        "sp_header": [
+            "Podział",
+            "Lewa strona (≤)",
+            "H lewej",
+            "Prawa strona (>)",
+            "H prawej",
+            "Średnia ważona",
+            "Zysk",
+        ],  # fmt: skip
+        "sp_best": "Większy zysk ma podział {split}.",
+        "sp_tie": "Oba podziały mają ten sam zysk.",
     },
     "en": {
         "robots": "Robots from the log and the new robot:",
@@ -137,8 +182,41 @@ _TEXT = {
         "converged": "Epoch {epoch} has no mistakes, so learning stops: w = {w}, b = {b}, "
         "after {updates}.",
         "not_converged": "After {epochs} epochs there are still mistakes: w = {w}, b = {b}.",
+        "km_intro": "Pick points (row, column) and the starting stations:",
+        "km_point": "Point",
+        "km_row": "Row",
+        "km_col": "Column",
+        "km_station": "Station {k}: {point}.",
+        "km_update": "**Update {k}.** Squared distances to the stations and the nearest station:",
+        "km_to": "To station {k}",
+        "km_chosen": "Station",
+        "km_tie": "tie",
+        "km_change": "change",
+        "km_means": "The new stations are the means of their points:",
+        "km_mean": "station {k}, points {members}: {formula}",
+        "km_empty": "station {k} has no points, so it stays at {point}",
+        "km_stop": "The next assignment is the same, so the algorithm stops after {n}.",
+        "km_updates": ("update", "updates"),
+        "sep": ", ",
+        "sp_candidates": "Splits to compare: {first} and {second}.",
+        "sp_node": "The node holds {n} robots: {counts}. H = −({terms}) {value}.",
+        "sp_header": [
+            "Split",
+            "Left side (≤)",
+            "H left",
+            "Right side (>)",
+            "H right",
+            "Weighted mean",
+            "Gain",
+        ],  # fmt: skip
+        "sp_best": "The larger gain: the split {split}.",
+        "sp_tie": "Both splits have the same gain.",
     },
 }
+
+
+TEXT_ROBOT = {"pl": "Robot", "en": "Robot"}
+TEXT_LABEL = {"pl": "Etykieta", "en": "Label"}
 
 
 def reveals_answers(kind: str, params: dict[str, str]) -> bool:
@@ -328,9 +406,135 @@ def render_perceptron_trace(params: dict[str, str]) -> str:
     return "\n\n".join(parts)
 
 
+# --- kmeans-step --------------------------------------------------------------------------
+
+
+def _point(values, lang: str) -> str:
+    return "(" + _TEXT[lang]["sep"].join(_plain(v, lang, 4) for v in values) + ")"
+
+
+def _count_words(n: int, lang: str) -> str:
+    one, many = _TEXT[lang]["km_updates"]
+    return f"{n} {one if n == 1 else many}"
+
+
+def render_kmeans_step(params: dict[str, str]) -> str:
+    ex, lang, inputs = _setup("kmeans-step", params)
+    text = _TEXT[lang]
+    plain = lambda v: _plain(v, lang, 4)  # noqa: E731
+    rows = [[str(i), plain(r), plain(c)] for i, (r, c) in enumerate(ex.points, 1)]
+    stations = " ".join(text["km_station"].format(k=k, point=_point(c, lang))
+                        for k, c in enumerate(ex.centroids, 1))  # fmt: skip
+    parts = [
+        text["km_intro"],
+        _table([text["km_point"], text["km_row"], text["km_col"]], rows),
+        stations,
+    ]
+    if inputs:
+        return "\n\n".join(parts)
+    steps = kmeans_steps(list(ex.points), list(ex.centroids))
+    current = [tuple(c) for c in ex.centroids]
+    previous = None
+    k = len(current)
+    for number, step in enumerate(steps, 1):
+        table = []
+        for i, p in enumerate(ex.points):
+            squared = [sum((a - b) ** 2 for a, b in zip(p, c)) for c in current]
+            chosen = step.labels[i]
+            notes = []
+            if squared.count(min(squared)) > 1:
+                notes.append(text["km_tie"])
+            if previous is not None and previous[i] != chosen:
+                notes.append(text["km_change"])
+            mark = f"{chosen + 1} ({', '.join(notes)})" if notes else str(chosen + 1)
+            table.append([str(i + 1), *(_num(d, lang) for d in squared), mark])
+        header = [text["km_point"], *(text["km_to"].format(k=j) for j in range(1, k + 1)),
+                  text["km_chosen"]]  # fmt: skip
+        means = []
+        for j in range(k):
+            members = [i for i, label in enumerate(step.labels) if label == j]
+            if not members:
+                means.append(text["km_empty"].format(k=j + 1, point=_point(current[j], lang)))
+                continue
+            sums = []
+            for axis in range(len(ex.points[0])):
+                terms = " + ".join(plain(ex.points[i][axis]) for i in members)
+                sums.append(f"({terms}) / {len(members)}")
+            exact = all(_exact(v, 4) for v in step.centroids[j])
+            sign = "=" if exact else "≈"
+            formula = ("(" + text["sep"].join(sums) + f") {sign} "
+                       + _point(step.centroids[j], lang))  # fmt: skip
+            names = ", ".join(str(i + 1) for i in members)
+            means.append(text["km_mean"].format(k=j + 1, members=names, formula=formula))
+        lines = [f"- {line};" for line in means[:-1]] + [f"- {means[-1]}."]
+        parts += [
+            text["km_update"].format(k=number),
+            _table(header, table),
+            text["km_means"],
+            "\n".join(lines),
+            f"SSE {_eq(step.sse, lang, 4)}.",
+        ]
+        current = step.centroids
+        previous = step.labels
+    parts.append(text["km_stop"].format(n=_count_words(len(steps), lang)))
+    return "\n\n".join(parts)
+
+
+# --- split-table --------------------------------------------------------------------------
+
+
+def _counts(labels, lang: str) -> str:
+    order = list(dict.fromkeys(labels))
+    return ", ".join(f"{_code(label)} {labels.count(label)}" for label in order)
+
+
+def render_split_table(params: dict[str, str]) -> str:
+    ex, lang, inputs = _setup("split-table", params)
+    text = _TEXT[lang]
+    plain = lambda v: _plain(v, lang, 4)  # noqa: E731
+    names = [_code(name) for name in ex.feature_names]
+    rows = [[str(i), *(plain(v) for v in f), _code(label)]
+            for i, (f, label) in enumerate(ex.examples, 1)]  # fmt: skip
+    splits = [f"{names[f]} ≤ {plain(t)}" for f, t in ex.candidates]
+    parts = [
+        _table([TEXT_ROBOT[lang], *names, TEXT_LABEL[lang]], rows),
+        text["sp_candidates"].format(first=splits[0], second=splits[1]),
+    ]
+    if inputs:
+        return "\n\n".join(parts)
+    labels = [label for _, label in ex.examples]
+    n = len(labels)
+    order = list(dict.fromkeys(labels))
+    terms = " + ".join(f"{labels.count(lab)}/{n} · log₂ {labels.count(lab)}/{n}" for lab in order)
+    parts.append(text["sp_node"].format(n=n, counts=_counts(labels, lang), terms=terms,
+                                        value=_eq(entropy(labels), lang, 4)))  # fmt: skip
+    table = []
+    gains = []
+    for (f, t), name in zip(ex.candidates, splits):
+        left = [label for x, label in ex.examples if x[f] <= t]
+        right = [label for x, label in ex.examples if x[f] > t]
+        h_left, h_right = entropy(left), entropy(right)
+        weighted = len(left) / n * h_left + len(right) / n * h_right
+        gain = information_gain(list(ex.examples), f, t)
+        gains.append(gain)
+        mean = (f"{len(left)}/{n} · {plain(h_left)} + {len(right)}/{n} · {plain(h_right)} "
+                f"{_eq(weighted, lang, 4)}")  # fmt: skip
+        table.append([name, _counts(left, lang), _num(h_left, lang), _counts(right, lang),
+                      _num(h_right, lang), mean, _num(gain, lang)])  # fmt: skip
+    parts.append(_table(text["sp_header"], table))
+    if abs(gains[0] - gains[1]) <= 1e-12:
+        parts.append(text["sp_tie"])
+    else:
+        better = splits[0] if gains[0] > gains[1] else splits[1]
+        parts.append(text["sp_best"].format(split=better))
+    return "\n\n".join(parts)
+
+
 RENDERERS = {
     "knn-table": render_knn_table,
     "confusion-table": render_confusion_table,
     "cv-table": render_cv_table,
     "perceptron-trace": render_perceptron_trace,
+    "kmeans-step": render_kmeans_step,
+    "split-table": render_split_table,
 }

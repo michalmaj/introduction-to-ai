@@ -227,3 +227,158 @@ def test_learning_exercise_answers_are_refused_in_lessons(tmp_path: Path, line, 
     page = lesson / "README.md"
     page.write_text(f"<!-- generated:{line} -->\n<!-- /generated -->\n")
     assert bool(process_file(page, check=False, repo_root=tmp_path)) == refused
+
+
+KMEANS_WORKED_PL = """\
+Punkty kompletacji (wiersz; kolumna) i stanowiska na start:
+
+| Punkt | Wiersz | Kolumna |
+|---|---|---|
+| 1 | 1 | 1 |
+| 2 | 2 | 1 |
+| 3 | 1 | 3 |
+| 4 | 5 | 5 |
+| 5 | 6 | 6 |
+| 6 | 6 | 4 |
+| 7 | 1 | 5 |
+| 8 | 2 | 5 |
+
+Stanowisko 1: (1; 1). Stanowisko 2: (5; 5).
+
+**Aktualizacja 1.** Kwadraty odległości od stanowisk i najbliższe stanowisko:
+
+| Punkt | Do stanowiska 1 | Do stanowiska 2 | Stanowisko |
+|---|---|---|---|
+| 1 | 0 | 32 | 1 |
+| 2 | 1 | 25 | 1 |
+| 3 | 4 | 20 | 1 |
+| 4 | 32 | 0 | 2 |
+| 5 | 50 | 2 | 2 |
+| 6 | 34 | 2 | 2 |
+| 7 | 16 | 16 | 1 (remis) |
+| 8 | 17 | 9 | 2 |
+
+Nowe stanowiska to średnie ich punktów:
+
+- stanowisko 1, punkty 1, 2, 3, 7: ((1 + 2 + 1 + 1) / 4; (1 + 1 + 3 + 5) / 4) = (1,25; 2,5);
+- stanowisko 2, punkty 4, 5, 6, 8: ((5 + 6 + 6 + 2) / 4; (5 + 6 + 4 + 5) / 4) = (4,75; 5).
+
+SSE = 24,5.
+
+**Aktualizacja 2.** Kwadraty odległości od stanowisk i najbliższe stanowisko:
+
+| Punkt | Do stanowiska 1 | Do stanowiska 2 | Stanowisko |
+|---|---|---|---|
+| 1 | 2,3125 | 30,0625 | 1 |
+| 2 | 2,8125 | 23,5625 | 1 |
+| 3 | 0,3125 | 18,0625 | 1 |
+| 4 | 20,3125 | 0,0625 | 2 |
+| 5 | 34,8125 | 2,5625 | 2 |
+| 6 | 24,8125 | 2,5625 | 2 |
+| 7 | 6,3125 | 14,0625 | 1 |
+| 8 | 6,8125 | 7,5625 | 1 (zmiana) |
+
+Nowe stanowiska to średnie ich punktów:
+
+- stanowisko 1, punkty 1, 2, 3, 7, 8: ((1 + 2 + 1 + 1 + 2) / 5; (1 + 1 + 3 + 5 + 5) / 5) = (1,4; 3);
+- stanowisko 2, punkty 4, 5, 6: ((5 + 6 + 6) / 3; (5 + 6 + 4) / 3) ≈ (5,6667; 5).
+
+SSE ≈ 19,8667.
+
+Kolejne przypisanie jest takie samo, więc algorytm kończy po 2 aktualizacjach."""
+
+
+def test_kmeans_step_of_the_worked_example():
+    assert render("kmeans-step", example="kmeans_worked", lang="pl") == KMEANS_WORKED_PL
+
+
+def test_kmeans_step_in_english_and_the_exercise_inputs():
+    english = render("kmeans-step", example="kmeans_worked", lang="en")
+    assert english.startswith("Pick points (row, column) and the starting stations:")
+    assert "Station 1: (1, 1). Station 2: (5, 5)." in english
+    assert "| 7 | 16 | 16 | 1 (tie) |" in english
+    assert "| 8 | 6.8125 | 7.5625 | 1 (change) |" in english
+    assert (
+        "- station 2, points 4, 5, 6: ((5 + 6 + 6) / 3, (5 + 6 + 4) / 3) ≈ (5.6667, 5)." in english
+    )
+    assert english.endswith(
+        "The next assignment is the same, so the algorithm stops after 2 updates."
+    )
+    inputs = render("kmeans-step", example="kmeans_exercise", lang="pl", show="inputs")
+    assert inputs.endswith("Stanowisko 1: (1; 2). Stanowisko 2: (6; 5).")
+    assert "Aktualizacja" not in inputs
+
+
+SPLIT_WORKED_PL = """\
+| Robot | `speed` | `charge_minutes` | Etykieta |
+|---|---|---|---|
+| 1 | 1,5 | 58 | `wait` |
+| 2 | 1,38 | 104 | `repair_charger` |
+| 3 | 1,47 | 62 | `wait` |
+| 4 | 1,33 | 96 | `repair_charger` |
+| 5 | 1,52 | 66 | `wait` |
+| 6 | 1,36 | 60 | `replace_battery` |
+
+Podziały do porównania: `speed` ≤ 1,425 i `charge_minutes` ≤ 81.
+
+W węźle jest 6 robotów: `wait` 3, `repair_charger` 2, `replace_battery` 1. \
+H = −(3/6 · log₂ 3/6 + 2/6 · log₂ 2/6 + 1/6 · log₂ 1/6) ≈ 1,4591.
+
+| Podział | Lewa strona (≤) | H lewej | Prawa strona (>) | H prawej | Średnia ważona | Zysk |
+|---|---|---|---|---|---|---|
+| `speed` ≤ 1,425 | `repair_charger` 2, `replace_battery` 1 | ≈ 0,9183 | `wait` 3 | 0 | \
+3/6 · 0,9183 + 3/6 · 0 ≈ 0,4591 | 1 |
+| `charge_minutes` ≤ 81 | `wait` 3, `replace_battery` 1 | ≈ 0,8113 | `repair_charger` 2 | 0 | \
+4/6 · 0,8113 + 2/6 · 0 ≈ 0,5409 | ≈ 0,9183 |
+
+Większy zysk ma podział `speed` ≤ 1,425."""
+
+
+def test_split_table_of_the_worked_example():
+    assert render("split-table", example="split_worked", lang="pl") == SPLIT_WORKED_PL
+
+
+def test_split_table_in_english_and_the_exercise_inputs():
+    english = render("split-table", example="split_worked", lang="en")
+    assert "Splits to compare: `speed` ≤ 1.425 and `charge_minutes` ≤ 81." in english
+    assert "The node holds 6 robots: `wait` 3, `repair_charger` 2, `replace_battery` 1." in english
+    assert (
+        "| Split | Left side (≤) | H left | Right side (>) | H right | Weighted mean | Gain |"
+        in english
+    )
+    assert english.endswith("The larger gain: the split `speed` ≤ 1.425.")
+    inputs = render("split-table", example="split_exercise", lang="pl", show="inputs")
+    assert inputs.endswith("Podziały do porównania: `motor_temp` ≤ 56 i `voltage` ≤ 24,5.")
+    assert "H =" not in inputs
+
+
+@pytest.mark.parametrize(
+    "line, refused",
+    [
+        ("kmeans-step example=kmeans_exercise lang=pl", True),
+        ("kmeans-step example=kmeans_exercise lang=pl show=inputs", False),
+        ("kmeans-step example=kmeans_worked lang=en", False),
+        ("split-table example=split_exercise lang=en", True),
+        ("split-table example=split_exercise lang=en show=inputs", False),
+        ("split-table example=split_worked lang=pl", False),
+    ],
+)
+def test_part_2_exercise_answers_are_refused_in_lessons(tmp_path: Path, line, refused):
+    lesson = tmp_path / "modules" / "07_x" / "04_y"
+    lesson.mkdir(parents=True)
+    page = lesson / "README.md"
+    page.write_text(f"<!-- generated:{line} -->\n<!-- /generated -->\n")
+    assert bool(process_file(page, check=False, repo_root=tmp_path)) == refused
+
+
+@pytest.mark.parametrize(
+    "kind, params",
+    [
+        ("kmeans-step", {"example": "split_worked", "lang": "pl"}),
+        ("split-table", {"example": "kmeans_worked", "lang": "pl"}),
+        ("split-table", {"example": "split_worked", "lang": "de"}),
+    ],
+)
+def test_bad_part_2_blocks_are_refused(kind, params):
+    with pytest.raises(BlockError):
+        render_block(kind, params)

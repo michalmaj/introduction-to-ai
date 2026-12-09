@@ -284,7 +284,10 @@ Keep a list `values`, at first equal to `list(x)`. For each layer compute `outpu
 ## What next
 
 - After your own attempt, compare with the solution and the answers in [solutions/07_machine_learning/03_perceptron/](../../../solutions/07_machine_learning/03_perceptron/).
-- This is the last core lesson of module 7. The optional lessons 7.4–7.7 (k-means clustering, decision trees, linear regression and neuroevolution) are in preparation. Neuroevolution will come back to the networks of this lesson and choose their weights with the genetic algorithm of module 4.
+- This is the last core lesson of module 7. Next you can choose optional lessons, in any order:
+  - [7.4 k-means clustering](../04_k_means/README.md) learns without labels and chooses where to put the packing stations in the hall;
+  - [7.5 Decision trees](../05_decision_trees/README.md) goes back to the service log and learns rules the technician can read.
+- Lessons 7.6 (linear regression) and 7.7 (neuroevolution) are in preparation. Neuroevolution will come back to the networks of this lesson and choose their weights with the genetic algorithm of module 4.
 
 ## References
 

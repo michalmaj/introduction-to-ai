@@ -375,7 +375,7 @@ id = "7.4"
 dir = "04_k_means"
 title = { pl = "Grupowanie k-means", en = "k-means clustering" }
 kind = "optional"
-status = "planned"
+status = "ready"
 requires = ["7.3"]
 
 [[module.lesson]]
@@ -383,7 +383,7 @@ id = "7.5"
 dir = "05_decision_trees"
 title = { pl = "Drzewa decyzyjne", en = "Decision trees" }
 kind = "optional"
-status = "planned"
+status = "ready"
 requires = ["7.3"]
 
 [[module.lesson]]

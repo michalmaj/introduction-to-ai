@@ -1,5 +1,5 @@
 """Drawing for module 7: robots by label, decision regions, accuracy curves, the
-perceptron's boundary and training losses.
+perceptron's boundary, training losses, picks and stations on the map, and the elbow.
 
 Labels have a colour and a marker each, so a plot can be read without telling colours
 apart. The colours are the categorical palette of module 6 (``LINE_COLOURS``), with
@@ -201,4 +201,68 @@ def plot_losses(runs: Mapping[str, Sequence[float]], *, ax: Axes | None = None) 
     ax.set_xlabel("epoch", color=INK)
     ax.grid(axis="y", color=VISITED, linewidth=0.8)
     ax.legend(frameon=False, fontsize=8)
+    return ax
+
+
+CLUSTER_COLORS = [LINE_COLOURS[1], LINE_COLOURS[2], LINE_COLOURS[3], PLUM, OBSTACLE]
+"""Clusters 1–5: blue, orange, green, plum and grey, each with its own marker."""
+_CLUSTER_MARKERS = ["o", "s", "^", "D", "v"]
+_SHELF = "#c9c8c1"
+
+
+def plot_picks(
+    warehouse,
+    points: Sequence,
+    labels: Sequence[int] | None = None,
+    stations: Sequence | None = None,
+    *,
+    ax: Axes | None = None,
+    title: str | None = None,
+) -> Axes:
+    """The map with its shelves, the picks (a bigger dot for more picks on a cell,
+    coloured by cluster), and the stations numbered from 1. At most five clusters."""
+    import matplotlib.pyplot as plt
+    from matplotlib.colors import ListedColormap
+
+    if labels is not None and len(labels) > 0 and max(labels) >= len(CLUSTER_COLORS):
+        raise ValueError(f"plot_picks draws at most {len(CLUSTER_COLORS)} clusters")
+    if ax is None:
+        _, ax = plt.subplots(figsize=(0.3 * warehouse.cols + 1, 0.3 * warehouse.rows + 0.6))
+    grid = [[1 if (r, c) in warehouse.walls else 0 for c in range(warehouse.cols)]
+            for r in range(warehouse.rows)]  # fmt: skip
+    ax.imshow(grid, cmap=ListedColormap([SURFACE, _SHELF]), vmin=0, vmax=1,
+              extent=(-0.5, warehouse.cols - 0.5, warehouse.rows - 0.5, -0.5))  # fmt: skip
+    groups = labels if labels is not None else [0] * len(points)
+    counts: dict[tuple, int] = {}
+    for p, g in zip(points, groups):
+        key = (p[0], p[1], g)
+        counts[key] = counts.get(key, 0) + 1
+    for g in sorted(set(groups)):
+        cells = [(r, c, n) for (r, c, h), n in counts.items() if h == g]
+        ax.scatter([c for _, c, _ in cells], [r for r, _, _ in cells],
+                   s=[8 + 6 * n for _, _, n in cells], color=CLUSTER_COLORS[g % 5],
+                   marker=_CLUSTER_MARKERS[g % 5], alpha=0.75, edgecolors=SURFACE,
+                   linewidths=0.4)  # fmt: skip
+    for k, station in enumerate(stations or [], 1):
+        ax.scatter([station[1]], [station[0]], s=260, marker="*", color=INK,
+                   edgecolors=SURFACE, linewidths=1.0, zorder=3)  # fmt: skip
+        ax.text(station[1] + 0.6, station[0] - 0.6, str(k), color=INK, fontsize=10,
+                fontweight="bold", zorder=4)  # fmt: skip
+    ax.set_xlim(-0.5, warehouse.cols - 0.5)
+    ax.set_ylim(warehouse.rows - 0.5, -0.5)
+    ax.set_xticks([])
+    ax.set_yticks([])
+    if title is not None:
+        ax.set_title(title, loc="left", color=INK)
+    return ax
+
+
+def plot_elbow(ks: Sequence[int], values: Sequence[float], *, ax: Axes | None = None) -> Axes:
+    """The best SSE against k."""
+    ax = _axes(ax, (6, 3.6))
+    ax.plot(ks, values, color=LINE_COLOURS[1], marker=MARKERS[1], markersize=5, linewidth=2)
+    ax.set_xticks(list(ks))
+    ax.set_xlabel("k", color=INK)
+    ax.set_ylabel("SSE", color=INK)
+    ax.grid(axis="y", color=VISITED, linewidth=0.8)
     return ax
