@@ -67,16 +67,27 @@ def tree_text(tree: Leaf | Split, names: Sequence[str]) -> list[str]:
     return lines
 
 
-def _observation(name: str, op: str, threshold: float) -> str:
+def _exact(value: float) -> str:
+    """The short form when it reads back as the same float, else the full ``repr``:
+    (24.25 + 24.27) / 2 is 24.259999999999998, not 24.26."""
+    short = _number(value)
+    return short if float(short) == value else repr(value)
+
+
+def _observation(name: str, op: str, number: str) -> str:
     word = {"<=": "at_most", ">": "above"}[op]
-    return f"{name}_{word}_{_number(threshold).replace('.', '_').replace('-', 'minus_')}"
+    number = number.replace(".", "_").replace("-", "minus_").replace("+", "")
+    return f"{name}_{word}_{number}"
 
 
 def tree_to_technician(tree: Leaf | Split, names: Sequence[str]) -> str:
     """The tree as a technician's file (lesson 7.2): one observation per question and
     side, one rule per leaf that is not ``wait``. ``parse_technician`` reads it, and
-    forward chaining gives the same label as ``predict``."""
+    forward chaining gives the same label as ``predict``: an observation keeps the exact
+    threshold, and its name is short (``voltage_at_most_24_26``) unless two thresholds
+    would share it."""
     observations: dict[str, str] = {}
+    meaning: dict[str, tuple[int, str, float]] = {}
     rules: list[str] = []
 
     def walk(node: Leaf | Split, path: list[str]) -> None:
@@ -86,8 +97,16 @@ def tree_to_technician(tree: Leaf | Split, names: Sequence[str]) -> str:
             return
         name, t = names[node.feature], node.threshold
         for op, child in (("<=", node.left), (">", node.right)):
-            observation = _observation(name, op, t)
-            observations[observation] = f"{observation}: {name} {op} {_number(t)}"
+            key = (node.feature, op, t)
+            observation = _observation(name, op, _number(t))
+            if meaning.get(observation, key) != key:
+                observation = _observation(name, op, _exact(t))
+            suffix = 2
+            while meaning.get(observation, key) != key:
+                observation = f"{_observation(name, op, _exact(t))}_v{suffix}"
+                suffix += 1
+            meaning[observation] = key
+            observations[observation] = f"{observation}: {name} {op} {_exact(t)}"
             walk(child, [*path, observation])
 
     walk(tree, [])

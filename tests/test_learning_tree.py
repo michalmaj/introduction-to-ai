@@ -122,3 +122,31 @@ def test_hand_examples():
     gain_voltage = information_gain(list(exercise.examples), 1, 24.5)
     assert round(gain_voltage, 3) == 0.811  # GAIN_VOLTAGE, so BEST_FEATURE is "voltage"
     assert best_split(list(exercise.examples))[:2] == (1, 24.5)
+
+
+def test_technician_rules_keep_the_exact_threshold():
+    # (24.25 + 24.27) / 2 is 24.259999999999998: a robot at 24.26 goes right in predict,
+    # so the written observation must not round the threshold to 24.26.
+    tree = Split(0, (24.25 + 24.27) / 2, Leaf("replace_battery"), Leaf("wait"))
+    tech = parse_technician(tree_to_technician(tree, FEATURES))
+    robot = (24.26, 60.0, 1.5, 50.0)
+    assert predict(tree, robot) == "wait"
+    assert technician_label(tech, robot) == "wait"
+
+
+def test_technician_rules_give_distinct_observations_for_close_thresholds():
+    left = Split(0, 1.0000001, Leaf("replace_battery"), Leaf("wait"))
+    tree = Split(0, 1.0000004, left, Leaf("reduce_load"))
+    tech = parse_technician(tree_to_technician(tree, FEATURES))
+    for value in (1.0, 1.0000002, 1.0000005):
+        robot = (value, 60.0, 1.5, 50.0)
+        assert technician_label(tech, robot) == predict(tree, robot)
+
+
+def test_technician_rules_match_predict_on_deeper_trees():
+    rows, tests = measurements_train(), measurements_test()
+    for start, n, max_depth in ((0, 1000, 7), (100, 50, 5)):
+        tree = fast_build_tree(rows[start : start + n], max_depth)
+        tech = parse_technician(tree_to_technician(tree, FEATURES))
+        for f, _ in [*tests, *rows[start : start + n]]:
+            assert technician_label(tech, f) == predict(tree, f), f
