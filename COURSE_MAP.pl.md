@@ -86,8 +86,8 @@ Plik generowany z `course.toml` — nie edytuj go ręcznie. Lekcje **core** twor
 | 7.3 | [Perceptron i mała sieć neuronowa](modules/07_machine_learning/03_perceptron/README.pl.md) | core | 7.2 | gotowa |
 | 7.4 | [Grupowanie k-means](modules/07_machine_learning/04_k_means/README.pl.md) | opcjonalna | 7.3 | gotowa |
 | 7.5 | [Drzewa decyzyjne](modules/07_machine_learning/05_decision_trees/README.pl.md) | opcjonalna | 7.3 | gotowa |
-| 7.6 | Regresja liniowa | opcjonalna | 7.3 | w przygotowaniu |
-| 7.7 | Neuroewolucja | opcjonalna | 7.3, 4.2 | w przygotowaniu |
+| 7.6 | [Regresja liniowa](modules/07_machine_learning/06_linear_regression/README.pl.md) | opcjonalna | 7.3 | gotowa |
+| 7.7 | [Neuroewolucja](modules/07_machine_learning/07_neuroevolution/README.pl.md) | opcjonalna | 7.3, 4.2 | gotowa |
 
 ## M8 · Uczenie ze wzmocnieniem
 

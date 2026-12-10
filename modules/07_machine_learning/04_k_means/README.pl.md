@@ -322,6 +322,7 @@ Trzymaj `labels = None` i licznik `updates = 0`. W pętli `while updates < max_i
 
 - Po własnej próbie porównaj się z rozwiązaniem i odpowiedziami w [solutions/07_machine_learning/04_k_means/](../../../solutions/07_machine_learning/04_k_means/).
 - [Lekcja 7.5](../05_decision_trees/README.pl.md) wraca do dziennika serwisu i uczy się z niego drzewa decyzyjnego: reguł w rodzaju tych, które pisał technik.
+- [Lekcja 7.6](../06_linear_regression/README.pl.md) przewiduje liczbę zamiast grupy albo etykiety, a [lekcja 7.7](../07_neuroevolution/README.pl.md) dobiera wagi sieci algorytmem genetycznym.
 
 ## Bibliografia
 

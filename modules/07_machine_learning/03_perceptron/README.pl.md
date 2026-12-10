@@ -287,7 +287,8 @@ Trzymaj listę `values`, na początku równą `list(x)`. Dla każdej warstwy pol
 - To ostatnia lekcja core modułu 7. Dalej możesz wybrać lekcje opcjonalne, w dowolnej kolejności:
   - [7.4 Grupowanie k-means](../04_k_means/README.pl.md) uczy się bez etykiet i wybiera miejsca stanowisk pakowania w hali;
   - [7.5 Drzewa decyzyjne](../05_decision_trees/README.pl.md) wraca do dziennika serwisu i uczy się reguł, które technik może przeczytać.
-- Lekcje 7.6 (regresja liniowa) i 7.7 (neuroewolucja) są w przygotowaniu. Neuroewolucja wróci do sieci z tej lekcji i dobierze jej wagi algorytmem genetycznym z modułu 4.
+  - [7.6 Regresja liniowa](../06_linear_regression/README.pl.md) przewiduje energię trasy i pokazuje spadek gradientu, którym uczy się sieć z tej lekcji;
+  - [7.7 Neuroewolucja](../07_neuroevolution/README.pl.md) wraca do sieci z tej lekcji i dobiera jej wagi algorytmem genetycznym z modułu 4.
 
 ## Bibliografia
 

@@ -287,7 +287,8 @@ Keep a list `values`, at first equal to `list(x)`. For each layer compute `outpu
 - This is the last core lesson of module 7. Next you can choose optional lessons, in any order:
   - [7.4 k-means clustering](../04_k_means/README.md) learns without labels and chooses where to put the packing stations in the hall;
   - [7.5 Decision trees](../05_decision_trees/README.md) goes back to the service log and learns rules the technician can read.
-- Lessons 7.6 (linear regression) and 7.7 (neuroevolution) are in preparation. Neuroevolution will come back to the networks of this lesson and choose their weights with the genetic algorithm of module 4.
+  - [7.6 Linear regression](../06_linear_regression/README.md) predicts the energy of a route and shows the gradient descent by which the network of this lesson learns;
+  - [7.7 Neuroevolution](../07_neuroevolution/README.md) comes back to the networks of this lesson and chooses their weights with the genetic algorithm of module 4.
 
 ## References
 

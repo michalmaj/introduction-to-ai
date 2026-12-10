@@ -391,7 +391,7 @@ id = "7.6"
 dir = "06_linear_regression"
 title = { pl = "Regresja liniowa", en = "Linear regression" }
 kind = "optional"
-status = "planned"
+status = "ready"
 requires = ["7.3"]
 
 [[module.lesson]]
@@ -399,7 +399,7 @@ id = "7.7"
 dir = "07_neuroevolution"
 title = { pl = "Neuroewolucja", en = "Neuroevolution" }
 kind = "optional"
-status = "planned"
+status = "ready"
 requires = ["7.3", "4.2"]
 
 [[module]]
