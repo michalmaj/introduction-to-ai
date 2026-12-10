@@ -18,7 +18,7 @@ After this lesson you will be able to:
 
 Before it sets off, a delivery robot must know whether its battery will last. If not, it had better go to the charger first than stop halfway with a parcel. The service recorded 500 routes: the length in metres, the load in kilograms and the energy the robot used, in watt-hours (Wh). 300 routes are for learning, 200 for checking.
 
-This time the answer is not a label, like the repair in lessons 7.1–7.5, but a number: how many watt-hours a route will take. Such a task is **regression**.
+This time the answer is not a label, like the repair in lessons 7.1–7.3 and 7.5, but a number: how many watt-hours a route will take. Such a task is **regression**.
 
 ## Intuition
 
@@ -48,7 +48,7 @@ where *x̄* and *ȳ* are the means. The numerator says whether *x* and *y* grow 
 
 The line for the length alone on the training routes is energy ≈ 0.111 Wh/m · length + 8.08 Wh. Its RMSE is 7.75 Wh on the training routes and 8.06 Wh on the test routes (experiment 1).
 
-For many features there is a formula as well (the normal equations), but it needs a system of equations solved, and with hundreds of features it becomes costly. That is why machine learning usually looks for the minimum in steps.
+For many features there is a formula as well (the normal equations), but it needs a system of equations solved, and with tens of thousands of features it becomes costly. That is why machine learning usually looks for the minimum in steps.
 
 ## Gradient descent
 
@@ -89,13 +89,13 @@ On raw features (experiment 2) both happen at once:
 | 10⁻⁵ | 3.87 Wh |
 | 7 · 10⁻⁵ | diverges |
 
-The best plane has 3.58 Wh on the training routes. The cause is the scale of the features. The length is around 100 m, so the gradient of the length's weight is much larger than the gradient of the bias. A rate that is safe for the length's weight is tiny for the bias: with rate 10⁻⁵ the bias is still about 0 after 2000 epochs, and the model makes up for it with the weights.
+The best plane has an RMSE of 3.58 Wh on the training routes. The cause is the scale of the features. The length is around 100 m, so the gradient of the length's weight is much larger than the gradient of the bias. A rate that is safe for the length's weight is tiny for the bias: with rate 10⁻⁵ the bias is still about 0 after 2000 epochs, and the model makes up for it with the weights.
 
 ## Scaling the features
 
 Standardization from lesson 7.1 turns each feature into (*x* − mean) / standard deviation, with the mean and deviation computed on the training routes. After it both features have mean 0 and standard deviation 1, so their gradients are of similar size and one rate suits every parameter (experiment 3):
 
-| Rate | Epochs to an RMSE within 0.01 Wh of the best |
+| Rate | Epochs to an RMSE within 0.01 Wh of the result after 300 epochs |
 |---|---|
 | 0.01 | 221 |
 | 0.1 | 21 |
@@ -238,7 +238,7 @@ An example is a pair (features, target): a tuple of numbers and a number. No fun
 
 The tests check:
 
-- `predict` with no features, with one, with three and with a negative weight;
+- `predict` with no features, with one, with three (a negative weight among them) and with the two features of a route;
 - `mse` for a line without errors, for predicting 0 everywhere, for errors −1 and +1 that must not cancel, and for two features;
 - `fit_line` on the worked example, for points on a line, for a horizontal line, for points in another order and for energy against length on 300 routes, against the reference version, and the `ValueError` for equal *x*;
 - `gradient_descent` after 0, 1 and 2 epochs on three points, the worked step and 3 epochs with two features, against the reference version, history included;
@@ -267,7 +267,7 @@ Start with `predict` and `mse`, then write `fit_line`, and `gradient_descent` la
 
 ## What the tests do not check
 
-- **Divergence.** The tests never run too large a rate. What your function does then (infinity, `nan` or `OverflowError`) shows in experiment 2.
+- **Divergence.** The tests never run too large a rate. Experiment 2 shows the MSE growing. With an even larger rate or more epochs the numbers leave the range, and you get infinity, `nan` or, with `e ** 2`, `OverflowError`.
 - **The order of addition.** Results are compared to within 10⁻⁹ on small examples and 10⁻⁶ on the routes, so another order of summing does not matter.
 - **Standardization.** You wrote that function in lesson 7.1. Here the tests and the notebook standardize the routes themselves, with the statistics of the training routes.
 - **The choice of features and learning rate.** The experiments show these, not the tests.

@@ -80,11 +80,11 @@ Dobra odpowiedź zawiera:
 
 ### 2. Ewolucja, która utknęła
 
-Sieć z ziarnem 4 daje na wejściach (0, 0), (0, 1), (1, 0), (1, 1) wyjścia 0; 0,5; 1; 0,5. Dwa wejścia sieć rozwiązuje, a dla dwóch pozostałych nie potrafi zdecydować i daje 0,5, bo każde z nich kosztuje 0,25. Jeden z neuronów ukrytych jest nasycony albo powtarza drugi, więc mała zmiana wag nie poprawia straty: to plateau, minimum lokalne w sensie lekcji 4.1. Pomaga to samo co tam: kilka niezależnych przebiegów i wybór najlepszego, większa mutacja (`scale` albo `rate`), większa populacja albo więcej pokoleń (ziarno 1 wyszło z takiego plateau po ok. 30 pokoleniach). Można też dać sieci trzeci neuron ukryty, wtedy dróg do rozwiązania jest więcej, jak w lekcji 7.3.
+Sieć z ziarnem 4 daje na wejściach (0, 0), (0, 1), (1, 0), (1, 1) wyjścia 0; 0,5; 1; 0,5. Dla (0, 1) i (1, 1) oba neurony ukryte dają 0, więc neuron wyjściowy dostaje dla obu wejść to samo i musi dać to samo wyjście. Cele są różne (1 i 0), więc najlepsze, co może zrobić, to 0,5, a każde z tych wejść kosztuje 0,25. Mała zmiana wag nie wyprowadza neuronów ukrytych z zera, więc strata się nie poprawia: to plateau, minimum lokalne w sensie lekcji 4.1. Pomaga to samo co tam: kilka niezależnych przebiegów i wybór najlepszego, większa mutacja (`scale` albo `rate`), większa populacja albo więcej pokoleń (ziarno 1 wyszło z takiego plateau po ok. 30 pokoleniach). Można też dać sieci trzeci neuron ukryty, wtedy dróg do rozwiązania jest więcej, jak w lekcji 7.3.
 
 Dobra odpowiedź zawiera:
 
-- interpretację straty 0,5: sieć nie rozstrzyga dwóch wejść (wyjścia 0,5) albo myli się w inny sposób o tej samej stracie;
+- interpretację straty 0,5: sieć nie odróżnia dwóch wejść o różnych celach, więc daje dla nich 0,5;
 - środki z przeszukiwania lokalnego: restarty, większa różnorodność, większa populacja albo sieć.
 
 ### 3. Oceny a epoki przy tysiącu wag

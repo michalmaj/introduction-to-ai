@@ -61,7 +61,7 @@ Rozwiązanie wzorcowe idzie za pseudokodem lekcji. `predict` sumuje iloczyny wag
 Alternatywy:
 
 - [fit_line_from_sums.py](alternatives/fit_line_from_sums.py) liczy prostą z czterech sum Σ*x*, Σ*y*, Σ*xy* i Σ*x*², bez średnich;
-- [gradient_descent_by_columns.py](alternatives/gradient_descent_by_columns.py) przechodzi raz po przykładach w każdej epoce i dodaje kolejne składniki wszystkich gradientów naraz.
+- [gradient_descent_in_one_pass.py](alternatives/gradient_descent_in_one_pass.py) przechodzi raz po przykładach w każdej epoce i dodaje kolejne składniki wszystkich gradientów naraz.
 
 ## Pytania kontrolne
 
@@ -119,7 +119,7 @@ Wersja wzorcowa, ten sam komputer co przy poprzednich lekcjach.
 | Dane | 300 tras uczących i 200 testowych, długość 20–200 m, ładunek 0–30 kg, energia 1,5–51,4 Wh; szum pomiaru 2,5 Wh |
 | Eksperyment 1, prosta dla długości | energia ≈ 0,1114 Wh/m · długość + 8,08 Wh; RMSE 7,75 Wh (uczące), 8,06 Wh (testowe) |
 | Eksperyment 2, surowe cechy, 2000 epok | krok 10⁻⁶: 5,99 Wh; 10⁻⁵: 3,87 Wh, wyraz wolny ok. 0; 7 · 10⁻⁵: rozbiega się |
-| Eksperyment 3, cechy standaryzowane, 300 epok | 3,58 Wh dla kroków 0,01, 0,1 i 0,9 (w granicach 0,01 Wh po 221, 21 i 20 epokach); 1,1: rozbiega się |
+| Eksperyment 3, cechy standaryzowane, 300 epok | 3,58 Wh dla kroków 0,01, 0,1 i 0,9 (w granicach 0,01 Wh od wyniku końcowego po 221, 21 i 20 epokach); 1,1: rozbiega się |
 | Eksperyment 4, RMSE uczące / testowe | długość 7,75 / 8,06 Wh; długość i ładunek 3,58 / 3,92 Wh; z iloczynem 2,51 / 2,70 Wh |
 | Eksperyment 6, 180 m, 25 kg, 40 Wh | przewidywanie 40,5 Wh, z marginesem 45,9 Wh: najpierw ładowanie |
 | Krzywizna MSE (wartości własne macierzy drugich pochodnych) | surowe cechy: od 0,23 do 30 905, granica kroku 6,5 · 10⁻⁵; standaryzowane: 1,91–2,09, granica kroku 0,96 |

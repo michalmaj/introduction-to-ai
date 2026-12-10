@@ -80,11 +80,11 @@ A good answer includes:
 
 ### 2. Evolution that got stuck
 
-The network of seed 4 gives on the inputs (0, 0), (0, 1), (1, 0), (1, 1) the outputs 0, 0.5, 1, 0.5. It solves two inputs, and for the other two it cannot decide and gives 0.5, each costing 0.25. One hidden neuron is saturated or repeats the other, so a small change of the weights does not improve the loss: it is a plateau, a local minimum in the sense of lesson 4.1. What helps is what helped there: several independent runs and taking the best, a larger mutation (`scale` or `rate`), a larger population or more generations (seed 1 left such a plateau after about 30 generations). One can also give the network a third hidden neuron, which opens more paths to a solution, as in lesson 7.3.
+The network of seed 4 gives on the inputs (0, 0), (0, 1), (1, 0), (1, 1) the outputs 0, 0.5, 1, 0.5. For (0, 1) and (1, 1) both hidden neurons give 0, so the output neuron gets the same input for both and must give the same output. The targets differ (1 and 0), so the best it can do is 0.5, and each of these inputs costs 0.25. A small change of the weights does not bring the hidden neurons off zero, so the loss does not improve: it is a plateau, a local minimum in the sense of lesson 4.1. What helps is what helped there: several independent runs and taking the best, a larger mutation (`scale` or `rate`), a larger population or more generations (seed 1 left such a plateau after about 30 generations). One can also give the network a third hidden neuron, which opens more paths to a solution, as in lesson 7.3.
 
 A good answer includes:
 
-- an interpretation of the loss 0.5: the network does not decide two inputs (outputs 0.5), or is wrong in another way with the same loss;
+- an interpretation of the loss 0.5: the network cannot tell apart two inputs with different targets, so it gives 0.5 for both;
 - remedies from local search: restarts, more diversity, a larger population or network.
 
 ### 3. Evaluations against epochs with a thousand weights

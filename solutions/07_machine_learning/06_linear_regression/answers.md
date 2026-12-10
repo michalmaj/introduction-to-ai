@@ -61,7 +61,7 @@ The reference solution follows the lesson's pseudocode. `predict` sums the produ
 Alternatives:
 
 - [fit_line_from_sums.py](alternatives/fit_line_from_sums.py) computes the line from the four sums Σ*x*, Σ*y*, Σ*xy* and Σ*x*², without the means;
-- [gradient_descent_by_columns.py](alternatives/gradient_descent_by_columns.py) goes through the examples once per epoch and adds the terms of all gradients at once.
+- [gradient_descent_in_one_pass.py](alternatives/gradient_descent_in_one_pass.py) goes through the examples once per epoch and adds the terms of all gradients at once.
 
 ## Review questions
 
@@ -119,7 +119,7 @@ The reference version, the same computer as for the previous lessons.
 | Data | 300 training and 200 test routes, length 20–200 m, load 0–30 kg, energy 1.5–51.4 Wh; measurement noise 2.5 Wh |
 | Experiment 1, the line for the length | energy ≈ 0.1114 Wh/m · length + 8.08 Wh; RMSE 7.75 Wh (training), 8.06 Wh (test) |
 | Experiment 2, raw features, 2000 epochs | rate 10⁻⁶: 5.99 Wh; 10⁻⁵: 3.87 Wh, bias about 0; 7 · 10⁻⁵: diverges |
-| Experiment 3, standardized features, 300 epochs | 3.58 Wh for rates 0.01, 0.1 and 0.9 (within 0.01 Wh after 221, 21 and 20 epochs); 1.1: diverges |
+| Experiment 3, standardized features, 300 epochs | 3.58 Wh for rates 0.01, 0.1 and 0.9 (within 0.01 Wh of the final result after 221, 21 and 20 epochs); 1.1: diverges |
 | Experiment 4, RMSE training / test | length 7.75 / 8.06 Wh; length and load 3.58 / 3.92 Wh; with the product 2.51 / 2.70 Wh |
 | Experiment 6, 180 m, 25 kg, 40 Wh | prediction 40.5 Wh, 45.9 Wh with the margin: charge first |
 | Curvature of the MSE (eigenvalues of the matrix of second derivatives) | raw features: from 0.23 to 30,905, rate limit 6.5 · 10⁻⁵; standardized: 1.91–2.09, rate limit 0.96 |

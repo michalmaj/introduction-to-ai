@@ -18,11 +18,11 @@ Po tej lekcji:
 
 Robot dostawczy przed wyjazdem musi wiedzieć, czy starczy mu baterii. Jeśli nie, lepiej, żeby najpierw pojechał do ładowarki, niż żeby stanął w połowie trasy z paczką. Serwis zapisał 500 tras: długość w metrach, ładunek w kilogramach i energię, którą robot zużył, w watogodzinach (Wh). 300 tras służy do uczenia, 200 do sprawdzania.
 
-Tym razem odpowiedzią nie jest etykieta, jak naprawa w lekcjach 7.1–7.5, tylko liczba: ile watogodzin zużyje trasa. Takie zadanie to **regresja**.
+Tym razem odpowiedzią nie jest etykieta, jak naprawa w lekcjach 7.1–7.3 i 7.5, tylko liczba: ile watogodzin zużyje trasa. Takie zadanie to **regresja**.
 
 ## Intuicja
 
-Na wykresie energii względem długości punkty układają się w pas, który rośnie z długością. Prosta poprowadzona przez środek tego pasa daje rozsądną prognozę. Pas jest jednak szeroki, bo przy tej samej długości robot z ciężkim ładunkiem zużywa więcej. Lepszy model weźmie pod uwagę obie wielkości naraz. Pytanie brzmi: jak wybrać prostą (albo płaszczyznę) „najlepszą”, i jak ją znaleźć, gdy cech jest kilka?
+Na wykresie energii względem długości punkty układają się w pas, który rośnie z długością. Prosta poprowadzona przez środek tego pasa daje rozsądną prognozę. Pas jest jednak szeroki, bo przy tej samej długości robot z ciężkim ładunkiem zużywa więcej. Lepszy model weźmie pod uwagę obie wielkości naraz. Pytanie brzmi: jak wybrać „najlepszą” prostą (albo płaszczyznę) i jak ją znaleźć, gdy cech jest kilka?
 
 ## Model liniowy i błąd
 
@@ -48,7 +48,7 @@ gdzie *x̄* i *ȳ* to średnie. Licznik mówi, czy *x* i *y* rosną razem, miano
 
 Prosta dla samej długości na trasach uczących to energia ≈ 0,111 Wh/m · długość + 8,08 Wh. Jej RMSE wynosi 7,75 Wh na trasach uczących i 8,06 Wh na testowych (eksperyment 1).
 
-Dla wielu cech też istnieje wzór (równania normalne), ale wymaga rozwiązania układu równań, a przy setkach cech robi się kosztowny. Dlatego w uczeniu maszynowym zwykle szuka się minimum krokami.
+Dla wielu cech też istnieje wzór (równania normalne), ale wymaga rozwiązania układu równań, a przy dziesiątkach tysięcy cech robi się kosztowny. Dlatego w uczeniu maszynowym zwykle szuka się minimum krokami.
 
 ## Spadek gradientu
 
@@ -89,13 +89,13 @@ Na surowych cechach (eksperyment 2) widać oba zjawiska naraz:
 | 10⁻⁵ | 3,87 Wh |
 | 7 · 10⁻⁵ | rozbiega się |
 
-Najlepsza płaszczyzna ma na trasach uczących 3,58 Wh. Przyczyną jest skala cech. Długość jest rzędu 100 m, więc gradient wagi długości jest dużo większy niż gradient wyrazu wolnego. Krok, który jest bezpieczny dla wagi długości, jest dla wyrazu wolnego mikroskopijny: przy kroku 10⁻⁵ wyraz wolny po 2000 epokach wciąż wynosi około 0, a model nadrabia to wagami.
+Najlepsza płaszczyzna ma na trasach uczących RMSE 3,58 Wh. Przyczyną jest skala cech. Długość jest rzędu 100 m, więc gradient wagi długości jest dużo większy niż gradient wyrazu wolnego. Krok, który jest bezpieczny dla wagi długości, jest dla wyrazu wolnego mikroskopijny: przy kroku 10⁻⁵ wyraz wolny po 2000 epokach wciąż wynosi około 0, a model nadrabia to wagami.
 
 ## Skalowanie cech
 
 Standaryzacja z lekcji 7.1 zamienia każdą cechę na (*x* − średnia) / odchylenie, licząc średnią i odchylenie na trasach uczących. Po niej obie cechy mają średnią 0 i odchylenie 1, więc ich gradienty są podobnej wielkości i jeden krok pasuje do wszystkich parametrów (eksperyment 3):
 
-| Krok | Epoki do RMSE w granicach 0,01 Wh od najlepszego |
+| Krok | Epoki do RMSE w granicach 0,01 Wh od wyniku po 300 epokach |
 |---|---|
 | 0,01 | 221 |
 | 0,1 | 21 |
@@ -238,7 +238,7 @@ Przykład to para (cechy, wartość): krotka liczb i liczba. Żadna funkcja nie 
 
 Testy sprawdzają:
 
-- `predict` bez cech, z jedną cechą, z trzema i z ujemną wagą;
+- `predict` bez cech, z jedną cechą, z trzema cechami (w tym z ujemną wagą) i z dwiema cechami trasy;
 - `mse` dla prostej bez błędów, dla przewidywania 0 dla wszystkich, dla błędów −1 i +1, które nie mogą się znieść, i dla dwóch cech;
 - `fit_line` na przykładzie rozwiązanym, dla punktów na prostej, dla prostej poziomej, dla punktów w innej kolejności i dla energii względem długości na 300 trasach, w porównaniu z wersją wzorcową, oraz `ValueError` dla równych *x*;
 - `gradient_descent` po 0, 1 i 2 epokach na trzech punktach, krok z przykładu rozwiązanego i 3 epoki z dwiema cechami, w porównaniu z wersją wzorcową, razem z historią;
@@ -267,7 +267,7 @@ Zacznij od `predict` i `mse`, potem napisz `fit_line`, a na końcu `gradient_des
 
 ## Czego testy nie sprawdzają
 
-- **Rozbiegania.** Testy nie uruchamiają za dużego kroku. Co Twoja funkcja robi wtedy (nieskończoność, `nan` albo `OverflowError`), pokazuje eksperyment 2.
+- **Rozbiegania.** Testy nie uruchamiają za dużego kroku. Eksperyment 2 pokazuje, jak MSE rośnie. Przy jeszcze większym kroku albo większej liczbie epok liczby przekraczają zakres i pojawia się nieskończoność, `nan` albo, przy `e ** 2`, `OverflowError`.
 - **Kolejności dodawania.** Wyniki są porównywane z dokładnością do 10⁻⁹ na małych przykładach i 10⁻⁶ na trasach, więc inna kolejność sumowania nie przeszkadza.
 - **Standaryzacji.** Tę funkcję napisałeś w lekcji 7.1. Tutaj testy i notebook standaryzują trasy same, statystykami tras uczących.
 - **Doboru cech i kroku uczenia.** To pokazują eksperymenty, nie testy.

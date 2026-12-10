@@ -16,9 +16,9 @@ Po tej lekcji:
 
 ## Problem
 
-W lekcjach 7.1–7.5 klasyfikatory uczyły się trafiać w etykiety. Serwis nie płaci jednak za trafność, tylko za czas. Wymiana baterii kosztuje 30 minut pracy, a robot, któremu po naprawie zostaje usterka, traci całą zmianę, 200 minut. Pomyłki nie są więc równie drogie: niepotrzebne zmniejszenie ładunku kosztuje 5 minut, a przeoczone przeciążenie 200.
+W lekcjach 7.1–7.3 i 7.5 klasyfikatory uczyły się trafiać w etykiety. Serwis nie płaci jednak za trafność, tylko za czas. Wymiana baterii kosztuje 30 minut pracy, a robot, któremu po naprawie zostaje usterka, traci całą zmianę, 200 minut. Pomyłki nie są więc równie drogie: niepotrzebne zmniejszenie ładunku kosztuje 5 minut, a przeoczone przeciążenie 200.
 
-Chcemy klasyfikatora, który traci jak najmniej minut. Spadek gradientu tu nie pomoże. Klasyfikator wybiera naprawę o największym wyniku, więc mała zmiana wag zwykle nie zmienia żadnej decyzji, a czasem zmienia ją skokowo. Stracone minuty jako funkcja wag są schodkami, a ich pochodna prawie wszędzie wynosi zero. Potrzebna jest metoda, której wystarczy umieć ocenić rozwiązanie.
+Chcemy klasyfikatora, który traci jak najmniej minut. Spadek gradientu tu nie pomoże. Klasyfikator wybiera naprawę o największym wyniku, więc mała zmiana wag zwykle nie zmienia żadnej decyzji, a czasem zmienia ją skokowo. Stracone minuty jako funkcja wag są schodkami, a ich pochodna prawie wszędzie wynosi zero. Potrzebna jest metoda, której wystarczy ocena rozwiązania.
 
 ## Intuicja
 
@@ -114,7 +114,7 @@ Na robotach testowych (eksperyment 3):
 | regresja softmax (spadek gradientu na etykietach) | 92,5% | 63,0% | 14,4 |
 | ewolucja na straconych minutach, ok. 18 000 ocen | 77,6% | 81,5% | 9,5 |
 
-Klasyfikator z ewolucji myli się częściej, a kosztuje o jedną trzecią mniej. Tablica pomyłek (eksperyment 4) pokazuje dlaczego. Ewolucja wysyła 179 sprawnych robotów na zmniejszenie ładunku: to tylko 5 minut każdy, a w zamian rozpoznaje 99 ze 102 przeciążonych robotów, z których każdy przeoczony kosztowałby 200 minut. Regresja softmax rozpoznaje tylko 68 z nich. Ewolucja nigdy nie wybiera pełnego serwisu: robotów z dwiema usterkami jest 6 na 1000, a każdy pełny serwis kosztuje 150 minut.
+Klasyfikator z ewolucji myli się częściej, a kosztuje o jedną trzecią mniej. Tablica pomyłek (eksperyment 4) pokazuje dlaczego. Ewolucja wysyła 179 sprawnych robotów na zmniejszenie ładunku: każdy kosztuje tylko 5 minut, a w zamian rozpoznaje 99 ze 102 przeciążonych robotów, z których każdy przeoczony kosztowałby 200 minut. Regresja softmax rozpoznaje tylko 68 z nich. Ewolucja nigdy nie wybiera pełnego serwisu: robotów z dwiema usterkami jest 6 na 1000, a każdy pełny serwis kosztuje 150 minut.
 
 To ta sama myśl co w lekcji 6.3: decyzja powinna zależeć od kosztów błędów, a nie tylko od tego, co najbardziej prawdopodobne. W lekcji 7.2 trafność okazała się złą miarą, gdy usterki są rzadkie. Tu widać, że gdy pomyłki mają różne koszty, można się uczyć wprost na kosztach.
 
@@ -122,7 +122,7 @@ To ta sama myśl co w lekcji 6.3: decyzja powinna zależeć od kosztów błędó
 
 - **Liczba ocen rośnie z liczbą wag.** 25 wag i 18 000 ocen to sekunda. Tysiące wag wymagałyby milionów ocen.
 - **Brak gwarancji.** Przebieg może utknąć (ziarno 4 na XOR), a wynik zależy od ziarna. Pomaga kilka przebiegów i wybór najlepszego, jak restarty w lekcji 4.1.
-- **Przeuczenie.** Na dzienniku uczącym klasyfikator z ewolucji traci 8,33 minuty na robota, a na robotach testowych 9,5. Strata, którą widział ewolucja, jest trochę za dobra.
+- **Przeuczenie.** Na dzienniku uczącym klasyfikator z ewolucji traci 8,33 minuty na robota, a na robotach testowych 9,5. Strata na dzienniku uczącym, którą widziała ewolucja, jest więc trochę zbyt optymistyczna.
 - **Cel ustala człowiek.** Koszty napraw i przestoju to decyzja serwisu. Przy innym przestoju wychodzi inny klasyfikator (eksperyment 5), a gdy koszty się zmienią, trzeba go wyewoluować od nowa.
 
 ## Prześledź ręcznie
@@ -226,6 +226,7 @@ Wpisz w `task.py`:
 5. **Bez elity.** Wszystkie dzieci pochodzą z turniejów. Najlepszy genom może zginąć, a najmniejsza strata potrafi wzrosnąć.
 6. **Elita, która się zmienia.** Krzyżowanie zapisuje dziecko w liście pierwszego rodzica, a elita jest tą samą listą, nie kopią. Elita zmienia się, zanim trafi do nowej populacji.
 7. **Elita oceniana dwa razy.** `evolve` ocenia elitę jeszcze raz w każdym pokoleniu. Wynik się nie zmienia, ale oceny to koszt metody, a funkcja celu z symulacji może dawać przy każdej ocenie inny wynik.
+8. **Start od zer.** `evolve` zaczyna wszystkie genomy od zer, tak jak spadek gradientu w lekcji 7.6. Cała populacja startowa jest wtedy jednakowa, a różnorodność daje dopiero mutacja.
 
 Testy lekcji wykrywają każdy z tych błędów.
 
@@ -251,7 +252,7 @@ Testy sprawdzają:
 - `decode` dla genów 0, 1, … w sieciach (2, 2, 1), (2, 3, 1) i (4, 5), w porównaniu z wersją wzorcową, sieć z przykładu rozwiązanego na wejściach XOR i `ValueError` dla genomu za krótkiego i za długiego;
 - `minutes_lost` dla każdej pary (naprawa, etykieta), dla przykładu rozwiązanego i dla 40 losowych robotów, w porównaniu z wersją wzorcową, oraz `ValueError` dla list różnej długości i pustych;
 - `mutate`: przy `rate` 0 nic się nie zmienia, przy `rate` 1 zmienia się każdy gen, przy innych wartościach zmienia się ok. `rate` genów, o średnio 0 i z rozrzutem ok. `scale`, a to samo ziarno daje ten sam wynik;
-- `evolve`: funkcja celu wywołana dokładnie `population_size · (generations + 1)` razy, historia, która nigdy nie rośnie i zaczyna się od najmniejszej straty populacji startowej, zwrócony genom ze stratą równą ostatniej wartości historii, elita przechodząca bez zmian do następnego pokolenia, minimum funkcji Σ(*x* − 3)² w pięciu genach poniżej 0,05 po 100 pokoleniach, ten sam wynik dla tego samego ziarna, inny dla innego i brak korzystania z globalnego modułu `random`;
+- `evolve`: geny populacji startowej o średniej ok. 0 i rozrzucie ok. 1 (przy 0 pokoleń), turniej, który przy `tournament_size` równym wielkości populacji zawsze wybiera najlepszy genom, funkcja celu wywołana dokładnie `population_size · (generations + 1)` razy, historia, która nigdy nie rośnie i zaczyna się od najmniejszej straty populacji startowej, zwrócony genom ze stratą równą ostatniej wartości historii, elita przechodząca bez zmian do następnego pokolenia, minimum funkcji Σ(*x* − 3)² w pięciu genach poniżej 0,05 po 100 pokoleniach, ten sam wynik dla tego samego ziarna, inny dla innego i brak korzystania z globalnego modułu `random`;
 - że funkcje nie zmieniają argumentów.
 
 `task.py` nie importuje `introai.learning.reference`.
@@ -277,7 +278,7 @@ Zacznij od `decode` i `minutes_lost`, potem napisz `mutate`, a na końcu `evolve
 
 - **Dokładnej sekwencji losowania.** Dwie poprawne implementacje mogą losować w innej kolejności i dawać inne populacje. Testy sprawdzają więc własności `mutate` i `evolve`, a nie konkretne genomy.
 - **Krzyżowania.** Testy nie odróżnią krzyżowania równomiernego od innego, np. kopiowania jednego rodzica: każde z nich znajdzie minimum prostej miski. Różnicę zobaczysz w przebiegach w notebooku.
-- **Remisów w turnieju.** Przy stratach będących liczbami rzeczywistymi dokładne remisy prawie się nie zdarzają, więc testy reguły „pierwszy wylosowany” nie sprawdzają.
+- **Remisów i miejsca elity.** Przy stratach będących liczbami rzeczywistymi dokładne remisy prawie się nie zdarzają, więc testy nie sprawdzają reguły „pierwszy przy remisie” ani w turnieju, ani przy wyborze elity. Nie sprawdzają też, że elita jest pierwszym dzieckiem: wystarczy, że trafi do nowej populacji bez zmian.
 - **Doboru parametrów.** Wielkość populacji, liczbę pokoleń, `rate` i `scale` dobierasz w eksperymentach.
 - **Zrozumienia.** Przechodzące testy nie dowodzą, że umiesz wyjaśnić, kiedy ewolucja ma przewagę nad gradientem.
 - **Obejścia zakazu importu.** Test wykrywa zwykły import `introai.learning.reference`, ale nie każdą sztuczkę.

@@ -16,7 +16,7 @@ After this lesson you will be able to:
 
 ## The problem
 
-In lessons 7.1–7.5 the classifiers learned to hit the labels. The service, however, pays not for accuracy but for time. Replacing a battery costs 30 minutes of work, and a robot that still has a fault after its repair loses a whole shift, 200 minutes. Mistakes are therefore not equally expensive: an unneeded load reduction costs 5 minutes, a missed overload 200.
+In lessons 7.1–7.3 and 7.5 the classifiers learned to hit the labels. The service, however, pays not for accuracy but for time. Replacing a battery costs 30 minutes of work, and a robot that still has a fault after its repair loses a whole shift, 200 minutes. Mistakes are therefore not equally expensive: an unneeded load reduction costs 5 minutes, a missed overload 200.
 
 We want a classifier that loses as few minutes as possible. Gradient descent will not help here. The classifier picks the repair with the largest score, so a small change of the weights usually changes no decision at all, and sometimes changes one abruptly. The minutes lost, as a function of the weights, are a staircase, and its derivative is zero almost everywhere. We need a method for which it is enough to be able to evaluate a solution.
 
@@ -122,7 +122,7 @@ It is the same idea as in lesson 6.3: a decision should depend on the costs of m
 
 - **The number of evaluations grows with the number of weights.** 25 weights and 18,000 evaluations take a second. Thousands of weights would need millions of evaluations.
 - **No guarantee.** A run can get stuck (seed 4 on XOR), and the result depends on the seed. Several runs and taking the best help, like the restarts of lesson 4.1.
-- **Overfitting.** On the training log the evolved classifier loses 8.33 minutes per robot, on the test robots 9.5. The loss evolution saw is a little too good.
+- **Overfitting.** On the training log the evolved classifier loses 8.33 minutes per robot, on the test robots 9.5. The loss on the training log, which evolution saw, is therefore a little too optimistic.
 - **People set the goal.** The costs of repairs and of downtime are the service's decision. Another downtime gives another classifier (experiment 5), and when the costs change, it has to be evolved again.
 
 ## Trace it by hand
@@ -226,6 +226,7 @@ Fill in `task.py`:
 5. **No elite.** All children come from tournaments. The best genome can be lost, and the smallest loss can rise.
 6. **An elite that changes.** Crossover writes the child into the first parent's list, and the elite is that same list, not a copy. The elite changes before it reaches the new population.
 7. **The elite evaluated twice.** `evolve` evaluates the elite once more in every generation. The result does not change, but evaluations are the method's cost, and a fitness from a simulation can give another result at every evaluation.
+8. **A start from zeros.** `evolve` starts every genome at zero, as gradient descent did in lesson 7.6. The whole first population is then the same, and only mutation brings any variety.
 
 The lesson's tests catch each of these mistakes.
 
@@ -251,7 +252,7 @@ The tests check:
 - `decode` for the genes 0, 1, … in the networks (2, 2, 1), (2, 3, 1) and (4, 5), against the reference version, the network of the worked example on the XOR inputs, and the `ValueError` for a genome too short and too long;
 - `minutes_lost` for every pair (repair, label), for the worked example and for 40 random robots, against the reference version, and the `ValueError` for lists of different lengths and empty ones;
 - `mutate`: with `rate` 0 nothing changes, with `rate` 1 every gene changes, with other values about `rate` of the genes change, by 0 on average and with a spread of about `scale`, and the same seed gives the same result;
-- `evolve`: the fitness called exactly `population_size · (generations + 1)` times, a history that never rises and starts with the smallest loss of the first population, a returned genome whose loss equals the last value of the history, an elite that reaches the next generation unchanged, a minimum of Σ(*x* − 3)² in five genes below 0.05 after 100 generations, the same result for the same seed, another for another seed, and no use of the global `random` module;
+- `evolve`: genes of the first population with a mean of about 0 and a spread of about 1 (with 0 generations), a tournament that always picks the best genome when `tournament_size` equals the population size, the fitness called exactly `population_size · (generations + 1)` times, a history that never rises and starts with the smallest loss of the first population, a returned genome whose loss equals the last value of the history, an elite that reaches the next generation unchanged, a minimum of Σ(*x* − 3)² in five genes below 0.05 after 100 generations, the same result for the same seed, another for another seed, and no use of the global `random` module;
 - that the functions do not change their arguments.
 
 `task.py` does not import `introai.learning.reference`.
@@ -277,7 +278,7 @@ Start with `decode` and `minutes_lost`, then write `mutate`, and `evolve` last.
 
 - **The exact sequence of draws.** Two correct implementations may draw in another order and get other populations. The tests therefore check properties of `mutate` and `evolve`, not particular genomes.
 - **Crossover.** The tests cannot tell uniform crossover from another kind, such as copying one parent: any of them finds the minimum of a simple bowl. You will see the difference in the notebook's runs.
-- **Ties in the tournament.** With losses that are real numbers exact ties hardly ever happen, so the tests do not check the rule "the first one drawn".
+- **Ties and the elite's place.** With losses that are real numbers exact ties hardly ever happen, so the tests check the rule "the first on a tie" neither in the tournament nor in choosing the elite. Nor do they check that the elite is the first child: it is enough that it reaches the new population unchanged.
 - **The choice of parameters.** You choose the population size, the number of generations, `rate` and `scale` in the experiments.
 - **Understanding.** Passing tests do not prove you can explain when evolution has an advantage over the gradient.
 - **Getting around the import ban.** The test detects a plain import of `introai.learning.reference`, but not every trick.
