@@ -146,6 +146,9 @@ def test_plot_mse_curves_start_at_epoch_zero_and_stop_at_divergence():
     assert list(ax.lines[0].get_xdata()) == [0, 1, 2]
     assert list(ax.lines[1].get_xdata()) == [0, 1]
     assert ax.get_yscale() == "log"
+    plt.close("all")
+    ax = plot_mse_curves({"7e-05": [9.0, 30.0, 1e15, 1e200]})
+    assert list(ax.lines[0].get_xdata()) == [0, 1]  # a diverging run stops before 1e12
 
 
 def test_plot_residuals():

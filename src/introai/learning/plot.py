@@ -272,12 +272,17 @@ def plot_routes(examples: Sequence, *, ax: Axes | None = None) -> Axes:
     """The energy of each route against its length; the darker the point, the heavier
     the load."""
     import matplotlib.pyplot as plt
+    from matplotlib.colors import LinearSegmentedColormap
 
     ax = _axes(ax, (7, 4))
     lengths = [f[0] for f, _ in examples]
     loads = [f[1] for f, _ in examples]
     energies = [e for _, e in examples]
-    points = ax.scatter(lengths, energies, c=loads, cmap="Blues", vmin=-8, vmax=30, s=18,
+    blues = plt.get_cmap("Blues")
+    shades = LinearSegmentedColormap.from_list(
+        "load", [blues(0.25 + 0.75 * i / 10) for i in range(11)]
+    )
+    points = ax.scatter(lengths, energies, c=loads, cmap=shades, vmin=0, vmax=30, s=18,
                         edgecolors=SURFACE, linewidths=0.4)  # fmt: skip
     bar = plt.colorbar(points, ax=ax)
     bar.set_label("load [kg]", color=INK)
@@ -292,14 +297,14 @@ def plot_mse_curves(
     runs: Mapping[str, Sequence[float]], *, ax: Axes | None = None, log: bool = True
 ) -> Axes:
     """The MSE of each run against the epoch, from epoch 0; a run that diverges is drawn
-    until its last finite value."""
+    until its last value below 10¹²."""
     import math
 
     ax = _axes(ax, (7, 3.8))
     for k, (name, history) in enumerate(runs.items()):
         finite = []
         for value in history:
-            if not math.isfinite(value):
+            if not math.isfinite(value) or value > 1e12:
                 break
             finite.append(value)
         ax.plot(range(len(finite)), finite, color=LINE_COLOURS[(k + 1) % 5], linewidth=2,
