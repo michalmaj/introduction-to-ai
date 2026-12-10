@@ -33,16 +33,26 @@ def _fixed(action: str, label: str) -> bool:
     return label == "wait" or action == "full_service" or action == label
 
 
-MINUTES: dict[str, dict[str, float]] = {
-    action: {
-        label: REPAIR_COSTS[action] + (0 if _fixed(action, label) else DOWNTIME) for label in LABELS
+def minutes_table(costs: dict[str, float], downtime: float) -> dict[str, dict[str, float]]:
+    """``table[action][label]``: the repair's cost, plus ``downtime`` when a fault remains."""
+    return {
+        action: {
+            label: costs[action] + (0 if _fixed(action, label) else downtime) for label in LABELS
+        }
+        for action in LABELS
     }
-    for action in LABELS
-}
+
+
+MINUTES: dict[str, dict[str, float]] = minutes_table(REPAIR_COSTS, DOWNTIME)
 """``MINUTES[action][label]``: the minutes lost when a robot with that label gets that
 repair."""
 
-_TABLE = np.array([[MINUTES[a][label] for label in LABELS] for a in LABELS])
+
+def _array(table: dict[str, dict[str, float]]) -> np.ndarray:
+    return np.array([[table[a][label] for label in LABELS] for a in LABELS])
+
+
+_TABLE = _array(MINUTES)
 
 
 def as_arrays(
@@ -66,9 +76,16 @@ def linear_actions(genome: Sequence[float], x: np.ndarray) -> list[str]:
     return [LABELS[i] for i in np.argmax(_scores(genome, x), axis=1)]
 
 
-def fast_minutes_lost(genome: Sequence[float], x: np.ndarray, y: np.ndarray) -> float:
-    """The mean minutes lost by the linear classifier ``genome`` (NumPy)."""
-    return float(_TABLE[np.argmax(_scores(genome, x), axis=1), y].mean())
+def fast_minutes_lost(
+    genome: Sequence[float],
+    x: np.ndarray,
+    y: np.ndarray,
+    table: dict[str, dict[str, float]] | None = None,
+) -> float:
+    """The mean minutes lost by the linear classifier ``genome`` (NumPy), with ``MINUTES``
+    or another ``minutes_table``."""
+    minutes = _TABLE if table is None else _array(table)
+    return float(minutes[np.argmax(_scores(genome, x), axis=1), y].mean())
 
 
 def train_softmax(x: np.ndarray, y: np.ndarray, epochs: int, rate: float) -> list[float]:

@@ -11,6 +11,7 @@ from introai.learning.evolution import (
     as_arrays,
     fast_minutes_lost,
     linear_actions,
+    minutes_table,
     train_softmax,
     xor_loss,
 )
@@ -191,3 +192,15 @@ def test_evolve_finds_a_minimum_and_is_deterministic():
     best, history = evolve(sphere, 5, random.Random(4), 30, 100, 0.3, 0.3)
     assert history[-1] < 0.05
     assert evolve(sphere, 5, random.Random(4), 30, 100, 0.3, 0.3) == (best, history)
+
+
+def test_minutes_table_with_other_costs():
+    assert minutes_table(REPAIR_COSTS, DOWNTIME) == MINUTES
+    cheap = minutes_table(REPAIR_COSTS, 50)
+    assert cheap["wait"]["reduce_load"] == 50 and cheap["full_service"]["wait"] == 150
+    train = measurements_train()
+    mean, deviation = feature_stats(train)
+    x, y = as_arrays(measurements_test(), mean, deviation)
+    genome = [0.0] * 25  # every score 0: always the first label, wait
+    assert fast_minutes_lost(genome, x, y, cheap) == pytest.approx(50 * np.mean(y != 0))
+    assert fast_minutes_lost(genome, x, y) == pytest.approx(200 * np.mean(y != 0))
