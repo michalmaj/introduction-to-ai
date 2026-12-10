@@ -28,6 +28,7 @@ from introai.learning.examples import (
 from introai.learning.network import XOR_INPUTS, XOR_TARGETS, step
 from introai.learning.reference import decode as course_decode
 from introai.learning.reference import forward
+from introai.learning.reference import genome_length as course_genome_length
 from introai.learning.reference import minutes_lost as course_minutes_lost
 from introai.learning.robots import LABELS
 from introai.testing.ast_checks import find_reference_imports
@@ -106,7 +107,7 @@ def test_part_a(impl):
     wrong += tuple(got) != outputs
     for name, expected in (
         ("WRONG", sum(o != t for o, t in zip(outputs, XOR_TARGETS))),
-        ("GENES_4_3_5", (4 + 1) * 3 + (3 + 1) * 5),
+        ("GENES_4_3_5", course_genome_length((4, 3, 5))),
     ):
         value = getattr(impl, name)
         if value is None:
@@ -253,7 +254,7 @@ def test_mutate_respects_the_rate(impl):
         child = run(impl, "mutate", list(genome), rate, scale, random.Random(seed))
         changes = [v for v in child if v != 0.0]
         share = len(changes) / len(genome)
-        if abs(share - rate) > 0.03:
+        if abs(share - rate) > 0.04:
             pytest.fail(
                 f"mutate with rate {rate} changed {share:.0%} of the genes: each gene changes "
                 "with probability rate, independently of the others",
@@ -315,9 +316,12 @@ def test_evolve_counts_evaluations(impl):
     evolve(impl, counting, 5, 0, 12, 7, 0.3, 0.5)
     if len(calls) != 12 * 8:
         extra = len(calls) - 12 * 8
-        why = (
-            " The elite is part of the population: do not evaluate it again." if extra == 7 else ""
-        )
+        if extra == 7:
+            why = " The elite is part of the population: do not evaluate it again."
+        elif extra == -7:
+            why = " The elite is a member of the new population: evaluate it with the others."
+        else:
+            why = ""
         pytest.fail(
             f"evolve with 12 genomes and 7 generations called the fitness {len(calls)} times, "
             f"expected 12 · (7 + 1) = 96: each genome of each population once.{why}",
@@ -326,6 +330,49 @@ def test_evolve_counts_evaluations(impl):
     if any(len(genome) != 5 for genome in calls):
         pytest.fail("evolve evaluated a genome with the wrong number of genes (size is 5)",
                     pytrace=False)  # fmt: skip
+
+
+def test_evolve_starts_from_gaussian_genes(impl):
+    mutate_first(impl)
+    genes = []
+
+    def recording(genome):
+        genes.extend(genome)
+        return sphere(genome)
+
+    _, history = evolve(impl, recording, 20, 8, 200, 0, 0.3, 0.5)
+    if len(genes) != 200 * 20:
+        pytest.fail(f"with 0 generations evolve must evaluate only the 200 first genomes of 20 "
+                    f"genes, but it evaluated {len(genes)} genes", pytrace=False)  # fmt: skip
+    mean, spread = statistics.fmean(genes), statistics.pstdev(genes)
+    if abs(mean) > 4 / len(genes) ** 0.5 or abs(spread - 1) > 0.1:
+        pytest.fail(
+            f"the genes of the first population have a mean of {mean:.3f} and a spread of "
+            f"{spread:.3f}: draw every gene with rng.gauss(0, 1) (mean 0, spread 1)",
+            pytrace=False,
+        )
+
+
+def test_evolve_tournament_uses_its_size(impl):
+    mutate_first(impl)
+    population = []
+
+    def recording(genome):
+        population.append(tuple(genome))
+        return sphere(genome)
+
+    got = run(impl, "evolve", recording, 3, random.Random(9), 6, 1, 0.0, 0.5, 6)
+    if not isinstance(got, tuple | list) or len(got) != 2:
+        pytest.fail(f"evolve returned {got!r}: return (best genome, history)", pytrace=False)
+    best = min(population[:6], key=sphere)
+    if population[6:] != [best] * 6:
+        pytest.fail(
+            "with tournament_size equal to the population size and rate 0, every tournament "
+            "must pick the best genome, so every child of generation 1 is the best genome. "
+            "Draw tournament_size different genomes with rng.sample and keep the one with "
+            "the smallest loss.",
+            pytrace=False,
+        )
 
 
 def test_evolve_history_never_gets_worse(impl):

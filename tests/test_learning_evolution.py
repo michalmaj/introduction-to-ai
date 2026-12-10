@@ -27,6 +27,7 @@ from introai.learning.reference import (
     evolve,
     feature_stats,
     forward,
+    genome_length,
     minutes_lost,
     mutate,
 )
@@ -204,3 +205,10 @@ def test_minutes_table_with_other_costs():
     genome = [0.0] * 25  # every score 0: always the first label, wait
     assert fast_minutes_lost(genome, x, y, cheap) == pytest.approx(50 * np.mean(y != 0))
     assert fast_minutes_lost(genome, x, y) == pytest.approx(200 * np.mean(y != 0))
+
+
+def test_genome_length():
+    assert genome_length((2, 2, 1)) == 9
+    assert genome_length((4, 5)) == 25
+    assert genome_length((2, 3, 1)) == 13
+    assert genome_length((3,)) == 0

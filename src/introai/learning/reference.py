@@ -10,7 +10,7 @@
 - 7.5: ``entropy``, ``information_gain``, ``thresholds``, ``best_split``, ``build_tree``;
 - 7.6: ``predict``, ``mse``, ``fit_line``, ``gradient_descent`` (with ``regression_steps``,
   its trace);
-- 7.7: ``decode``, ``minutes_lost``, ``mutate``, ``evolve``.
+- 7.7: ``decode`` (with ``genome_length``), ``minutes_lost``, ``mutate``, ``evolve``.
 
 An example is a pair ``(features, label)``: a tuple of numbers and a string. Lesson
 ``task.py`` files never import the function the student writes from here; tests and
@@ -460,10 +460,16 @@ def gradient_descent(
 Genome = list[float]
 
 
+def genome_length(sizes: Sequence[int]) -> int:
+    """The number of genes of a network with layer sizes such as (2, 2, 1): each neuron
+    has one weight per input and a bias."""
+    return sum((n_in + 1) * n_out for n_in, n_out in zip(sizes, sizes[1:]))
+
+
 def decode(genome: Sequence[float], sizes: Sequence[int]) -> list:
     """The network of 7.3 for layer sizes such as (2, 2, 1): layer by layer, neuron by
     neuron, each neuron's weights and then its bias."""
-    needed = sum((n_in + 1) * n_out for n_in, n_out in zip(sizes, sizes[1:]))
+    needed = genome_length(sizes)
     if len(genome) != needed:
         raise ValueError(f"sizes {tuple(sizes)} need {needed} genes, the genome has {len(genome)}")
     network, k = [], 0

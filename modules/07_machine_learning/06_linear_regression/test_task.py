@@ -268,20 +268,32 @@ def check_gradient_descent(impl, examples, rate, epochs, what, tolerance=TOLERAN
         )
     same_w = all(close(a, b, tolerance) for a, b in zip(weights, expected_w))
     same_h = all(close(a, b, tolerance) for a, b in zip(history, expected_h))
-    if same_w and close(bias, expected_b, tolerance) and same_h:
+    bias_ok = close(bias, expected_b, tolerance)
+    if same_w and bias_ok and same_h:
         return
-    if epochs and all(
-        close(a, b, 1e-9) for a, b in zip(weights, variant(examples, rate, epochs, 1.0)[0])
-    ):
+    if same_w and bias_ok:
+        late = all(close(a, b, tolerance) for a, b in zip(history[:-1], expected_h[1:]))
+        if late:
+            why = (
+                "the weights and the bias are right, but the history starts one epoch late: "
+                "record the MSE before the first epoch, then after each epoch"
+            )
+        else:
+            why = (
+                "the final weights and bias are right, but the MSE along the way differs from "
+                "the course's, so the steps differ: check the factor 2/n in both gradients and "
+                "that all parameters move at once (test_gradient_descent_by_hand follows the "
+                "first epochs)"
+            )
+        pytest.fail(f"{call}: {why}", pytrace=False)
+    half = variant(examples, rate, epochs, 1.0)[0]
+    if epochs and all(close(a, b, 1e-9) for a, b in zip(weights, half)):
         why = "The gradient of the MSE is (2/n) Σ (ŷ − y) · x: the factor is 2/n, not 1/n."
     elif same_w and epochs and close(bias, variant(examples, rate, epochs, sequential=True)[1]):
         why = (
             "The bias moved with the errors of the new weights. Compute every gradient from "
             "the same, current parameters, then change them all at once."
         )
-    elif same_w and close(bias, expected_b, tolerance):
-        why = "The weights and the bias are right, but the history is not: record the MSE " \
-              "before the first epoch and after each one."  # fmt: skip
     else:
         why = (
             "Start at 0; in each epoch compute (2/n) Σ (ŷ − y) · xⱼ for every weight and "
