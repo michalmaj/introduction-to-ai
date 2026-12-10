@@ -382,3 +382,167 @@ def test_part_2_exercise_answers_are_refused_in_lessons(tmp_path: Path, line, re
 def test_bad_part_2_blocks_are_refused(kind, params):
     with pytest.raises(BlockError):
         render_block(kind, params)
+
+
+# --- part 3: regression-steps, genome-table, minutes-table -------------------------------
+
+REGRESSION_WORKED_PL = """\
+Punkty (*x*; *y*):
+
+| Punkt | *x* | *y* |
+|---|---|---|
+| 1 | 1 | 1 |
+| 2 | 2 | 3 |
+| 3 | 4 | 4 |
+| 4 | 5 | 6 |
+
+Krok uczenia: 0,05.
+
+**Prosta ze wzoru.** x̄ = (1 + 2 + 4 + 5) / 4 = 3, ȳ = (1 + 3 + 4 + 6) / 4 = 3,5.
+
+| Punkt | *x* − x̄ | *y* − ȳ | (*x* − x̄)(*y* − ȳ) | (*x* − x̄)² |
+|---|---|---|---|---|
+| 1 | −2 | −2,5 | 5 | 4 |
+| 2 | −1 | −0,5 | 0,5 | 1 |
+| 3 | 1 | 0,5 | 0,5 | 1 |
+| 4 | 2 | 2,5 | 5 | 4 |
+| suma | | | 11 | 10 |
+
+Nachylenie = 11 / 10 = 1,1. Wyraz wolny = 3,5 − 1,1 · 3 = 0,2.
+
+| Punkt | Przewidywanie | Błąd (przewidywanie − *y*) | Błąd² |
+|---|---|---|---|
+| 1 | 1,3 | 0,3 | 0,09 |
+| 2 | 2,4 | −0,6 | 0,36 |
+| 3 | 4,6 | 0,6 | 0,36 |
+| 4 | 5,7 | −0,3 | 0,09 |
+
+MSE = (0,09 + 0,36 + 0,36 + 0,09) / 4 = 0,225.
+
+**Jeden krok spadku gradientu.** Start: *w* = 0, *b* = 0, więc każde przewidywanie to 0, \
+a błąd to −*y*.
+
+- gradient *w*: 2/4 · ((−1) · 1 + (−3) · 2 + (−4) · 4 + (−6) · 5) = 2/4 · (−53) = −26,5;
+- gradient *b*: 2/4 · ((−1) + (−3) + (−4) + (−6)) = 2/4 · (−14) = −7.
+
+Po kroku: *w* = 0 − 0,05 · (−26,5) = 1,325, *b* = 0 − 0,05 · (−7) = 0,35."""
+
+GENOME_WORKED_PL = """\
+Sieć (2, 2, 1) ma 9 genów:
+
+| Gen | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 |
+|---|---|---|---|---|---|---|---|---|---|
+| Wartość | 1 | 0 | −0,5 | 0 | 1 | −0,5 | 1 | 1 | −0,5 |
+
+Po odkodowaniu każdy neuron bierze swoje wagi, a potem wyraz wolny:
+
+| Neuron | Geny | Wagi | Wyraz wolny |
+|---|---|---|---|
+| ukryty 1 | 1–3 | (1; 0) | −0,5 |
+| ukryty 2 | 4–6 | (0; 1) | −0,5 |
+| wyjściowy | 7–9 | (1; 1) | −0,5 |
+
+Sieć na wejściach XOR, z funkcją skoku (1, gdy *z* > 0, inaczej 0):
+
+| *x*₁ | *x*₂ | *z* ukrytego 1 | *h*₁ | *z* ukrytego 2 | *h*₂ | *z* wyjściowego | Wyjście | XOR \
+| Dobrze? |
+|---|---|---|---|---|---|---|---|---|---|
+| 0 | 0 | −0,5 | 0 | −0,5 | 0 | −0,5 | 0 | 0 | tak |
+| 0 | 1 | −0,5 | 0 | 0,5 | 1 | 0,5 | 1 | 1 | tak |
+| 1 | 0 | 0,5 | 1 | −0,5 | 0 | 0,5 | 1 | 1 | tak |
+| 1 | 1 | 0,5 | 1 | 0,5 | 1 | 1,5 | 1 | 0 | nie |
+
+Błędne wyjścia: 1 z 4."""
+
+MINUTES_WORKED_PL = """\
+| Robot | Naprawa | Właściwa naprawa (etykieta) | Koszt naprawy | Usterka zostaje? \
+| Stracone minuty |
+|---|---|---|---|---|---|
+| 1 | `replace_battery` | `replace_battery` | 30 | nie | 30 |
+| 2 | `repair_charger` | `wait` | 60 | nie | 60 |
+| 3 | `wait` | `reduce_load` | 0 | tak, + 200 | 200 |
+| 4 | `full_service` | `repair_charger` | 150 | nie | 150 |
+
+Średnio (30 + 60 + 200 + 150) / 4 = 110 min na robota."""
+
+
+def test_regression_steps_of_the_worked_example():
+    rendered = render("regression-steps", example="regression_worked", lang="pl")
+    assert rendered == REGRESSION_WORKED_PL
+
+
+def test_regression_steps_in_english_and_the_exercise_inputs():
+    english = render("regression-steps", example="regression_worked", lang="en")
+    assert english.startswith("Points (*x*, *y*):")
+    assert "Learning rate: 0.05." in english
+    assert "Slope = 11 / 10 = 1.1. Intercept = 3.5 − 1.1 · 3 = 0.2." in english
+    assert "MSE = (0.09 + 0.36 + 0.36 + 0.09) / 4 = 0.225." in english
+    assert english.endswith(
+        "After the step: *w* = 0 − 0.05 · (−26.5) = 1.325, *b* = 0 − 0.05 · (−7) = 0.35."
+    )
+    inputs = render("regression-steps", example="regression_exercise", lang="pl", show="inputs")
+    assert inputs.endswith("Krok uczenia: 0,1.")
+    assert "Nachylenie" not in inputs
+
+
+def test_genome_table_of_the_worked_example():
+    assert render("genome-table", example="genome_worked", lang="pl") == GENOME_WORKED_PL
+
+
+def test_genome_table_in_english_and_the_exercise_inputs():
+    english = render("genome-table", example="genome_worked", lang="en")
+    assert english.startswith("The network (2, 2, 1) has 9 genes:")
+    assert "| Neuron | Genes | Weights | Bias |" in english
+    assert "| output | 7–9 | (1, 1) | −0.5 |" in english
+    assert "| 1 | 1 | 0.5 | 1 | 0.5 | 1 | 1.5 | 1 | 0 | no |" in english
+    assert english.endswith("Wrong outputs: 1 of 4.")
+    inputs = render("genome-table", example="genome_exercise", lang="pl", show="inputs")
+    assert inputs.endswith("| Wartość | 2 | 1 | −1 | 1 | 1 | −2 | 1 | −1 | 0 |")
+    assert "XOR" not in inputs
+
+
+def test_minutes_table_of_the_worked_example():
+    assert render("minutes-table", example="minutes_worked", lang="pl") == MINUTES_WORKED_PL
+
+
+def test_minutes_table_in_english_and_the_exercise_inputs():
+    english = render("minutes-table", example="minutes_worked", lang="en")
+    assert "| 3 | `wait` | `reduce_load` | 0 | yes, + 200 | 200 |" in english
+    assert english.endswith("On average (30 + 60 + 200 + 150) / 4 = 110 min per robot.")
+    inputs = render("minutes-table", example="minutes_exercise", lang="pl", show="inputs")
+    assert inputs.startswith("| Robot | Naprawa | Właściwa naprawa (etykieta) |\n")
+    assert "Średnio" not in inputs and "200" not in inputs
+
+
+@pytest.mark.parametrize(
+    "line, refused",
+    [
+        ("regression-steps example=regression_exercise lang=pl", True),
+        ("regression-steps example=regression_exercise lang=pl show=inputs", False),
+        ("regression-steps example=regression_worked lang=en", False),
+        ("genome-table example=genome_exercise lang=en", True),
+        ("genome-table example=genome_exercise lang=en show=inputs", False),
+        ("minutes-table example=minutes_exercise lang=pl", True),
+        ("minutes-table example=minutes_exercise lang=pl show=inputs", False),
+        ("minutes-table example=minutes_worked lang=pl", False),
+    ],
+)
+def test_part_3_exercise_answers_are_refused_in_lessons(tmp_path: Path, line, refused):
+    lesson = tmp_path / "modules" / "07_x" / "06_y"
+    lesson.mkdir(parents=True)
+    page = lesson / "README.md"
+    page.write_text(f"<!-- generated:{line} -->\n<!-- /generated -->\n")
+    assert bool(process_file(page, check=False, repo_root=tmp_path)) == refused
+
+
+@pytest.mark.parametrize(
+    "kind, params",
+    [
+        ("regression-steps", {"example": "genome_worked", "lang": "pl"}),
+        ("genome-table", {"example": "minutes_worked", "lang": "pl"}),
+        ("minutes-table", {"example": "minutes_worked", "lang": "de"}),
+    ],
+)
+def test_bad_part_3_blocks_are_refused(kind, params):
+    with pytest.raises(BlockError):
+        render_block(kind, params)
