@@ -4,9 +4,11 @@ The service log with measurements (robots drawn from the diagnostics network of 
 6), the technician's rules, and the examples of the lessons. Reference versions of the
 algorithms the student writes live in ``introai.learning.reference``.
 
-Lessons 7.4 and 7.5 use the submodules directly: ``stations`` (pick locations on the
-warehouse map and walking distances), ``clustering`` (k-means starts and restarts) and
-``tree`` (decision trees, their printing and the technician's format).
+Lessons 7.4–7.7 use the submodules directly: ``stations`` (pick locations on the
+warehouse map and walking distances), ``clustering`` (k-means starts and restarts),
+``tree`` (decision trees, their printing and the technician's format), ``routes``
+(delivery routes and their energy) and ``evolution`` (minutes lost, the linear repair
+classifier and its softmax baseline).
 """
 
 from introai.learning.robots import (
