@@ -142,6 +142,9 @@ def test_registries():
         "perceptron_exercise",
         "kmeans_exercise",
         "split_exercise",
+        "regression_exercise",
+        "genome_exercise",
+        "minutes_exercise",
     }
     assert set(LEARNING_EXERCISES) < set(LEARNING_EXAMPLES)
     assert {
@@ -151,6 +154,9 @@ def test_registries():
         "perceptron_worked",
         "kmeans_worked",
         "split_worked",
+        "regression_worked",
+        "genome_worked",
+        "minutes_worked",
     } < set(LEARNING_EXAMPLES)
     for make in LEARNING_EXAMPLES.values():
         assert make() == make()

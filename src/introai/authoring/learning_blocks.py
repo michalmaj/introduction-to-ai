@@ -20,7 +20,16 @@
 - ``split-table example=NAME lang=pl|en [show=inputs]``: the robots and the candidate
   splits; the node's label counts and entropy; for each candidate both sides, their
   entropies, the weighted mean and the gain; the better candidate
-  (``show=inputs``: the robots and the candidates).
+  (``show=inputs``: the robots and the candidates);
+- ``regression-steps example=NAME lang=pl|en [show=inputs]``: the points and the learning
+  rate; the means, the two sums, the slope and intercept, the errors and the MSE; one
+  gradient step from 0 (``show=inputs``: the points and the rate);
+- ``genome-table example=NAME lang=pl|en [show=inputs]``: the genes; the decoded network;
+  the network with the step function on the XOR inputs and the number wrong
+  (``show=inputs``: the genes);
+- ``minutes-table example=NAME lang=pl|en [show=inputs]``: the robots with the repair
+  chosen and the right one; the cost, whether a fault remains, the minutes lost and their
+  mean (``show=inputs``: the robots).
 
 Numbers in tables are rounded to four decimal places and final answers to three;
 "≈" marks a rounded number. ``lang=pl`` writes decimals with a comma. For Part A
@@ -30,26 +39,35 @@ exercises (``LEARNING_EXERCISES``) lesson pages may show only the inputs.
 from __future__ import annotations
 
 from introai.authoring.probability_blocks import _eq, _exact, _num, _plain, _table
+from introai.learning.evolution import DOWNTIME, MINUTES, REPAIR_COSTS
 from introai.learning.examples import (
     LEARNING_EXAMPLES,
     LEARNING_EXERCISES,
     CvExample,
     EvaluationExample,
+    GenomeExample,
     KMeansExample,
     KnnExample,
+    MinutesExample,
     PerceptronExample,
+    RegressionExample,
     SplitExample,
 )
+from introai.learning.network import XOR_INPUTS, XOR_TARGETS
+from introai.learning.network import step as step_function
 from introai.learning.reference import (
     accuracy,
     confusion_matrix,
+    decode,
     distance,
     entropy,
+    fit_line,
     information_gain,
     kmeans_steps,
     knn_classify,
     nearest,
     perceptron_steps,
+    regression_steps,
     standardize,
 )
 from introai.learning.robots import LABELS
@@ -61,6 +79,9 @@ KINDS = {
     "perceptron-trace": PerceptronExample,
     "kmeans-step": KMeansExample,
     "split-table": SplitExample,
+    "regression-steps": RegressionExample,
+    "genome-table": GenomeExample,
+    "minutes-table": MinutesExample,
 }
 _EPOCHS = 20
 
@@ -141,6 +162,45 @@ _TEXT = {
         ],  # fmt: skip
         "sp_best": "Większy zysk ma podział {split}.",
         "sp_tie": "Oba podziały mają ten sam zysk.",
+        "rg_points": "Punkty (*x*; *y*):",
+        "rg_point": "Punkt",
+        "rg_rate": "Krok uczenia: {rate}.",
+        "rg_means": "**Prosta ze wzoru.** x̄ = ({xs}) / {n} {x_mean}, ȳ = ({ys}) / {n} {y_mean}.",
+        "rg_sum": "suma",
+        "rg_slope": "Nachylenie = {sxy} / {sxx} {slope}. Wyraz wolny = {y_mean} − {slope_plain} · "
+        "{x_mean} {intercept}.",
+        "rg_header": ["Punkt", "Przewidywanie", "Błąd (przewidywanie − *y*)", "Błąd²"],
+        "rg_mse": "MSE = ({terms}) / {n} {value}.",
+        "rg_step": "**Jeden krok spadku gradientu.** Start: *w* = 0, *b* = 0, więc każde "
+        "przewidywanie to 0, a błąd to −*y*.",
+        "rg_grad_w": "gradient *w*",
+        "rg_grad_b": "gradient *b*",
+        "rg_after": "Po kroku: *w* = 0 − {rate} · ({gw}) {w}, *b* = 0 − {rate} · ({gb}) {b}.",
+        "gn_genes": "Sieć {sizes} ma {n} genów:",
+        "gn_gene": "Gen",
+        "gn_value": "Wartość",
+        "gn_decoded": "Po odkodowaniu każdy neuron bierze swoje wagi, a potem wyraz wolny:",
+        "gn_header": ["Neuron", "Geny", "Wagi", "Wyraz wolny"],
+        "gn_hidden": "ukryty {k}",
+        "gn_output": "wyjściowy",
+        "gn_run": "Sieć na wejściach XOR, z funkcją skoku (1, gdy *z* > 0, inaczej 0):",
+        "gn_z_hidden": "*z* ukrytego {k}",
+        "gn_z_output": "*z* wyjściowego",
+        "gn_out": "Wyjście",
+        "gn_right": "Dobrze?",
+        "gn_wrong": "Błędne wyjścia: {wrong} z {n}.",
+        "yes": "tak",
+        "no": "nie",
+        "mn_header": [
+            "Robot",
+            "Naprawa",
+            "Właściwa naprawa (etykieta)",
+            "Koszt naprawy",
+            "Usterka zostaje?",
+            "Stracone minuty",
+        ],  # fmt: skip
+        "mn_left": "tak, + {downtime}",
+        "mn_mean": "Średnio ({terms}) / {n} {value} min na robota.",
     },
     "en": {
         "robots": "Robots from the log and the new robot:",
@@ -211,6 +271,46 @@ _TEXT = {
         ],  # fmt: skip
         "sp_best": "The larger gain: the split {split}.",
         "sp_tie": "Both splits have the same gain.",
+        "rg_points": "Points (*x*, *y*):",
+        "rg_point": "Point",
+        "rg_rate": "Learning rate: {rate}.",
+        "rg_means": "**The line from the formula.** x̄ = ({xs}) / {n} {x_mean}, ȳ = ({ys}) / {n} "
+        "{y_mean}.",
+        "rg_sum": "sum",
+        "rg_slope": "Slope = {sxy} / {sxx} {slope}. Intercept = {y_mean} − {slope_plain} · "
+        "{x_mean} {intercept}.",
+        "rg_header": ["Point", "Prediction", "Error (prediction − *y*)", "Error²"],
+        "rg_mse": "MSE = ({terms}) / {n} {value}.",
+        "rg_step": "**One gradient step.** Start: *w* = 0, *b* = 0, so every prediction is 0 and "
+        "the error is −*y*.",
+        "rg_grad_w": "gradient of *w*",
+        "rg_grad_b": "gradient of *b*",
+        "rg_after": "After the step: *w* = 0 − {rate} · ({gw}) {w}, *b* = 0 − {rate} · ({gb}) {b}.",
+        "gn_genes": "The network {sizes} has {n} genes:",
+        "gn_gene": "Gene",
+        "gn_value": "Value",
+        "gn_decoded": "After decoding, each neuron takes its weights and then its bias:",
+        "gn_header": ["Neuron", "Genes", "Weights", "Bias"],
+        "gn_hidden": "hidden {k}",
+        "gn_output": "output",
+        "gn_run": "The network on the XOR inputs, with the step function (1 when *z* > 0, else 0):",
+        "gn_z_hidden": "*z* of hidden {k}",
+        "gn_z_output": "*z* of the output",
+        "gn_out": "Output",
+        "gn_right": "Right?",
+        "gn_wrong": "Wrong outputs: {wrong} of {n}.",
+        "yes": "yes",
+        "no": "no",
+        "mn_header": [
+            "Robot",
+            "Repair",
+            "Right repair (label)",
+            "Repair cost",
+            "Fault left?",
+            "Minutes lost",
+        ],  # fmt: skip
+        "mn_left": "yes, + {downtime}",
+        "mn_mean": "On average ({terms}) / {n} {value} min per robot.",
     },
 }
 
@@ -530,6 +630,147 @@ def render_split_table(params: dict[str, str]) -> str:
     return "\n\n".join(parts)
 
 
+# --- regression-steps ---------------------------------------------------------------------
+
+
+def _signed(value: float, lang: str) -> str:
+    """A number in parentheses when it is negative: (−3)."""
+    text = _plain(value, lang, 4)
+    return f"({text})" if value < 0 else text
+
+
+def render_regression_steps(params: dict[str, str]) -> str:
+    ex, lang, inputs = _setup("regression-steps", params)
+    text = _TEXT[lang]
+    plain = lambda v: _plain(v, lang, 4)  # noqa: E731
+    xs = [x for x, _ in ex.points]
+    ys = [y for _, y in ex.points]
+    n = len(xs)
+    rows = [[str(i), plain(x), plain(y)] for i, (x, y) in enumerate(ex.points, 1)]
+    parts = [
+        text["rg_points"],
+        _table([text["rg_point"], "*x*", "*y*"], rows),
+        text["rg_rate"].format(rate=plain(ex.rate)),
+    ]
+    if inputs:
+        return "\n\n".join(parts)
+    x_mean, y_mean = sum(xs) / n, sum(ys) / n
+    parts.append(text["rg_means"].format(
+        xs=" + ".join(plain(x) for x in xs), ys=" + ".join(plain(y) for y in ys), n=n,
+        x_mean=_eq(x_mean, lang, 4), y_mean=_eq(y_mean, lang, 4)))  # fmt: skip
+    table = []
+    for i, (x, y) in enumerate(ex.points, 1):
+        dx, dy = x - x_mean, y - y_mean
+        table.append([str(i), _num(dx, lang), _num(dy, lang), _num(dx * dy, lang),
+                      _num(dx * dx, lang)])  # fmt: skip
+    sxy = sum((x - x_mean) * (y - y_mean) for x, y in ex.points)
+    sxx = sum((x - x_mean) ** 2 for x in xs)
+    table.append([text["rg_sum"], "", "", _num(sxy, lang), _num(sxx, lang)])
+    parts.append(_table([text["rg_point"], "*x* − x̄", "*y* − ȳ", "(*x* − x̄)(*y* − ȳ)",
+                         "(*x* − x̄)²"], table))  # fmt: skip
+    slope, intercept = fit_line(xs, ys)
+    parts.append(text["rg_slope"].format(
+        sxy=plain(sxy), sxx=plain(sxx), slope=_eq(slope, lang, 4), slope_plain=plain(slope),
+        y_mean=plain(y_mean), x_mean=plain(x_mean), intercept=_eq(intercept, lang, 4)))  # fmt: skip
+    errors = [slope * x + intercept - y for x, y in ex.points]
+    parts.append(_table(text["rg_header"], [
+        [str(i), _num(slope * x + intercept, lang), _num(e, lang), _num(e * e, lang)]
+        for i, ((x, _), e) in enumerate(zip(ex.points, errors), 1)]))  # fmt: skip
+    squares = " + ".join(plain(e * e) for e in errors)
+    loss = sum(e * e for e in errors) / n
+    parts.append(text["rg_mse"].format(terms=squares, n=n, value=_eq(loss, lang, 4)))
+    first, second = regression_steps([((x,), y) for x, y in ex.points], ex.rate, 2)
+    w_terms = " + ".join(f"{_signed(-y, lang)} · {plain(x)}" for x, y in ex.points)
+    b_terms = " + ".join(_signed(-y, lang) for y in ys)
+    w_sum = -sum(x * y for x, y in ex.points)
+    b_sum = -sum(ys)
+    gw, gb = first.gradients[0], first.bias_gradient
+    lines = [
+        f"- {text['rg_grad_w']}: 2/{n} · ({w_terms}) = 2/{n} · {_signed(w_sum, lang)} "
+        f"{_eq(gw, lang, 4)};",
+        f"- {text['rg_grad_b']}: 2/{n} · ({b_terms}) = 2/{n} · {_signed(b_sum, lang)} "
+        f"{_eq(gb, lang, 4)}.",
+    ]
+    parts += [text["rg_step"], "\n".join(lines), text["rg_after"].format(
+        rate=plain(ex.rate), gw=plain(gw), gb=plain(gb), w=_eq(second.weights[0], lang, 4),
+        b=_eq(second.bias, lang, 4))]  # fmt: skip
+    return "\n\n".join(parts)
+
+
+# --- genome-table -------------------------------------------------------------------------
+
+
+def render_genome_table(params: dict[str, str]) -> str:
+    ex, lang, inputs = _setup("genome-table", params)
+    text = _TEXT[lang]
+    plain = lambda v: _plain(v, lang, 4)  # noqa: E731
+    genome = list(ex.genome)
+    sizes = "(" + ", ".join(str(s) for s in ex.sizes) + ")"
+    parts = [
+        text["gn_genes"].format(sizes=sizes, n=len(genome)),
+        _table(
+            [text["gn_gene"], *(str(i) for i in range(1, len(genome) + 1))],
+            [[text["gn_value"], *(plain(g) for g in genome)]],
+        ),  # fmt: skip
+    ]
+    if inputs:
+        return "\n\n".join(parts)
+    if len(ex.sizes) != 3 or ex.sizes[0] != 2 or ex.sizes[2] != 1:
+        raise LearningBlockError("genome-table draws networks (2, h, 1) on XOR")
+    hidden, output = decode(genome, ex.sizes)
+    rows, k = [], 1
+    for j, (weights, bias) in enumerate([*hidden, *output]):
+        name = text["gn_hidden"].format(k=j + 1) if j < len(hidden) else text["gn_output"]
+        end = k + len(weights)
+        rows.append([name, f"{k}–{end}", _point(weights, lang), plain(bias)])
+        k = end + 1
+    parts += [text["gn_decoded"], _table(text["gn_header"], rows), text["gn_run"]]
+    header = ["*x*₁", "*x*₂"]
+    for j in range(len(hidden)):
+        header += [text["gn_z_hidden"].format(k=j + 1), f"*h*{chr(0x2081 + j)}"]
+    header += [text["gn_z_output"], text["gn_out"], "XOR", text["gn_right"]]
+    table, wrong = [], 0
+    for x, target in zip(XOR_INPUTS, XOR_TARGETS):
+        row = [str(v) for v in x]
+        values = []
+        for weights, bias in hidden:
+            z = sum(w * v for w, v in zip(weights, x)) + bias
+            values.append(step_function(z))
+            row += [plain(z), str(step_function(z))]
+        ((weights, bias),) = output
+        z = sum(w * v for w, v in zip(weights, values)) + bias
+        out = step_function(z)
+        wrong += out != target
+        row += [plain(z), str(out), str(target), text["yes"] if out == target else text["no"]]
+        table.append(row)
+    parts += [_table(header, table), text["gn_wrong"].format(wrong=wrong, n=len(table))]
+    return "\n\n".join(parts)
+
+
+# --- minutes-table ------------------------------------------------------------------------
+
+
+def render_minutes_table(params: dict[str, str]) -> str:
+    ex, lang, inputs = _setup("minutes-table", params)
+    text = _TEXT[lang]
+    plain = lambda v: _plain(v, lang, 4)  # noqa: E731
+    header = text["mn_header"]
+    if inputs:
+        rows = [[str(i), _code(a), _code(label)] for i, (a, label) in enumerate(ex.pairs, 1)]
+        return _table(header[:3], rows)
+    rows, minutes = [], []
+    for i, (action, label) in enumerate(ex.pairs, 1):
+        lost = MINUTES[action][label]
+        left = lost > REPAIR_COSTS[action]
+        minutes.append(lost)
+        rows.append([str(i), _code(action), _code(label), plain(REPAIR_COSTS[action]),
+                     text["mn_left"].format(downtime=plain(DOWNTIME)) if left else text["no"],
+                     plain(lost)])  # fmt: skip
+    mean = text["mn_mean"].format(terms=" + ".join(plain(m) for m in minutes), n=len(minutes),
+                                  value=_eq(sum(minutes) / len(minutes), lang, 4))  # fmt: skip
+    return "\n\n".join([_table(header, rows), mean])
+
+
 RENDERERS = {
     "knn-table": render_knn_table,
     "confusion-table": render_confusion_table,
@@ -537,4 +778,7 @@ RENDERERS = {
     "perceptron-trace": render_perceptron_trace,
     "kmeans-step": render_kmeans_step,
     "split-table": render_split_table,
+    "regression-steps": render_regression_steps,
+    "genome-table": render_genome_table,
+    "minutes-table": render_minutes_table,
 }

@@ -266,3 +266,86 @@ def plot_elbow(ks: Sequence[int], values: Sequence[float], *, ax: Axes | None = 
     ax.set_ylabel("SSE", color=INK)
     ax.grid(axis="y", color=VISITED, linewidth=0.8)
     return ax
+
+
+def plot_routes(examples: Sequence, *, ax: Axes | None = None) -> Axes:
+    """The energy of each route against its length; the darker the point, the heavier
+    the load."""
+    import matplotlib.pyplot as plt
+    from matplotlib.colors import LinearSegmentedColormap
+
+    ax = _axes(ax, (7, 4))
+    lengths = [f[0] for f, _ in examples]
+    loads = [f[1] for f, _ in examples]
+    energies = [e for _, e in examples]
+    blues = plt.get_cmap("Blues")
+    shades = LinearSegmentedColormap.from_list(
+        "load", [blues(0.25 + 0.75 * i / 10) for i in range(11)]
+    )
+    points = ax.scatter(lengths, energies, c=loads, cmap=shades, vmin=0, vmax=30, s=18,
+                        edgecolors=SURFACE, linewidths=0.4)  # fmt: skip
+    bar = plt.colorbar(points, ax=ax)
+    bar.set_label("load [kg]", color=INK)
+    bar.ax.tick_params(colors=OBSTACLE)
+    ax.set_xlabel("length [m]", color=INK)
+    ax.set_ylabel("energy [Wh]", color=INK)
+    ax.grid(color=VISITED, linewidth=0.8)
+    return ax
+
+
+def plot_mse_curves(
+    runs: Mapping[str, Sequence[float]], *, ax: Axes | None = None, log: bool = True
+) -> Axes:
+    """The MSE of each run against the epoch, from epoch 0; a run that diverges is drawn
+    until its last value below 10¹²."""
+    import math
+
+    ax = _axes(ax, (7, 3.8))
+    for k, (name, history) in enumerate(runs.items()):
+        finite = []
+        for value in history:
+            if not math.isfinite(value) or value > 1e12:
+                break
+            finite.append(value)
+        ax.plot(range(len(finite)), finite, color=LINE_COLOURS[(k + 1) % 5], linewidth=2,
+                label=name)  # fmt: skip
+    if log:
+        ax.set_yscale("log")
+    ax.set_xlabel("epoch", color=INK)
+    ax.set_ylabel("MSE", color=INK)
+    ax.grid(axis="y", color=VISITED, linewidth=0.8)
+    ax.legend(frameon=False, fontsize=8)
+    return ax
+
+
+def plot_residuals(
+    predictions: Sequence[float],
+    targets: Sequence[float],
+    against: Sequence[float],
+    *,
+    xlabel: str,
+    ax: Axes | None = None,
+) -> Axes:
+    """The residuals (target − prediction) against another quantity, with the zero line."""
+    ax = _axes(ax, (6.5, 3.6))
+    residuals = [t - p for p, t in zip(predictions, targets, strict=True)]
+    ax.scatter(against, residuals, color=LINE_COLOURS[1], s=14, edgecolors=SURFACE,
+               linewidths=0.4)  # fmt: skip
+    ax.axhline(0, color=OBSTACLE, linewidth=1)
+    ax.set_xlabel(xlabel, color=INK)
+    ax.set_ylabel("residual [Wh]", color=INK)
+    ax.grid(color=VISITED, linewidth=0.8)
+    return ax
+
+
+def plot_generations(runs: Mapping[str, Sequence[float]], *, ax: Axes | None = None) -> Axes:
+    """The smallest loss of each population against the generation."""
+    ax = _axes(ax, (7, 3.8))
+    for k, (name, history) in enumerate(runs.items()):
+        ax.plot(range(len(history)), history, color=LINE_COLOURS[(k + 1) % 5], linewidth=2,
+                label=name)  # fmt: skip
+    ax.set_xlabel("generation", color=INK)
+    ax.set_ylabel("smallest loss", color=INK)
+    ax.grid(axis="y", color=VISITED, linewidth=0.8)
+    ax.legend(frameon=False, fontsize=8)
+    return ax

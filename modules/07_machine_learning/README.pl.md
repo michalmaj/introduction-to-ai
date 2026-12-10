@@ -14,6 +14,8 @@ Po tym module:
 - zaimplementujesz perceptron i przejście sieci w przód oraz wyjaśnisz, dlaczego do XOR potrzebna jest warstwa ukryta;
 - porównasz model wyuczony z danych z regułami pisanymi ręcznie: trafność, rzadkie przypadki, wyjaśnienie, utrzymanie i odpowiedzialność.
 
+Po lekcjach opcjonalnych dodatkowo pogrupujesz dane bez etykiet, zbudujesz drzewo decyzyjne, dopasujesz model regresji spadkiem gradientu i dobierzesz wagi sieci algorytmem genetycznym.
+
 ## Lekcje
 
 Listę lekcji modułu, ich zależności i stan przygotowania znajdziesz w [mapie kursu](../../COURSE_MAP.pl.md).
@@ -27,15 +29,15 @@ Lekcje core rób po kolei:
 Lekcje opcjonalne, po lekcji 7.3, w dowolnej kolejności:
 
 - **7.4** uczy się bez etykiet: Twój k-means grupuje 600 pobrań towaru z hali i wybiera miejsca stanowisk pakowania, a eksperymenty pokazują minima lokalne, łokieć i różnicę między linią prostą a drogą między regałami;
-- **7.5** wraca do dziennika serwisu: Twoje drzewo decyzyjne uczy się reguł w rodzaju tych, które pisał technik, a eksperymenty zapisują je w jego formacie i porównują z kNN.
-
-Lekcje regresji liniowej (7.6) i neuroewolucji (7.7, która wymaga też lekcji 4.2) są w przygotowaniu.
+- **7.5** wraca do dziennika serwisu: Twoje drzewo decyzyjne uczy się reguł w rodzaju tych, które pisał technik, a eksperymenty zapisują je w jego formacie i porównują z kNN;
+- **7.6** przewiduje liczbę zamiast etykiety: Twój model liniowy szacuje energię trasy dostawy ze wzoru i spadkiem gradientu, a eksperymenty pokazują krok uczenia, standaryzację i reszty, które wskazują brakującą cechę;
+- **7.7** wymaga też lekcji 4.2: Twój algorytm genetyczny dobiera wagi sieci bez gradientu, najpierw dla XOR, a potem dla klasyfikatora napraw uczonego wprost na straconych minutach.
 
 ## Dziennik serwisu
 
 Dane leżą w `data/robots/`: `measurements_train.csv` (2000 robotów do uczenia), `measurements_test.csv` (1000 innych do sprawdzenia) i `technician.txt` (reguły technika). Roboty wylosowano raz z sieci diagnostyki z lekcji 6.2, z tymi samymi usterkami i naprawami co w lekcji 6.6, a pomiary zależą od usterek z losowym szumem. Dzięki temu da się sprawdzać wyniki, ale prawdziwy dziennik byłby bardziej nieporządny: z błędami pomiaru, brakami i pomyłkami w etykietach. Lekcje modułu 7 same przedstawiają roboty i ich usterki, więc moduł 6 nie jest wymagany.
 
-Lekcja 7.4 używa innego dziennika: `data/picks/picks.csv` to 600 pobrań towaru na mapie hali `picking` z modułu 4. Pobrania też wylosowano raz, z kilkoma miejscami, w których towar pobiera się częściej.
+Lekcja 7.4 używa innego dziennika: `data/picks/picks.csv` to 600 pobrań towaru na mapie hali `picking` z modułu 4. Pobrania też wylosowano raz, z kilkoma miejscami, w których towar pobiera się częściej. Lekcja 7.6 używa tras dostaw: `data/routes/routes_train.csv` (300 tras do uczenia) i `routes_test.csv` (200 innych), z długością, ładunkiem i zużytą energią, losowanych ze wzoru z szumem pomiaru. Lekcja 7.7 wraca do dziennika serwisu.
 
 ## Czego ten moduł nie obejmuje
 

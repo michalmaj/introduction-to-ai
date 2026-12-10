@@ -322,6 +322,7 @@ Keep `labels = None` and a counter `updates = 0`. In a loop `while updates < max
 
 - After your own attempt, compare with the solution and the answers in [solutions/07_machine_learning/04_k_means/](../../../solutions/07_machine_learning/04_k_means/).
 - [Lesson 7.5](../05_decision_trees/README.md) goes back to the service log and learns a decision tree from it: rules like the ones the technician wrote.
+- [Lesson 7.6](../06_linear_regression/README.md) predicts a number instead of a group or a label, and [lesson 7.7](../07_neuroevolution/README.md) chooses the weights of a network with a genetic algorithm.
 
 ## References
 

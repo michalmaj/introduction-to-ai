@@ -254,6 +254,74 @@ def split_exercise() -> SplitExample:
     )
 
 
+@dataclass(frozen=True)
+class RegressionExample:
+    """Points (x, y) for one feature and the rate of one gradient step from 0."""
+
+    points: tuple[tuple[float, float], ...]
+    rate: float
+
+
+def regression_worked() -> RegressionExample:
+    """Four short routes: length in tens of metres, energy in Wh."""
+    return RegressionExample(points=((1.0, 1.0), (2.0, 3.0), (4.0, 4.0), (5.0, 6.0)), rate=0.05)
+
+
+def regression_exercise() -> RegressionExample:
+    """Part A of lesson 7.6: three points."""
+    return RegressionExample(points=((1.0, 2.0), (2.0, 3.0), (3.0, 5.0)), rate=0.1)
+
+
+@dataclass(frozen=True)
+class GenomeExample:
+    """A genome and the layer sizes of its network."""
+
+    genome: tuple[float, ...]
+    sizes: tuple[int, ...]
+
+
+def genome_worked() -> GenomeExample:
+    """A 2–2–1 network whose hidden neurons copy x₁ and x₂ and whose output is OR."""
+    return GenomeExample(genome=(1, 0, -0.5, 0, 1, -0.5, 1, 1, -0.5), sizes=(2, 2, 1))
+
+
+def genome_exercise() -> GenomeExample:
+    """Part A of lesson 7.7: a 2–2–1 network to decode and run on XOR by hand."""
+    return GenomeExample(genome=(2, 1, -1, 1, 1, -2, 1, -1, 0), sizes=(2, 2, 1))
+
+
+@dataclass(frozen=True)
+class MinutesExample:
+    """Robots as (action, label) pairs: the repair chosen and the right repair."""
+
+    pairs: tuple[tuple[str, str], ...]
+
+
+def minutes_worked() -> MinutesExample:
+    """Four robots: a right repair, an unneeded one, a missed fault and a full service."""
+    return MinutesExample(
+        pairs=(
+            ("replace_battery", "replace_battery"),
+            ("repair_charger", "wait"),
+            ("wait", "reduce_load"),
+            ("full_service", "repair_charger"),
+        )
+    )
+
+
+def minutes_exercise() -> MinutesExample:
+    """Part A of lesson 7.7: five robots."""
+    return MinutesExample(
+        pairs=(
+            ("reduce_load", "wait"),
+            ("wait", "replace_battery"),
+            ("full_service", "reduce_load"),
+            ("replace_battery", "full_service"),
+            ("reduce_load", "reduce_load"),
+        )
+    )
+
+
 LEARNING_EXAMPLES: dict[str, Callable[[], object]] = {
     "knn_worked": knn_worked,
     "knn_exercise": knn_exercise,
@@ -268,6 +336,12 @@ LEARNING_EXAMPLES: dict[str, Callable[[], object]] = {
     "kmeans_exercise": kmeans_exercise,
     "split_worked": split_worked,
     "split_exercise": split_exercise,
+    "regression_worked": regression_worked,
+    "regression_exercise": regression_exercise,
+    "genome_worked": genome_worked,
+    "genome_exercise": genome_exercise,
+    "minutes_worked": minutes_worked,
+    "minutes_exercise": minutes_exercise,
 }
 
 LEARNING_EXERCISES = {
@@ -277,5 +351,8 @@ LEARNING_EXERCISES = {
     "perceptron_exercise",
     "kmeans_exercise",
     "split_exercise",
+    "regression_exercise",
+    "genome_exercise",
+    "minutes_exercise",
 }
 """Examples whose results are Part A answers: blocks show them only with ``show=inputs``."""

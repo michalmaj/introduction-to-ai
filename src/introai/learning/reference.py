@@ -7,7 +7,10 @@
   and ``epochs_used``), ``forward``;
 - 7.4: ``assign``, ``update_centroids``, ``sse``, ``k_means`` (with ``kmeans_steps``, its
   trace);
-- 7.5: ``entropy``, ``information_gain``, ``thresholds``, ``best_split``, ``build_tree``.
+- 7.5: ``entropy``, ``information_gain``, ``thresholds``, ``best_split``, ``build_tree``;
+- 7.6: ``predict``, ``mse``, ``fit_line``, ``gradient_descent`` (with ``regression_steps``,
+  its trace);
+- 7.7: ``decode`` (with ``genome_length``), ``minutes_lost``, ``mutate``, ``evolve``.
 
 An example is a pair ``(features, label)``: a tuple of numbers and a string. Lesson
 ``task.py`` files never import the function the student writes from here; tests and
@@ -17,10 +20,12 @@ notebooks do.
 from __future__ import annotations
 
 import math
+import random
 from collections import Counter
 from collections.abc import Callable, Sequence
 from dataclasses import dataclass
 
+from introai.learning.evolution import MINUTES
 from introai.learning.tree import Leaf, Split
 
 Example = tuple[Sequence[float], str]
@@ -370,3 +375,162 @@ def build_tree(examples: Sequence[Example], max_depth: int) -> Leaf | Split:
         build_tree(left, max_depth - 1),
         build_tree(right, max_depth - 1),
     )
+
+
+# --- 7.6: linear regression -------------------------------------------------------------
+
+Target = tuple[Sequence[float], float]
+
+
+def predict(weights: Sequence[float], bias: float, features: Sequence[float]) -> float:
+    """Σ wⱼ · xⱼ + b."""
+    return sum(w * x for w, x in zip(weights, features, strict=True)) + bias
+
+
+def mse(weights: Sequence[float], bias: float, examples: Sequence[Target]) -> float:
+    """The mean of (prediction − target)² over the examples."""
+    errors = [predict(weights, bias, features) - target for features, target in examples]
+    return sum(e * e for e in errors) / len(errors)
+
+
+def fit_line(xs: Sequence[float], ys: Sequence[float]) -> tuple[float, float]:
+    """(slope, intercept) of the least-squares line through the points (x, y)."""
+    n = len(xs)
+    x_mean, y_mean = sum(xs) / n, sum(ys) / n
+    spread = sum((x - x_mean) * (x - x_mean) for x in xs)
+    if spread == 0:
+        raise ValueError("fit_line needs at least two different x values")
+    slope = sum((x - x_mean) * (y - y_mean) for x, y in zip(xs, ys, strict=True)) / spread
+    return slope, y_mean - slope * x_mean
+
+
+@dataclass(frozen=True)
+class RegressionStep:
+    """One epoch of gradient descent: the parameters at its start, their MSE and the
+    gradients computed from them."""
+
+    weights: list[float]
+    bias: float
+    mse: float
+    gradients: list[float]
+    bias_gradient: float
+
+
+def regression_steps(examples: Sequence[Target], rate: float, epochs: int) -> list[RegressionStep]:
+    """The trace of ``gradient_descent``: one step per epoch."""
+    n = len(examples)
+    m = len(examples[0][0])
+    weights, bias = [0.0] * m, 0.0
+    steps = []
+    for _ in range(epochs):
+        errors = [predict(weights, bias, f) - y for f, y in examples]
+        gradients = [2 / n * sum(e * f[j] for e, (f, _) in zip(errors, examples)) for j in range(m)]
+        bias_gradient = 2 / n * sum(errors)
+        loss = sum(e * e for e in errors) / n
+        steps.append(RegressionStep(list(weights), bias, loss, gradients, bias_gradient))
+        weights = [w - rate * g for w, g in zip(weights, gradients)]
+        bias = bias - rate * bias_gradient
+    return steps
+
+
+def gradient_descent(
+    examples: Sequence[Target], rate: float, epochs: int
+) -> tuple[list[float], float, list[float]]:
+    """Weights and bias from 0, ``epochs`` steps of full-batch gradient descent on the
+    MSE; all parameters move at once. Returns the weights, the bias and the MSE before
+    the first epoch and after each one."""
+    n = len(examples)
+    m = len(examples[0][0])
+    weights, bias = [0.0] * m, 0.0
+    history = []
+    for epoch in range(epochs + 1):
+        errors = [predict(weights, bias, f) - y for f, y in examples]
+        history.append(sum(e * e for e in errors) / n)
+        if epoch == epochs:
+            break
+        gradients = [2 / n * sum(e * f[j] for e, (f, _) in zip(errors, examples)) for j in range(m)]
+        bias_gradient = 2 / n * sum(errors)
+        weights = [w - rate * g for w, g in zip(weights, gradients)]
+        bias = bias - rate * bias_gradient
+    return weights, bias, history
+
+
+# --- 7.7: neuroevolution ----------------------------------------------------------------
+
+Genome = list[float]
+
+
+def genome_length(sizes: Sequence[int]) -> int:
+    """The number of genes of a network with layer sizes such as (2, 2, 1): each neuron
+    has one weight per input and a bias."""
+    return sum((n_in + 1) * n_out for n_in, n_out in zip(sizes, sizes[1:]))
+
+
+def decode(genome: Sequence[float], sizes: Sequence[int]) -> list:
+    """The network of 7.3 for layer sizes such as (2, 2, 1): layer by layer, neuron by
+    neuron, each neuron's weights and then its bias."""
+    needed = genome_length(sizes)
+    if len(genome) != needed:
+        raise ValueError(f"sizes {tuple(sizes)} need {needed} genes, the genome has {len(genome)}")
+    network, k = [], 0
+    for n_in, n_out in zip(sizes, sizes[1:]):
+        layer = []
+        for _ in range(n_out):
+            layer.append((tuple(genome[k : k + n_in]), genome[k + n_in]))
+            k += n_in + 1
+        network.append(layer)
+    return network
+
+
+def minutes_lost(actions: Sequence[str], labels: Sequence[str]) -> float:
+    """The mean minutes lost: each repair's cost, plus the downtime when a fault remains."""
+    if len(actions) != len(labels) or not actions:
+        raise ValueError("minutes_lost needs one action per label, and at least one robot")
+    return sum(MINUTES[a][label] for a, label in zip(actions, labels)) / len(actions)
+
+
+def mutate(genome: Sequence[float], rate: float, scale: float, rng: random.Random) -> Genome:
+    """A new genome: each gene, with probability ``rate``, gets gauss(0, scale) added."""
+    return [g + rng.gauss(0, scale) if rng.random() < rate else g for g in genome]
+
+
+def _smallest(losses: Sequence[float], indices: Sequence[int]) -> int:
+    winner = indices[0]
+    for i in indices[1:]:
+        if losses[i] < losses[winner]:
+            winner = i
+    return winner
+
+
+def evolve(
+    fitness: Callable[[Genome], float],
+    size: int,
+    rng: random.Random,
+    population_size: int,
+    generations: int,
+    rate: float,
+    scale: float,
+    tournament_size: int = 3,
+) -> tuple[Genome, list[float]]:
+    """A genetic algorithm on real genes that minimizes ``fitness``.
+
+    Genes start as gauss(0, 1). Each generation keeps a copy of the best genome (the
+    elite); every other child comes from two tournaments, uniform crossover and
+    ``mutate``. Every genome of every population is evaluated once. Returns the best
+    genome of the last population and the smallest loss of each population.
+    """
+    population = [[rng.gauss(0, 1) for _ in range(size)] for _ in range(population_size)]
+    losses = [fitness(g) for g in population]
+    history = [min(losses)]
+    everyone = range(population_size)
+    for _ in range(generations):
+        children = [list(population[_smallest(losses, everyone)])]
+        while len(children) < population_size:
+            a = population[_smallest(losses, rng.sample(everyone, tournament_size))]
+            b = population[_smallest(losses, rng.sample(everyone, tournament_size))]
+            child = [x if rng.random() < 0.5 else y for x, y in zip(a, b)]
+            children.append(mutate(child, rate, scale, rng))
+        population = children
+        losses = [fitness(g) for g in population]
+        history.append(min(losses))
+    return list(population[_smallest(losses, everyone)]), history

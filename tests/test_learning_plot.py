@@ -11,13 +11,18 @@ from introai.learning.plot import (  # noqa: E402
     plot_accuracy_curves,
     plot_decision_regions,
     plot_elbow,
+    plot_generations,
     plot_losses,
+    plot_mse_curves,
     plot_perceptron,
     plot_picks,
+    plot_residuals,
     plot_robots,
+    plot_routes,
 )
 from introai.learning.reference import knn_classify  # noqa: E402
 from introai.learning.robots import LABELS, measurements_train  # noqa: E402
+from introai.learning.routes import routes_train  # noqa: E402
 from introai.learning.stations import picking_map, picks  # noqa: E402
 from introai.probability.plot import LINE_COLOURS  # noqa: E402
 
@@ -127,3 +132,33 @@ def test_plot_picks_with_clusters_and_stations():
 def test_plot_elbow():
     ax = plot_elbow([1, 2, 3], [100.0, 40.0, 30.0])
     assert len(ax.lines) == 1 and ax.get_xlabel() == "k"
+
+
+def test_plot_routes():
+    ax = plot_routes(routes_train())
+    assert len(ax.collections) == 1
+    assert "length" in ax.get_xlabel() and "energy" in ax.get_ylabel()
+
+
+def test_plot_mse_curves_start_at_epoch_zero_and_stop_at_divergence():
+    ax = plot_mse_curves({"0.1": [9.0, 4.0, 2.0], "1.1": [9.0, 30.0, float("inf"), float("nan")]})
+    assert len(ax.lines) == 2
+    assert list(ax.lines[0].get_xdata()) == [0, 1, 2]
+    assert list(ax.lines[1].get_xdata()) == [0, 1]
+    assert ax.get_yscale() == "log"
+    plt.close("all")
+    ax = plot_mse_curves({"7e-05": [9.0, 30.0, 1e15, 1e200]})
+    assert list(ax.lines[0].get_xdata()) == [0, 1]  # a diverging run stops before 1e12
+
+
+def test_plot_residuals():
+    ax = plot_residuals(
+        [1.0, 2.0, 3.0], [1.5, 1.0, 3.0], [10.0, 20.0, 30.0], xlabel="length × load"
+    )
+    assert len(ax.collections) == 1 and len(ax.lines) == 1  # the points and the zero line
+    assert list(ax.collections[0].get_offsets()[:, 1]) == [0.5, -1.0, 0.0]
+
+
+def test_plot_generations():
+    ax = plot_generations({"seed 0": [3.0, 2.0, 2.0, 1.0], "seed 1": [4.0, 1.0]})
+    assert len(ax.lines) == 2 and ax.get_xlabel() == "generation"

@@ -317,7 +317,7 @@ Najpierw sprawdź pustą listę i trzy warunki liścia. Najczęstszą etykietę 
 ## Co dalej
 
 - Po własnej próbie porównaj się z rozwiązaniem i odpowiedziami w [solutions/07_machine_learning/05_decision_trees/](../../../solutions/07_machine_learning/05_decision_trees/).
-- Lekcje opcjonalne 7.6 (regresja liniowa) i 7.7 (neuroewolucja) są w przygotowaniu.
+- [Lekcja 7.6](../06_linear_regression/README.pl.md) przewiduje liczbę zamiast etykiety, a [lekcja 7.7](../07_neuroevolution/README.pl.md) uczy klasyfikator napraw wprost na straconych minutach.
 
 ## Bibliografia
 

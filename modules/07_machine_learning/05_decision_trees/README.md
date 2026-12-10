@@ -317,7 +317,7 @@ First check for an empty list and the three leaf conditions. To find the most co
 ## What next
 
 - After your own attempt, compare with the solution and the answers in [solutions/07_machine_learning/05_decision_trees/](../../../solutions/07_machine_learning/05_decision_trees/).
-- Optional lessons 7.6 (linear regression) and 7.7 (neuroevolution) are in preparation.
+- [Lesson 7.6](../06_linear_regression/README.md) predicts a number instead of a label, and [lesson 7.7](../07_neuroevolution/README.md) trains a repair classifier directly on the minutes lost.
 
 ## References
 

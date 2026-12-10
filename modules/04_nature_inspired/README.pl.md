@@ -36,5 +36,5 @@ Lekcje opcjonalne, po lekcji 4.3:
 ## Dokąd to prowadzi
 
 - **Lekcja opcjonalna [4.7](07_metaphor_zoo/README.pl.md), krytycznie o „zoo metafor”.** Wraca do uczciwego porównywania metod: twierdzenie no free lunch mówi, że uśredniona po wszystkich problemach żadna metoda nie jest lepsza od innej.
-- **[Moduł 7](../07_machine_learning/README.pl.md), uczenie maszynowe.** Lekcja opcjonalna 7.7 dobiera wagi perceptronu algorytmem genetycznym zamiast reguły uczenia.
+- **[Moduł 7](../07_machine_learning/README.pl.md), uczenie maszynowe.** Lekcja opcjonalna [7.7](../07_machine_learning/07_neuroevolution/README.pl.md) dobiera wagi sieci neuronowej algorytmem genetycznym zamiast spadku gradientu.
 - **Moduł 8, uczenie ze wzmocnieniem.** Kompromis między eksploracją a eksploatacją, który w tym module regulują temperatura, mutacja i parowanie feromonu, wraca tam jako główny problem uczącego się agenta.
