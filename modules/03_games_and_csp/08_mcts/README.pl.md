@@ -57,7 +57,7 @@ $$
 \text{UCB1}(n) = \frac{U(n)}{N(n)} + c \cdot \sqrt{\frac{\ln N(\text{PARENT}(n))}{N(n)}}.
 $$
 
-Pierwszy składnik odpowiada za eksploatację: to średni wynik ruchu. Drugi odpowiada za eksplorację: rośnie, gdy rodzica odwiedzano często, a samo dziecko rzadko. Stała *c* ustala proporcje między nimi. Teoria podpowiada *c* = √2 i tej wartości używamy domyślnie. Wzór pochodzi z problemu wielorękiego bandyty, do którego wrócimy w lekcji 8.1.
+Pierwszy składnik odpowiada za eksploatację: to średni wynik ruchu. Drugi odpowiada za eksplorację: rośnie, gdy rodzica odwiedzano często, a samo dziecko rzadko. Stała *c* ustala proporcje między nimi. Teoria podpowiada *c* = √2 i tej wartości używamy domyślnie. Wzór pochodzi z problemu wielorękiego bandyty, do którego wrócimy w [lekcji 8.1](../../08_reinforcement_learning/01_bandits/README.pl.md).
 
 ### Pseudokod
 
@@ -384,7 +384,7 @@ Sprawdź po kolei: czy `select` schodzi w głąb, a nie tylko o jeden poziom; cz
 ## Co dalej
 
 - Po własnej próbie porównaj się z rozwiązaniem i odpowiedziami w [solutions/03_games_and_csp/08_mcts/](../../../solutions/03_games_and_csp/08_mcts/).
-- To ostatnia lekcja o grach. Kompromis między eksploracją a eksploatacją wraca w module 8, w lekcji 8.1 o wielorękich bandytach, skąd pochodzi wzór UCB1.
+- To ostatnia lekcja o grach. Kompromis między eksploracją a eksploatacją wraca w module 8, w [lekcji 8.1](../../08_reinforcement_learning/01_bandits/README.pl.md) o wielorękich bandytach, skąd pochodzi wzór UCB1.
 
 ## Bibliografia
 

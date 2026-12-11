@@ -69,7 +69,7 @@ Dobra odpowiedź zawiera:
 
 ### 4. Reguła zbyt ostrożna
 
-Reguła liczy, że wjazd daje jedno pole. Suche pole otwiera jednak drogę do kolejnych pól, często wielu. Prawdziwy zysk z wjazdu jest więc większy niż 1 i próg też powinien być wyższy. W eksperymencie 3 przy *C* = 5 reguła daje próg około 0,17. Pola z granicy mają ryzyko 0 albo co najmniej 0,2, więc z tym progiem robot nie ryzykuje wcale i zdobywa średnio 10,1 nowego pola. Próg 0,33 daje wynik 11,9. Przy *C* = 20 i 100 zwarcie jest tak drogie, że nawet zysk wielu pól go nie równoważy, i reguła ma rację. Lepsza decyzja musiałaby oszacować wartość przyszłych ruchów, czyli liczyć ciąg decyzji, a nie jedną. Tym zajmuje się moduł 8.
+Reguła liczy, że wjazd daje jedno pole. Suche pole otwiera jednak drogę do kolejnych pól, często wielu. Prawdziwy zysk z wjazdu jest więc większy niż 1 i próg też powinien być wyższy. W eksperymencie 3 przy *C* = 5 reguła daje próg około 0,17. Pola z granicy mają ryzyko 0 albo co najmniej 0,2, więc z tym progiem robot nie ryzykuje wcale i zdobywa średnio 10,1 nowego pola. Próg 0,33 daje wynik 11,9. Przy *C* = 20 i 100 zwarcie jest tak drogie, że nawet zysk wielu pól go nie równoważy, i reguła ma rację. Lepsza decyzja musiałaby oszacować wartość przyszłych ruchów, czyli liczyć ciąg decyzji, a nie jedną. Tym zajmuje się [moduł 8](../../../modules/08_reinforcement_learning/README.pl.md).
 
 Dobra odpowiedź zawiera:
 

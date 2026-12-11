@@ -99,7 +99,7 @@ Ewolucja też utyka. W przebiegu z ziarnem 4 najmniejsza strata zatrzymuje się 
 Ewolucja wag ma sens, gdy:
 
 - **cel nie ma gradientu:** jak stracone minuty, liczba wygranych gier albo wynik decyzji „tak albo nie”;
-- **ocena pochodzi z symulacji:** robot jeździ po magazynie, a ocena to wynik całego przejazdu. Tego rodzaju uczeniem z nagród zajmuje się moduł 8;
+- **ocena pochodzi z symulacji:** robot jeździ po magazynie, a ocena to wynik całego przejazdu. Tego rodzaju uczeniem z nagród zajmuje się [moduł 8](../../08_reinforcement_learning/README.pl.md);
 - **sieć jest mała,** więc liczba ocen jest do przyjęcia.
 
 Spadek gradientu wygrywa, gdy strata jest gładka (np. suma kwadratów albo entropia krzyżowa) i wag jest dużo. Dlatego duże sieci uczy się gradientem.
@@ -334,7 +334,7 @@ Trzymaj listę strat równoległą do populacji i licz ją raz na pokolenie. Eli
 ## Co dalej
 
 - Po własnej próbie porównaj się z rozwiązaniem i odpowiedziami w [solutions/07_machine_learning/07_neuroevolution/](../../../solutions/07_machine_learning/07_neuroevolution/).
-- To ostatnia lekcja modułu 7. Moduł 8 zajmuje się uczeniem ze wzmocnieniem: robot uczy się z nagród za całe przejazdy, a nie z etykiet.
+- To ostatnia lekcja modułu 7. [Moduł 8](../../08_reinforcement_learning/README.pl.md) zajmuje się uczeniem ze wzmocnieniem: robot uczy się z nagród za całe przejazdy, a nie z etykiet.
 
 ## Bibliografia
 

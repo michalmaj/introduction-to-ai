@@ -93,8 +93,8 @@ Plik generowany z `course.toml` — nie edytuj go ręcznie. Lekcje **core** twor
 
 | ID | Lekcja | Rodzaj | Wymaga | Status |
 |---|---|---|---|---|
-| 8.1 | Eksploracja i eksploatacja: wielorękie bandyty | core | 2.5, 6.3 | w przygotowaniu |
-| 8.2 | MDP i Q-learning | core | 8.1 | w przygotowaniu |
+| 8.1 | [Eksploracja i eksploatacja: wielorękie bandyty](modules/08_reinforcement_learning/01_bandits/README.pl.md) | core | 2.5, 6.3 | gotowa |
+| 8.2 | [MDP i Q-learning](modules/08_reinforcement_learning/02_q_learning/README.pl.md) | core | 8.1 | gotowa |
 | 8.3 | Iteracja wartości | opcjonalna | 8.2 | w przygotowaniu |
 | 8.4 | Kształtowanie nagrody i niezamierzone zachowania | opcjonalna | 8.2 | w przygotowaniu |
 

@@ -128,7 +128,7 @@ function REPAIR-UTILITY(repair, faults, downtime) returns a number
 
 - **Skąd użyteczności.** Koszty napraw i przestoju ktoś musi ustalić, a od nich zależy każda decyzja (eksperymenty 1 i 5). Kierownik zmiany, serwisant i klient magazynu mogą wyceniać ten sam przestój zupełnie inaczej.
 - **Kto ponosi ryzyko.** Zasada MEU sumuje straty i zyski tak, jakby należały do jednego agenta. Gdy robot jeździ obok ludzi, koszt jego pomyłki ponosi ktoś inny niż ten, kto ustala użyteczności. Do tego wróci moduł 9 o odpowiedzialnej AI.
-- **Jedna decyzja zamiast ciągu decyzji.** Tutaj agent wybiera raz. Robot w hali decyduje ruch po ruchu, a wartość ruchu zależy od kolejnych ruchów. Takimi decyzjami zajmie się moduł 8. Czasem też lepiej najpierw coś sprawdzić, a dopiero potem decydować. To wartość informacji z opcjonalnej lekcji 6.5.
+- **Jedna decyzja zamiast ciągu decyzji.** Tutaj agent wybiera raz. Robot w hali decyduje ruch po ruchu, a wartość ruchu zależy od kolejnych ruchów. Takimi decyzjami zajmie się [moduł 8](../../08_reinforcement_learning/README.pl.md). Czasem też lepiej najpierw coś sprawdzić, a dopiero potem decydować. To wartość informacji z opcjonalnej lekcji 6.5.
 - **Prawdopodobieństwa z modelu.** Decyzja jest tak dobra jak tablice sieci. Eksperyment 4 sprawdza, jak bardzo zależy od ich błędów.
 
 ## Prześledź ręcznie
@@ -313,7 +313,7 @@ Usterki, które zostają po naprawie, to `faults - repair.fixes`. Jeśli ten zbi
   - [6.4 Lokalizacja robota filtrem Bayesa](../04_bayes_filter/README.pl.md): robot ustala, gdzie jest, z zawodnego ruchu i zawodnego czujnika;
   - [6.5 Wartość informacji](../05_value_of_information/README.pl.md): kiedy przed naprawą opłaca się test;
   - [6.6 Naiwny klasyfikator Bayesa](../06_naive_bayes/README.pl.md): diagnoza nauczona z danych zamiast z gotowej sieci.
-- Dalej moduł 7 pokazuje uczenie z danych, a moduł 8 decyzje podejmowane po kolei, krok po kroku.
+- Dalej moduł 7 pokazuje uczenie z danych, a [moduł 8](../../08_reinforcement_learning/README.pl.md) decyzje podejmowane po kolei, krok po kroku.
 
 ## Bibliografia
 

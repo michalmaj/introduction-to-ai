@@ -30,4 +30,4 @@ Moduł ma dwie części z lekcjami core, które można robić w dowolnej kolejno
 ## Dokąd to prowadzi
 
 - **[Moduł 4](../04_nature_inspired/README.pl.md), algorytmy inspirowane naturą.** Przeszukiwanie lokalne ocenia stany funkcją celu, podobnie jak funkcja oceny ocenia pozycję w grze, i nie szuka drogi do celu. Harmonogram dostaw z lekcji o ograniczeniach wraca tam w [lekcji 4.5](../04_nature_inspired/05_ga_for_scheduling/README.pl.md), rozwiązywany algorytmem genetycznym.
-- **Moduł 8, uczenie ze wzmocnieniem.** Przeszukiwanie drzewa metodą Monte Carlo (lekcja 3.8) wybiera ruchy, ważąc to, co już wiadomo, i to, czego warto jeszcze spróbować. Ten sam dylemat eksploracji i eksploatacji otwiera moduł 8.
+- **[Moduł 8](../08_reinforcement_learning/README.pl.md), uczenie ze wzmocnieniem.** Przeszukiwanie drzewa metodą Monte Carlo (lekcja 3.8) wybiera ruchy, ważąc to, co już wiadomo, i to, czego warto jeszcze spróbować. Ten sam dylemat eksploracji i eksploatacji otwiera moduł 8.

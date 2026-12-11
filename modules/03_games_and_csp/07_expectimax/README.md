@@ -351,7 +351,7 @@ Add a dictionary `solved = {}` inside `expectiminimax_search`, before the helper
 ## What next
 
 - After your own attempt, compare with the solution and answers in [solutions/03_games_and_csp/07_expectimax/](../../../solutions/03_games_and_csp/07_expectimax/).
-- Lesson 3.8 shows another way to handle large games: instead of searching the whole tree, it plays many random games and estimates the values of moves from them. Probability comes back in module 6, and the expected value of decisions in module 8, on reinforcement learning.
+- Lesson 3.8 shows another way to handle large games: instead of searching the whole tree, it plays many random games and estimates the values of moves from them. Probability comes back in module 6, and the expected value of decisions in [module 8](../../08_reinforcement_learning/README.md), on reinforcement learning.
 
 ## References
 

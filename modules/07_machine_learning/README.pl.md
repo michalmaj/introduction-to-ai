@@ -45,5 +45,5 @@ Uczenie maszynowe to obszerna dziedzina. Ten moduł pokazuje jego miejsce w AI: 
 
 ## Dokąd to prowadzi
 
-- **Moduł 8, uczenie ze wzmocnieniem.** W tym module każdy przykład ma etykietę. Robot, który uczy się jeździć po magazynie, dostaje tylko nagrody i kary za swoje ruchy. Moduł 8 pokazuje, jak uczyć się z takich sygnałów, i porównuje to z planowaniem z modułu 2.
+- **[Moduł 8](../08_reinforcement_learning/README.pl.md), uczenie ze wzmocnieniem.** W tym module każdy przykład ma etykietę. Robot, który uczy się jeździć po magazynie, dostaje tylko nagrody i kary za swoje ruchy. Moduł 8 pokazuje, jak uczyć się z takich sygnałów, i porównuje to z planowaniem z modułu 2.
 - **Moduł 9, współczesna AI i odpowiedzialność.** Duże modele językowe to modele wyuczone z ogromnych danych. Pytania z lekcji 7.2 (co model widział przy uczeniu, jak go ocenić, kto odpowiada za jego błędy) wracają tam w pełnej wersji.
