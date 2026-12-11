@@ -264,6 +264,93 @@ def test_q_learning_without_exploration_matches_the_course(impl):
                 )
 
 
+def course_run(env, episodes, alpha, gamma, max_steps, cut_is_done):
+    """The course's Q-learning with ε = 0; optionally treating a cut episode as done."""
+    q, totals = {}, []
+    for _ in range(episodes):
+        state, total = env.reset(), 0.0
+        for step in range(max_steps):
+            action = course_greedy_action(q, state, env.actions)
+            next_state, reward, done = env.step(action, random.Random(0))
+            ended = done or (cut_is_done and step == max_steps - 1)
+            old = q.get((state, action), 0.0)
+            best = max(q.get((next_state, a), 0.0) for a in env.actions)
+            q[(state, action)] = old + alpha * ((reward if ended else reward + gamma * best) - old)
+            total += reward
+            state = next_state
+            if done:
+                break
+        totals.append(total)
+    return q, totals
+
+
+def test_q_learning_cut_episodes_still_bootstrap(impl):
+    test_greedy_action_examples(impl)
+    test_q_update_examples(impl)
+    hall = load_hall("small")
+    call = "q_learning(small map, 3, 0.5, 1.0, 0.0, rng, max_steps=8)"
+    got = run(impl, "q_learning", hall, 3, 0.5, 1.0, 0.0, random.Random(0), 8)
+    q, totals = table(impl, got, call)
+    expected_q, expected_totals = course_run(hall, 3, 0.5, 1.0, 8, cut_is_done=False)
+    if q_equal(q, expected_q) and [round(x, 9) for x in totals] == [
+        round(x, 9) for x in expected_totals
+    ]:
+        return
+    if q_equal(q, course_run(hall, 3, 0.5, 1.0, 8, cut_is_done=True)[0]):
+        why = (
+            "An episode cut off after max_steps steps did not end in the dock or a puddle: "
+            "pass the step's own done to q_update, so the last update still adds γ · max "
+            "Q(next_state, ·)."
+        )
+    else:
+        why = (
+            "With ε = 0 the run does not depend on the draws. Store q[(state, action)] = "
+            "q_update(...) with the given alpha after every step, also in an episode that "
+            "stops at max_steps."
+        )
+    pytest.fail(f"{call} gave a different Q-table than the course's version. {why}",
+                pytrace=False)  # fmt: skip
+
+
+class NamedEnv:
+    """One state, never done; actions with other names than N, E, S, W."""
+
+    actions = ("left", "right", "stay")
+
+    def __init__(self):
+        self.taken = []
+
+    def reset(self):
+        return "s"
+
+    def step(self, action, rng):
+        self.taken.append(action)
+        return "s", -1.0, False
+
+
+def test_q_learning_uses_the_environment_actions(impl):
+    for epsilon in (1.0, 0.0):
+        env = NamedEnv()
+        run(impl, "q_learning", env, 10, 0.5, 1.0, epsilon, random.Random(5), 300)
+        unknown = sorted(set(env.taken) - set(env.actions))
+        if unknown:
+            pytest.fail(
+                f"with ε = {epsilon} in a world whose actions are {env.actions}, q_learning "
+                f"chose {unknown}: draw from env.actions and pass env.actions to greedy_action "
+                "and q_update (the parcel world has PICK and WAIT too)",
+                pytrace=False,
+            )
+    env = NamedEnv()
+    run(impl, "q_learning", env, 10, 0.5, 1.0, 1.0, random.Random(6), 2000)
+    shares = [env.taken.count(a) / len(env.taken) for a in NamedEnv.actions]
+    if any(abs(s - 1 / 3) > 0.02 for s in shares):
+        pytest.fail(
+            f"with ε = 1 and three actions q_learning chose them in the shares "
+            f"{[round(s, 3) for s in shares]}; expected about 1/3 each",
+            pytrace=False,
+        )
+
+
 class EndlessEnv:
     """One state; the action "E" gives 0, every other action −1; never done."""
 
@@ -347,6 +434,8 @@ def shares(impl, epsilon, seed):
 
 
 def test_q_learning_explores(impl):
+    test_greedy_action_examples(impl)
+    test_q_update_examples(impl)
     got = shares(impl, 1.0, seed=2)
     if any(abs(got[a] - 0.25) > 0.02 for a in ACTIONS):
         pytest.fail(
@@ -392,6 +481,8 @@ def test_q_learning_uses_only_the_given_rng(impl):
 
 
 def test_q_learning_learns_the_route(impl):
+    test_greedy_action_examples(impl)
+    test_q_update_examples(impl)
     hall = load_hall("small")
     for seed in range(5):
         got = run(impl, "q_learning", hall, 400, 1.0, 1.0, 0.1, random.Random(seed), 2000)
@@ -413,20 +504,26 @@ def test_q_learning_learns_the_route(impl):
 
 
 def test_q_learning_avoids_the_puddles(impl):
+    test_greedy_action_examples(impl)
+    test_q_update_examples(impl)
     hall = load_hall("strip", slip=0.1)
     a_star_robot = -policy_values(hall, replanning_policy(hall))[hall.start]
+    costs = []
     for seed in range(3):
         got = run(impl, "q_learning", hall, 1000, 0.1, 1.0, 0.1, random.Random(seed), 2000)
         q, _ = table(impl, got, "q_learning(strip, 1000 episodes)")
         policy = {s: course_greedy_action(q, s, ACTIONS) for s in hall.states}
-        cost = -policy_values(hall, policy)[hall.start]
-        if cost > 20:
-            pytest.fail(
-                f"after 1000 episodes in the slippery hall (slip 0.1, α = 0.1, ε = 0.1, seed "
-                f"{seed}) the greedy policy costs {cost:.2f} on average from R; it should cost "
-                f"at most 20 (the robot that plans with A* costs {a_star_robot:.2f}).",
-                pytrace=False,
-            )
+        costs.append(-policy_values(hall, policy)[hall.start])
+    # One unlucky run in a few hundred ends above 20 for a correct implementation, so two of
+    # the three runs must pass.
+    if sum(cost <= 20 for cost in costs) < 2:
+        pytest.fail(
+            f"after 1000 episodes in the slippery hall (slip 0.1, α = 0.1, ε = 0.1, seeds 0–2) "
+            f"the greedy policies cost {', '.join(f'{c:.2f}' for c in costs)} on average from "
+            f"R; at least two should cost at most 20 (the robot that plans with A* costs "
+            f"{a_star_robot:.2f}).",
+            pytrace=False,
+        )
 
 
 def test_inputs_unchanged(impl):

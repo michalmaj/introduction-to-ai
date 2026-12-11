@@ -250,8 +250,10 @@ Fill in `task.py`:
 4. **The target instead of a step towards it.** `q_update` returns the target and ignores α. In the slippery hall one unlucky transition then replaces everything the robot knew about the cell.
 5. **Discounted sums.** `q_learning` returns discounted sums of rewards instead of plain ones. With γ < 1 the learning curves then do not show the cost of a trip.
 6. **An episode without a limit.** `q_learning` ends an episode only in a terminal state. A robot that circles or stands by a wall early in learning can drive forever.
-7. **No exploration.** `q_learning` always takes the greedy action and ignores ε.
-8. **Randomness from the `random` module.** Actions are drawn with `random.random` and `random.choice` instead of the methods of `rng`. A run with the same seed then gives something different every time.
+7. **The step limit as the end of the world.** `q_learning` passes the end of an episode to `q_update` also when the episode was cut off after `max_steps` steps. Such an episode did not end at the dock or in a puddle, so the robot learns that the cell where it ran out of steps has no future.
+8. **Actions written in by hand.** `q_learning` uses the hall's actions N, E, S, W instead of `env.actions`. In the parcel world the robot then never chooses `PICK`.
+9. **No exploration.** `q_learning` always takes the greedy action and ignores ε.
+10. **Randomness from the `random` module.** Actions are drawn with `random.random` and `random.choice` instead of the methods of `rng`. A run with the same seed then gives something different every time.
 
 The lesson's tests catch each of these mistakes.
 
@@ -276,8 +278,9 @@ The tests check:
 - `greedy_action`: choosing the highest value (the least negative), missing entries as 0.0, and ties in two different orders of actions;
 - `q_update`: the numbers of the worked example, the target after the end of an episode, γ, missing entries, α = 1, and the maximum over the given actions only;
 - `q_learning` with ε = 0 on the map `small` after 1, 3 and 10 episodes, with γ = 1 and γ = 0.9: without exploration the run does not depend on the draws, so the table and the sums of rewards must be the same as in the reference version;
-- `q_learning` in test environments: exactly `max_steps` steps in a world without an end, one `reset` per episode, the end of an episode after `done`, sums without discounting, the shares of actions with ε = 1 and ε = 0.2, and that it uses only the `rng` it is given;
-- learning: after 400 episodes on the map `small` the greedy route from `R` costs 6, as much as A*'s, and after 1000 episodes in the slippery hall the expected cost of the greedy policy is at most 20, against 32.06 for the A* robot;
+- `q_learning` with ε = 0 on the map `small` with a limit of 8 steps: an episode cut off after `max_steps` steps is not an end, so the table must be the same as in the reference version;
+- `q_learning` in test environments: exactly `max_steps` steps in a world without an end, one `reset` per episode, the end of an episode after `done`, sums without discounting, the shares of actions with ε = 1 and ε = 0.2, environment actions with other names than N, E, S, W, and that it uses only the `rng` it is given;
+- learning: after 400 episodes on the map `small` the greedy route from `R` costs 6, as much as A*'s, and after 1000 episodes in the slippery hall the expected cost of the greedy policy is at most 20, against 32.06 for the A* robot, in at least two of three runs (a correct implementation has an unlucky run about once in a few hundred);
 - that the functions do not change the table they are given.
 
 `task.py` does not import `introai.reinforcement.reference`.

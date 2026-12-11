@@ -250,8 +250,10 @@ Wpisz w `task.py`:
 4. **Cel zamiast kroku w jego stronę.** `q_update` zwraca cel i pomija α. W śliskiej hali jedno pechowe przejście zastępuje wtedy całą dotychczasową wiedzę o polu.
 5. **Sumy z dyskontowaniem.** `q_learning` zwraca zdyskontowane sumy nagród zamiast zwykłych. Przy γ < 1 krzywe uczenia nie pokazują wtedy kosztu przejazdu.
 6. **Epizod bez limitu.** `q_learning` kończy epizod tylko w stanie końcowym. Robot, który na początku nauki krąży albo stoi przy ścianie, może jeździć bez końca.
-7. **Brak eksploracji.** `q_learning` zawsze wybiera akcję zachłanną i pomija ε.
-8. **Losowość z modułu `random`.** Akcje są losowane funkcjami `random.random` i `random.choice` zamiast metodami `rng`. Przebieg z tym samym ziarnem daje wtedy za każdym razem co innego.
+7. **Limit kroków jako koniec świata.** `q_learning` przekazuje do `q_update` koniec epizodu także wtedy, gdy epizod przerwano po `max_steps` krokach. Taki epizod nie skończył się w doku ani w kałuży, więc robot uczy się, że pole, w którym zabrakło kroków, nie ma przyszłości.
+8. **Akcje wpisane na sztywno.** `q_learning` używa akcji N, E, S, W z hali zamiast `env.actions`. W świecie paczek robot nie wybierze wtedy nigdy `PICK`.
+9. **Brak eksploracji.** `q_learning` zawsze wybiera akcję zachłanną i pomija ε.
+10. **Losowość z modułu `random`.** Akcje są losowane funkcjami `random.random` i `random.choice` zamiast metodami `rng`. Przebieg z tym samym ziarnem daje wtedy za każdym razem co innego.
 
 Testy lekcji wykrywają każdy z tych błędów.
 
@@ -276,8 +278,9 @@ Testy sprawdzają:
 - `greedy_action`: wybór najwyższej wartości (najmniej ujemnej), brakujące wpisy jako 0,0 i remisy w dwóch różnych kolejnościach akcji;
 - `q_update`: liczby z przykładu rozwiązanego, cel po końcu epizodu, γ, brakujące wpisy, α = 1 i maksimum tylko po podanych akcjach;
 - `q_learning` z ε = 0 na mapie `small` po 1, 3 i 10 epizodach, przy γ = 1 i γ = 0,9: bez eksploracji przebieg nie zależy od losowania, więc tabela i sumy nagród muszą być takie same jak w wersji wzorcowej;
-- `q_learning` w środowiskach testowych: dokładnie `max_steps` kroków w świecie bez końca, jeden `reset` na epizod, koniec epizodu po `done`, sumy bez dyskontowania, częstości akcji przy ε = 1 i ε = 0,2 oraz to, że korzysta tylko z przekazanego `rng`;
-- naukę: po 400 epizodach na mapie `small` zachłanna trasa z `R` kosztuje 6, tyle co z A*, a po 1000 epizodach w śliskiej hali oczekiwany koszt zachłannej polityki to najwyżej 20, wobec 32,06 robota z A*;
+- `q_learning` z ε = 0 na mapie `small` z limitem 8 kroków: epizod przerwany po `max_steps` krokach nie jest końcem, więc tabela musi być taka sama jak w wersji wzorcowej;
+- `q_learning` w środowiskach testowych: dokładnie `max_steps` kroków w świecie bez końca, jeden `reset` na epizod, koniec epizodu po `done`, sumy bez dyskontowania, częstości akcji przy ε = 1 i ε = 0,2, akcje środowiska o innych nazwach niż N, E, S, W oraz to, że korzysta tylko z przekazanego `rng`;
+- naukę: po 400 epizodach na mapie `small` zachłanna trasa z `R` kosztuje 6, tyle co z A*, a po 1000 epizodach w śliskiej hali oczekiwany koszt zachłannej polityki to najwyżej 20, wobec 32,06 robota z A*, w co najmniej dwóch z trzech przebiegów (poprawna implementacja raz na kilkaset przebiegów trafia na pechowy);
 - to, że funkcje nie zmieniają tabeli, którą dostają.
 
 `task.py` nie importuje `introai.reinforcement.reference`.
