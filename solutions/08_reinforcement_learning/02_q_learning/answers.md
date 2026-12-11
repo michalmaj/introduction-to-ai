@@ -108,7 +108,7 @@ A good answer includes:
 
 ### 2. Why the A* robot loses in the slippery hall
 
-A* assumes a move always leads where the robot wants. The shortest way therefore runs along the puddles, and with slip 0.1 every move east has a chance of 0.1 to slide into the water, a short circuit costing 50. The robot replans with A* from every cell, so after sliding up it comes back to the same dangerous way. After learning, the robot first moves away from the water to the middle row, drives along it to the dock, and comes down only at the end. The way is two moves longer, but it hardly risks a short circuit. The robot does not know about the slip, but the short circuits by the water lowered the *Q*-values of the moves along the puddles.
+A* assumes a move always leads where the robot wants. The shortest way therefore runs along the puddles, and with slip 0.1 every move east has a chance of 0.1 to slide into the water, a short circuit costing 50. The robot replans with A* from every cell. After sliding up it drives on along the row above, but when it slides down it is by the water again, and from there A* again leads it along the puddles. The start itself lies by the water: the expected cost from `R` is 32.1, and from the cell above it 20.8. After learning, the robot first moves away from the water to the middle row, drives along it to the dock, and comes down only at the end. The way is two moves longer, but it hardly risks a short circuit. The robot does not know about the slip, but the short circuits by the water lowered the *Q*-values of the moves along the puddles.
 
 A good answer includes:
 

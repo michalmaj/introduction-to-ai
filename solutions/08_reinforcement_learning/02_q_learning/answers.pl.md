@@ -108,7 +108,7 @@ Dobra odpowiedź zawiera:
 
 ### 2. Dlaczego robot z A* przegrywa w śliskiej hali
 
-A* zakłada, że ruch zawsze prowadzi tam, gdzie robot chce. Najkrótsza droga biegnie więc wzdłuż kałuż, a przy poślizgu 0,1 każdy ruch na wschód ma szansę 0,1 na zsunięcie się w wodę, czyli na zwarcie za 50. Robot planuje A* od nowa z każdego pola, więc po zsunięciu się w górę wraca na tę samą niebezpieczną drogę. Po nauce robot najpierw odjeżdża od wody na środkowy rząd, jedzie nim pod dok i zjeżdża dopiero na końcu. Droga jest dłuższa o dwa ruchy, ale prawie nie grozi zwarciem. Robot nie wie o poślizgu, ale zwarcia przy wodzie obniżyły wartości *Q* ruchów wzdłuż kałuż.
+A* zakłada, że ruch zawsze prowadzi tam, gdzie robot chce. Najkrótsza droga biegnie więc wzdłuż kałuż, a przy poślizgu 0,1 każdy ruch na wschód ma szansę 0,1 na zsunięcie się w wodę, czyli na zwarcie za 50. Robot planuje A* od nowa z każdego pola. Po zsunięciu się w górę jedzie dalej rzędem wyżej, ale gdy zsunie się w dół, znowu jest przy wodzie, a stamtąd A* znów prowadzi go wzdłuż kałuż. Już start leży przy wodzie: z pola `R` oczekiwany koszt wynosi 32,1, a z pola nad nim 20,8. Po nauce robot najpierw odjeżdża od wody na środkowy rząd, jedzie nim pod dok i zjeżdża dopiero na końcu. Droga jest dłuższa o dwa ruchy, ale prawie nie grozi zwarciem. Robot nie wie o poślizgu, ale zwarcia przy wodzie obniżyły wartości *Q* ruchów wzdłuż kałuż.
 
 Dobra odpowiedź zawiera:
 
