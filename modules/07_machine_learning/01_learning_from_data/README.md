@@ -51,7 +51,7 @@ A program **learns** when it gets better at its task thanks to data, not because
 
 - **supervised:** the data are examples with answers. When the answer is one of a few categories, the task is **classification** (our repair). When the answer is a number, it is **regression** (lesson 7.6: the energy a route uses);
 - **unsupervised:** the data have no answers, and the program looks for structure in them, for example groups of similar examples (lesson 7.4);
-- **reinforcement:** an agent acts in an environment and learns from the rewards and penalties it gets for its actions (module 8).
+- **reinforcement:** an agent acts in an environment and learns from the rewards and penalties it gets for its actions ([module 8](../../08_reinforcement_learning/README.md)).
 
 The vocabulary of this lesson:
 

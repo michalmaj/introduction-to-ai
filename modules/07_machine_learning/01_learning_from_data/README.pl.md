@@ -51,7 +51,7 @@ Program **uczy się**, gdy jego działanie poprawia się dzięki danym, a nie dl
 
 - **nadzorowane:** dane to przykłady z odpowiedziami. Gdy odpowiedź to jedna z kilku kategorii, zadanie nazywa się **klasyfikacją** (nasza naprawa). Gdy odpowiedź to liczba, mówimy o **regresji** (lekcja 7.6: zużycie energii na trasie);
 - **nienadzorowane:** dane nie mają odpowiedzi, a program szuka w nich struktury, na przykład grup podobnych przykładów (lekcja 7.4);
-- **ze wzmocnieniem:** agent działa w środowisku i uczy się z nagród i kar, które dostaje za swoje działania (moduł 8).
+- **ze wzmocnieniem:** agent działa w środowisku i uczy się z nagród i kar, które dostaje za swoje działania ([moduł 8](../../08_reinforcement_learning/README.pl.md)).
 
 Słownik tej lekcji:
 

@@ -35,7 +35,7 @@ Look here only after your own attempt. The task is in the [lesson](../../../modu
 - **(a) Perceives:** sensor readings, meaning obstacles and parcels, and sometimes its own position.
 - **(b) Actions:** drives, picks up a parcel, waits.
 - **(c) Performance measure:** parcels collected in a given time, energy used and no collisions.
-- **(d) Learning or rules:** it depends on the robot. It may follow written rules (lesson 1.2), plan its route (module 2) or learn to navigate (module 8).
+- **(d) Learning or rules:** it depends on the robot. It may follow written rules (lesson 1.2), plan its route (module 2) or learn to navigate ([module 8](../../../modules/08_reinforcement_learning/README.md)).
 - **(e) View:** acting rationally: what counts is effectiveness, not resemblance to a person.
 
 ### 5. Customer-service chatbot

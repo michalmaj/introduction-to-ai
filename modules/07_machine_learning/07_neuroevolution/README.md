@@ -99,7 +99,7 @@ Evolution gets stuck too. In the run with seed 4 the smallest loss stops at 0.5 
 Evolving weights makes sense when:
 
 - **the goal has no gradient:** like minutes lost, the number of games won, or the outcome of a yes-or-no decision;
-- **the evaluation comes from a simulation:** a robot drives through the warehouse, and the score is the result of the whole trip. Module 8 deals with this kind of learning from rewards;
+- **the evaluation comes from a simulation:** a robot drives through the warehouse, and the score is the result of the whole trip. [Module 8](../../08_reinforcement_learning/README.md) deals with this kind of learning from rewards;
 - **the network is small,** so the number of evaluations is acceptable.
 
 Gradient descent wins when the loss is smooth (say the sum of squares or the cross-entropy) and there are many weights. That is why large networks are trained by gradient.
@@ -334,7 +334,7 @@ Keep a list of losses parallel to the population and compute it once per generat
 ## What next
 
 - After your own attempt, compare with the solution and the answers in [solutions/07_machine_learning/07_neuroevolution/](../../../solutions/07_machine_learning/07_neuroevolution/).
-- This is the last lesson of module 7. Module 8 deals with reinforcement learning: a robot learns from rewards for whole trips, not from labels.
+- This is the last lesson of module 7. [Module 8](../../08_reinforcement_learning/README.md) deals with reinforcement learning: a robot learns from rewards for whole trips, not from labels.
 
 ## References
 

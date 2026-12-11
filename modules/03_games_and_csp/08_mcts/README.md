@@ -57,7 +57,7 @@ $$
 \text{UCB1}(n) = \frac{U(n)}{N(n)} + c \cdot \sqrt{\frac{\ln N(\text{PARENT}(n))}{N(n)}}.
 $$
 
-The first term is about exploitation: it is the average result of the move. The second is about exploration: it grows when the parent has been visited often and the child itself rarely. The constant *c* sets the balance between them. Theory suggests *c* = √2, and we use that value by default. The formula comes from the multi-armed bandit problem, which comes back in lesson 8.1.
+The first term is about exploitation: it is the average result of the move. The second is about exploration: it grows when the parent has been visited often and the child itself rarely. The constant *c* sets the balance between them. Theory suggests *c* = √2, and we use that value by default. The formula comes from the multi-armed bandit problem, which comes back in [lesson 8.1](../../08_reinforcement_learning/01_bandits/README.md).
 
 ### Pseudocode
 
@@ -384,7 +384,7 @@ Check in turn: does `select` go down the tree, not just one level; does `expand`
 ## What next
 
 - After your own attempt, compare with the solution and answers in [solutions/03_games_and_csp/08_mcts/](../../../solutions/03_games_and_csp/08_mcts/).
-- This is the last lesson on games. The trade-off between exploration and exploitation comes back in module 8, in lesson 8.1 on multi-armed bandits, where the UCB1 formula comes from.
+- This is the last lesson on games. The trade-off between exploration and exploitation comes back in module 8, in [lesson 8.1](../../08_reinforcement_learning/01_bandits/README.md) on multi-armed bandits, where the UCB1 formula comes from.
 
 ## References
 

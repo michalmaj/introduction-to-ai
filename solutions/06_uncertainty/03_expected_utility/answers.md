@@ -69,7 +69,7 @@ A good answer includes:
 
 ### 4. A rule that is too cautious
 
-The rule counts one cell for entering. But a dry cell opens the way to more cells, often many. The real gain of entering is therefore larger than 1, and the threshold should be higher too. In experiment 3 at *C* = 5 the rule gives a threshold of about 0.17. Frontier cells have a risk of 0 or at least 0.2, so with this threshold the robot takes no risk at all and gains 10.1 new cells on average. A threshold of 0.33 gives a score of 11.9. At *C* = 20 and 100 a short circuit is so expensive that even many gained cells do not balance it, and the rule is right. A better decision would have to estimate the value of future moves, that is, reason about a sequence of decisions, not one. That is what module 8 is about.
+The rule counts one cell for entering. But a dry cell opens the way to more cells, often many. The real gain of entering is therefore larger than 1, and the threshold should be higher too. In experiment 3 at *C* = 5 the rule gives a threshold of about 0.17. Frontier cells have a risk of 0 or at least 0.2, so with this threshold the robot takes no risk at all and gains 10.1 new cells on average. A threshold of 0.33 gives a score of 11.9. At *C* = 20 and 100 a short circuit is so expensive that even many gained cells do not balance it, and the rule is right. A better decision would have to estimate the value of future moves, that is, reason about a sequence of decisions, not one. That is what [module 8](../../../modules/08_reinforcement_learning/README.md) is about.
 
 A good answer includes:
 

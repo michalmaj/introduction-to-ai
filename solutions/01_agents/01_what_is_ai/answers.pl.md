@@ -35,7 +35,7 @@ Zajrzyj tutaj dopiero po własnej próbie. Treść zadania znajdziesz w [lekcji]
 - **(a) Postrzega:** odczyty czujników, czyli przeszkody i paczki, a czasem też swoją pozycję.
 - **(b) Działania:** jedzie, podnosi paczkę, czeka.
 - **(c) Miara jakości:** liczba paczek zebranych w danym czasie, zużycie energii i brak kolizji.
-- **(d) Uczenie czy reguły:** zależy od robota. Może działać według zapisanych reguł (lekcja 1.2), planować trasę (moduł 2) albo uczyć się nawigacji (moduł 8).
+- **(d) Uczenie czy reguły:** zależy od robota. Może działać według zapisanych reguł (lekcja 1.2), planować trasę (moduł 2) albo uczyć się nawigacji ([moduł 8](../../../modules/08_reinforcement_learning/README.pl.md)).
 - **(e) Ujęcie:** działać racjonalnie: liczy się skuteczność, nie podobieństwo do człowieka.
 
 ### 5. Czatbot obsługi klienta

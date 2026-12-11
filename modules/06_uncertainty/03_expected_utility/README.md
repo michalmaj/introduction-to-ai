@@ -128,7 +128,7 @@ function REPAIR-UTILITY(repair, faults, downtime) returns a number
 
 - **Where the utilities come from.** Someone has to set the costs of the repairs and of the downtime, and every decision depends on them (experiments 1 and 5). The shift manager, the technician and the warehouse's customer may value the same downtime very differently.
 - **Who bears the risk.** The MEU principle adds up losses and gains as if they all belonged to one agent. When a robot drives next to people, the cost of its mistake falls on someone other than whoever sets the utilities. Module 9 on responsible AI returns to this.
-- **One decision, not a sequence.** Here the agent chooses once. The robot in the hall decides move by move, and the value of a move depends on the moves that follow. Module 8 deals with such decisions. Sometimes it is also better to check something first and decide afterwards. That is the value of information of the optional lesson 6.5.
+- **One decision, not a sequence.** Here the agent chooses once. The robot in the hall decides move by move, and the value of a move depends on the moves that follow. [Module 8](../../08_reinforcement_learning/README.md) deals with such decisions. Sometimes it is also better to check something first and decide afterwards. That is the value of information of the optional lesson 6.5.
 - **Probabilities from a model.** The decision is only as good as the network's tables. Experiment 4 checks how much it depends on their errors.
 
 ## Trace it by hand
@@ -313,7 +313,7 @@ The faults that remain after the repair are `faults - repair.fixes`. If that set
   - [6.4 Robot localization with a Bayes filter](../04_bayes_filter/README.md): a robot finds out where it is from an unreliable motion and an unreliable sensor;
   - [6.5 Value of information](../05_value_of_information/README.md): when a test pays off before a repair;
   - [6.6 Naive Bayes classifier](../06_naive_bayes/README.md): a diagnosis learned from data instead of a ready network.
-- Next, module 7 shows learning from data, and module 8 decisions made one after another, step by step.
+- Next, module 7 shows learning from data, and [module 8](../../08_reinforcement_learning/README.md) decisions made one after another, step by step.
 
 ## References
 

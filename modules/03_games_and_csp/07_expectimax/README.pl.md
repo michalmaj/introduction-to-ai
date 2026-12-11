@@ -351,7 +351,7 @@ Dodaj słownik `solved = {}` wewnątrz `expectiminimax_search`, przed funkcją p
 ## Co dalej
 
 - Po własnej próbie porównaj się z rozwiązaniem i odpowiedziami w [solutions/03_games_and_csp/07_expectimax/](../../../solutions/03_games_and_csp/07_expectimax/).
-- Lekcja 3.8 pokazuje inny sposób na duże gry: zamiast przeszukiwać całe drzewo, rozgrywa wiele losowych partii i z nich szacuje wartości ruchów. Prawdopodobieństwo wróci w module 6, a wartość oczekiwana decyzji w module 8, przy uczeniu ze wzmocnieniem.
+- Lekcja 3.8 pokazuje inny sposób na duże gry: zamiast przeszukiwać całe drzewo, rozgrywa wiele losowych partii i z nich szacuje wartości ruchów. Prawdopodobieństwo wróci w module 6, a wartość oczekiwana decyzji w [module 8](../../08_reinforcement_learning/README.pl.md), przy uczeniu ze wzmocnieniem.
 
 ## Bibliografia
 

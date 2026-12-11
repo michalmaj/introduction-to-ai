@@ -1,0 +1,358 @@
+from pathlib import Path
+
+import pytest
+
+from introai.authoring.blocks import BlockError, process_file, render_block
+
+
+def render(kind, **params):
+    return render_block(kind, params)
+
+
+ESTIMATE_WORKED_PL = """\
+Wyniki kolejnych przyjazdów do jednej stacji (1 = wolna, 0 = zajęta): 0, 1, 1, 0. \
+Stały krok α = 0,5.
+
+Średnia: *Q* ← *Q* + (*r* − *Q*) / *n*. Stały krok: *Q* ← *Q* + α · (*r* − *Q*). \
+Oba oszacowania zaczynają od *Q* = 0.
+
+| Przyjazd *n* | Nagroda *r* | Średnia | Stały krok |
+|---|---|---|---|
+| 1 | 0 | 0 | 0 |
+| 2 | 1 | 0,5 | 0,5 |
+| 3 | 1 | ≈ 0,6667 | 0,75 |
+| 4 | 0 | 0,5 | 0,375 |"""
+
+ESTIMATE_WORKED_EN = """\
+Outcomes of successive arrivals at one station (1 = free, 0 = occupied): 0, 1, 1, 0. \
+Constant step α = 0.5.
+
+Mean: *Q* ← *Q* + (*r* − *Q*) / *n*. Constant step: *Q* ← *Q* + α · (*r* − *Q*). \
+Both estimates start from *Q* = 0.
+
+| Arrival *n* | Reward *r* | Mean | Constant step |
+|---|---|---|---|
+| 1 | 0 | 0 | 0 |
+| 2 | 1 | 0.5 | 0.5 |
+| 3 | 1 | ≈ 0.6667 | 0.75 |
+| 4 | 0 | 0.5 | 0.375 |"""
+
+EPSILON_WORKED_PL = """\
+Oszacowania stacji (każda była już odwiedzona), ε = 0,1:
+
+| Stacja | 0 | 1 | 2 |
+|---|---|---|---|
+| Oszacowanie | 0,3 | 0,8 | 0,5 |
+
+Zachłanny wybór to stacja 1. Z prawdopodobieństwem 1 − ε = 0,9 robot jedzie do niej, \
+a z prawdopodobieństwem ε = 0,1 losuje jedną z 3 stacji, każdą z szansą ε / 3 ≈ 0,0333, \
+także stację 1.
+
+| Stacja | 0 | 1 | 2 |
+|---|---|---|---|
+| Prawdopodobieństwo wyboru | ≈ 0,0333 | 0,9 + ε / 3 ≈ 0,9333 | ≈ 0,0333 |"""
+
+EPSILON_EXERCISE_EN = """\
+Estimates of the stations (each has been visited), ε = 0.2:
+
+| Station | 0 | 1 | 2 | 3 | 4 |
+|---|---|---|---|---|---|
+| Estimate | 0.5 | 0.7 | 0.7 | 0.4 | 0.65 |
+
+Stations 1 and 2 share the highest estimate; the greedy choice is the lower number. \
+The greedy choice is station 1. With probability 1 − ε = 0.8 the robot drives there, \
+and with probability ε = 0.2 it draws one of the 5 stations, each with chance \
+ε / 5 = 0.04, station 1 included.
+
+| Station | 0 | 1 | 2 | 3 | 4 |
+|---|---|---|---|---|---|
+| Chance of being chosen | 0.04 | 0.8 + ε / 5 = 0.84 | 0.04 | 0.04 | 0.04 |"""
+
+UCB_WORKED_PL = """\
+Po *t* = 10 ładowaniach, ln *t* ≈ 2,3026:
+
+| Stacja | Przyjazdy *n* | Oszacowanie *Q* |
+|---|---|---|
+| 0 | 5 | 0,6 |
+| 1 | 3 | ≈ 0,6667 |
+| 2 | 2 | 0,5 |
+
+| Stacja | Premia, *c* = √2 | UCB1, *c* = √2 | Premia, *c* = 0,5 | UCB1, *c* = 0,5 |
+|---|---|---|---|---|
+| 0 | ≈ 0,9597 | ≈ 1,5597 | ≈ 0,3393 | ≈ 0,9393 |
+| 1 | ≈ 1,239 | ≈ 1,9056 | ≈ 0,438 | ≈ 1,1047 |
+| 2 | ≈ 1,5174 | ≈ 2,0174 | ≈ 0,5365 | ≈ 1,0365 |
+
+Premia to *c* · √(ln *t* / *n*), a UCB1 to *Q* + premia. Przy *c* = √2 robot wybiera \
+stację 2, a przy *c* = 0,5 stację 1."""
+
+UCB_EXERCISE_INPUTS_EN = """\
+After *t* = 20 charges, ln *t* ≈ 2.9957:
+
+| Station | Arrivals *n* | Estimate *Q* |
+|---|---|---|
+| 0 | 8 | 0.625 |
+| 1 | 6 | 0.5 |
+| 2 | 2 | 0.5 |
+| 3 | 4 | 0.75 |"""
+
+REGRET_WORKED_PL = """\
+| Stacja | 0 | 1 | 2 |
+|---|---|---|---|
+| Prawdopodobieństwo, że jest wolna | 0,4 | 0,7 | 0,6 |
+
+Kolejne wybory robota: 0, 1, 2, 1, 1.
+
+Najlepsza jest stacja 1 (0,7). Żal jednego ładowania to 0,7 minus prawdopodobieństwo \
+wybranej stacji.
+
+| Ładowanie | Stacja | Żal | Łączny żal |
+|---|---|---|---|
+| 1 | 0 | 0,7 − 0,4 = 0,3 | 0,3 |
+| 2 | 1 | 0 | 0,3 |
+| 3 | 2 | 0,7 − 0,6 = 0,1 | 0,4 |
+| 4 | 1 | 0 | 0,4 |
+| 5 | 1 | 0 | 0,4 |
+
+Po 5 ładowaniach łączny żal wynosi 0,4: tyle wolnych przyjazdów robot stracił średnio \
+przez to, że nie zawsze wybierał najlepszą stację."""
+
+REGRET_WORKED_EN = """\
+| Station | 0 | 1 | 2 |
+|---|---|---|---|
+| Chance it is free | 0.4 | 0.7 | 0.6 |
+
+The robot's choices, in order: 0, 1, 2, 1, 1.
+
+The best is station 1 (0.7). The regret of one charge is 0.7 minus the chance of the \
+station chosen.
+
+| Charge | Station | Regret | Cumulative regret |
+|---|---|---|---|
+| 1 | 0 | 0.7 − 0.4 = 0.3 | 0.3 |
+| 2 | 1 | 0 | 0.3 |
+| 3 | 2 | 0.7 − 0.6 = 0.1 | 0.4 |
+| 4 | 1 | 0 | 0.4 |
+| 5 | 1 | 0 | 0.4 |
+
+After 5 charges the cumulative regret is 0.4: that many free arrivals the robot lost on \
+average by not always choosing the best station."""
+
+GREEDY_WORKED_PL = """\
+Robot najpierw odwiedza każdą stację raz, a potem zawsze jedzie do stacji o najwyższym \
+oszacowaniu, czyli najwyższej średniej nagród (remis: niższy numer). W nawiasach są \
+oszacowania stacji 0, 1 i 2; kreska oznacza stację jeszcze nieodwiedzoną.
+
+| Ładowanie | Oszacowania przed | Wybór | Dlaczego | Nagroda | Oszacowanie wybranej po |
+|---|---|---|---|---|---|
+| 1 | (–; –; –) | 0 | nieodwiedzona | 1 | 1 |
+| 2 | (1; –; –) | 1 | nieodwiedzona | 0 | 0 |
+| 3 | (1; 0; –) | 2 | nieodwiedzona | 1 | 1 |
+| 4 | (1; 0; 1) | 0 | najwyższe oszacowanie, remis → niższy numer | 0 | 0,5 |
+| 5 | (0,5; 0; 1) | 2 | najwyższe oszacowanie | 1 | 1 |
+| 6 | (0,5; 0; 1) | 2 | najwyższe oszacowanie | 0 | ≈ 0,667 |
+| 7 | (0,5; 0; 0,667) | 2 | najwyższe oszacowanie | 0 | 0,5 |
+| 8 | (0,5; 0; 0,5) | 0 | najwyższe oszacowanie, remis → niższy numer | 1 | ≈ 0,667 |
+
+Prawdziwe prawdopodobieństwa, że stacje 0, 1 i 2 są wolne: (0,5; 0,8; 0,55). Najlepsza \
+jest stacja 1, ale po jednym pechowym przyjeździe ma oszacowanie 0 i zachłanny robot już \
+do niej nie wraca."""
+
+GREEDY_WORKED_EN_END = """\
+The true chances that stations 0, 1 and 2 are free: (0.5, 0.8, 0.55). The best is \
+station 1, but after one unlucky arrival its estimate is 0, and the greedy robot never \
+comes back to it."""
+
+RETURN_WORKED_PL = """\
+Nagrody w kolejnych krokach epizodu: −1, −1, −3, −1. Współczynniki dyskontowania: γ = 1 \
+i γ = 0,9.
+
+| Krok *t* | Nagroda *r*ₜ | γᵗ, γ = 0,9 | γᵗ · *r*ₜ |
+|---|---|---|---|
+| 0 | −1 | 1 | −1 |
+| 1 | −1 | 0,9 | −0,9 |
+| 2 | −3 | 0,81 | −2,43 |
+| 3 | −1 | 0,729 | −0,729 |
+
+Zwrot to suma tych składników: przy γ = 1 *G* = −1 − 1 − 3 − 1 = −6, a przy γ = 0,9 \
+*G* = −1 − 0,9 − 2,43 − 0,729 = −5,059."""
+
+RETURN_EXERCISE_INPUTS_EN = """\
+Rewards in successive steps of an episode: −1, −3, −1, −1, −50. Discount factors: \
+γ = 1 and γ = 0.9."""
+
+Q_UPDATE_WORKED_PL = """\
+Robot w stanie *s* wybrał akcję N; w tabeli *Q*(*s*, N) = −4. Wartości następnego stanu \
+*s*′: N: −3; E: −2,5; S: −5; W: −4. Krok uczenia α = 0,5. Współczynnik dyskontowania \
+γ = 1.
+
+Cel to *r* + γ · max *Q*(*s*′, ·), a gdy epizod się kończy, samo *r*. Nowa wartość to \
+*Q*(*s*, *a*) + α · (cel − *Q*(*s*, *a*)).
+
+| Przejście | Nagroda *r* | Koniec epizodu? | max *Q*(*s*′, ·) | Cel | Różnica | \
+Nowa wartość *Q*(*s*, N) |
+|---|---|---|---|---|---|---|
+| 1 | −1 | nie | −2,5 | −1 + 1 · (−2,5) = −3,5 | −3,5 − (−4) = 0,5 | \
+−4 + 0,5 · 0,5 = −3,75 |
+| 2 | −50 | tak | nie liczy się | −50 | −50 − (−4) = −46 | −4 + 0,5 · (−46) = −27 |"""
+
+Q_UPDATE_EXERCISE_INPUTS_EN = """\
+The robot in state *s* chose action E; the table has *Q*(*s*, E) = −6. The values of the \
+next state *s*′: N: −4.5, E: −5, S: −7, W: −6.5. Learning rate α = 0.5. Discount factor \
+γ = 1.
+
+| Transition | Reward *r* | Episode over? |
+|---|---|---|
+| 1 | −1 | no |
+| 2 | −50 | yes |"""
+
+POLICY_WORKED_PL = """\
+Mapa (`R` to start, `D` dok):
+
+```text
+####
+#R.#
+#.D#
+####
+```
+
+Wartości *Q* po nauce:
+
+| Pole | N | E | S | W | Akcja zachłanna |
+|---|---|---|---|---|---|
+| (1, 1) | −2,2 | −2 | −2 | −2,3 | E |
+| (1, 2) | −2,1 | −2 | −1 | −2,2 | S |
+| (2, 1) | −2 | −1 | −2,1 | −2,1 | E |
+
+W polu (1, 1) remis E i S: wybieramy E, bo jest wcześniej w kolejności N, E, S, W.
+
+Polityka zachłanna na mapie:
+
+```text
+####
+#→↓#
+#→D#
+####
+```"""
+
+POLICY_EXERCISE_INPUTS_EN = """\
+Map (`R` is the start, `D` the dock, `W` a puddle):
+
+```text
+#####
+#R..#
+#.WD#
+#####
+```
+
+*Q*-values after learning:
+
+| Cell | N | E | S | W |
+|---|---|---|---|---|
+| (1, 1) | −4 | −3.1 | −3.1 | −4.2 |
+| (1, 2) | −3.1 | −2 | −27.5 | −4.1 |
+| (1, 3) | −2.9 | −2 | −1 | −3 |
+| (2, 1) | −4 | −26 | −5.1 | −5 |"""
+
+
+@pytest.mark.parametrize(
+    ("kind", "example", "lang", "expected"),
+    [
+        ("estimate-trace", "estimate_worked", "pl", ESTIMATE_WORKED_PL),
+        ("estimate-trace", "estimate_worked", "en", ESTIMATE_WORKED_EN),
+        ("epsilon-table", "epsilon_worked", "pl", EPSILON_WORKED_PL),
+        ("epsilon-table", "epsilon_exercise", "en", EPSILON_EXERCISE_EN),
+        ("ucb-table", "ucb_worked", "pl", UCB_WORKED_PL),
+        ("regret-table", "regret_worked", "pl", REGRET_WORKED_PL),
+        ("regret-table", "regret_worked", "en", REGRET_WORKED_EN),
+        ("bandit-trace", "greedy_worked", "pl", GREEDY_WORKED_PL),
+        ("return-table", "return_worked", "pl", RETURN_WORKED_PL),
+        ("q-update", "q_update_worked", "pl", Q_UPDATE_WORKED_PL),
+        ("policy-grid", "policy_worked", "pl", POLICY_WORKED_PL),
+    ],
+)
+def test_worked_blocks(kind, example, lang, expected):
+    assert render(kind, example=example, lang=lang) == expected
+
+
+def test_bandit_trace_in_english():
+    text = render("bandit-trace", example="greedy_worked", lang="en")
+    assert text.endswith(GREEDY_WORKED_EN_END)
+    assert "| 4 | (1, 0, 1) | 0 | highest estimate, tie → lower number | 0 | 0.5 |" in text
+
+
+@pytest.mark.parametrize(
+    ("kind", "example", "expected"),
+    [
+        ("ucb-table", "ucb_exercise", UCB_EXERCISE_INPUTS_EN),
+        ("return-table", "return_exercise", RETURN_EXERCISE_INPUTS_EN),
+        ("q-update", "q_update_exercise", Q_UPDATE_EXERCISE_INPUTS_EN),
+        ("policy-grid", "policy_exercise", POLICY_EXERCISE_INPUTS_EN),
+    ],
+)
+def test_exercise_inputs(kind, example, expected):
+    assert render(kind, example=example, lang="en", show="inputs") == expected
+
+
+def test_inputs_of_the_other_exercises():
+    text = render("estimate-trace", example="estimate_exercise", lang="pl", show="inputs")
+    assert text == (
+        "Wyniki kolejnych przyjazdów do jednej stacji (1 = wolna, 0 = zajęta): 1, 0, 0, 1, 1. "
+        "Stały krok α = 0,5."
+    )
+    text = render("epsilon-table", example="epsilon_exercise", lang="pl", show="inputs")
+    assert text.endswith("| Oszacowanie | 0,5 | 0,7 | 0,7 | 0,4 | 0,65 |")
+    assert "0,84" not in text
+    text = render("regret-table", example="regret_exercise", lang="pl", show="inputs")
+    assert text.endswith("Kolejne wybory robota: 0, 1, 2, 2, 1, 2, 2, 2.")
+    assert "żal" not in text
+
+
+def test_exercise_answers_in_full_blocks():
+    full = render("ucb-table", example="ucb_exercise", lang="pl")
+    assert "≈ 2,2308" in full
+    assert "Przy *c* = √2 robot wybiera stację 2, a przy *c* = 0,5 stację 3." in full
+    assert "= −38,044" in render("return-table", example="return_exercise", lang="pl")
+    full = render("q-update", example="q_update_exercise", lang="pl")
+    assert "−5,75" in full and "−28" in full
+    assert "#→→↓#" in render("policy-grid", example="policy_exercise", lang="en")
+
+
+@pytest.mark.parametrize(
+    ("line", "refused"),
+    [
+        ("estimate-trace example=estimate_exercise lang=pl", True),
+        ("estimate-trace example=estimate_exercise lang=pl show=inputs", False),
+        ("estimate-trace example=estimate_worked lang=pl", False),
+        ("epsilon-table example=epsilon_exercise lang=en", True),
+        ("ucb-table example=ucb_exercise lang=pl", True),
+        ("ucb-table example=ucb_exercise lang=pl show=inputs", False),
+        ("regret-table example=regret_exercise lang=en", True),
+        ("return-table example=return_exercise lang=pl", True),
+        ("q-update example=q_update_exercise lang=en", True),
+        ("policy-grid example=policy_exercise lang=pl", True),
+        ("policy-grid example=policy_exercise lang=pl show=inputs", False),
+        ("bandit-trace example=greedy_worked lang=pl", False),
+    ],
+)
+def test_exercise_answers_are_refused_in_lessons(tmp_path: Path, line, refused):
+    lesson = tmp_path / "modules" / "08_x" / "01_y"
+    lesson.mkdir(parents=True)
+    page = lesson / "README.md"
+    page.write_text(f"<!-- generated:{line} -->\n<!-- /generated -->\n")
+    assert bool(process_file(page, check=False, repo_root=tmp_path)) == refused
+
+
+@pytest.mark.parametrize(
+    ("kind", "params"),
+    [
+        ("estimate-trace", {"example": "nope", "lang": "pl"}),
+        ("estimate-trace", {"example": "ucb_worked", "lang": "pl"}),
+        ("ucb-table", {"example": "ucb_worked", "lang": "de"}),
+        ("policy-grid", {"example": "policy_worked", "lang": "pl", "show": "some"}),
+        ("bandit-trace", {"example": "greedy_worked", "lang": "pl", "show": "inputs"}),
+    ],
+)
+def test_bad_blocks_are_refused(kind, params):
+    with pytest.raises(BlockError):
+        render_block(kind, params)
