@@ -296,8 +296,9 @@ def test_ucb1_tries_every_station_first(impl):
 
 
 def test_ucb1_breaks_ties_by_number(impl):
-    check_ucb(impl, [0.5, 0.6, 0.5], [2, 4, 2], None, 0, "a tie goes to the lowest number")
-    check_ucb(impl, [0.1, 0.5, 0.2, 0.5], [3, 3, 3, 3], 1.0, 1, "a tie goes to the lowest number")
+    tie = "Two stations tie for the largest value here, and a tie goes to the lowest number. "
+    check_ucb(impl, [0.5, 0.6, 0.5], [2, 4, 2], None, 0, tie + UCB_HINT)
+    check_ucb(impl, [0.1, 0.5, 0.2, 0.5], [3, 3, 3, 3], 1.0, 1, tie + UCB_HINT)
 
 
 # --- Part B: run_bandit -------------------------------------------------------------------
