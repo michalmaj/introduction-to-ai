@@ -112,7 +112,7 @@ def plot_hall(
     """Draw the hall: walls, puddles, slow zones, the dock, and optionally a policy and values.
 
     A policy is drawn as arrows; values as the expected cost (minus the value) in each cell.
-    The start is marked "R" only when no policy is drawn there.
+    The start is marked "R" when no policy is drawn there, and framed when one is.
     """
     import matplotlib.pyplot as plt  # noqa: F401
     from matplotlib.colors import ListedColormap
@@ -143,6 +143,9 @@ def plot_hall(
     if hall.start not in policy:
         ax.text(hall.start[1], hall.start[0], "R", ha="center", va="center", color=INK,
                 fontsize=11, fontweight="bold")  # fmt: skip
+    else:  # the start keeps its arrow; a frame marks it
+        ax.add_patch(Rectangle((hall.start[1] - 0.45, hall.start[0] - 0.45), 0.9, 0.9,
+                               fill=False, edgecolor=INK, linewidth=1.5, gid="start"))  # fmt: skip
     for (row, col), action in policy.items():
         y = row - 0.12 if values is not None else row
         ax.text(col, y, ARROWS[action], ha="center", va="center", color=INK, fontsize=12)

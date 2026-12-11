@@ -127,7 +127,7 @@ _TEXT = {
             "max *Q*(*s*′, ·)",
             "Cel",
             "Różnica",
-            "Nowa *Q*(*s*, {action})",
+            "Nowa wartość *Q*(*s*, {action})",
         ],  # fmt: skip
         "yes": "tak",
         "no": "nie",

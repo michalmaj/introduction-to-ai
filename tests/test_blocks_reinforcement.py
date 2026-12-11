@@ -190,7 +190,7 @@ Cel to *r* + γ · max *Q*(*s*′, ·), a gdy epizod się kończy, samo *r*. Now
 *Q*(*s*, *a*) + α · (cel − *Q*(*s*, *a*)).
 
 | Przejście | Nagroda *r* | Koniec epizodu? | max *Q*(*s*′, ·) | Cel | Różnica | \
-Nowa *Q*(*s*, N) |
+Nowa wartość *Q*(*s*, N) |
 |---|---|---|---|---|---|---|
 | 1 | −1 | nie | −2,5 | −1 + 1 · (−2,5) = −3,5 | −3,5 − (−4) = 0,5 | \
 −4 + 0,5 · 0,5 = −3,75 |

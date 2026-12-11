@@ -56,6 +56,7 @@ def test_plot_hall_with_a_policy_and_values():
     assert texts.count("→") >= 9
     assert "15.3" in texts
     assert "D" in texts and "R" not in texts  # the start shows its arrow and value
+    assert [patch.get_gid() for patch in ax.patches].count("start") == 1
 
 
 def test_plot_hall_bare():
