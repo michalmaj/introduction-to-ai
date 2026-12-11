@@ -194,7 +194,7 @@ def test_epsilon_greedy_examples(impl):
 
 
 def test_epsilon_greedy_breaks_ties_by_number(impl):
-    for estimates, expected in (([0.5, 0.7, 0.7, 0.4], 1), ([0.7, 0.2, 0.7], 0)):
+    for estimates, expected in (([0.3, 0.6, 0.6, 0.1], 1), ([0.7, 0.2, 0.7], 0)):
         got = run(impl, "epsilon_greedy", estimates, [1] * len(estimates), 0.0, random.Random(0))
         if station(impl, "epsilon_greedy", got, len(estimates)) != expected:
             pytest.fail(
@@ -219,11 +219,11 @@ def shares(impl, estimates, epsilon, seed, n=20_000):
 
 def test_epsilon_greedy_frequencies(impl):
     estimates = [0.50, 0.30, 0.80, 0.45, 0.65]
-    got = shares(impl, estimates, 0.2, seed=1)
-    expected = [0.04, 0.04, 0.84, 0.04, 0.04]
+    got = shares(impl, estimates, 0.3, seed=1)
+    expected = [0.06, 0.06, 0.76, 0.06, 0.06]
     if any(abs(g - e) > (0.02 if e > 0.5 else 0.01) for g, e in zip(got, expected)):
         pytest.fail(
-            f"with ε = 0.2 and five stations, epsilon_greedy chose them in the shares "
+            f"with ε = 0.3 and five stations, epsilon_greedy chose them in the shares "
             f"{[round(g, 3) for g in got]}; expected about {expected}. With probability ε it "
             "draws any of the five stations (the best one too), otherwise it takes the best.",
             pytrace=False,
@@ -286,6 +286,9 @@ def test_ucb1_examples(impl):
               "with a large c the bonus of a rarely visited station wins")  # fmt: skip
     check_ucb(impl, [0.86, 0.13], [3, 1], math.sqrt(2), 0,
               UCB_HINT + " Here ln 4 is right; ln 5 would choose station 1.")  # fmt: skip
+    check_ucb(impl, [0.84, 0.25], [6, 2], None, 1,
+              UCB_HINT + " Here t = 6 + 2 = 8; the number of stations (2) or the largest "
+              "count (6) would choose station 0.")  # fmt: skip
 
 
 def test_ucb1_tries_every_station_first(impl):
@@ -326,7 +329,13 @@ def spy(choices, seen):
 
     def choose(estimates, counts, rng):
         seen.append((list(estimates), list(counts), rng))
-        return next(script)
+        for choice in script:
+            return choice
+        pytest.fail(
+            f"run_bandit called the strategy {len(seen)} times, more than the number of steps "
+            f"({len(seen) - 1}): make exactly `steps` charges",
+            pytrace=False,
+        )
 
     return choose
 
@@ -376,7 +385,11 @@ def test_run_bandit_finds_the_best_station(impl):
     found = 0
     for seed in range(20):
         strategy = lambda e, n, r: impl.ucb1(e, n, 0.5)  # noqa: E731
-        choices, _ = run(impl, "run_bandit", stations(), strategy, 1000, random.Random(seed))
+        got = run(impl, "run_bandit", stations(), strategy, 1000, random.Random(seed))
+        if not isinstance(got, tuple | list) or len(got) != 2:
+            pytest.fail(f"run_bandit returned {got!r:.80}: return (choices, rewards), two lists",
+                        pytrace=False)  # fmt: skip
+        choices = got[0]
         last = list(choices[-200:])
         found += max(range(5), key=last.count) == 2
     if found < 16:
