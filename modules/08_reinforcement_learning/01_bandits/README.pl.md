@@ -78,7 +78,7 @@ Robot najpierw odwiedza każdą stację raz, a potem zawsze jedzie do stacji o n
 Prawdziwe prawdopodobieństwa, że stacje 0, 1 i 2 są wolne: (0,5; 0,8; 0,55). Najlepsza jest stacja 1, ale po jednym pechowym przyjeździe ma oszacowanie 0 i zachłanny robot już do niej nie wraca.
 <!-- /generated -->
 
-Jeden pechowy przyjazd wystarczy. Stacja 1 ma oszacowanie 0, a pozostałe mają oszacowania dodatnie, które nigdy nie spadną do zera, bo każda z nich bywa wolna. Zachłanny robot nie ma więc żadnego powodu, żeby wrócić do stacji 1, i nigdy nie dowie się, że jest najlepsza. W eksperymencie 2 zachłanny robot utyka tak przy gorszej stacji w ponad 40% przebiegów.
+Jeden pechowy przyjazd wystarczy. Stacja 1 ma oszacowanie 0, a pozostałe mają oszacowania dodatnie, które nigdy nie spadną do zera, bo każda z nich bywa wolna. Zachłanny robot nie ma więc żadnego powodu, żeby wrócić do stacji 1, i nigdy nie dowie się, że jest najlepsza. W eksperymencie 2 zachłanny robot utyka w ten sposób przy gorszej stacji w ponad 40% przebiegów.
 
 ## Eksploracja ε-zachłanna
 
@@ -100,7 +100,7 @@ Zachłanny wybór to stacja 1. Z prawdopodobieństwem 1 − ε = 0,9 robot jedzi
 
 Przy ε > 0 robot co jakiś czas sprawdza każdą stację, więc w końcu pozna każdą dobrze. Płaci za to stale: nawet gdy już wie, która stacja jest najlepsza, w ε wszystkich przyjazdów jedzie gdzie indziej. Małe ε oznacza wolne poznawanie, a duże ε dużą stałą stratę.
 
-Inny sposób na eksplorację to **optymistyczne wartości początkowe**. Robot zaczyna od oszacowań równych 1, jakby każda stacja była zawsze wolna. Każda stacja wydaje mu się wtedy atrakcyjna, dopóki nie sprawdzi jej kilka razy. W tej lekcji go nie implementujemy, ale wróci w lekcji 8.2.
+Inny sposób na eksplorację to **optymistyczne wartości początkowe**. Robot zaczyna od oszacowań równych 1, jakby każda stacja była zawsze wolna, i aktualizuje je ze stałym krokiem α. Każda stacja wydaje mu się wtedy atrakcyjna, dopóki kilka przyjazdów nie obniży jej oszacowania. Przy średniej to nie działa: pierwsza nagroda od razu zastępuje startową jedynkę, a tyle samo daje już pierwszeństwo nieodwiedzonych stacji. W tej lekcji tego sposobu nie implementujemy, ale wróci w lekcji 8.2.
 
 ## UCB1: optymizm wobec niepewności
 
@@ -295,7 +295,7 @@ Wpisz w `task.py`:
 5. **Losowość z modułu `random`.** `epsilon_greedy` losuje funkcjami `random.random` i `random.randrange` zamiast metodami `rng`. Przebieg z tym samym ziarnem daje wtedy za każdym razem co innego.
 6. **UCB1 przed odwiedzeniem każdej stacji.** `ucb1` od razu liczy wzór, choć któraś stacja ma *N*(*a*) = 0. Wzór dzieli przez zero.
 7. **ln złej liczby.** `ucb1` bierze logarytm z liczby przyjazdów do danej stacji zamiast z liczby wszystkich ładowań *t*. Premia przestaje wtedy rosnąć dla stacji, które długo czekają na odwiedziny.
-8. **Liczby przyjazdów, które stoją w miejscu.** `run_bandit` nie zwiększa licznika stacji po ładowaniu. Strategie widzą wtedy same zera, a średnia nie ma przez co dzielić.
+8. **Liczby przyjazdów, które stoją w miejscu.** `run_bandit` nie zwiększa licznika stacji po ładowaniu. Strategie widzą wtedy wciąż same zera i uważają każdą stację za nieodwiedzoną, więc robot jeździ ciągle do stacji 0.
 
 Testy lekcji wykrywają każdy z tych błędów.
 
@@ -319,8 +319,8 @@ Stacje numerujemy od 0, jak indeksy listy. Przy remisie wygrywa niższy numer. C
 Testy sprawdzają:
 
 - `update_estimate`: średnią po kolejnych nagrodach, stały krok, pierwszą nagrodę stacji i `ValueError` dla `count` mniejszego niż 1;
-- `epsilon_greedy`: pierwszeństwo nieodwiedzonych stacji (także przy ε = 1), wybór najwyższego oszacowania przy ε = 0, remisy, częstości wyborów w 20 000 losowaniach przy ε = 0,2 i ε = 1 oraz to, że korzysta tylko z przekazanego `rng`;
-- `ucb1`: wartości z przykładu rozwiązanego przy domyślnym *c* i przy *c* = 0,5, przypadki *c* = 0 i bardzo dużego *c*, przypadek, w którym *t* musi być sumą liczb przyjazdów, pierwszeństwo nieodwiedzonych stacji i remisy;
+- `epsilon_greedy`: pierwszeństwo nieodwiedzonych stacji (także przy ε = 1), wybór najwyższego oszacowania przy ε = 0, remisy, częstości wyborów w 20 000 losowaniach przy ε = 0,3 i ε = 1 oraz to, że korzysta tylko z przekazanego `rng`;
+- `ucb1`: wartości z przykładu rozwiązanego przy domyślnym *c* i przy *c* = 0,5, przypadki *c* = 0 i bardzo dużego *c*, przypadki, w których *t* musi być sumą liczb przyjazdów, pierwszeństwo nieodwiedzonych stacji i remisy;
 - `run_bandit`: na stacjach o z góry zapisanych wynikach i ze strategią, która zapisuje, co dostaje, sprawdzają wybory, nagrody, oszacowania i liczby przyjazdów po każdym kroku, przekazywanie `rng`, stały krok i 0 kroków, a na stacjach z pakietu to, że Twoje `ucb1` (*c* = 0,5) w Twoim `run_bandit` jeździ na końcu głównie do najlepszej stacji w co najmniej 16 z 20 przebiegów;
 - to, że funkcje nie zmieniają argumentów.
 

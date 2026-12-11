@@ -100,7 +100,7 @@ The greedy choice is station 1. With probability 1 − ε = 0.9 the robot drives
 
 With ε > 0 the robot checks every station now and then, so in the end it gets to know each of them well. It pays for this all the time: even when it already knows which station is the best, it drives elsewhere in ε of all arrivals. A small ε means slow learning, and a large ε a large constant loss.
 
-Another way to explore is **optimistic initial values**. The robot starts with estimates equal to 1, as if every station were always free. Every station then looks attractive until the robot has checked it a few times. We do not implement it in this lesson, but it returns in lesson 8.2.
+Another way to explore is **optimistic initial values**. The robot starts with estimates equal to 1, as if every station were always free, and updates them with a constant step α. Every station then looks attractive until a few arrivals have brought its estimate down. With the mean this does not work: the first reward replaces the starting 1 at once, which is no more than the unvisited-first rule already gives. We do not implement this way in this lesson, but it returns in lesson 8.2.
 
 ## UCB1: optimism in the face of uncertainty
 
@@ -295,7 +295,7 @@ Fill in `task.py`:
 5. **Randomness from the `random` module.** `epsilon_greedy` draws with `random.random` and `random.randrange` instead of the methods of `rng`. A run with the same seed then gives something different every time.
 6. **UCB1 before every station is visited.** `ucb1` computes the formula at once, though some station has *N*(*a*) = 0. The formula divides by zero.
 7. **ln of the wrong count.** `ucb1` takes the logarithm of the number of arrivals at the station itself instead of the number of all charges *t*. The bonus then stops growing for stations that wait long for a visit.
-8. **Counts that stay at zero.** `run_bandit` does not increase the station's count after a charge. The strategies then see only zeros, and the mean has nothing to divide by.
+8. **Counts that stay at zero.** `run_bandit` does not increase the station's count after a charge. The strategies then keep seeing only zeros and consider every station unvisited, so the robot drives to station 0 all the time.
 
 The lesson's tests catch each of these mistakes.
 
@@ -319,8 +319,8 @@ Stations are numbered from 0, like list indices. On a tie the lower number wins.
 The tests check:
 
 - `update_estimate`: the mean after successive rewards, the constant step, a station's first reward, and a `ValueError` for a `count` below 1;
-- `epsilon_greedy`: unvisited stations first (also with ε = 1), the highest estimate with ε = 0, ties, the shares of choices in 20,000 draws with ε = 0.2 and ε = 1, and that it uses only the `rng` it is given;
-- `ucb1`: the values of the worked example with the default *c* and with *c* = 0.5, the cases *c* = 0 and a very large *c*, a case where *t* has to be the sum of the counts, unvisited stations first, and ties;
+- `epsilon_greedy`: unvisited stations first (also with ε = 1), the highest estimate with ε = 0, ties, the shares of choices in 20,000 draws with ε = 0.3 and ε = 1, and that it uses only the `rng` it is given;
+- `ucb1`: the values of the worked example with the default *c* and with *c* = 0.5, the cases *c* = 0 and a very large *c*, cases where *t* has to be the sum of the counts, unvisited stations first, and ties;
 - `run_bandit`: on stations with outcomes written in advance and with a strategy that records what it gets, the choices, rewards, estimates and counts after each step, passing `rng` on, the constant step and 0 steps; and on the package's stations, that your `ucb1` (*c* = 0.5) in your `run_bandit` charges mostly at the best station at the end in at least 16 of 20 runs;
 - that the functions do not change their arguments.
 

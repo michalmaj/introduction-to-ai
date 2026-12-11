@@ -23,7 +23,7 @@ CONSTANT_STEP_AFTER_5: float | None = None  # the estimate with α = 0.5 after t
 
 GREEDY_STATION: int | None = None  # the station ε-greedy chooses when it does not explore
 P_GREEDY: float | None = None  # the chance that ε-greedy chooses that station
-P_OTHER: float | None = None  # the chance that it chooses any one of the other stations
+P_OTHER: float | None = None  # the chance that it chooses one particular other station
 
 UCB_STATION_2: float | None = None  # the UCB1 value of station 2 with c = √2
 CHOICE_SQRT2: int | None = None  # the station UCB1 chooses with c = √2
