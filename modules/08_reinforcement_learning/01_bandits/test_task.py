@@ -151,13 +151,13 @@ def test_update_estimate_examples(impl):
     check_update(impl, (0.0, 1, 1), 1.0, MEAN_HINT)
     check_update(impl, (0.3, 1, 0), 0.0, MEAN_HINT)
     estimate = 0.0
-    for count, reward in enumerate([1, 0, 0, 1, 1, 0], 1):
-        mean = sum([1, 0, 0, 1, 1, 0][:count]) / count
+    for count, reward in enumerate([0, 1, 0, 0, 1, 1], 1):
+        mean = sum([0, 1, 0, 0, 1, 1][:count]) / count
         check_update(impl, (estimate, count, reward), mean, MEAN_HINT)
         estimate = mean
     check_update(impl, (0.0, 1, 1, 0.5), 0.5, ALPHA_HINT)
     check_update(impl, (0.4, 7, 1, 0.1), 0.46, ALPHA_HINT)
-    check_update(impl, (0.8, 2, 0, 0.25), 0.6, ALPHA_HINT)
+    check_update(impl, (0.8, 2, 0, 0.5), 0.4, ALPHA_HINT)
 
 
 def test_update_estimate_rejects_a_count_below_one(impl):
@@ -286,7 +286,7 @@ def test_ucb1_examples(impl):
               "with a large c the bonus of a rarely visited station wins")  # fmt: skip
     check_ucb(impl, [0.86, 0.13], [3, 1], math.sqrt(2), 0,
               UCB_HINT + " Here ln 4 is right; ln 5 would choose station 1.")  # fmt: skip
-    check_ucb(impl, [0.84, 0.25], [6, 2], None, 1,
+    check_ucb(impl, [0.83, 0.25], [6, 2], None, 1,
               UCB_HINT + " Here t = 6 + 2 = 8; the number of stations (2) or the largest "
               "count (6) would choose station 0.")  # fmt: skip
 
@@ -402,13 +402,13 @@ def test_run_bandit_finds_the_best_station(impl):
 
 
 def test_inputs_unchanged(impl):
-    estimates, counts = [0.5, 0.7, 0.7], [2, 0, 3]
+    estimates, counts = [0.4, 0.9, 0.9], [2, 0, 3]
     run(impl, "epsilon_greedy", estimates, counts, 0.5, random.Random(0))
     run(impl, "ucb1", estimates, counts, 1.0)
     counts[1] = 1
     run(impl, "epsilon_greedy", estimates, counts, 0.5, random.Random(0))
     run(impl, "ucb1", estimates, counts, 1.0)
-    if estimates != [0.5, 0.7, 0.7] or counts != [2, 1, 3]:
+    if estimates != [0.4, 0.9, 0.9] or counts != [2, 1, 3]:
         pytest.fail("a function changed the list it was given: read estimates and counts, "
                     "do not sort or modify them", pytrace=False)  # fmt: skip
 
