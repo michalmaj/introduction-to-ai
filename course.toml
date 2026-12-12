@@ -428,7 +428,7 @@ id = "8.3"
 dir = "03_value_iteration"
 title = { pl = "Iteracja wartości", en = "Value iteration" }
 kind = "optional"
-status = "planned"
+status = "ready"
 requires = ["8.2"]
 
 [[module.lesson]]
@@ -436,7 +436,7 @@ id = "8.4"
 dir = "04_reward_shaping"
 title = { pl = "Kształtowanie nagrody i niezamierzone zachowania", en = "Reward shaping and unintended behaviour" }
 kind = "optional"
-status = "planned"
+status = "ready"
 requires = ["8.2"]
 
 [[module]]

@@ -95,8 +95,8 @@ Plik generowany z `course.toml` — nie edytuj go ręcznie. Lekcje **core** twor
 |---|---|---|---|---|
 | 8.1 | [Eksploracja i eksploatacja: wielorękie bandyty](modules/08_reinforcement_learning/01_bandits/README.pl.md) | core | 2.5, 6.3 | gotowa |
 | 8.2 | [MDP i Q-learning](modules/08_reinforcement_learning/02_q_learning/README.pl.md) | core | 8.1 | gotowa |
-| 8.3 | Iteracja wartości | opcjonalna | 8.2 | w przygotowaniu |
-| 8.4 | Kształtowanie nagrody i niezamierzone zachowania | opcjonalna | 8.2 | w przygotowaniu |
+| 8.3 | [Iteracja wartości](modules/08_reinforcement_learning/03_value_iteration/README.pl.md) | opcjonalna | 8.2 | gotowa |
+| 8.4 | [Kształtowanie nagrody i niezamierzone zachowania](modules/08_reinforcement_learning/04_reward_shaping/README.pl.md) | opcjonalna | 8.2 | gotowa |
 
 ## M9 · Współczesna AI i odpowiedzialność
 
