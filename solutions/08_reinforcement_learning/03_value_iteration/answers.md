@@ -11,8 +11,8 @@ Q_NORTH = -5.0
 Q_EAST = -7.9
 BEST_ACTION = "N"
 
-AFTER_SWEEP_2 = (-2.0, -2.0, -1.0)
-SWEEPS = 4
+AFTER_SWEEP_5 = (-5.0, -5.0, -4.0, -1.0)
+SWEEPS = 7
 ```
 
 ### 1. A backup next to a puddle
@@ -39,27 +39,30 @@ East leads to the cell with the best value (−2), but one of its slides ends in
 ### 2. Sweeps on a corridor
 
 <!-- generated:sweep-table example=sweeps_exercise lang=en -->
-Map (`R` is the start, `D` the dock):
+Map (`R` is the start, `D` the dock, `~` a slow zone):
 
 ```text
-######
-#R..D#
-######
+#######
+#R..~D#
+#######
 ```
 
-No slip, γ = 1. The reward of a move is minus its cost: every move or bump into a wall costs 1. All values start at 0, and the dock always has the value 0. One sweep computes every cell's new value from the values of the previous sweep.
+No slip, γ = 1. The reward of a move is minus its cost: entering the slow zone costs 3, any other move or a bump into a wall 1. All values start at 0, and the dock always has the value 0. One sweep computes every cell's new value from the values of the previous sweep.
 
-| Sweep | (1, 1) | (1, 2) | (1, 3) | Largest change |
-|---|---|---|---|---|
-| 1 | −1 | −1 | −1 | 1 |
-| 2 | −2 | −2 | −1 | 1 |
-| 3 | −3 | −2 | −1 | 1 |
-| 4 | −3 | −2 | −1 | 0 |
+| Sweep | (1, 1) | (1, 2) | (1, 3) | (1, 4) | Largest change |
+|---|---|---|---|---|---|
+| 1 | −1 | −1 | −1 | −1 | 1 |
+| 2 | −2 | −2 | −2 | −1 | 1 |
+| 3 | −3 | −3 | −3 | −1 | 1 |
+| 4 | −4 | −4 | −4 | −1 | 1 |
+| 5 | −5 | −5 | −4 | −1 | 1 |
+| 6 | −6 | −5 | −4 | −1 | 1 |
+| 7 | −6 | −5 | −4 | −1 | 0 |
 
-Sweep 4 changes no value any more, so the iteration stops after 4 sweeps.
+Sweep 7 changes no value any more, so the iteration stops after 7 sweeps.
 <!-- /generated -->
 
-The cell next to the dock knows its value after the first sweep, the middle cell after the second, and the start after the third. The fourth sweep changes nothing, but it counts too, because only that sweep shows that the values have stopped changing.
+Without slip the value of a cell after *k* sweeps is −min(*k*, *T*), where *T* is the time of the drive from that cell to the dock. The cell in the slow zone has *T* = 1, because one ordinary entry leads to the dock. The cell before the zone has *T* = 4: 3 for entering the zone and 1 for entering the dock. Next comes 5, and the start has 6. After the fifth sweep the values are therefore (−5, −5, −4, −1). The value of the start settles in the sixth sweep, and the seventh changes nothing. It counts too, because only that sweep shows that the values have stopped changing.
 
 ## Part B
 
@@ -72,7 +75,7 @@ Alternatives:
 
 ## Review questions
 
-### 1. Why north wins in exercise 1
+### 1. Which action wins in exercise 1
 
 The value of an action is the average of all its outcomes, not the value of the cell the action points at. East ends in the puddle with probability 0.1, at −50, which adds −5 to the average. With slip *p* the value of east is −3 − 49*p*: −3 for the move east and its value, and with each slide a penalty comes in. The value of north is −5 for every *p*, because its slides east (−3) and west (−7) give on average as much as the move north. East wins when −3 − 49*p* > −5, that is, with a slip below 2/49 ≈ 0.041.
 
@@ -110,11 +113,11 @@ A good answer includes:
 
 ### 5. The agent that drives into −1
 
-It is not the agent's mistake. With a reward of −2 per step every move costs more than the difference between the exits (+1 and −1). From the cell (3, 2) driving into −1 gives −3.57 on average, and the move up, towards +1, gives −3.84, because it needs at least two expensive moves and risks a slide. The agent maximizes exactly the reward it was given. The reward tells it that ending quickly matters more than which exit it takes. If we wanted it to always drive to +1, the reward expresses something else. Rewards must therefore be chosen so that the intended behaviour is the best one, and what the agent does with them must be checked. Lesson 8.4 comes back to this.
+It is not the agent's mistake. With a reward of −2 per step one move costs as much as the difference between the exits (+1 and −1). Without slip both ways from the cell (3, 2) give −3: driving into −1 is −2 − 1, and two moves to +1 are −4 + 1. The slip tips the balance, because the longer way exposes the agent to it for longer. Driving into −1 gives −3.57 on average, and the move up, towards +1, gives −3.84. The agent maximizes exactly the reward it was given. The reward tells it that ending quickly matters more than which exit it takes. If we wanted it to always drive to +1, the reward expresses something else. Rewards must therefore be chosen so that the intended behaviour is the best one, and what the agent does with them must be checked. Lesson 8.4 comes back to this.
 
 A good answer includes:
 
-- the comparison: at −2 per step the cost of driving further is larger than the gain of the better exit;
+- the comparison: at −2 per step an extra move costs as much as the better exit gains, and the slip tips the balance towards a quick end;
 - the conclusion that the agent optimizes the reward as written, not our intentions, so a reward is a specification of behaviour.
 
 ## Measurements from the notebook

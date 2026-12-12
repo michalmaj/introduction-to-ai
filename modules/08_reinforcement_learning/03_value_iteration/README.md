@@ -92,7 +92,7 @@ Sweep 6 changes no value any more, so the iteration stops after 6 sweeps.
 
 After the first sweep every cell has −1. With zeros all around, every move costs 1 and the rest of the way seems free. These are the optimistic initial values of lesson 8.1 again. The cell next to the dock knows its true value after the first sweep, the cells further away after later sweeps. For a few sweeps the cell (1, 2) looks better than it really is: bumping into the wall seems cheap while the values around it are optimistic. In the end it has −4, because the only way to the dock leads through the slow zone: 3 for entering the zone and 1 for entering the dock. The value of a cell is therefore minus the time of the fastest drive, not minus the number of moves.
 
-**Why does the iteration stop?** With γ < 1 one backup of all states reduces the largest error of the values at least γ times. We say that the Bellman backup is a **contraction**. After *k* sweeps the error is at most γ<sup>*k*</sup> times the initial one, and it eventually drops below `tol`. With γ = 1 this argument does not work. The iteration may then never stop, for example when driving in circles earns a positive reward. In the hall it does stop, because every reward is negative and the dock can be reached from every cell. Circling forever is then worth −∞, so the best policy always ends the episode. Such tasks are called **stochastic shortest path problems**. Lesson 8.4 shows what happens when the reward breaks this condition.
+**Why does the iteration stop?** With γ < 1 one backup of all states multiplies the largest error of the values by at most γ. We say that the Bellman backup is a **contraction**. After *k* sweeps the error is at most γ<sup>*k*</sup> times the initial one, and it eventually drops below `tol`. With γ = 1 this argument does not work. The iteration may then never stop, for example when driving in circles earns a positive reward. In the hall it does stop, because every reward is negative and the dock can be reached from every cell. Circling forever is then worth −∞, so the best policy always ends the episode. Such tasks are called **stochastic shortest path problems**. Lesson 8.4 shows what happens when the reward breaks this condition.
 
 The number of sweeps depends on the distance to the dock and on the slip. In the `strip` hall of lesson 8.2, with tolerance `tol` = 10<sup>−9</sup>:
 
@@ -214,22 +214,22 @@ Current values: N: −4, E: −2, S: a puddle, W: −6.
 **2. Sweeps on a corridor.**
 
 <!-- generated:sweep-table example=sweeps_exercise lang=en show=inputs -->
-Map (`R` is the start, `D` the dock):
+Map (`R` is the start, `D` the dock, `~` a slow zone):
 
 ```text
-######
-#R..D#
-######
+#######
+#R..~D#
+#######
 ```
 
-No slip, γ = 1. The reward of a move is minus its cost: every move or bump into a wall costs 1. All values start at 0, and the dock always has the value 0. One sweep computes every cell's new value from the values of the previous sweep.
+No slip, γ = 1. The reward of a move is minus its cost: entering the slow zone costs 3, any other move or a bump into a wall 1. All values start at 0, and the dock always has the value 0. One sweep computes every cell's new value from the values of the previous sweep.
 <!-- /generated -->
 
 Fill in `task.py`:
 
 - `Q_NORTH` and `Q_EAST`: *Q*(*s*, N) and *Q*(*s*, E) in item 1;
 - `BEST_ACTION`: the action with the largest *Q* in item 1;
-- `AFTER_SWEEP_2`: the values of the three cells of the corridor in item 2 after the second sweep, from the left, as a tuple of numbers;
+- `AFTER_SWEEP_5`: the values of the four cells of the corridor in item 2 after the fifth sweep, from the left, as a tuple of numbers;
 - `SWEEPS`: the number of sweeps after which value iteration stops on this corridor, including the sweep that changes nothing.
 
 ## Properties
@@ -251,6 +251,8 @@ Fill in `task.py`:
 5. **One sweep.** `value_iteration` stops after the first sweep, for example because of a `return` indented one level too deep. The values then look as if the rest of the way were free.
 6. **Towards the best neighbour.** `extract_policy` chooses the move that points at the cell with the best value and ignores the slip. In the slippery hall the robot then drives next to the puddles like the A* robot.
 7. **Ties to the last action.** `extract_policy` chooses the last of equal values instead of the first in `mdp.actions`.
+8. **γ lost when choosing the action.** `extract_policy` computes the values of the actions with γ = 1 instead of the given `gamma`. With γ < 1 it may then choose an action that pays only without discounting.
+9. **The sum of the changes.** `value_iteration` stops when the sum of the changes of all values drops below `tol`, rather than the largest change. The iteration then runs longer than the rule says, and the longer the more states the MDP has.
 
 The lesson's tests catch each of these mistakes.
 
@@ -273,8 +275,8 @@ An MDP has a list of states `mdp.states` (terminal states included), a tuple of 
 The tests check:
 
 - `action_value`: the numbers of the worked example, a sure outcome, γ, an average that includes an outcome ending the episode, and values in the slippery hall with slip 0.2, as well as that an outcome ending the episode ignores the value stored for the terminal state;
-- `value_iteration`: the values and the number of sweeps on a corridor with the dock on the left; the values in the `strip` hall without slip and with slip 0.2, with γ = 1 and γ = 0.9, against the package's planning; the values of the 4 × 3 world against the book's numbers; the value 0 of terminal states; the stop rule: with `tol` = 0.5 the iteration stops sooner, and one more sweep changes the values by less than `tol`;
-- `extract_policy`: in the `strip` hall with slip 0.1 and 0.2 the policy has, from every cell, the expected cost of the best policy; the policy of the 4 × 3 world with the reward per step −0.04 and −2; γ = 0.9; ties in two orders of the actions, also with values that differ by less than `TIE`;
+- `value_iteration`: the values and the number of sweeps on a corridor with the dock on the left; the values in the `strip` hall without slip and with slip 0.2, with γ = 1 and γ = 0.9, against the package's planning; the values of the 4 × 3 world against the book's numbers; the value 0 of terminal states; the stop rule: with `tol` = 0.5 the iteration stops sooner, and one more sweep changes the values by less than `tol`, and in an MDP with two independent states the number of sweeps follows the rule of the largest change;
+- `extract_policy`: in the `strip` hall with slip 0.1 and 0.2 the policy has, from every cell, the expected cost of the best policy; the policy of the 4 × 3 world with the reward per step −0.04 and −2; γ = 0.9 in the `strip` hall and in a small example where γ changes the best action; ties in two orders of the actions, also with values that differ by less than `TIE`;
 - that the functions do not change the dict `values`.
 
 `task.py` does not import `introai.reinforcement.planning` or the package's `reference` modules.
@@ -292,14 +294,14 @@ Start with `action_value`, then write `value_iteration` and `extract_policy`.
 ### Acceptance criteria
 
 - All the lesson's tests pass.
-- You can explain why the shorter way loses in exercise 1.
+- You can justify the choice of the action in exercise 1.
 - You can explain when it is better to plan with value iteration and when to learn with Q-learning.
 - You can answer the review questions before looking at the answers.
 
 ## What the tests do not check
 
-- **The number of sweeps in a hall with slip.** The variant that overwrites the values during a sweep usually needs fewer sweeps. The tests compare the number of sweeps only on a corridor without slip, where both variants give the same.
-- **The policy arrow by arrow in the hall.** In the hall several policies may have the same cost. The tests compare the expected cost of the policy, and the arrows only in the 4 × 3 world, where the best policy is unique.
+- **The number of sweeps in a hall with slip.** The variant that overwrites the values during a sweep usually needs fewer sweeps. The tests compare the number of sweeps only where both variants give the same: on a corridor without slip, and in a small MDP whose states do not depend on each other.
+- **The policy arrow by arrow in the hall.** In the hall several policies may have the same cost. The tests compare the expected cost of the policy, and the arrows only where the best action is unique: in the 4 × 3 world and in small examples.
 - **Speed.** The tests do not measure time. How long a sweep takes and how many are needed is what experiment 2 is for.
 - **Understanding.** Passing tests do not prove that you can explain why the values spread from the dock or what the model assumes.
 - **Ways around the import ban.** The test detects a plain import of the package's planning, but not every trick.
@@ -310,13 +312,13 @@ Open [experiments.ipynb](experiments.ipynb). Before each experiment write down y
 
 1. The 4 × 3 world: your values against the book's numbers, and the policies for three rewards per step.
 2. The number of sweeps and the time depending on the slip and γ in the `strip` hall.
-3. The same policy as Q-learning: your value iteration in milliseconds against 2000 episodes of the package's Q-learning, compared cell by cell.
+3. The same policy as Q-learning: your value iteration in milliseconds against the package's Q-learning after 300 and after 2000 episodes, compared cell by cell.
 4. Planning with a wrong model of the slip.
 5. Your turn: another slip or another reward per step.
 
 ## Review questions
 
-1. In exercise 1 the move east leads to the cell with the best value, and yet the move north wins. Why? With what slip would east win?
+1. In exercise 1 the move east leads to the cell with the best value. Which action turned out best, and why? How does the result depend on the slip: with what slip would east and north be equally good?
 2. On a corridor without slip the values spread from the dock by one cell per sweep. How many sweeps are needed in a hall without slip and without slow zones whose farthest cell is 60 moves from the dock? What does this mean for a very large hall?
 3. Value iteration computes the best policy in milliseconds, while Q-learning needs thousands of episodes. When is Q-learning still the better choice?
 4. With an assumed slip of 0.05 the plan promises a cost of 13.03 but really costs 22.19, as much as the plan with the true slip of 0.2. With an assumed slip of 0 it costs 41.85. What follows for a robot that got the model of the hall from the service team?

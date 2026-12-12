@@ -13,14 +13,14 @@ Check your work from the repository root:
 # ---------------------------------------------------------------------------------------
 # Part A: the exercises in "Your turn". Numbers rounded to three decimal places, e.g.
 # -12.345; an action as "N", "E", "S" or "W"; values of cells as a tuple, e.g.
-# (-1.5, -2.5, -0.5).
+# (-1.5, -2.5, -0.5, -3.5).
 # ---------------------------------------------------------------------------------------
 
 Q_NORTH: float | None = None  # Q(s, N) in exercise 1
 Q_EAST: float | None = None  # Q(s, E) in exercise 1
 BEST_ACTION: str | None = None  # the action with the largest Q in exercise 1
 
-AFTER_SWEEP_2: tuple | None = None  # the values of the three cells after sweep 2, left to right
+AFTER_SWEEP_5: tuple | None = None  # the values of the four cells after sweep 5, left to right
 SWEEPS: int | None = None  # the number of sweeps value iteration makes in exercise 2
 
 

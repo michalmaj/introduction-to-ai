@@ -92,7 +92,7 @@ Przebieg 6 nie zmienia już żadnej wartości, więc iteracja kończy się po 6 
 
 Po pierwszym przebiegu każde pole ma −1. Przy zerach dookoła każdy ruch kosztuje 1, a dalsza droga wydaje się darmowa. To znowu optymistyczne wartości początkowe z lekcji 8.1. Pole przy doku zna swoją prawdziwą wartość już po pierwszym przebiegu, pole dalej po kolejnych. Pole (1, 2) przez kilka przebiegów wygląda lepiej, niż jest naprawdę: odbijanie się od ściany wydaje się tanie, dopóki wartości dookoła są optymistyczne. Ostatecznie ma −4, bo jedyna droga do doku prowadzi przez strefę wolnej jazdy: 3 za wjazd w strefę i 1 za wjazd do doku. Wartość pola to więc minus czas najszybszego dojazdu, a nie minus liczba ruchów.
 
-**Dlaczego iteracja się kończy?** Przy γ < 1 jedna aktualizacja wszystkich stanów zmniejsza największy błąd wartości co najmniej γ razy. Mówimy, że aktualizacja Bellmana jest **odwzorowaniem zwężającym** (*contraction*). Po *k* przebiegach błąd jest więc najwyżej γ<sup>*k*</sup> razy początkowy i w końcu spada poniżej `tol`. Przy γ = 1 to rozumowanie nie działa. Iteracja może się wtedy w ogóle nie zatrzymać, np. gdy jazda w kółko daje dodatnią nagrodę. W hali się zatrzymuje, bo każda nagroda jest ujemna, a z każdego pola da się dojechać do doku. Krążenie bez końca ma wtedy wartość −∞, więc najlepsza polityka zawsze kończy epizod. Takie zadania nazywa się **problemami najkrótszej ścieżki z niepewnością** (*stochastic shortest path*). Lekcja 8.4 pokazuje, co się dzieje, gdy nagroda tego warunku nie spełnia.
+**Dlaczego iteracja się kończy?** Przy γ < 1 po jednej aktualizacji wszystkich stanów największy błąd wartości jest najwyżej γ razy taki jak przed nią. Mówimy, że aktualizacja Bellmana jest **odwzorowaniem zwężającym** (*contraction*). Po *k* przebiegach błąd jest więc najwyżej γ<sup>*k*</sup> razy początkowy i w końcu spada poniżej `tol`. Przy γ = 1 to rozumowanie nie działa. Iteracja może się wtedy w ogóle nie zatrzymać, np. gdy jazda w kółko daje dodatnią nagrodę. W hali się zatrzymuje, bo każda nagroda jest ujemna, a z każdego pola da się dojechać do doku. Krążenie bez końca ma wtedy wartość −∞, więc najlepsza polityka zawsze kończy epizod. Takie zadania nazywa się **stochastycznymi problemami najkrótszej ścieżki** (*stochastic shortest path*). Lekcja 8.4 pokazuje, co się dzieje, gdy nagroda tego warunku nie spełnia.
 
 Liczba przebiegów zależy od odległości do doku i od poślizgu. W hali `strip` z lekcji 8.2, z tolerancją `tol` = 10<sup>−9</sup>:
 
@@ -214,22 +214,22 @@ Obecne wartości: N: −4, E: −2, S: kałuża, W: −6.
 **2. Przebiegi na korytarzu.**
 
 <!-- generated:sweep-table example=sweeps_exercise lang=pl show=inputs -->
-Mapa (`R` to start, `D` dok):
+Mapa (`R` to start, `D` dok, `~` strefa wolnej jazdy):
 
 ```text
-######
-#R..D#
-######
+#######
+#R..~D#
+#######
 ```
 
-Bez poślizgu, γ = 1. Nagroda za ruch to minus jego koszt: każdy ruch i odbicie od ściany kosztuje 1. Wszystkie wartości zaczynają od 0, a dok zawsze ma wartość 0. Jeden przebieg liczy nową wartość każdego pola z wartości z poprzedniego przebiegu.
+Bez poślizgu, γ = 1. Nagroda za ruch to minus jego koszt: wjazd w strefę wolnej jazdy kosztuje 3, każdy inny ruch i odbicie od ściany 1. Wszystkie wartości zaczynają od 0, a dok zawsze ma wartość 0. Jeden przebieg liczy nową wartość każdego pola z wartości z poprzedniego przebiegu.
 <!-- /generated -->
 
 Wpisz w `task.py`:
 
 - `Q_NORTH` i `Q_EAST`: *Q*(*s*, N) i *Q*(*s*, E) z punktu 1;
 - `BEST_ACTION`: akcję o największym *Q* z punktu 1;
-- `AFTER_SWEEP_2`: wartości trzech pól korytarza z punktu 2 po drugim przebiegu, od lewej, jako krotkę liczb;
+- `AFTER_SWEEP_5`: wartości czterech pól korytarza z punktu 2 po piątym przebiegu, od lewej, jako krotkę liczb;
 - `SWEEPS`: liczbę przebiegów, po której iteracja wartości kończy się na tym korytarzu, razem z przebiegiem, który niczego już nie zmienia.
 
 ## Własności
@@ -251,6 +251,8 @@ Wpisz w `task.py`:
 5. **Jeden przebieg.** `value_iteration` kończy po pierwszym przebiegu, np. przez `return` wcięty o poziom za głęboko. Wartości wyglądają wtedy tak, jakby dalsza droga była darmowa.
 6. **W stronę najlepszego sąsiada.** `extract_policy` wybiera ruch, który wskazuje pole o najlepszej wartości, i pomija poślizg. W śliskiej hali robot jeździ wtedy przy kałużach jak robot z A*.
 7. **Remis dla ostatniej akcji.** `extract_policy` przy równych wartościach wybiera ostatnią z równych akcji, a nie pierwszą w `mdp.actions`.
+8. **γ zgubione przy wyborze akcji.** `extract_policy` liczy wartości akcji z γ = 1 zamiast z podanego `gamma`. Przy γ < 1 może wtedy wybrać akcję, która opłaca się tylko bez dyskontowania.
+9. **Suma zmian zamiast największej.** `value_iteration` kończy, gdy suma zmian wszystkich wartości spadnie poniżej `tol`, a nie największa zmiana. Iteracja trwa wtedy dłużej, niż mówi reguła, i tym dłużej, im więcej stanów ma MDP.
 
 Testy lekcji wykrywają każdy z tych błędów.
 
@@ -273,8 +275,8 @@ MDP ma listę stanów `mdp.states` (razem ze stanami końcowymi), krotkę akcji 
 Testy sprawdzają:
 
 - `action_value`: liczby z przykładu rozwiązanego, wynik pewny, γ, średnią z wynikiem kończącym epizod i wartości w śliskiej hali przy poślizgu 0,2, a także to, że wynik kończący epizod pomija wartość zapisaną dla stanu końcowego;
-- `value_iteration`: wartości i liczbę przebiegów na korytarzu z dokiem po lewej stronie; wartości w hali `strip` bez poślizgu i z poślizgiem 0,2 przy γ = 1 i γ = 0,9 w porównaniu z planowaniem z pakietu; wartości świata 4 × 3 w porównaniu z liczbami z książki; wartość 0 stanów końcowych; warunek stopu: przy `tol` = 0,5 iteracja kończy się wcześniej, a jeszcze jeden przebieg zmienia wartości o mniej niż `tol`;
-- `extract_policy`: w hali `strip` przy poślizgu 0,1 i 0,2 polityka ma z każdego pola oczekiwany koszt najlepszej polityki; polityka świata 4 × 3 przy nagrodzie za krok −0,04 i −2; γ = 0,9; remisy w dwóch kolejnościach akcji, także przy wartościach różniących się o mniej niż `TIE`;
+- `value_iteration`: wartości i liczbę przebiegów na korytarzu z dokiem po lewej stronie; wartości w hali `strip` bez poślizgu i z poślizgiem 0,2 przy γ = 1 i γ = 0,9 w porównaniu z planowaniem z pakietu; wartości świata 4 × 3 w porównaniu z liczbami z książki; wartość 0 stanów końcowych; warunek stopu: przy `tol` = 0,5 iteracja kończy się wcześniej, a jeszcze jeden przebieg zmienia wartości o mniej niż `tol`, a w MDP z dwoma niezależnymi stanami liczba przebiegów zgadza się z regułą największej zmiany;
+- `extract_policy`: w hali `strip` przy poślizgu 0,1 i 0,2 polityka ma z każdego pola oczekiwany koszt najlepszej polityki; polityka świata 4 × 3 przy nagrodzie za krok −0,04 i −2; γ = 0,9 w hali `strip` i w małym przykładzie, w którym γ zmienia najlepszą akcję; remisy w dwóch kolejnościach akcji, także przy wartościach różniących się o mniej niż `TIE`;
 - to, że funkcje nie zmieniają słownika `values`.
 
 `task.py` nie importuje `introai.reinforcement.planning` ani modułów `reference` z pakietu.
@@ -292,14 +294,14 @@ Zacznij od `action_value`, a potem napisz `value_iteration` i `extract_policy`.
 ### Kryteria akceptacji
 
 - Wszystkie testy lekcji przechodzą.
-- Potrafisz wyjaśnić, dlaczego w ćwiczeniu 1 krótsza droga przegrywa.
+- Potrafisz uzasadnić wybór akcji w ćwiczeniu 1.
 - Potrafisz wyjaśnić, kiedy lepiej planować iteracją wartości, a kiedy uczyć się Q-learningiem.
 - Potrafisz odpowiedzieć na pytania kontrolne, zanim zajrzysz do odpowiedzi.
 
 ## Czego testy nie sprawdzają
 
-- **Liczby przebiegów w hali z poślizgiem.** Odmiana, która nadpisuje wartości w trakcie przebiegu, potrzebuje zwykle mniej przebiegów. Testy porównują liczbę przebiegów tylko na korytarzu bez poślizgu, gdzie obie odmiany dają tę samą.
-- **Polityki strzałka po strzałce w hali.** W hali kilka polityk może mieć ten sam koszt. Testy porównują oczekiwany koszt polityki, a strzałki tylko w świecie 4 × 3, gdzie najlepsza polityka jest jedna.
+- **Liczby przebiegów w hali z poślizgiem.** Odmiana, która nadpisuje wartości w trakcie przebiegu, potrzebuje zwykle mniej przebiegów. Testy porównują liczbę przebiegów tylko tam, gdzie obie odmiany dają tę samą: na korytarzu bez poślizgu i w małym MDP, w którym stany od siebie nie zależą.
+- **Polityki strzałka po strzałce w hali.** W hali kilka polityk może mieć ten sam koszt. Testy porównują oczekiwany koszt polityki, a strzałki tylko tam, gdzie najlepsza akcja jest jedna: w świecie 4 × 3 i w małych przykładach.
 - **Szybkości.** Testy nie mierzą czasu. Ile trwa przebieg i ile ich trzeba, badasz w eksperymencie 2.
 - **Zrozumienia.** Przechodzące testy nie dowodzą, że umiesz wyjaśnić, dlaczego wartości rozchodzą się od doku albo co zakłada model.
 - **Obejścia zakazu importu.** Test wykrywa zwykły import planowania z pakietu, ale nie każdą sztuczkę.
@@ -310,13 +312,13 @@ Otwórz [experiments.pl.ipynb](experiments.pl.ipynb). Przed każdym eksperymente
 
 1. Świat 4 × 3: Twoje wartości a liczby z książki i polityki przy trzech nagrodach za krok.
 2. Liczba przebiegów i czas w zależności od poślizgu i γ w hali `strip`.
-3. Ta sama polityka co z Q-learningu: Twoja iteracja wartości w milisekundach a 2000 epizodów Q-learningu z pakietu, porównane pole po polu.
+3. Ta sama polityka co z Q-learningu: Twoja iteracja wartości w milisekundach a Q-learning z pakietu po 300 i po 2000 epizodów, porównane pole po polu.
 4. Planowanie z błędnym modelem poślizgu.
 5. Twoja kolej: inny poślizg albo inna nagroda za krok.
 
 ## Pytania kontrolne
 
-1. W ćwiczeniu 1 ruch na wschód prowadzi do pola o najlepszej wartości, a mimo to wygrywa ruch na północ. Dlaczego? Przy jakim poślizgu wygrałby wschód?
+1. W ćwiczeniu 1 ruch na wschód prowadzi do pola o najlepszej wartości. Która akcja okazała się najlepsza i dlaczego? Jak wynik zależy od poślizgu: przy jakim poślizgu wschód i północ byłyby równie dobre?
 2. Na korytarzu bez poślizgu wartości rozchodzą się od doku o jedno pole na przebieg. Ile przebiegów potrzeba w hali bez poślizgu i bez stref wolnej jazdy, w której najdalsze pole jest 60 ruchów od doku? Co to oznacza dla bardzo dużej hali?
 3. Iteracja wartości liczy najlepszą politykę w milisekundach, a Q-learning potrzebuje tysięcy epizodów. Kiedy mimo to lepiej wybrać Q-learning?
 4. Przy założonym poślizgu 0,05 plan obiecuje koszt 13,03, a naprawdę kosztuje 22,19, tyle co plan z prawdziwym poślizgiem 0,2. Przy założonym poślizgu 0 kosztuje 41,85. Co z tego wynika dla robota, który dostał model hali od serwisu?

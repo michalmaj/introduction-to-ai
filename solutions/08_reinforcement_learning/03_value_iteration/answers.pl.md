@@ -11,8 +11,8 @@ Q_NORTH = -5.0
 Q_EAST = -7.9
 BEST_ACTION = "N"
 
-AFTER_SWEEP_2 = (-2.0, -2.0, -1.0)
-SWEEPS = 4
+AFTER_SWEEP_5 = (-5.0, -5.0, -4.0, -1.0)
+SWEEPS = 7
 ```
 
 ### 1. Aktualizacja przy kałuży
@@ -34,32 +34,35 @@ Obecne wartości: N: −4, E: −2, S: kałuża, W: −6.
 Największe *Q* ma akcja N, więc nowa wartość pola to *V*(*s*) = max *Q*(*s*, ·) = −5.
 <!-- /generated -->
 
-Wschód prowadzi do pola o najlepszej wartości (−2), ale jeden z jego poślizgów kończy się w kałuży. Ten poślizg zdarza się tylko z prawdopodobieństwem 0,1, lecz kosztuje 50, więc dokłada do *Q*(*s*, E) aż −5. Poślizgi północy prowadzą na wschód i na zachód, a średnia ich wyników (−3 i −7) jest równa wynikowi ruchu na północ (−5). Dlatego *Q*(*s*, N) = −5 przy każdym poślizgu.
+Wschód prowadzi do pola o najlepszej wartości (−2), ale jeden z jego poślizgów kończy się w kałuży. Ten poślizg zdarza się tylko z prawdopodobieństwem 0,1, lecz kosztuje 50, więc dokłada do *Q*(*s*, E) aż −5. Poślizgi przy ruchu na północ prowadzą na wschód i na zachód, a średnia ich wyników (−3 i −7) jest równa wynikowi ruchu na północ (−5). Dlatego *Q*(*s*, N) = −5 przy każdym poślizgu.
 
 ### 2. Przebiegi na korytarzu
 
 <!-- generated:sweep-table example=sweeps_exercise lang=pl -->
-Mapa (`R` to start, `D` dok):
+Mapa (`R` to start, `D` dok, `~` strefa wolnej jazdy):
 
 ```text
-######
-#R..D#
-######
+#######
+#R..~D#
+#######
 ```
 
-Bez poślizgu, γ = 1. Nagroda za ruch to minus jego koszt: każdy ruch i odbicie od ściany kosztuje 1. Wszystkie wartości zaczynają od 0, a dok zawsze ma wartość 0. Jeden przebieg liczy nową wartość każdego pola z wartości z poprzedniego przebiegu.
+Bez poślizgu, γ = 1. Nagroda za ruch to minus jego koszt: wjazd w strefę wolnej jazdy kosztuje 3, każdy inny ruch i odbicie od ściany 1. Wszystkie wartości zaczynają od 0, a dok zawsze ma wartość 0. Jeden przebieg liczy nową wartość każdego pola z wartości z poprzedniego przebiegu.
 
-| Przebieg | (1, 1) | (1, 2) | (1, 3) | Największa zmiana |
-|---|---|---|---|---|
-| 1 | −1 | −1 | −1 | 1 |
-| 2 | −2 | −2 | −1 | 1 |
-| 3 | −3 | −2 | −1 | 1 |
-| 4 | −3 | −2 | −1 | 0 |
+| Przebieg | (1, 1) | (1, 2) | (1, 3) | (1, 4) | Największa zmiana |
+|---|---|---|---|---|---|
+| 1 | −1 | −1 | −1 | −1 | 1 |
+| 2 | −2 | −2 | −2 | −1 | 1 |
+| 3 | −3 | −3 | −3 | −1 | 1 |
+| 4 | −4 | −4 | −4 | −1 | 1 |
+| 5 | −5 | −5 | −4 | −1 | 1 |
+| 6 | −6 | −5 | −4 | −1 | 1 |
+| 7 | −6 | −5 | −4 | −1 | 0 |
 
-Przebieg 4 nie zmienia już żadnej wartości, więc iteracja kończy się po 4 przebiegach.
+Przebieg 7 nie zmienia już żadnej wartości, więc iteracja kończy się po 7 przebiegach.
 <!-- /generated -->
 
-Pole przy doku zna swoją wartość po pierwszym przebiegu, środkowe po drugim, a start po trzecim. Czwarty przebieg niczego już nie zmienia, ale też się liczy, bo dopiero on pokazuje, że wartości przestały się zmieniać.
+Bez poślizgu wartość pola po *k* przebiegach to −min(*k*, *T*), gdzie *T* to czas dojazdu z tego pola do doku. Pole w strefie wolnej jazdy ma *T* = 1, bo do doku jest jeden zwykły wjazd. Pole przed strefą ma *T* = 4: 3 za wjazd w strefę i 1 za wjazd do doku. Dalej jest 5, a na starcie 6. Po piątym przebiegu wartości to więc (−5, −5, −4, −1). Wartość startu ustala się w szóstym przebiegu, a siódmy niczego już nie zmienia. Też się liczy, bo dopiero on pokazuje, że wartości przestały się zmieniać.
 
 ## Część B
 
@@ -72,7 +75,7 @@ Alternatywy:
 
 ## Pytania kontrolne
 
-### 1. Dlaczego w ćwiczeniu 1 wygrywa północ
+### 1. Która akcja wygrywa w ćwiczeniu 1
 
 Wartość akcji to średnia ze wszystkich jej wyników, a nie wartość pola, które akcja wskazuje. Wschód z prawdopodobieństwem 0,1 kończy się w kałuży za −50, a to dokłada −5 do średniej. Przy poślizgu *p* wartość wschodu to −3 − 49*p*: −3 za ruch na wschód i jego wartość, a z każdym poślizgiem dochodzi kara. Wartość północy to −5 przy każdym *p*, bo jej poślizgi na wschód (−3) i na zachód (−7) dają średnio tyle samo co ruch na północ. Wschód wygrywa, gdy −3 − 49*p* > −5, czyli przy poślizgu mniejszym niż 2/49 ≈ 0,041.
 
@@ -110,11 +113,11 @@ Dobra odpowiedź zawiera:
 
 ### 5. Agent, który wjeżdża w −1
 
-To nie błąd agenta. Przy nagrodzie −2 za krok każdy ruch kosztuje więcej, niż wynosi różnica między wyjściami (+1 i −1). Z pola (3, 2) wjazd w −1 daje średnio −3,57, a ruch w górę, w stronę +1, −3,84, bo wymaga co najmniej dwóch drogich ruchów i grozi poślizgiem. Agent maksymalizuje dokładnie tę nagrodę, którą dostał. Nagroda mówi mu, że szybki koniec jest ważniejszy niż to, którym wyjściem wyjdzie. Jeśli chcieliśmy, żeby zawsze jechał do +1, nagroda wyraża co innego. Nagrodę trzeba więc dobierać tak, żeby zamierzone zachowanie było najlepsze, i sprawdzać, co agent z nią robi. Do tego wraca lekcja 8.4.
+To nie błąd agenta. Przy nagrodzie −2 za krok jeden ruch kosztuje tyle, ile wynosi różnica między wyjściami (+1 i −1). Bez poślizgu obie drogi z pola (3, 2) dają −3: wjazd w −1 to −2 − 1, a dwa ruchy do +1 to −4 + 1. Szalę przechyla poślizg, bo dłuższa droga dłużej na niego naraża. Wjazd w −1 daje średnio −3,57, a ruch w górę, w stronę +1, −3,84. Agent maksymalizuje dokładnie tę nagrodę, którą dostał. Nagroda mówi mu, że szybki koniec jest ważniejszy niż to, którym wyjściem wyjdzie. Jeśli chcieliśmy, żeby zawsze jechał do +1, nagroda wyraża co innego. Nagrodę trzeba więc dobierać tak, żeby zamierzone zachowanie było najlepsze, i sprawdzać, co agent z nią robi. Do tego wraca lekcja 8.4.
 
 Dobra odpowiedź zawiera:
 
-- porównanie: koszt dalszej jazdy przy −2 za krok jest większy niż zysk z lepszego wyjścia;
+- porównanie: przy −2 za krok dodatkowy ruch kosztuje tyle, ile daje lepsze wyjście, a poślizg przechyla szalę na korzyść szybkiego końca;
 - wniosek, że agent optymalizuje zapisaną nagrodę, a nie nasze intencje, więc nagroda jest specyfikacją zachowania.
 
 ## Pomiary z notebooka

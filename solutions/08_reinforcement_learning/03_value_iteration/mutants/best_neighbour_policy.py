@@ -14,8 +14,8 @@ Q_NORTH: float | None = -5.0
 Q_EAST: float | None = -7.9
 BEST_ACTION: str | None = "N"
 
-AFTER_SWEEP_2: tuple | None = (-2.0, -2.0, -1.0)
-SWEEPS: int | None = 4
+AFTER_SWEEP_5: tuple | None = (-5.0, -5.0, -4.0, -1.0)
+SWEEPS: int | None = 7
 
 
 # ---------------------------------------------------------------------------------------

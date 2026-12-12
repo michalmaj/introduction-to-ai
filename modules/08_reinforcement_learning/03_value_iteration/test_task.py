@@ -19,7 +19,7 @@ import pytest
 from introai.reinforcement.examples import bellman_exercise, bellman_worked, sweeps_exercise
 from introai.reinforcement.gridworld import aima_cell, aima_world
 from introai.reinforcement.hall import ACTIONS, Hall, HallMap, Outcome, load_hall
-from introai.reinforcement.planning import greedy_from_values, policy_values
+from introai.reinforcement.planning import policy_values
 from introai.reinforcement.planning import value_iteration as course_value_iteration
 from introai.testing.ast_checks import find_imports, find_reference_imports
 from introai.testing.budget import StepBudgetExceeded, step_budget
@@ -99,20 +99,20 @@ def test_part_a(impl):
     if best not in ACTIONS:
         pytest.fail('Part A: BEST_ACTION is one of "N", "E", "S", "W"', pytrace=False)
     wrong += best != ex.best()
-    after = impl.AFTER_SWEEP_2
+    after = impl.AFTER_SWEEP_5
     if after is None:
-        pytest.fail("Part A: fill in AFTER_SWEEP_2", pytrace=False)
+        pytest.fail("Part A: fill in AFTER_SWEEP_5", pytrace=False)
     if (
         not isinstance(after, tuple | list)
-        or len(after) != 3
+        or len(after) != 4
         or any(isinstance(v, bool) or not isinstance(v, int | float) for v in after)
     ):
         pytest.fail(
-            "Part A: AFTER_SWEEP_2 is a tuple of three numbers, the values of the cells from "
-            "left to right, e.g. (-1.5, -2.5, -0.5)",
+            "Part A: AFTER_SWEEP_5 is a tuple of four numbers, the values of the cells from "
+            "left to right, e.g. (-1.5, -2.5, -0.5, -3.5)",
             pytrace=False,
         )
-    wrong += any(abs(a - b) > 0.002 for a, b in zip(after, rows[1].values, strict=True))
+    wrong += any(abs(a - b) > 0.002 for a, b in zip(after, rows[4].values, strict=True))
     sweeps = impl.SWEEPS
     if sweeps is None:
         pytest.fail("Part A: fill in SWEEPS", pytrace=False)
@@ -276,6 +276,21 @@ def test_value_iteration_examples(impl):
 
 def test_value_iteration_stops_at_tol(impl):
     test_action_value_examples(impl)
+    twins = TableMDP(
+        {(s, "N"): [Outcome(0.5, s, -1.0, False), Outcome(0.5, "end", -1.0, True)]
+         for s in ("a", "b")},
+        terminal=["end"],
+        actions=("N",),
+    )  # fmt: skip
+    call = "value_iteration(two states that each change by 1, 1/2, 1/4, … per sweep, tol=0.01)"
+    _, sweeps = iterate(impl, twins, 1.0, 0.01, call)
+    if sweeps != 8:
+        pytest.fail(
+            f"{call} made {sweeps} sweeps, expected 8: stop after the first sweep in which "
+            "the largest change of one value (the maximum over the states, not the sum) is "
+            "below tol",
+            pytrace=False,
+        )
     hall = load_hall("strip", slip=0.2)
     for gamma in (1.0, 0.9):
         call = f"value_iteration(strip hall, slip 0.2, gamma={gamma}, tol=0.5)"
@@ -363,12 +378,31 @@ def test_extract_policy_examples(impl):
     hall = load_hall("strip", slip=0.1)
     values, _ = course_value_iteration(hall, gamma=0.9)
     policy = extract(impl, hall, values, 0.9, "extract_policy(strip hall, gamma=0.9)")
-    if policy != greedy_from_values(hall, values, gamma=0.9):
+    cost = policy_values(hall, policy, gamma=0.9)
+    if any(abs(cost[s] - values[s]) > 1e-6 for s in hall.states):
         pytest.fail(
-            "extract_policy(strip hall, slip 0.1, gamma=0.9) differs from the best actions: "
-            "pass gamma on to action_value",
+            "extract_policy(strip hall, slip 0.1, gamma=0.9) gives a policy worse than the "
+            "best one: pass gamma on to action_value",
             pytrace=False,
         )
+    flip = TableMDP(
+        {
+            ("s", "N"): [Outcome(1.0, "x", -1.0, False)],
+            ("s", "E"): [Outcome(1.0, "end", -6.0, True)],
+        },
+        terminal=["end"],
+        actions=("N", "E"),
+    )
+    for gamma, expected in ((1.0, "E"), (0.5, "N")):
+        policy = extract(impl, flip, {"s": 0.0, "x": -8.0, "end": 0.0}, gamma,
+                         f"extract_policy(a two-action MDP, gamma={gamma})")  # fmt: skip
+        if policy["s"] != expected:
+            pytest.fail(
+                f"with gamma={gamma}, N (reward −1, then a state worth −8) against E (reward "
+                f"−6, the end), extract_policy chose {policy['s']!r}, expected {expected!r}: "
+                "pass gamma on to action_value, which discounts the value of the next state",
+                pytrace=False,
+            )
 
 
 def test_extract_policy_breaks_ties_by_order(impl):
