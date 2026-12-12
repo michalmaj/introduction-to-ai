@@ -13,7 +13,7 @@ Check your work from the repository root:
 
 # ---------------------------------------------------------------------------------------
 # Part A: the exercises in "Your turn". Numbers rounded to three decimal places, e.g.
-# -12.345; designs as letters, e.g. "A", and several designs as a tuple, e.g. ("A", "D").
+# -12.345; a design as its letter in quotes, several designs as a tuple of letters.
 # ---------------------------------------------------------------------------------------
 
 LOOP_NAIVE: float | None = None  # the return of the loop with the naive bonus

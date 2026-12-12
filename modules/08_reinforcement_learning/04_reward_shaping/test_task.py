@@ -106,7 +106,7 @@ def test_part_a(impl):
         pytest.fail("Part A: fill in NEVER_ARRIVES", pytrace=False)
     if not isinstance(never, tuple | list) or any(n not in names for n in never):
         pytest.fail(
-            'Part A: NEVER_ARRIVES is a tuple of letters of the designs, e.g. ("A", "D")',
+            "Part A: NEVER_ARRIVES is a tuple of the letters of the designs, in quotes",
             pytrace=False,
         )
     expected = {d.name for d in designs.designs if designs.outcome(d.name) == "never"}

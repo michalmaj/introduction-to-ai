@@ -13,7 +13,7 @@ Check your work from the repository root:
 # ---------------------------------------------------------------------------------------
 # Part A: the exercises in "Your turn". Numbers rounded to three decimal places, e.g.
 # -12.345; an action as "N", "E", "S" or "W"; values of cells as a tuple, e.g.
-# (-1.5, -2.0, -0.5).
+# (-1.5, -2.5, -0.5).
 # ---------------------------------------------------------------------------------------
 
 Q_NORTH: float | None = None  # Q(s, N) in exercise 1

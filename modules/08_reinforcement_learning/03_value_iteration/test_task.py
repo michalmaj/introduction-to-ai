@@ -109,7 +109,7 @@ def test_part_a(impl):
     ):
         pytest.fail(
             "Part A: AFTER_SWEEP_2 is a tuple of three numbers, the values of the cells from "
-            "left to right, e.g. (-1.5, -2.0, -0.5)",
+            "left to right, e.g. (-1.5, -2.5, -0.5)",
             pytrace=False,
         )
     wrong += any(abs(a - b) > 0.002 for a, b in zip(after, rows[1].values, strict=True))

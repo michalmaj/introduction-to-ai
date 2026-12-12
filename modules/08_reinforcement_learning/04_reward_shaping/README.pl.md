@@ -202,7 +202,7 @@ Testy lekcji wykrywają każdy z tych błędów.
 
 ### Część A: ręcznie
 
-Wypełnij w `task.py` stałe z sekcji „Twoja kolej”. Liczby zaokrąglij do trzech miejsc po przecinku i zapisz z kropką dziesiętną. Projekty zapisz literami, a kilka projektów jako krotkę, np. `("A", "D")`. Testy porównują litery dokładnie, a liczby z błędem do 0,002.
+Wypełnij w `task.py` stałe z sekcji „Twoja kolej”. Liczby zaokrąglij do trzech miejsc po przecinku i zapisz z kropką dziesiętną. Projekt zapisz jako jego literę w cudzysłowie, a kilka projektów jako krotkę takich liter. Testy porównują litery dokładnie, a liczby z błędem do 0,002.
 
 ### Część B: implementacja
 

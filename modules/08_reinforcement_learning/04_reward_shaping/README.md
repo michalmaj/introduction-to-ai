@@ -202,7 +202,7 @@ The lesson's tests catch each of these mistakes.
 
 ### Part A: by hand
 
-Fill in the constants of "Your turn" in `task.py`. Round numbers to three decimal places and write them with a decimal point. Write designs as letters, and several designs as a tuple, for example `("A", "D")`. The tests compare the letters exactly, and the numbers within 0.002.
+Fill in the constants of "Your turn" in `task.py`. Round numbers to three decimal places and write them with a decimal point. Write a design as its letter in quotes, and several designs as a tuple of such letters. The tests compare the letters exactly, and the numbers within 0.002.
 
 ### Part B: implementation
 
