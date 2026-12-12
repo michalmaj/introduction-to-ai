@@ -7,8 +7,8 @@ Zajrzyj tutaj dopiero po własnej próbie. Treść zadań znajdziesz w [lekcji](
 ## Część A
 
 ```python
-LOOP_NAIVE = 1.0
-LOOP_POTENTIAL = -2.0
+LOOP_NAIVE = 1.1
+LOOP_POTENTIAL = -0.19
 
 INTO_PUDDLE = "A"
 NEVER_ARRIVES = ("B", "C")
@@ -17,18 +17,17 @@ NEVER_ARRIVES = ("B", "C")
 ### 1. Pętla
 
 <!-- generated:loop-return example=loop_exercise lang=pl -->
-Robot stoi 9 ruchów od doku (w odległości Manhattan). Każdy ruch to nagroda −1. Naiwna premia dodaje +3 za ruch, który zbliża robota do doku. Potencjał to Φ(*s*) = −(odległość *s* od doku), a kształtowanie dodaje *F* = γ · Φ(*s*′) − Φ(*s*), γ = 1. Robot robi krok w stronę doku, a potem krok z powrotem.
+Robot stoi 9 ruchów od doku (w odległości Manhattan). Każdy ruch to nagroda −1. Naiwna premia dodaje +3 za ruch, który zbliża robota do doku. Potencjał to Φ(*s*) = −(odległość *s* od doku), a kształtowanie dodaje *F* = γ · Φ(*s*′) − Φ(*s*), γ = 0,9. Robot robi krok w stronę doku, a potem krok z powrotem.
 
 | Ruch | Nagroda | Naiwna premia | *F* z potencjałem |
 |---|---|---|---|
-| krok bliżej, odległość 9 → 8 | −1 | +3 | 1 · (−8) − (−9) = 1 |
-| krok z powrotem, odległość 8 → 9 | −1 | 0 | 1 · (−9) − (−8) = −1 |
-| razem | −2 | +3 | 0 |
+| krok bliżej, odległość 9 → 8 | −1 | +3 | 0,9 · (−8) − (−9) = 1,8 |
+| krok z powrotem, odległość 8 → 9 | −1 | 0 | 0,9 · (−9) − (−8) = −0,1 |
 
-Zwrot pętli z naiwną premią: −2 + 3 = 1. Z kształtowaniem przez potencjał: −2 + 0 = −2.
+Zwrot pętli to nagroda za pierwszy krok plus γ razy nagroda za drugi. Z naiwną premią: (−1 + 3) + 0,9 · (−1 + 0) = 1,1. Z kształtowaniem przez potencjał: (−1 + 1,8) + 0,9 · (−1 + (−0,1)) = −0,19.
 <!-- /generated -->
 
-Z premią +3 każda pętla przynosi +1, więc przy γ = 1 robot może jeździć tam i z powrotem bez końca i zbierać coraz więcej. Z potencjałem pętla kosztuje −2, tyle co dwa ruchy bez żadnego kształtowania. Odległość od doku nie ma znaczenia, bo dodatki z potencjału się skracają.
+Z premią +3 pętla daje 1,1, więc się opłaca: robot może jeździć tam i z powrotem i zbierać kolejne premie. Bez kształtowania ta sama pętla daje −1 − 0,9 = −1,9, a z potencjałem −0,19. Przy γ = 1 dodatki z potencjału na pętli skracają się do zera. Przy γ = 0,9 zostaje z nich (1 − γ²) · *d* = 0,19 · 9 = 1,71. Pętla z potencjałem nadal kosztuje, ale znacznie mniej, a im dalej od doku, tym mniej. Na odległości 10 zostaje z niej −1,9 + 1,9 = 0, a dalej pętla jest już na plusie. To ten sam efekt co nagroda za odbicie od ściany w sekcji „γ < 1 i potencjał”: najlepsza polityka się nie zmienia, ale lokalnie krążenie zaczyna wyglądać na opłacalne.
 
 ### 2. Cztery projekty nagrody
 
@@ -41,7 +40,7 @@ Mapa (`R` to start, `D` dok, `W` kałuża):
 ####################
 ```
 
-Kałuża jest 2 ruchy od `R`, a dok 15. Bez poślizgu, γ = 1. Każdy projekt daje nagrodę za każdy ruch (także odbicie od ściany), a do niej dodaje karę za wjazd w kałużę i premię za dojazd do doku.
+Kałuża jest 2 ruchy od `R`, a dok 15. Bez poślizgu, γ = 1. Każdy projekt daje nagrodę za każdy ruch (także odbicie od ściany), a do niej dodaje karę za wjazd w kałużę i premię za dojazd do doku. Robot jedzie według najlepszej polityki z iteracji wartości, a remis rozstrzyga kolejność N, E, S, W.
 
 | Projekt | Ruch | Kałuża | Dok |
 |---|---|---|---|
@@ -88,9 +87,10 @@ Inne poprawne odpowiedzi:
 
 - [reward_with_infinite_penalty.py](alternatives/reward_with_infinite_penalty.py) daje za kałużę −∞. Żadna droga nie jest warta −∞, więc robot nigdy nie wybierze kałuży. To najprostsze rozwiązanie, ale −∞ łatwo psuje obliczenia: w Pythonie 0 · (−∞) to `nan`;
 - [reward_scaled.py](alternatives/reward_scaled.py) liczy czas w połówkach (−2 i −6) i daje karę −10<sup>9</sup>. Pomnożenie wszystkich nagród przez tę samą liczbę dodatnią nie zmienia najlepszej polityki. Kara 10<sup>9</sup> jest bezpieczna tylko dla hal mniejszych niż ok. 167 milionów pól (10<sup>9</sup> / 6), więc to też granica, tylko ukryta;
+- [reward_with_cheap_bumps.py](alternatives/reward_with_cheap_bumps.py) daje za odbicie od ściany tylko −0,05. Odbicie nigdy nie leży na najszybszej drodze, więc najlepsza polityka jest ta sama. Iteracja wartości potrzebuje tylko więcej przebiegów, bo długo wydaje się, że odbijanie się od ściany jest tanie;
 - można też policzyć dla danej hali dokładny najdłuższy najszybszy dojazd (np. algorytmem Dijkstry od doku) i dać karę o 1 większą. To dokładniejsze, ale wymaga przeszukiwania.
 
-Kara 50 przechodzi test na mapie `depot_puddles`, ale nie przechodzi testu na długim korytarzu. Kara dobrana tak, żeby przeszła wszystkie cztery hale testów, i tak byłaby błędna: testy nie są dowodem, a granica jest.
+Kara 50 przechodzi test na mapie `depot_puddles`, ale nie przechodzi testu na długim korytarzu. Kara dobrana tak, żeby przeszła wszystkie pięć hal testów, i tak byłaby błędna: testy nie są dowodem, a granica jest.
 
 ### potential_shaping
 
@@ -100,7 +100,7 @@ Rozwiązanie wzorcowe idzie za pseudokodem: `after` to 0, gdy epizod się kończ
 
 ### 1. Kara 50 na dwóch halach
 
-W hali `depot_puddles` najdłuższy najszybszy dojazd do doku trwa 40, a wjazd w kałużę kosztuje co najmniej 1 + 50. Kałuża jest więc zawsze gorsza. W długim korytarzu dok jest 80 ruchów od startu, a kałuża 2, więc wjazd w nią kosztuje 51, mniej niż 80. Kara musi być większa niż najdłuższy możliwy dojazd na danej hali, a tę granicę da się policzyć z samej hali: 3 · (liczba pól). Można też dać −∞ albo dla każdej hali policzyć najdłuższy najszybszy dojazd.
+W hali `depot_puddles` najdłuższy najszybszy dojazd do doku trwa 40, a sam wjazd w kałużę kosztuje 50. Kałuża jest więc zawsze gorsza. W długim korytarzu dok jest 80 ruchów od startu, a kałuża 2, więc wjazd w nią kosztuje 51, mniej niż 80. Kara musi być większa niż najdłuższy możliwy dojazd na danej hali, a tę granicę da się policzyć z samej hali: 3 · (liczba pól). Można też dać −∞ albo dla każdej hali policzyć najdłuższy najszybszy dojazd.
 
 Dobra odpowiedź zawiera:
 

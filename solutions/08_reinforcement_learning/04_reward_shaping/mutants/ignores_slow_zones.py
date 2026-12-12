@@ -10,8 +10,8 @@ CAUGHT_BY = ("test_reward_is_the_fastest",)
 # Part A: answers.
 # ---------------------------------------------------------------------------------------
 
-LOOP_NAIVE: float | None = 1.0
-LOOP_POTENTIAL: float | None = -2.0
+LOOP_NAIVE: float | None = 1.1
+LOOP_POTENTIAL: float | None = -0.19
 
 INTO_PUDDLE: str | None = "A"
 NEVER_ARRIVES: tuple | None = ("B", "C")

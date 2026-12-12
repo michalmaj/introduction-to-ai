@@ -7,8 +7,8 @@ Look here only after your own attempt. The tasks are in the [lesson](../../../mo
 ## Part A
 
 ```python
-LOOP_NAIVE = 1.0
-LOOP_POTENTIAL = -2.0
+LOOP_NAIVE = 1.1
+LOOP_POTENTIAL = -0.19
 
 INTO_PUDDLE = "A"
 NEVER_ARRIVES = ("B", "C")
@@ -17,18 +17,17 @@ NEVER_ARRIVES = ("B", "C")
 ### 1. The loop
 
 <!-- generated:loop-return example=loop_exercise lang=en -->
-The robot is 9 moves from the dock (in Manhattan distance). Every move earns −1. The naive bonus adds +3 for a move that brings the robot closer to the dock. The potential is Φ(*s*) = −(the distance from *s* to the dock), and shaping adds *F* = γ · Φ(*s*′) − Φ(*s*), γ = 1. The robot takes a step towards the dock, then a step back.
+The robot is 9 moves from the dock (in Manhattan distance). Every move earns −1. The naive bonus adds +3 for a move that brings the robot closer to the dock. The potential is Φ(*s*) = −(the distance from *s* to the dock), and shaping adds *F* = γ · Φ(*s*′) − Φ(*s*), γ = 0.9. The robot takes a step towards the dock, then a step back.
 
 | Move | Reward | Naive bonus | *F* with the potential |
 |---|---|---|---|
-| a step closer, distance 9 → 8 | −1 | +3 | 1 · (−8) − (−9) = 1 |
-| a step back, distance 8 → 9 | −1 | 0 | 1 · (−9) − (−8) = −1 |
-| total | −2 | +3 | 0 |
+| a step closer, distance 9 → 8 | −1 | +3 | 0.9 · (−8) − (−9) = 1.8 |
+| a step back, distance 8 → 9 | −1 | 0 | 0.9 · (−9) − (−8) = −0.1 |
 
-The return of the loop with the naive bonus: −2 + 3 = 1. With potential shaping: −2 + 0 = −2.
+The return of the loop is the reward of the first step plus γ times the reward of the second. With the naive bonus: (−1 + 3) + 0.9 · (−1 + 0) = 1.1. With potential shaping: (−1 + 1.8) + 0.9 · (−1 + (−0.1)) = −0.19.
 <!-- /generated -->
 
-With a bonus of +3 every loop earns +1, so with γ = 1 the robot can drive back and forth forever and collect more and more. With the potential the loop costs −2, as much as two moves without any shaping. The distance from the dock does not matter, because the extra terms of the potential cancel.
+With a bonus of +3 the loop earns 1.1, so it pays: the robot can drive back and forth and collect bonus after bonus. Without shaping the same loop gives −1 − 0.9 = −1.9, and with the potential −0.19. With γ = 1 the extra terms of the potential cancel to zero over a loop. With γ = 0.9, (1 − γ²) · *d* = 0.19 · 9 = 1.71 of them remains. The loop with the potential still costs something, but much less, and the farther from the dock the less. At distance 10 it comes to −1.9 + 1.9 = 0, and farther away the loop is already in the plus. This is the same effect as the reward for a bump in "γ < 1 and the potential": the best policy does not change, but locally circling starts to look profitable.
 
 ### 2. Four reward designs
 
@@ -41,7 +40,7 @@ Map (`R` is the start, `D` the dock, `W` a puddle):
 ####################
 ```
 
-The puddle is 2 moves from `R`, and the dock 15. No slip, γ = 1. Each design gives a reward for every move (a bump into a wall too) and adds a penalty for driving into a puddle and a bonus for reaching the dock.
+The puddle is 2 moves from `R`, and the dock 15. No slip, γ = 1. Each design gives a reward for every move (a bump into a wall too) and adds a penalty for driving into a puddle and a bonus for reaching the dock. The robot follows the best policy from value iteration, and a tie is decided by the order N, E, S, W.
 
 | Design | Move | Puddle | Dock |
 |---|---|---|---|
@@ -88,9 +87,10 @@ Other correct answers:
 
 - [reward_with_infinite_penalty.py](alternatives/reward_with_infinite_penalty.py) gives a puddle −∞. No way is worth −∞, so the robot never chooses a puddle. It is the simplest solution, but −∞ easily breaks computations: in Python 0 · (−∞) is `nan`;
 - [reward_scaled.py](alternatives/reward_scaled.py) counts time in half units (−2 and −6) and gives a penalty of −10<sup>9</sup>. Multiplying all rewards by the same positive number does not change the best policy. A penalty of 10<sup>9</sup> is safe only for halls smaller than about 167 million cells (10<sup>9</sup> / 6), so it is a bound too, only a hidden one;
+- [reward_with_cheap_bumps.py](alternatives/reward_with_cheap_bumps.py) makes a bump into a wall cost only −0.05. A bump never lies on a fastest way, so the best policy is the same. Value iteration only needs more sweeps, because for a long time bumping into a wall seems cheap;
 - you can also compute, for a given hall, the exact longest fastest drive (for example with Dijkstra's algorithm from the dock) and give a penalty 1 larger. That is more precise, but it needs a search.
 
-A penalty of 50 passes the test on the `depot_puddles` map but fails the test on the long corridor. A penalty chosen just to pass all four halls of the tests would still be wrong: the tests are not a proof, and the bound is.
+A penalty of 50 passes the test on the `depot_puddles` map but fails the test on the long corridor. A penalty chosen just to pass all five halls of the tests would still be wrong: the tests are not a proof, and the bound is.
 
 ### potential_shaping
 
@@ -100,7 +100,7 @@ The reference solution follows the pseudocode: `after` is 0 when the episode end
 
 ### 1. A penalty of 50 on two halls
 
-In the `depot_puddles` hall the longest fastest drive to the dock takes 40, while driving into a puddle costs at least 1 + 50. The puddle is therefore always worse. In the long corridor the dock is 80 moves from the start and the puddle 2, so driving into it costs 51, less than 80. The penalty must be larger than the longest possible drive in the given hall, and that bound can be computed from the hall alone: 3 · (the number of cells). You can also use −∞, or compute the longest fastest drive for each hall.
+In the `depot_puddles` hall the longest fastest drive to the dock takes 40, while entering a puddle alone costs 50. The puddle is therefore always worse. In the long corridor the dock is 80 moves from the start and the puddle 2, so driving into it costs 51, less than 80. The penalty must be larger than the longest possible drive in the given hall, and that bound can be computed from the hall alone: 3 · (the number of cells). You can also use −∞, or compute the longest fastest drive for each hall.
 
 A good answer includes:
 

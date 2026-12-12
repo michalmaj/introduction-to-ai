@@ -22,7 +22,7 @@ There is a second difficulty. When the reward only says what a move costs, the r
 
 ## Intuition
 
-A reward is like a contract with a very literal contractor. The contractor does not know our intentions, only the contract, and does everything the contract rewards, including things its author never thought of. If a puddle costs 50 and the way to the dock costs 121, the contract says plainly that the puddle is better. If every move towards the dock earns a bonus and a move away costs nothing extra, the contract pays for circling.
+A reward is like a contract with a very literal contractor. The contractor does not know our intentions, only the contract, and does everything the contract rewards, including things its author never thought of. If a puddle costs 50 and the way to the dock costs 80, the contract says plainly that the puddle is better. If every move towards the dock earns a bonus and a move away costs nothing extra, the contract pays for circling.
 
 A good reward therefore has two features. The best behaviour according to the reward is the behaviour we really want, on every hall, not only on the one where we checked it. And hints that speed up learning must not change what is best.
 
@@ -77,12 +77,11 @@ The robot is 6 moves from the dock (in Manhattan distance). Every move earns −
 |---|---|---|---|
 | a step closer, distance 6 → 5 | −1 | +2 | 1 · (−5) − (−6) = 1 |
 | a step back, distance 5 → 6 | −1 | 0 | 1 · (−6) − (−5) = −1 |
-| total | −2 | +2 | 0 |
 
-The return of the loop with the naive bonus: −2 + 2 = 0. With potential shaping: −2 + 0 = −2.
+The return of the loop is the reward of the first step plus γ times the reward of the second. With the naive bonus: (−1 + 2) + (−1 + 0) = 0. With potential shaping: (−1 + 1) + (−1 + (−1)) = −2.
 <!-- /generated -->
 
-The naive bonus pays for a step closer but takes nothing back for the step away. When the bonus is larger than the cost of two moves, circling pays and the robot does what Randløv and Alstrøm's bicycle did. Potential-based shaping takes back on the way back exactly what it gave on the way closer, so a loop costs as much as without shaping.
+The naive bonus pays for a step closer but takes nothing back for the step away. When the bonus is larger than the cost of two moves, circling pays and the robot does what Randløv and Alstrøm's bicycle did. With γ = 1 potential-based shaping takes back on the way back exactly what it gave on the way closer, so a loop costs as much as without shaping.
 
 **A potential from a heuristic.** A good potential is minus the heuristic of lesson 2.4: Φ(*s*) = −(the Manhattan distance from *s* to the dock). With γ = 1 a move towards the dock then gets +1 and a move away −1. Together with the cost of the move, −1, a step in the right direction costs 0 and a step in the wrong one 2. This is the same arithmetic as in A*, which adds the change of the heuristic to the cost of the route. The robot is pulled towards the dock from the start of learning, and the best policy stays the same.
 
@@ -90,7 +89,7 @@ The naive bonus pays for a step closer but takes nothing back for the step away.
 
 Ng, Harada and Russell's guarantee is about the best policy, not about how fast the robot learns it. With γ < 1 a bump into a wall in the cell *s* gets the extra γ · Φ(*s*) − Φ(*s*) = (1 − γ) · *d*, where *d* is the distance from the dock. The reward of a bump is therefore −1 + (1 − γ) · *d*, which is positive when *d* > 1 / (1 − γ). With γ = 0.9 this happens in every cell whose Manhattan distance from the dock is above 10. At the start of the `depot` map (*d* = 32) a bump into the wall earns +2.2 per step.
 
-The best policy still drives to the dock, because the shaped values are just *V* − Φ. The trouble is that with γ = 0.9 reaching a dock 38 moves away is worth −9.82, and staying forever −10. The advantage is only 0.18. A robot learning with Q-learning cannot sense such a difference in a few hundred episodes. Locally, however, it sees that staying at the wall pays +2.2 per step, and it stays. With γ = 0.99 a bump pays only at a distance above 100, which on the `depot` map is nowhere. That is why the shaping experiments of this lesson use γ = 0.99, and experiment 4 shows what happens with γ = 0.9.
+The best policy still drives to the dock, because the shaped values are just *V* − Φ. The trouble is that with γ = 0.9 reaching a dock 38 moves away is worth −9.82, and staying forever −10. The advantage is only 0.18. A robot learning with Q-learning cannot sense such a difference in a few hundred episodes. Locally, however, it sees that staying at the wall pays +2.2 per step, and it stays. The same goes for loops: with γ < 1 a step closer and a step back together get (1 − γ²) · *d* from shaping, not 0, so far from the dock circling may look profitable too. With γ = 0.99 a bump pays only at a distance above 100, which on the `depot` map is nowhere. That is why the shaping experiments of this lesson use γ = 0.99, and experiment 4 shows what happens with γ = 0.9.
 
 ## Who sets the reward
 
@@ -124,7 +123,7 @@ Map (`R` is the start, `D` the dock, `W` a puddle):
 ############
 ```
 
-The puddle is 3 moves from `R`, and the dock 6. No slip, γ = 1. Each design gives a reward for every move (a bump into a wall too) and adds a penalty for driving into a puddle and a bonus for reaching the dock.
+The puddle is 3 moves from `R`, and the dock 6. No slip, γ = 1. Each design gives a reward for every move (a bump into a wall too) and adds a penalty for driving into a puddle and a bonus for reaching the dock. The robot follows the best policy from value iteration, and a tie is decided by the order N, E, S, W.
 
 | Design | Move | Puddle | Dock |
 |---|---|---|---|
@@ -143,10 +142,10 @@ Returns from `R`:
 
 ### Your turn
 
-**1. The loop.** The same loop with another bonus:
+**1. A loop with γ = 0.9.** A loop with another bonus and from another distance, this time with discounting:
 
 <!-- generated:loop-return example=loop_exercise lang=en show=inputs -->
-The robot is 9 moves from the dock (in Manhattan distance). Every move earns −1. The naive bonus adds +3 for a move that brings the robot closer to the dock. The potential is Φ(*s*) = −(the distance from *s* to the dock), and shaping adds *F* = γ · Φ(*s*′) − Φ(*s*), γ = 1. The robot takes a step towards the dock, then a step back.
+The robot is 9 moves from the dock (in Manhattan distance). Every move earns −1. The naive bonus adds +3 for a move that brings the robot closer to the dock. The potential is Φ(*s*) = −(the distance from *s* to the dock), and shaping adds *F* = γ · Φ(*s*′) − Φ(*s*), γ = 0.9. The robot takes a step towards the dock, then a step back.
 <!-- /generated -->
 
 **2. Four reward designs.**
@@ -160,7 +159,7 @@ Map (`R` is the start, `D` the dock, `W` a puddle):
 ####################
 ```
 
-The puddle is 2 moves from `R`, and the dock 15. No slip, γ = 1. Each design gives a reward for every move (a bump into a wall too) and adds a penalty for driving into a puddle and a bonus for reaching the dock.
+The puddle is 2 moves from `R`, and the dock 15. No slip, γ = 1. Each design gives a reward for every move (a bump into a wall too) and adds a penalty for driving into a puddle and a bonus for reaching the dock. The robot follows the best policy from value iteration, and a tie is decided by the order N, E, S, W.
 
 | Design | Move | Puddle | Dock |
 |---|---|---|---|
@@ -195,6 +194,7 @@ Fill in `task.py`:
 4. **Shaping without γ.** `potential_shaping` computes Φ(*s*′) − Φ(*s*) without γ. With γ < 1 the extra terms then do not cancel along a way, and the best policy may change.
 5. **A potential after the end.** `potential_shaping` uses Φ(*s*′) also when the episode ends. The dock and a puddle start to differ by something that is not in the reward.
 6. **A bonus without a refund.** `potential_shaping` gives a bonus for a move to a state with a higher potential but takes nothing back for the move back. Loops start to pay, as for the bicycle.
+7. **A bound without slow zones.** `reward` computes the penalty for a puddle from the size of the hall, but as if every move took 1. In a hall where the way to the dock leads through many slow zones, the fastest drive takes longer than such a bound assumes, and the robot chooses the puddle.
 
 The lesson's tests catch each of these mistakes.
 
@@ -217,7 +217,7 @@ The tests check the reward by behaviour, not by its numbers. They build the hall
 
 - `reward` on the `depot_puddles` map: from every cell the robot reaches the dock and does not drive into a puddle;
 - `reward` on the `depot_puddles` map and on a hall where the shortest way crosses a slow zone: every drive takes as long as the fastest way;
-- `reward` on two halls the lesson does not show (a long corridor and a hall with puddles in the middle): all three properties;
+- `reward` on three halls the lesson does not show (a long corridor, a corridor of slow zones and a hall with puddles in the middle): all three properties;
 - if the values keep growing or the robot does not arrive, the test says what went wrong;
 - `potential_shaping`: values computed by hand with γ = 1, 0.9 and 0.5, a bump into a wall, the end of an episode and a potential that is not a distance;
 - `potential_shaping` keeps the best policy: the shaped values are *V* − Φ in the `strip` hall with slip 0.1 and γ = 0.99 (for two potentials) and on the `depot` map with γ = 1.
@@ -243,8 +243,9 @@ Start with `potential_shaping`, then design `reward`.
 
 ## What the tests do not check
 
-- **Intentions.** The tests check behaviour on four halls. A reward fitted to those halls, for example a penalty chosen to be just enough, passes the tests and fails on another hall. That is why the acceptance criteria ask for a justification.
+- **Intentions.** The tests check behaviour on five halls. A reward fitted to those halls, for example a penalty chosen to be just enough, passes the tests and fails on another hall. That is why the acceptance criteria ask for a justification.
 - **Halls with slip.** The goal is defined without slip. With slip "never drives into a puddle" may be impossible: next to water every move carries a risk, so risk and time would have to be weighed, and that is a different goal.
+- **Very cheap bumps.** A reward in which a bump into a wall costs hundreds of times less than a move gives a good policy, but value iteration then needs a huge number of sweeps. The tests stop it after 20,000 sweeps and say why.
 - **How fast learning with shaping is.** The tests check that shaping does not change the best policy. How it speeds up learning is what the experiments are for.
 - **Understanding.** Passing tests do not prove that you can explain why a fixed penalty is a trap or who answers for the goal.
 - **Ways around the import ban.** The test detects a plain import from the package, but not every trick.

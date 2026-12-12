@@ -20,7 +20,7 @@ import pytest
 
 from introai.reinforcement.examples import designs_exercise, loop_exercise
 from introai.reinforcement.hall import Hall, HallMap, load_hall
-from introai.reinforcement.planning import value_iteration
+from introai.reinforcement.planning import NotConverged, value_iteration
 from introai.reinforcement.rewards import (
     RewardedHall,
     Shaped,
@@ -47,6 +47,9 @@ SLOW = """\
 #..........#
 ############
 """
+
+# A corridor of slow zones: the fastest drive from R takes 73, with only 27 cells.
+SLOW_CORRIDOR = "#" * 30 + "\n#W.R" + "~" * 24 + "D#\n" + "#" * 30 + "\n"
 
 # Puddles in the middle of the hall, slow zones on both rows.
 MIXED = """\
@@ -113,11 +116,12 @@ def test_part_a(impl):
     wrong += set(never) != expected or len(never) != len(set(never))
     if wrong:
         pytest.fail(
-            f"Part A: {wrong} of the 4 answers are not right yet. Add up the rewards of the "
-            "loop, the naive bonus or the shaping term included. For each design compare "
-            "the return of driving to the puddle, of driving to the dock and of staying in "
-            "place forever: the robot takes the best, and when the values grow without "
-            "limit or staying is as good as arriving, it never arrives.",
+            f"Part A: {wrong} of the 4 answers are not right yet. The return of the loop is "
+            "the reward of the first step plus γ times the reward of the second, the naive "
+            "bonus or the shaping term included. For each design compare the returns of "
+            "driving to the puddle and to the dock: the robot takes the better one, unless "
+            "the values grow without limit, or a bump is worth as much as a move towards the "
+            "dock, so that a tie (decided by N, E, S, W) lets it put off arriving forever.",
             pytrace=False,
         )
 
@@ -149,21 +153,38 @@ def rewarded(impl, hall, where):
 def drive(impl, hall, where):
     """The route of the best policy for the student's reward from every non-terminal cell."""
     model = rewarded(impl, hall, where)
-    cap = 20 * len(hall.states)
 
-    def plan():
+    def plan(cap):
         try:
             return best_policy(model, max_iterations=cap)
-        except RuntimeError:
-            return None
+        except NotConverged as error:
+            return error
 
-    policy = guarded(impl, "reward", plan)
-    if policy is None:
+    def rising(error):
+        return any(error.values[s] > error.previous[s] for s in hall.states)
+
+    cap = 20 * len(hall.states)
+    policy = guarded(impl, "reward", lambda: plan(cap))
+    if isinstance(policy, NotConverged) and not rising(policy):
+        # The values are still falling: bumps much cheaper than moves settle slowly.
+        cap = 20_000
+        policy = guarded(impl, "reward", lambda: plan(cap))
+    if isinstance(policy, NotConverged):
+        if rising(policy):
+            why = (
+                "a loop pays. With γ = 1 a loop whose rewards add up to more than 0 can be "
+                "driven forever, so the values grow without limit. Make every move and every "
+                "bump cost something."
+            )
+        else:
+            why = (
+                "the values keep falling, slowly. This happens when a bump into a wall costs "
+                "far less than a move: bumping looks cheap for a very long time. A bump takes "
+                "as much time as a move."
+            )
         pytest.fail(
             f"on {where} the values of your reward did not settle in {cap} sweeps of value "
-            "iteration: a loop pays. With γ = 1 a loop whose rewards add up to more than 0 "
-            "can be driven forever, so the values grow without limit. Make every move and "
-            "every bump cost something.",
+            f"iteration: {why}",
             pytrace=False,
         )
     cells = [s for s in hall.states if not hall.is_terminal(s)]
@@ -177,7 +198,7 @@ def check_arrival(hall, routes, where):
             pytest.fail(
                 f"on {where} the best policy for your reward drives from {cell} into the "
                 f"puddle at {route[-1]}: driving into a puddle must be worse than the longest "
-                "way to the dock on any hall, not only on the lesson's map",
+                "drive to the dock, measured in time, on any hall, not only on the lesson's map",
                 pytrace=False,
             )
         if end == "never":
@@ -212,7 +233,7 @@ def test_reward_reaches_the_dock(impl):
 
 def test_reward_is_the_fastest(impl):
     hall = Hall(HallMap.from_text(SLOW))
-    fewest_moves_time = 3 * 4 + 6  # straight through the slow zone: 4 slow cells, 6 others
+    fewest_moves_time = 3 * 4 + 5  # straight through the slow zone: 4 slow cells, 5 others
     assert fastest_times(hall)[hall.start] < fewest_moves_time  # the map is what it claims
     for where, hall in (("the map depot_puddles", load_hall("depot_puddles")),
                         ("a hall with a slow zone across the short way", hall)):  # fmt: skip
@@ -223,6 +244,7 @@ def test_reward_is_the_fastest(impl):
 
 def test_reward_works_on_other_maps(impl):
     for where, text in (("a long corridor with a puddle near R", CORRIDOR),
+                        ("a corridor of slow zones with a puddle near R", SLOW_CORRIDOR),
                         ("a hall with puddles in the middle", MIXED)):  # fmt: skip
         hall = Hall(HallMap.from_text(text))
         routes = drive(impl, hall, where)
@@ -280,14 +302,15 @@ def shaped_values(impl, hall, potential, gamma, where):
     def plan():
         try:
             return value_iteration(shaped, gamma=gamma, max_iterations=10_000)[0]
-        except RuntimeError:
+        except NotConverged:
             return None
 
     values = guarded(impl, "potential_shaping", plan)
     if values is None:
         pytest.fail(
             f"in {where}, with your shaping the values did not settle in 10,000 sweeps: "
-            "the shaping makes a loop pay. Potential-based shaping adds 0 over every loop.",
+            "the shaping makes a loop pay without limit. With γ = 1, γ · Φ(next_state) − "
+            "Φ(state) adds exactly 0 over every loop.",
             pytrace=False,
         )
     return values

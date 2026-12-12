@@ -22,7 +22,7 @@ Jest też druga trudność. Gdy nagroda mówi tylko, ile kosztuje ruch, robot na
 
 ## Intuicja
 
-Nagroda przypomina umowę z bardzo dosłownym wykonawcą. Wykonawca nie zna naszych intencji, zna tylko umowę, i zrobi wszystko, co umowa nagradza, także rzeczy, o których autor umowy nie pomyślał. Jeśli za kałużę grozi kara 50, a droga do doku kosztuje 121, umowa mówi wprost, że lepiej wjechać w kałużę. Jeśli za każdy ruch w stronę doku jest premia, a za ruch w drugą stronę nie ma kary, umowa płaci za krążenie.
+Nagroda przypomina umowę z bardzo dosłownym wykonawcą. Wykonawca nie zna naszych intencji, zna tylko umowę, i zrobi wszystko, co umowa nagradza, także rzeczy, o których autor umowy nie pomyślał. Jeśli za kałużę grozi kara 50, a droga do doku kosztuje 80, umowa mówi wprost, że lepiej wjechać w kałużę. Jeśli za każdy ruch w stronę doku jest premia, a za ruch w drugą stronę nie ma kary, umowa płaci za krążenie.
 
 Dobra nagroda ma więc dwie cechy. Najlepsze zachowanie według nagrody to zachowanie, którego naprawdę chcemy, na każdej hali, nie tylko na tej, na której ją sprawdziliśmy. A podpowiedzi, które przyspieszają naukę, nie mogą zmienić tego, co jest najlepsze.
 
@@ -42,11 +42,11 @@ Cel kierownika da się zapisać jako trzy własności najlepszej polityki, bez p
 
 1. dojeżdża do doku;
 2. nigdy nie wjeżdża w kałużę;
-3. jedzie najkrócej w czasie. Ruch i odbicie od ściany trwają 1, a wjazd w strefę wolnej jazdy 3, jak w module 2.
+3. dojeżdża w najkrótszym czasie. Ruch i odbicie od ściany trwają 1, a wjazd w strefę wolnej jazdy 3, jak w module 2.
 
 Nagroda ma sprawić, żeby te własności miała najlepsza polityka na **każdej** hali. Czas jako koszt załatwia własności 1 i 3: gdy każdy ruch kosztuje tyle, ile trwa, najlepsza polityka to najszybszy dojazd, a stanie w miejscu kosztuje bez końca. Trudniejsza jest kałuża.
 
-**Pułapka stałej kary.** Kara za kałużę musi być większa niż koszt drogi do doku. Na jednej hali łatwo ją dobrać, ale ta sama liczba na innej hali może nie wystarczyć. W hali `depot_puddles` (mapa `depot` z modułu 2 z dwiema kałużami przy lewej ścianie) z nagrodą −1 za ruch, −3 za wjazd w strefę wolnej jazdy i stałą karą za kałużę najlepszy plan kończy się w kałuży w takiej części ze 150 pól:
+**Pułapka stałej kary.** Kara za kałużę musi być większa niż koszt drogi do doku. Na jednej hali łatwo ją dobrać, ale ta sama liczba na innej hali może nie wystarczyć. W hali `depot_puddles` (mapa `depot` z modułu 2 z dwiema kałużami przy lewej ścianie) z nagrodą −1 za ruch, −3 za wjazd w strefę wolnej jazdy i stałą karą za kałużę najlepszy plan kończy się w kałuży z tylu spośród 150 pól:
 
 | Kara za kałużę | 10 | 20 | 30 | 50 | 60 |
 |---|---|---|---|---|---|
@@ -77,20 +77,19 @@ Robot stoi 6 ruchów od doku (w odległości Manhattan). Każdy ruch to nagroda 
 |---|---|---|---|
 | krok bliżej, odległość 6 → 5 | −1 | +2 | 1 · (−5) − (−6) = 1 |
 | krok z powrotem, odległość 5 → 6 | −1 | 0 | 1 · (−6) − (−5) = −1 |
-| razem | −2 | +2 | 0 |
 
-Zwrot pętli z naiwną premią: −2 + 2 = 0. Z kształtowaniem przez potencjał: −2 + 0 = −2.
+Zwrot pętli to nagroda za pierwszy krok plus γ razy nagroda za drugi. Z naiwną premią: (−1 + 2) + (−1 + 0) = 0. Z kształtowaniem przez potencjał: (−1 + 1) + (−1 + (−1)) = −2.
 <!-- /generated -->
 
-Naiwna premia płaci za krok bliżej, ale nie zabiera nic za krok z powrotem. Gdy premia przekracza koszt dwóch ruchów, kręcenie się w kółko się opłaca i robot robi to samo co rower Randløva i Alstrøma. Kształtowanie przez potencjał zabiera przy powrocie dokładnie tyle, ile dało przy zbliżeniu, więc pętla kosztuje tyle co bez kształtowania.
+Naiwna premia płaci za krok bliżej, ale nie zabiera nic za krok z powrotem. Gdy premia przekracza koszt dwóch ruchów, kręcenie się w kółko się opłaca i robot robi to samo co rower Randløva i Alstrøma. Przy γ = 1 kształtowanie przez potencjał zabiera przy powrocie dokładnie tyle, ile dało przy zbliżeniu, więc pętla kosztuje tyle co bez kształtowania.
 
 **Potencjał z heurystyki.** Dobrym potencjałem jest minus heurystyka z lekcji 2.4: Φ(*s*) = −(odległość Manhattan od *s* do doku). Przy γ = 1 ruch w stronę doku dostaje wtedy +1, a ruch od doku −1. Razem z kosztem ruchu −1 krok w dobrą stronę kosztuje 0, a w złą 2. To ten sam rachunek co w A*, który do kosztu drogi dodaje zmianę heurystyki. Robot od początku nauki ciągnie w stronę doku, a najlepsza polityka pozostaje ta sama.
 
 ## γ < 1 i potencjał
 
-Gwarancja Nga, Hardy i Russella mówi o najlepszej polityce, a nie o tym, jak szybko robot się jej nauczy. Przy γ < 1 odbicie od ściany w polu *s* dostaje dodatek γ · Φ(*s*) − Φ(*s*) = (1 − γ) · *d*, gdzie *d* to odległość od doku. Nagroda za odbicie wynosi więc −1 + (1 − γ) · *d* i jest dodatnia, gdy *d* > 1 / (1 − γ). Przy γ = 0,9 dzieje się tak w każdym polu, którego odległość Manhattan od doku przekracza 10. Na starcie mapy `depot` (*d* = 32) odbicie od ściany daje +2,2 za każdy krok.
+Gwarancja Nga, Harady i Russella mówi o najlepszej polityce, a nie o tym, jak szybko robot się jej nauczy. Przy γ < 1 odbicie od ściany w polu *s* dostaje dodatek γ · Φ(*s*) − Φ(*s*) = (1 − γ) · *d*, gdzie *d* to odległość od doku. Nagroda za odbicie wynosi więc −1 + (1 − γ) · *d* i jest dodatnia, gdy *d* > 1 / (1 − γ). Przy γ = 0,9 dzieje się tak w każdym polu, którego odległość Manhattan od doku przekracza 10. Na starcie mapy `depot` (*d* = 32) odbicie od ściany daje +2,2 za każdy krok.
 
-Najlepsza polityka nadal jedzie do doku, bo wartości z kształtowaniem to tylko *V* − Φ. Problem w tym, że przy γ = 0,9 dojazd do doku odległego o 38 ruchów jest wart −9,82, a wieczne stanie −10. Przewaga to tylko 0,18. Robot, który uczy się Q-learningiem, w kilkuset epizodach takiej różnicy nie wyczuje. Za to lokalnie widzi, że stanie przy ścianie daje +2,2 za krok, i zostaje. Przy γ = 0,99 odbicie opłaca się dopiero w odległości większej niż 100, czyli na mapie `depot` nigdzie. Dlatego eksperymenty z kształtowaniem w tej lekcji używają γ = 0,99, a eksperyment 4 pokazuje, co dzieje się przy γ = 0,9.
+Najlepsza polityka nadal jedzie do doku, bo wartości z kształtowaniem to tylko *V* − Φ. Problem w tym, że przy γ = 0,9 dojazd do doku odległego o 38 ruchów jest wart −9,82, a wieczne stanie −10. Przewaga to tylko 0,18. Robot, który uczy się Q-learningiem, w kilkuset epizodach takiej różnicy nie wyczuje. Za to lokalnie widzi, że stanie przy ścianie daje +2,2 za krok, i zostaje. To samo dotyczy pętli: przy γ < 1 krok bliżej i krok z powrotem dostają z kształtowania razem (1 − γ²) · *d*, a nie 0, więc daleko od doku krążenie też może wyglądać na opłacalne. Przy γ = 0,99 odbicie opłaca się dopiero w odległości większej niż 100, czyli na mapie `depot` nigdzie. Dlatego eksperymenty z kształtowaniem w tej lekcji używają γ = 0,99, a eksperyment 4 pokazuje, co dzieje się przy γ = 0,9.
 
 ## Kto ustala nagrodę
 
@@ -124,7 +123,7 @@ Mapa (`R` to start, `D` dok, `W` kałuża):
 ############
 ```
 
-Kałuża jest 3 ruchy od `R`, a dok 6. Bez poślizgu, γ = 1. Każdy projekt daje nagrodę za każdy ruch (także odbicie od ściany), a do niej dodaje karę za wjazd w kałużę i premię za dojazd do doku.
+Kałuża jest 3 ruchy od `R`, a dok 6. Bez poślizgu, γ = 1. Każdy projekt daje nagrodę za każdy ruch (także odbicie od ściany), a do niej dodaje karę za wjazd w kałużę i premię za dojazd do doku. Robot jedzie według najlepszej polityki z iteracji wartości, a remis rozstrzyga kolejność N, E, S, W.
 
 | Projekt | Ruch | Kałuża | Dok |
 |---|---|---|---|
@@ -143,10 +142,10 @@ Zwroty z pola `R`:
 
 ### Twoja kolej
 
-**1. Pętla.** Ta sama pętla z inną premią:
+**1. Pętla przy γ = 0,9.** Pętla z inną premią i z innej odległości, tym razem z dyskontowaniem:
 
 <!-- generated:loop-return example=loop_exercise lang=pl show=inputs -->
-Robot stoi 9 ruchów od doku (w odległości Manhattan). Każdy ruch to nagroda −1. Naiwna premia dodaje +3 za ruch, który zbliża robota do doku. Potencjał to Φ(*s*) = −(odległość *s* od doku), a kształtowanie dodaje *F* = γ · Φ(*s*′) − Φ(*s*), γ = 1. Robot robi krok w stronę doku, a potem krok z powrotem.
+Robot stoi 9 ruchów od doku (w odległości Manhattan). Każdy ruch to nagroda −1. Naiwna premia dodaje +3 za ruch, który zbliża robota do doku. Potencjał to Φ(*s*) = −(odległość *s* od doku), a kształtowanie dodaje *F* = γ · Φ(*s*′) − Φ(*s*), γ = 0,9. Robot robi krok w stronę doku, a potem krok z powrotem.
 <!-- /generated -->
 
 **2. Cztery projekty nagrody.**
@@ -160,7 +159,7 @@ Mapa (`R` to start, `D` dok, `W` kałuża):
 ####################
 ```
 
-Kałuża jest 2 ruchy od `R`, a dok 15. Bez poślizgu, γ = 1. Każdy projekt daje nagrodę za każdy ruch (także odbicie od ściany), a do niej dodaje karę za wjazd w kałużę i premię za dojazd do doku.
+Kałuża jest 2 ruchy od `R`, a dok 15. Bez poślizgu, γ = 1. Każdy projekt daje nagrodę za każdy ruch (także odbicie od ściany), a do niej dodaje karę za wjazd w kałużę i premię za dojazd do doku. Robot jedzie według najlepszej polityki z iteracji wartości, a remis rozstrzyga kolejność N, E, S, W.
 
 | Projekt | Ruch | Kałuża | Dok |
 |---|---|---|---|
@@ -191,10 +190,11 @@ Wpisz w `task.py`:
 
 1. **Stała kara.** `reward` daje za kałużę stałą karę, np. 50. Na jednej hali wystarcza, ale w długim korytarzu z kałużą blisko startu robot wjeżdża w nią, bo to taniej niż dojazd.
 2. **Nic nie zmusza do pośpiechu.** `reward` daje 0 za ruch, a premię tylko za dok. Przy γ = 1 odbicie od ściany jest warte tyle samo co ruch w stronę doku, bo dok zawsze można zdobyć później. Robot może więc odkładać dojazd bez końca.
-3. **Ruchy zamiast czasu.** `reward` daje −1 za każdy ruch, także za wjazd w strefę wolnej jazdy. Robot jedzie wtedy najmniejszą liczbą ruchów, a nie najkrócej w czasie.
+3. **Ruchy zamiast czasu.** `reward` daje −1 za każdy ruch, także za wjazd w strefę wolnej jazdy. Robot jedzie wtedy najmniejszą liczbą ruchów, a nie w najkrótszym czasie.
 4. **Kształtowanie bez γ.** `potential_shaping` liczy Φ(*s*′) − Φ(*s*) bez γ. Przy γ < 1 dodatki nie skracają się wtedy wzdłuż drogi i najlepsza polityka może się zmienić.
 5. **Potencjał po końcu.** `potential_shaping` bierze Φ(*s*′) także wtedy, gdy epizod się kończy. Dok i kałuża zaczynają się różnić czymś, czego nie ma w nagrodzie.
 6. **Premia bez zwrotu.** `potential_shaping` daje premię za ruch do stanu o wyższym potencjale, ale nic nie zabiera za ruch z powrotem. Pętle zaczynają się opłacać, jak u roweru.
+7. **Granica bez stref wolnej jazdy.** `reward` liczy karę za kałużę z rozmiaru hali, ale tak, jakby każdy ruch trwał 1. W hali, w której droga do doku prowadzi przez wiele stref wolnej jazdy, najszybszy dojazd trwa dłużej, niż zakłada taka granica, i robot wybiera kałużę.
 
 Testy lekcji wykrywają każdy z tych błędów.
 
@@ -217,7 +217,7 @@ Testy sprawdzają nagrodę po zachowaniu, a nie po liczbach. Budują halę z Two
 
 - `reward` na mapie `depot_puddles`: z każdego pola robot dojeżdża do doku i nie wjeżdża w kałużę;
 - `reward` na mapie `depot_puddles` i na hali, w której najkrótsza droga przecina strefę wolnej jazdy: każdy dojazd trwa tyle, ile najszybsza droga;
-- `reward` na dwóch halach, których lekcja nie pokazuje (długi korytarz i hala z kałużami pośrodku): wszystkie trzy własności;
+- `reward` na trzech halach, których lekcja nie pokazuje (długi korytarz, korytarz ze strefami wolnej jazdy i hala z kałużami pośrodku): wszystkie trzy własności;
 - jeśli wartości nie przestają rosnąć albo robot nie dojeżdża, test mówi, co poszło nie tak;
 - `potential_shaping`: wartości policzone ręcznie przy γ = 1, 0,9 i 0,5, odbicie od ściany, koniec epizodu i potencjał, który nie jest odległością;
 - `potential_shaping` zachowuje najlepszą politykę: wartości z kształtowaniem to *V* − Φ w hali `strip` z poślizgiem 0,1 przy γ = 0,99 (dla dwóch potencjałów) i na mapie `depot` przy γ = 1.
@@ -243,8 +243,9 @@ Zacznij od `potential_shaping`, a potem zaprojektuj `reward`.
 
 ## Czego testy nie sprawdzają
 
-- **Intencji.** Testy sprawdzają zachowanie na czterech halach. Nagroda dopasowana do tych hal, np. kara dobrana tak, żeby akurat wystarczyła, przejdzie testy, a na innej hali zawiedzie. Dlatego w kryteriach akceptacji jest uzasadnienie.
+- **Intencji.** Testy sprawdzają zachowanie na pięciu halach. Nagroda dopasowana do tych hal, np. kara dobrana tak, żeby akurat wystarczyła, przejdzie testy, a na innej hali zawiedzie. Dlatego w kryteriach akceptacji jest uzasadnienie.
 - **Hal z poślizgiem.** Cel jest określony bez poślizgu. Z poślizgiem „nigdy nie wjeżdża w kałużę” bywa niemożliwe: przy wodzie każdy ruch niesie ryzyko, więc trzeba by ważyć ryzyko i czas, a to inny cel.
+- **Bardzo tanich odbić.** Nagroda, w której odbicie od ściany kosztuje setki razy mniej niż ruch, daje dobrą politykę, ale iteracja wartości potrzebuje wtedy ogromnej liczby przebiegów. Testy przerywają ją po 20 000 przebiegów i mówią dlaczego.
 - **Szybkości nauki z kształtowaniem.** Testy sprawdzają, że kształtowanie nie zmienia najlepszej polityki. Jak przyspiesza naukę, badasz w eksperymentach.
 - **Zrozumienia.** Przechodzące testy nie dowodzą, że umiesz wyjaśnić, dlaczego stała kara jest pułapką albo kto odpowiada za cel.
 - **Obejścia zakazu importu.** Test wykrywa zwykły import z pakietu, ale nie każdą sztuczkę.
