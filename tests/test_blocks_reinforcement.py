@@ -418,17 +418,17 @@ z poprzedniego przebiegu.
 Przebieg 6 nie zmienia już żadnej wartości, więc iteracja kończy się po 6 przebiegach."""
 
 SWEEPS_EXERCISE_INPUTS_EN = """\
-Map (`R` is the start, `D` the dock):
+Map (`R` is the start, `D` the dock, `~` a slow zone):
 
 ```text
-######
-#R..D#
-######
+#######
+#R..~D#
+#######
 ```
 
-No slip, γ = 1. The reward of a move is minus its cost: every move or bump into a wall \
-costs 1. All values start at 0, and the dock always has the value 0. One sweep computes \
-every cell's new value from the values of the previous sweep."""
+No slip, γ = 1. The reward of a move is minus its cost: entering the slow zone costs 3, \
+any other move or a bump into a wall 1. All values start at 0, and the dock always has the \
+value 0. One sweep computes every cell's new value from the values of the previous sweep."""
 
 LOOP_WORKED_EN = """\
 The robot is 6 moves from the dock (in Manhattan distance). Every move earns −1. The naive \
@@ -441,16 +441,16 @@ back.
 |---|---|---|---|
 | a step closer, distance 6 → 5 | −1 | +2 | 1 · (−5) − (−6) = 1 |
 | a step back, distance 5 → 6 | −1 | 0 | 1 · (−6) − (−5) = −1 |
-| total | −2 | +2 | 0 |
 
-The return of the loop with the naive bonus: −2 + 2 = 0. With potential shaping: \
-−2 + 0 = −2."""
+The return of the loop is the reward of the first step plus γ times the reward of the \
+second. With the naive bonus: (−1 + 2) + (−1 + 0) = 0. With potential shaping: \
+(−1 + 1) + (−1 + (−1)) = −2."""
 
 LOOP_EXERCISE_INPUTS_PL = """\
 Robot stoi 9 ruchów od doku (w odległości Manhattan). Każdy ruch to nagroda −1. Naiwna \
 premia dodaje +3 za ruch, który zbliża robota do doku. Potencjał to \
 Φ(*s*) = −(odległość *s* od doku), a kształtowanie dodaje \
-*F* = γ · Φ(*s*′) − Φ(*s*), γ = 1. Robot robi krok w stronę doku, a potem krok z powrotem."""
+*F* = γ · Φ(*s*′) − Φ(*s*), γ = 0,9. Robot robi krok w stronę doku, a potem krok z powrotem."""
 
 DESIGNS_WORKED_EN = """\
 Map (`R` is the start, `D` the dock, `W` a puddle):
@@ -463,7 +463,8 @@ Map (`R` is the start, `D` the dock, `W` a puddle):
 
 The puddle is 3 moves from `R`, and the dock 6. No slip, γ = 1. Each design gives a \
 reward for every move (a bump into a wall too) and adds a penalty for driving into a \
-puddle and a bonus for reaching the dock.
+puddle and a bonus for reaching the dock. The robot follows the best policy from value \
+iteration, and a tie is decided by the order N, E, S, W.
 
 | Design | Move | Puddle | Dock |
 |---|---|---|---|
@@ -492,7 +493,8 @@ Mapa (`R` to start, `D` dok, `W` kałuża):
 
 Kałuża jest 2 ruchy od `R`, a dok 15. Bez poślizgu, γ = 1. Każdy projekt daje nagrodę za \
 każdy ruch (także odbicie od ściany), a do niej dodaje karę za wjazd w kałużę i premię za \
-dojazd do doku.
+dojazd do doku. Robot jedzie według najlepszej polityki z iteracji wartości, a remis \
+rozstrzyga kolejność N, E, S, W.
 
 | Projekt | Ruch | Kałuża | Dok |
 |---|---|---|---|
@@ -524,8 +526,11 @@ def test_loop_return_worked():
     pl = render("loop-return", example="loop_worked", lang="pl")
     assert "| krok bliżej, odległość 6 → 5 | −1 | +2 | 1 · (−5) − (−6) = 1 |" in pl
     assert pl.endswith(
-        "Zwrot pętli z naiwną premią: −2 + 2 = 0. Z kształtowaniem przez potencjał: −2 + 0 = −2."
+        "Zwrot pętli to nagroda za pierwszy krok plus γ razy nagroda za drugi. Z naiwną "
+        "premią: (−1 + 2) + (−1 + 0) = 0. Z kształtowaniem przez potencjał: "
+        "(−1 + 1) + (−1 + (−1)) = −2."
     )
+    assert "| razem |" not in pl
 
 
 def test_reward_designs_worked():
@@ -553,9 +558,15 @@ def test_answers_of_the_lesson_8_3_and_8_4_exercises_in_full_blocks():
     assert "= −5 |" in full and "= −7,9 |" in full
     assert full.endswith("Największe *Q* ma akcja N, więc nowa wartość pola to "
                          "*V*(*s*) = max *Q*(*s*, ·) = −5.")  # fmt: skip
-    assert "| 2 | −2 | −2 | −1 | 1 |" in render("sweep-table", example="sweeps_exercise", lang="pl")
+    full = render("sweep-table", example="sweeps_exercise", lang="pl")
+    assert "| 5 | −5 | −5 | −4 | −1 | 1 |" in full
+    assert full.endswith("po 7 przebiegach.")
     full = render("loop-return", example="loop_exercise", lang="en")
-    assert "naive bonus: −2 + 3 = 1." in full
+    assert "| a step closer, distance 9 → 8 | −1 | +3 | 0.9 · (−8) − (−9) = 1.8 |" in full
+    assert full.endswith(
+        "With the naive bonus: (−1 + 3) + 0.9 · (−1 + 0) = 1.1. With potential shaping: "
+        "(−1 + 1.8) + 0.9 · (−1 + (−0.1)) = −0.19."
+    )
     full = render("reward-designs", example="designs_exercise", lang="en")
     assert (
         "| C | 2 · 0 + (−100) = −100 | 15 · 0 + 100 = 100 | 0 | never arrives: a bump into the "

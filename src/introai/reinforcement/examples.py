@@ -413,7 +413,7 @@ def sweeps_worked() -> SweepsExample:
 
 
 def sweeps_exercise() -> SweepsExample:
-    return SweepsExample("######\n#R..D#\n######\n")
+    return SweepsExample("#######\n#R..~D#\n#######\n")
 
 
 # --- lesson 8.4 -------------------------------------------------------------------------
@@ -448,10 +448,14 @@ class LoopExample:
         ]
 
     def naive_total(self) -> float:
-        return sum(row.reward + row.bonus for row in self.rows())
+        """The return of the loop with the naive bonus: the second step discounted by γ."""
+        closer, back = self.rows()
+        return closer.reward + closer.bonus + self.gamma * (back.reward + back.bonus)
 
     def potential_total(self) -> float:
-        return sum(row.reward + row.shaping for row in self.rows())
+        """The return of the loop with potential shaping: the second step discounted by γ."""
+        closer, back = self.rows()
+        return closer.reward + closer.shaping + self.gamma * (back.reward + back.shaping)
 
 
 @dataclass(frozen=True)
@@ -533,7 +537,7 @@ def loop_worked() -> LoopExample:
 
 
 def loop_exercise() -> LoopExample:
-    return LoopExample(bonus=3.0, distance=9)
+    return LoopExample(bonus=3.0, distance=9, gamma=0.9)
 
 
 def designs_worked() -> DesignsExample:

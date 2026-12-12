@@ -196,12 +196,12 @@ _TEXT = {
         "loop_header": ["Ruch", "Nagroda", "Naiwna premia", "*F* z potencjałem"],
         "closer": "krok bliżej, odległość {a} → {b}",
         "back": "krok z powrotem, odległość {a} → {b}",
-        "total": "razem",
-        "loop_sum": "Zwrot pętli z naiwną premią: {naive}. Z kształtowaniem przez potencjał: "
-        "{potential}.",
+        "loop_sum": "Zwrot pętli to nagroda za pierwszy krok plus γ razy nagroda za drugi. "
+        "Z naiwną premią: {naive}. Z kształtowaniem przez potencjał: {potential}.",
         "designs_intro": "Kałuża jest {puddle} od `R`, a dok {dock}. Bez poślizgu, γ = 1. "
         "Każdy projekt daje nagrodę za każdy ruch (także odbicie od ściany), a do niej dodaje "
-        "karę za wjazd w kałużę i premię za dojazd do doku.",
+        "karę za wjazd w kałużę i premię za dojazd do doku. Robot jedzie według najlepszej "
+        "polityki z iteracji wartości, a remis rozstrzyga kolejność N, E, S, W.",
         "designs_header": ["Projekt", "Ruch", "Kałuża", "Dok"],
         "returns": "Zwroty z pola `R`:",
         "returns_header": [
@@ -337,12 +337,14 @@ _TEXT = {
         "loop_header": ["Move", "Reward", "Naive bonus", "*F* with the potential"],
         "closer": "a step closer, distance {a} → {b}",
         "back": "a step back, distance {a} → {b}",
-        "total": "total",
-        "loop_sum": "The return of the loop with the naive bonus: {naive}. With potential "
-        "shaping: {potential}.",
+        "loop_sum": "The return of the loop is the reward of the first step plus γ times the "
+        "reward of the second. With the naive bonus: {naive}. With potential shaping: "
+        "{potential}.",
         "designs_intro": "The puddle is {puddle} from `R`, and the dock {dock}. No slip, "
         "γ = 1. Each design gives a reward for every move (a bump into a wall too) and adds a "
-        "penalty for driving into a puddle and a bonus for reaching the dock.",
+        "penalty for driving into a puddle and a bonus for reaching the dock. The robot "
+        "follows the best policy from value iteration, and a tie is decided by the order "
+        "N, E, S, W.",
         "designs_header": ["Design", "Move", "Puddle", "Dock"],
         "returns": "Returns from `R`:",
         "returns_header": [
@@ -833,19 +835,18 @@ def render_loop_return(params: dict[str, str]) -> str:
          shaping(near, d, closer.shaping)],
         [text["back"].format(a=near, b=d), _p(back.reward, lang), _signed(back.bonus, lang),
          shaping(d, near, back.shaping)],
-        [text["total"], _p(closer.reward + back.reward, lang),
-         _signed(closer.bonus + back.bonus, lang), _p(closer.shaping + back.shaping, lang)],
     ]  # fmt: skip
-    moves = closer.reward + back.reward
-    bonus = closer.bonus + back.bonus
-    shaped = closer.shaping + back.shaping
+    discount = "" if ex.gamma == 1 else f"{g} · "
 
-    def total(extra: float, value: float) -> str:
-        sign = "+" if extra >= 0 else "−"
-        return f"{_p(moves, lang)} {sign} {_p(abs(extra), lang)} = {_p(value, lang)}"
+    def total(first: float, second: float, value: float) -> str:
+        return (
+            f"({_p(closer.reward, lang)} + {_paren(first, lang)}) + {discount}"
+            f"({_p(back.reward, lang)} + {_paren(second, lang)}) = {_p(value, lang)}"
+        )
 
     summary = text["loop_sum"].format(
-        naive=total(bonus, ex.naive_total()), potential=total(shaped, ex.potential_total())
+        naive=total(closer.bonus, back.bonus, ex.naive_total()),
+        potential=total(closer.shaping, back.shaping, ex.potential_total()),
     )
     return "\n\n".join([intro, _table(text["loop_header"], rows), summary])
 

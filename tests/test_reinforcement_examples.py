@@ -204,8 +204,10 @@ def test_sweeps_examples():
     assert [row.change for row in rows] == [1, 1, 1, 1, 1, 0]
     ex = sweeps_exercise()
     rows = ex.rows()
-    assert rows[1].values == (-2.0, -2.0, -1.0)
-    assert len(rows) == 4
+    assert rows[4].values == (-5.0, -5.0, -4.0, -1.0)
+    assert len(rows) == 7
+    # the answer is not a row of the worked table
+    assert all(row.values != rows[4].values for row in sweeps_worked().rows())
     for example in (sweeps_worked(), sweeps_exercise()):
         hall = Hall(HallMap.from_text(example.map_text))
         values, sweeps = value_iteration(hall, gamma=example.gamma)
@@ -218,9 +220,13 @@ def test_loop_examples():
     assert ex.naive_total() == 0.0
     assert ex.potential_total() == -2.0
     ex = loop_exercise()
-    assert ex.naive_total() == 1.0
-    assert ex.potential_total() == -2.0
-    assert [row.shaping for row in ex.rows()] == [1.0, -1.0]
+    assert ex.gamma == 0.9
+    assert round(ex.naive_total(), 9) == 1.1
+    assert round(ex.potential_total(), 9) == -0.19
+    assert [round(row.shaping, 9) for row in ex.rows()] == [1.8, -0.1]
+    # with γ < 1 the shaping terms of a loop add up to (1 − γ²) · d, not 0
+    shaping = ex.rows()[0].shaping + ex.gamma * ex.rows()[1].shaping
+    assert shaping == pytest.approx((1 - ex.gamma**2) * ex.distance)
 
 
 def test_design_examples():
