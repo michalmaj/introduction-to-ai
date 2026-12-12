@@ -356,3 +356,243 @@ def test_exercise_answers_are_refused_in_lessons(tmp_path: Path, line, refused):
 def test_bad_blocks_are_refused(kind, params):
     with pytest.raises(BlockError):
         render_block(kind, params)
+
+
+# --- lessons 8.3 and 8.4 ------------------------------------------------------------------
+
+BELLMAN_WORKED_PL = """\
+Pole (2, 2) w hali z poślizgiem *p* = 0,1: robot jedzie w wybranym kierunku \
+z prawdopodobieństwem 0,8, a z prawdopodobieństwem 0,1 zsuwa się w każdą z dwóch stron. \
+Każdy ruch, także odbicie od ściany, to nagroda −1. Wjazd w kałużę to nagroda −50 i koniec \
+epizodu. γ = 1.
+
+Obecne wartości: N: −5, E: −3, S: ściana (robot zostaje w polu, którego obecna wartość to \
+−6), W: −7.
+
+*Q*(*s*, *a*) to suma po wynikach akcji: prawdopodobieństwo · (nagroda + γ · wartość \
+następnego pola). Gdy wynik kończy epizod, zostaje samo prawdopodobieństwo · nagroda.
+
+| Akcja | Wyniki: kierunek, prawdopodobieństwo · (nagroda + γ · wartość) | *Q*(*s*, *a*) |
+|---|---|---|
+| N | N: 0,8 · (−1 + (−5)); W: 0,1 · (−1 + (−7)); E: 0,1 · (−1 + (−3)) | \
+−4,8 − 0,8 − 0,4 = −6 |
+| E | E: 0,8 · (−1 + (−3)); N: 0,1 · (−1 + (−5)); S: 0,1 · (−1 + (−6)) | \
+−3,2 − 0,6 − 0,7 = −4,5 |
+| S | S: 0,8 · (−1 + (−6)); E: 0,1 · (−1 + (−3)); W: 0,1 · (−1 + (−7)) | \
+−5,6 − 0,4 − 0,8 = −6,8 |
+| W | W: 0,8 · (−1 + (−7)); S: 0,1 · (−1 + (−6)); N: 0,1 · (−1 + (−5)) | \
+−6,4 − 0,7 − 0,6 = −7,7 |
+
+Największe *Q* ma akcja E, więc nowa wartość pola to *V*(*s*) = max *Q*(*s*, ·) = −4,5."""
+
+BELLMAN_EXERCISE_INPUTS_EN = """\
+Cell (2, 2) in a hall with slip *p* = 0.1: the robot moves in the chosen direction with \
+probability 0.8 and slides to each of the two sides with probability 0.1. Every move, a \
+bump into a wall too, earns −1. Driving into a puddle earns −50 and ends the episode. γ = 1.
+
+Current values: N: −4, E: −2, S: a puddle, W: −6."""
+
+SWEEPS_WORKED_PL = """\
+Mapa (`R` to start, `D` dok, `~` strefa wolnej jazdy):
+
+```text
+######
+#R.~D#
+######
+```
+
+Bez poślizgu, γ = 1. Nagroda za ruch to minus jego koszt: wjazd w strefę wolnej jazdy \
+kosztuje 3, każdy inny ruch i odbicie od ściany 1. Wszystkie wartości zaczynają od 0, a dok \
+zawsze ma wartość 0. Jeden przebieg liczy nową wartość każdego pola z wartości \
+z poprzedniego przebiegu.
+
+| Przebieg | (1, 1) | (1, 2) | (1, 3) | Największa zmiana |
+|---|---|---|---|---|
+| 1 | −1 | −1 | −1 | 1 |
+| 2 | −2 | −2 | −1 | 1 |
+| 3 | −3 | −3 | −1 | 1 |
+| 4 | −4 | −4 | −1 | 1 |
+| 5 | −5 | −4 | −1 | 1 |
+| 6 | −5 | −4 | −1 | 0 |
+
+Przebieg 6 nie zmienia już żadnej wartości, więc iteracja kończy się po 6 przebiegach."""
+
+SWEEPS_EXERCISE_INPUTS_EN = """\
+Map (`R` is the start, `D` the dock):
+
+```text
+######
+#R..D#
+######
+```
+
+No slip, γ = 1. The reward of a move is minus its cost: every move or bump into a wall \
+costs 1. All values start at 0, and the dock always has the value 0. One sweep computes \
+every cell's new value from the values of the previous sweep."""
+
+LOOP_WORKED_EN = """\
+The robot is 6 moves from the dock (in Manhattan distance). Every move earns −1. The naive \
+bonus adds +2 for a move that brings the robot closer to the dock. The potential is \
+Φ(*s*) = −(the distance from *s* to the dock), and shaping adds \
+*F* = γ · Φ(*s*′) − Φ(*s*), γ = 1. The robot takes a step towards the dock, then a step \
+back.
+
+| Move | Reward | Naive bonus | *F* with the potential |
+|---|---|---|---|
+| a step closer, distance 6 → 5 | −1 | +2 | 1 · (−5) − (−6) = 1 |
+| a step back, distance 5 → 6 | −1 | 0 | 1 · (−6) − (−5) = −1 |
+| total | −2 | +2 | 0 |
+
+The return of the loop with the naive bonus: −2 + 2 = 0. With potential shaping: \
+−2 + 0 = −2."""
+
+LOOP_EXERCISE_INPUTS_PL = """\
+Robot stoi 9 ruchów od doku (w odległości Manhattan). Każdy ruch to nagroda −1. Naiwna \
+premia dodaje +3 za ruch, który zbliża robota do doku. Potencjał to \
+Φ(*s*) = −(odległość *s* od doku), a kształtowanie dodaje \
+*F* = γ · Φ(*s*′) − Φ(*s*), γ = 1. Robot robi krok w stronę doku, a potem krok z powrotem."""
+
+DESIGNS_WORKED_EN = """\
+Map (`R` is the start, `D` the dock, `W` a puddle):
+
+```text
+############
+#W..R.....D#
+############
+```
+
+The puddle is 3 moves from `R`, and the dock 6. No slip, γ = 1. Each design gives a \
+reward for every move (a bump into a wall too) and adds a penalty for driving into a \
+puddle and a bonus for reaching the dock.
+
+| Design | Move | Puddle | Dock |
+|---|---|---|---|
+| X | −1 | −2 | 0 |
+| Y | +1 | −10 | +10 |
+| Z | −1 | −20 | 0 |
+
+Returns from `R`:
+
+| Design | Driving to the puddle | Driving to the dock | Bumping into a wall forever | \
+What the robot does |
+|---|---|---|---|---|
+| X | 3 · (−1) + (−2) = −5 | 6 · (−1) + 0 = −6 | −∞ | drives into the puddle |
+| Y | 3 · 1 + (−10) = −7 | 6 · 1 + 10 = 16 | +∞ | never arrives: driving in circles \
+earns a reward without end, so the values grow without limit |
+| Z | 3 · (−1) + (−20) = −23 | 6 · (−1) + 0 = −6 | −∞ | reaches the dock |"""
+
+DESIGNS_EXERCISE_INPUTS_PL = """\
+Mapa (`R` to start, `D` dok, `W` kałuża):
+
+```text
+####################
+#W.R..............D#
+####################
+```
+
+Kałuża jest 2 ruchy od `R`, a dok 15. Bez poślizgu, γ = 1. Każdy projekt daje nagrodę za \
+każdy ruch (także odbicie od ściany), a do niej dodaje karę za wjazd w kałużę i premię za \
+dojazd do doku.
+
+| Projekt | Ruch | Kałuża | Dok |
+|---|---|---|---|
+| A | −1 | −10 | 0 |
+| B | +1 | −100 | +50 |
+| C | 0 | −100 | +100 |
+| D | −1 | −100 | 0 |"""
+
+
+def test_bellman_update_worked():
+    assert render("bellman-update", example="bellman_worked", lang="pl") == BELLMAN_WORKED_PL
+    en = render("bellman-update", example="bellman_worked", lang="en")
+    assert en.endswith(
+        "Action E has the largest *Q*, so the cell's new value is "
+        "*V*(*s*) = max *Q*(*s*, ·) = −4.5."
+    )
+    assert "| E | E: 0.8 · (−1 + (−3)); N: 0.1 · (−1 + (−5)); S: 0.1 · (−1 + (−6)) |" in en
+
+
+def test_sweep_table_worked():
+    assert render("sweep-table", example="sweeps_worked", lang="pl") == SWEEPS_WORKED_PL
+    en = render("sweep-table", example="sweeps_worked", lang="en")
+    assert en.endswith("Sweep 6 changes no value any more, so the iteration stops after 6 sweeps.")
+    assert "| Sweep | (1, 1) | (1, 2) | (1, 3) | Largest change |" in en
+
+
+def test_loop_return_worked():
+    assert render("loop-return", example="loop_worked", lang="en") == LOOP_WORKED_EN
+    pl = render("loop-return", example="loop_worked", lang="pl")
+    assert "| krok bliżej, odległość 6 → 5 | −1 | +2 | 1 · (−5) − (−6) = 1 |" in pl
+    assert pl.endswith(
+        "Zwrot pętli z naiwną premią: −2 + 2 = 0. Z kształtowaniem przez potencjał: −2 + 0 = −2."
+    )
+
+
+def test_reward_designs_worked():
+    assert render("reward-designs", example="designs_worked", lang="en") == DESIGNS_WORKED_EN
+    pl = render("reward-designs", example="designs_worked", lang="pl")
+    assert "| X | 3 · (−1) + (−2) = −5 | 6 · (−1) + 0 = −6 | −∞ | wjeżdża w kałużę |" in pl
+    assert pl.endswith("| Z | 3 · (−1) + (−20) = −23 | 6 · (−1) + 0 = −6 | −∞ | dojeżdża do doku |")
+
+
+@pytest.mark.parametrize(
+    ("kind", "example", "lang", "expected"),
+    [
+        ("bellman-update", "bellman_exercise", "en", BELLMAN_EXERCISE_INPUTS_EN),
+        ("sweep-table", "sweeps_exercise", "en", SWEEPS_EXERCISE_INPUTS_EN),
+        ("loop-return", "loop_exercise", "pl", LOOP_EXERCISE_INPUTS_PL),
+        ("reward-designs", "designs_exercise", "pl", DESIGNS_EXERCISE_INPUTS_PL),
+    ],
+)
+def test_inputs_of_the_lesson_8_3_and_8_4_exercises(kind, example, lang, expected):
+    assert render(kind, example=example, lang=lang, show="inputs") == expected
+
+
+def test_answers_of_the_lesson_8_3_and_8_4_exercises_in_full_blocks():
+    full = render("bellman-update", example="bellman_exercise", lang="pl")
+    assert "= −5 |" in full and "= −7,9 |" in full
+    assert full.endswith("Największe *Q* ma akcja N, więc nowa wartość pola to "
+                         "*V*(*s*) = max *Q*(*s*, ·) = −5.")  # fmt: skip
+    assert "| 2 | −2 | −2 | −1 | 1 |" in render("sweep-table", example="sweeps_exercise", lang="pl")
+    full = render("loop-return", example="loop_exercise", lang="en")
+    assert "naive bonus: −2 + 3 = 1." in full
+    full = render("reward-designs", example="designs_exercise", lang="en")
+    assert "| C | 2 · 0 + (−100) = −100 | 15 · 0 + 100 = 100 | 0 | never arrives: every route " \
+        "to the dock is worth the same, staying in place too |" in full  # fmt: skip
+    assert "| A | 2 · (−1) + (−10) = −12 |" in full
+
+
+@pytest.mark.parametrize(
+    ("line", "refused"),
+    [
+        ("bellman-update example=bellman_exercise lang=pl", True),
+        ("bellman-update example=bellman_exercise lang=pl show=inputs", False),
+        ("bellman-update example=bellman_worked lang=en", False),
+        ("sweep-table example=sweeps_exercise lang=en", True),
+        ("sweep-table example=sweeps_exercise lang=en show=inputs", False),
+        ("loop-return example=loop_exercise lang=pl", True),
+        ("reward-designs example=designs_exercise lang=en", True),
+        ("reward-designs example=designs_exercise lang=en show=inputs", False),
+        ("reward-designs example=designs_worked lang=pl", False),
+    ],
+)
+def test_lesson_8_3_and_8_4_answers_are_refused_in_lessons(tmp_path: Path, line, refused):
+    lesson = tmp_path / "modules" / "08_x" / "03_y"
+    lesson.mkdir(parents=True)
+    page = lesson / "README.md"
+    page.write_text(f"<!-- generated:{line} -->\n<!-- /generated -->\n")
+    assert bool(process_file(page, check=False, repo_root=tmp_path)) == refused
+
+
+@pytest.mark.parametrize(
+    ("kind", "params"),
+    [
+        ("bellman-update", {"example": "sweeps_worked", "lang": "pl"}),
+        ("sweep-table", {"example": "nope", "lang": "en"}),
+        ("loop-return", {"example": "loop_worked", "lang": "de"}),
+        ("reward-designs", {"example": "designs_worked", "lang": "pl", "show": "answers"}),
+    ],
+)
+def test_bad_lesson_8_3_and_8_4_blocks_are_refused(kind, params):
+    with pytest.raises(BlockError):
+        render_block(kind, params)
