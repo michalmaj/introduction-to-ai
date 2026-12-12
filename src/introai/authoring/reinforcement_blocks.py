@@ -215,8 +215,8 @@ _TEXT = {
         "does_dock": "dojeżdża do doku",
         "does_loop": "nigdy nie dojeżdża: jazda w kółko daje nagrodę bez końca, więc wartości "
         "rosną bez ograniczenia",
-        "does_tie": "nigdy nie dojeżdża: każda droga do doku jest warta tyle samo, także "
-        "stanie w miejscu",
+        "does_tie": "nigdy nie dojeżdża: odbicie od ściany jest warte tyle samo co ruch "
+        "w stronę doku, bo dok zawsze można zdobyć później, więc robot odkłada dojazd bez końca",
         "does_never": "nigdy nie dojeżdża",
     },
     "en": {
@@ -356,8 +356,9 @@ _TEXT = {
         "does_dock": "reaches the dock",
         "does_loop": "never arrives: driving in circles earns a reward without end, so the "
         "values grow without limit",
-        "does_tie": "never arrives: every route to the dock is worth the same, staying in "
-        "place too",
+        "does_tie": "never arrives: a bump into the wall is worth as much as a move towards the "
+        "dock, because the dock can always be reached later, so the robot puts off arriving "
+        "forever",
         "does_never": "never arrives",
     },
 }

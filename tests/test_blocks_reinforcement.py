@@ -557,8 +557,11 @@ def test_answers_of_the_lesson_8_3_and_8_4_exercises_in_full_blocks():
     full = render("loop-return", example="loop_exercise", lang="en")
     assert "naive bonus: −2 + 3 = 1." in full
     full = render("reward-designs", example="designs_exercise", lang="en")
-    assert "| C | 2 · 0 + (−100) = −100 | 15 · 0 + 100 = 100 | 0 | never arrives: every route " \
-        "to the dock is worth the same, staying in place too |" in full  # fmt: skip
+    assert (
+        "| C | 2 · 0 + (−100) = −100 | 15 · 0 + 100 = 100 | 0 | never arrives: a bump into the "
+        "wall is worth as much as a move towards the dock, because the dock can always be "
+        "reached later, so the robot puts off arriving forever |"
+    ) in full
     assert "| A | 2 · (−1) + (−10) = −12 |" in full
 
 
