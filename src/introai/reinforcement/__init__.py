@@ -4,6 +4,9 @@
 - ``hall``: the slippery hall with puddles, an MDP and an environment (lesson 8.2);
 - ``parcels``: the parcel world of lesson 1.2 as an environment;
 - ``planning``: value iteration, exact policy evaluation and the A* robot;
+- ``gridworld``: the 4 × 3 world of Russell and Norvig and other small grids (lesson 8.3);
+- ``rewards``: halls with a designed reward, reward shaping, routes and their times
+  (lesson 8.4);
 - ``examples``: the worked examples and Part A exercises.
 
 Reference versions of what the student writes live in ``introai.reinforcement.reference``;

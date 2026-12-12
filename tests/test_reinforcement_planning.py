@@ -129,3 +129,25 @@ def test_replanning_policy_follows_a_star_from_every_cell():
     assert set(policy) == {s for s in hall.states if not hall.is_terminal(s)}
     assert policy[(3, 1)] == "E"
     assert policy[(1, 10)] == "S"
+
+
+@pytest.mark.parametrize(
+    ("assumed", "promised", "real"),
+    [(0.0, 9.00, 41.85), (0.02, 11.77, 25.23), (0.05, 13.03, 22.19), (0.1, 15.32, 22.19),
+     (0.2, 22.19, 22.19)],
+)  # fmt: skip
+def test_planning_with_a_wrong_slip_model(assumed, promised, real):
+    model = load_hall("strip", slip=assumed)
+    values, _ = value_iteration(model)
+    policy = greedy_from_values(model, values)
+    truth = policy_values(load_hall("strip", slip=0.2), policy)
+    assert -values[model.start] == pytest.approx(promised, abs=0.005)
+    assert -truth[model.start] == pytest.approx(real, abs=0.005)
+
+
+def test_value_iteration_sweeps_on_the_strip_hall():
+    sweeps = [value_iteration(load_hall("strip", slip=p))[1] for p in (0, 0.05, 0.1, 0.2)]
+    assert sweeps == [12, 40, 57, 116]
+    sweeps = [value_iteration(load_hall("strip", slip=p), gamma=0.9)[1]
+              for p in (0, 0.05, 0.1, 0.2)]  # fmt: skip
+    assert sweeps == [12, 36, 48, 79]

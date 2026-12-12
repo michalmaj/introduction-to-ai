@@ -5,11 +5,17 @@ import pytest
 from introai.reinforcement.examples import (
     REINFORCEMENT_EXAMPLES,
     REINFORCEMENT_EXERCISES,
+    bellman_exercise,
+    bellman_worked,
+    designs_exercise,
+    designs_worked,
     epsilon_exercise,
     epsilon_worked,
     estimate_exercise,
     estimate_worked,
     greedy_worked,
+    loop_exercise,
+    loop_worked,
     policy_exercise,
     policy_worked,
     q_update_exercise,
@@ -18,10 +24,13 @@ from introai.reinforcement.examples import (
     regret_worked,
     return_exercise,
     return_worked,
+    sweeps_exercise,
+    sweeps_worked,
     ucb_exercise,
     ucb_worked,
 )
-from introai.reinforcement.hall import ACTIONS, Hall
+from introai.reinforcement.hall import ACTIONS, Hall, HallMap
+from introai.reinforcement.planning import value_iteration
 from introai.reinforcement.reference import greedy_action, q_update, ucb1, update_estimate
 
 
@@ -144,6 +153,87 @@ def test_registries():
         "return_exercise",
         "q_update_exercise",
         "policy_exercise",
+        "bellman_exercise",
+        "sweeps_exercise",
+        "loop_exercise",
+        "designs_exercise",
     }
     for name, make in REINFORCEMENT_EXAMPLES.items():
         assert make() == make(), name
+
+
+def test_bellman_examples():
+    ex = bellman_worked()
+    assert r3(ex.q(a) for a in ACTIONS) == [-6.0, -4.5, -6.8, -7.7]
+    assert ex.best() == "E"
+    ex = bellman_exercise()
+    assert r3(ex.q(a) for a in ACTIONS) == [-5.0, -7.9, -41.0, -11.1]
+    assert ex.best() == "N"
+    # east is the shortest way, but its slip goes into the puddle
+    assert max(ex.neighbour_values()) == ex.neighbour_values()[ACTIONS.index("E")]
+    for example in (bellman_worked(), bellman_exercise()):
+        for a in ACTIONS:
+            rows = example.outcomes(a)
+            assert sum(row.probability for row in rows) == pytest.approx(1.0)
+            assert sum(row.term for row in rows) == pytest.approx(example.q(a))
+
+
+def test_bellman_example_matches_a_hall():
+    """The exercise is a real cell: the same Q from the hall's model."""
+    ex = bellman_exercise()
+    hall = Hall(HallMap.from_text(ex.map_text), slip=ex.slip)
+    values = dict.fromkeys(hall.states, 0.0)
+    values.update(ex.hall_values())
+    for a in ACTIONS:
+        q = sum(o.probability * (o.reward + (0.0 if o.done else values[o.next_state]))
+                for o in hall.outcomes(ex.cell, a))  # fmt: skip
+        assert q == pytest.approx(ex.q(a)), a
+
+
+def test_sweeps_examples():
+    ex = sweeps_worked()
+    rows = ex.rows()
+    assert [row.values for row in rows] == [
+        (-1, -1, -1),
+        (-2, -2, -1),
+        (-3, -3, -1),
+        (-4, -4, -1),
+        (-5, -4, -1),
+        (-5, -4, -1),
+    ]
+    assert [row.change for row in rows] == [1, 1, 1, 1, 1, 0]
+    ex = sweeps_exercise()
+    rows = ex.rows()
+    assert rows[1].values == (-2.0, -2.0, -1.0)
+    assert len(rows) == 4
+    for example in (sweeps_worked(), sweeps_exercise()):
+        hall = Hall(HallMap.from_text(example.map_text))
+        values, sweeps = value_iteration(hall, gamma=example.gamma)
+        assert sweeps == len(example.rows())
+        assert example.rows()[-1].values == tuple(values[c] for c in example.cells())
+
+
+def test_loop_examples():
+    ex = loop_worked()
+    assert ex.naive_total() == 0.0
+    assert ex.potential_total() == -2.0
+    ex = loop_exercise()
+    assert ex.naive_total() == 1.0
+    assert ex.potential_total() == -2.0
+    assert [row.shaping for row in ex.rows()] == [1.0, -1.0]
+
+
+def test_design_examples():
+    ex = designs_exercise()
+    assert ex.dock_moves() == 15 and ex.puddle_moves() == 2
+    assert {d.name: ex.outcome(d.name) for d in ex.designs} == {
+        "A": "puddle",
+        "B": "never",
+        "C": "never",
+        "D": "dock",
+    }
+    assert ex.puddle_return("A") == -12 and ex.dock_return("A") == -15
+    assert ex.dock_return("C") == 100 and ex.stay_return("C") == 0
+    assert ex.stay_return("B") == math.inf and ex.stay_return("D") == -math.inf
+    ex = designs_worked()
+    assert sorted(ex.outcome(d.name) for d in ex.designs) == ["dock", "never", "puddle"]
