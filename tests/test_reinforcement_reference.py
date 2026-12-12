@@ -241,3 +241,65 @@ def test_q_learning_needs_the_full_state_in_the_parcel_world():
         env = ParcelTask(w, state="cell")
         q, _ = q_learning(env, 200, 0.5, 1.0, 0.1, random.Random(seed), 200)
         assert run_greedy(env, lambda s: greedy_action(q, s, env.actions), 200)[1] < 3
+
+
+# --- lesson 8.3 -------------------------------------------------------------------------
+
+
+def test_reference_action_value_matches_the_worked_example():
+    from introai.reinforcement.examples import bellman_exercise, bellman_worked
+    from introai.reinforcement.hall import ACTIONS
+    from introai.reinforcement.reference import action_value
+
+    for ex in (bellman_worked(), bellman_exercise()):
+        hall = Hall(HallMap.from_text(ex.map_text), slip=ex.slip)
+        values = dict.fromkeys(hall.states, 0.0)
+        values.update(ex.hall_values())
+        for a in ACTIONS:
+            assert action_value(hall, values, ex.cell, a, 1.0) == pytest.approx(ex.q(a))
+
+
+def test_reference_value_iteration_and_policy():
+    from introai.reinforcement.gridworld import aima_cell, aima_world
+    from introai.reinforcement.reference import extract_policy, value_iteration
+
+    values, sweeps = value_iteration(aima_world())
+    assert round(values[aima_cell(1, 1)], 3) == 0.705 and sweeps == 37
+    policy = extract_policy(aima_world(), values)
+    assert policy[aima_cell(3, 1)] == "W"
+    hall = load_hall("strip", slip=0.2)
+    values, _ = value_iteration(hall, 0.9, 1e-9)
+    policy = extract_policy(hall, values, 0.9)
+    assert policy_values(hall, policy, gamma=0.9) == pytest.approx(values, abs=1e-6)
+
+
+# --- lesson 8.4 -------------------------------------------------------------------------
+
+
+def test_reference_reward_meets_the_goal_on_depot_puddles():
+    from introai.reinforcement.reference import reward
+    from introai.reinforcement.rewards import (
+        RewardedHall,
+        best_policy,
+        ending,
+        fastest_times,
+        follow,
+        route_time,
+    )
+
+    hall = load_hall("depot_puddles")
+    model = RewardedHall(hall, lambda s, t: reward(hall, s, t))
+    policy = best_policy(model)
+    fastest = fastest_times(hall)
+    for s in policy:
+        route = follow(model, policy, s, len(hall.states))
+        assert ending(hall, route) == "dock"
+        assert route_time(hall, route) == fastest[s]
+
+
+def test_reference_potential_shaping():
+    from introai.reinforcement.reference import potential_shaping
+
+    phi = {"a": -6.0, "b": -2.0, "end": 9.0}.__getitem__
+    assert potential_shaping(phi, "a", "b", False, 0.9) == pytest.approx(0.9 * -2.0 + 6.0)
+    assert potential_shaping(phi, "a", "end", True, 0.9) == pytest.approx(6.0)

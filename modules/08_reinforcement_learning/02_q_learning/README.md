@@ -362,7 +362,7 @@ Start with `q = {}` and `totals = []`. An episode: `state = env.reset()`, `total
 ## What next
 
 - After your own attempt, compare with the solution and the answers in [solutions/08_reinforcement_learning/02_q_learning/](../../../solutions/08_reinforcement_learning/02_q_learning/).
-- The optional lessons of module 8, in preparation: 8.3 computes the best policy by value iteration when the model of the slip is known, and 8.4 shows how a badly chosen reward leads the robot to behaviour nobody wanted.
+- The optional lessons of module 8: [8.3](../03_value_iteration/README.md) computes the best policy by value iteration when the model of the slip is known, and [8.4](../04_reward_shaping/README.md) shows how a badly chosen reward leads the robot to behaviour nobody wanted.
 
 ## References
 

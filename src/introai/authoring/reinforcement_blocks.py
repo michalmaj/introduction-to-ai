@@ -17,7 +17,15 @@
 - ``q-update example=NAME lang=pl|en [show=inputs]``: one Q-learning update per
   transition (``show=inputs``: the table values and the transitions);
 - ``policy-grid example=NAME lang=pl|en [show=inputs]``: the map, the Q-table and the
-  greedy policy as arrows (``show=inputs``: the map and the Q-table).
+  greedy policy as arrows (``show=inputs``: the map and the Q-table);
+- ``bellman-update example=NAME lang=pl|en [show=inputs]``: one Bellman backup of a cell,
+  action by action (``show=inputs``: the slip, the rewards and the neighbours' values);
+- ``sweep-table example=NAME lang=pl|en [show=inputs]``: value iteration on a small map,
+  sweep by sweep (``show=inputs``: the map and the setting);
+- ``loop-return example=NAME lang=pl|en [show=inputs]``: a step closer and a step back,
+  with a naive bonus and with potential shaping (``show=inputs``: the setting);
+- ``reward-designs example=NAME lang=pl|en [show=inputs]``: reward designs on a corridor,
+  their returns and what the robot does (``show=inputs``: the map and the designs).
 
 The numbers come from ``introai.reinforcement.examples``. For the Part A exercises
 (``REINFORCEMENT_EXERCISES``) lesson pages may show only the inputs.
@@ -31,13 +39,17 @@ from introai.authoring.probability_blocks import _eq, _num, _plain, _table
 from introai.reinforcement.examples import (
     REINFORCEMENT_EXAMPLES,
     REINFORCEMENT_EXERCISES,
+    BellmanExample,
+    DesignsExample,
     EpsilonExample,
     EstimateExample,
     GreedyTraceExample,
+    LoopExample,
     PolicyExample,
     QUpdateExample,
     RegretExample,
     ReturnExample,
+    SweepsExample,
     UcbExample,
 )
 from introai.reinforcement.hall import ACTIONS
@@ -52,6 +64,10 @@ KINDS = {
     "return-table": ReturnExample,
     "q-update": QUpdateExample,
     "policy-grid": PolicyExample,
+    "bellman-update": BellmanExample,
+    "sweep-table": SweepsExample,
+    "loop-return": LoopExample,
+    "reward-designs": DesignsExample,
 }
 _WORKED_ONLY = {"bandit-trace"}
 
@@ -142,6 +158,66 @@ _TEXT = {
         "policy_tie": "W polu {cell} remis {actions}: wybieramy {first}, bo jest wcześniej w "
         "kolejności N, E, S, W.",
         "arrows": "Polityka zachłanna na mapie:",
+        "bellman_intro": "Pole {cell} w hali z poślizgiem *p* = {slip}: robot jedzie "
+        "w wybranym kierunku z prawdopodobieństwem {straight}, a z prawdopodobieństwem {slip} "
+        "zsuwa się w każdą z dwóch stron. Każdy ruch, także odbicie od ściany, to nagroda "
+        "{move}. Wjazd w kałużę to nagroda {splash} i koniec epizodu. γ = {gamma}.",
+        "bellman_values": "Obecne wartości: {values}.",
+        "wall_value": "ściana (robot zostaje w polu, którego obecna wartość to {value})",
+        "puddle": "kałuża",
+        "bellman_rule": "*Q*(*s*, *a*) to suma po wynikach akcji: prawdopodobieństwo · "
+        "(nagroda + γ · wartość następnego pola). Gdy wynik kończy epizod, zostaje samo "
+        "prawdopodobieństwo · nagroda.",
+        "bellman_header": [
+            "Akcja",
+            "Wyniki: kierunek, prawdopodobieństwo · (nagroda + γ · wartość)",
+            "*Q*(*s*, *a*)",
+        ],  # fmt: skip
+        "bellman_best": "Największe *Q* ma akcja {action}, więc nowa wartość pola to "
+        "*V*(*s*) = max *Q*(*s*, ·) = {value}.",
+        "bellman_tie": "Akcje {actions} mają równe największe *Q*; wybieramy {first}, bo jest "
+        "wcześniej w kolejności N, E, S, W. ",
+        "legend_slow": "`~` strefa wolnej jazdy",
+        "sweeps_intro": "Bez poślizgu, γ = {gamma}. Nagroda za ruch to minus jego koszt: "
+        "{costs}. Wszystkie wartości zaczynają od 0, a dok zawsze ma wartość 0. Jeden przebieg "
+        "liczy nową wartość każdego pola z wartości z poprzedniego przebiegu.",
+        "costs_slow": "wjazd w strefę wolnej jazdy kosztuje 3, każdy inny ruch i odbicie od "
+        "ściany 1",
+        "costs_plain": "każdy ruch i odbicie od ściany kosztuje 1",
+        "sweep": "Przebieg",
+        "change": "Największa zmiana",
+        "sweeps_end": "Przebieg {n} nie zmienia już żadnej wartości, więc iteracja kończy się "
+        "po {n} przebiegach.",
+        "loop_intro": "Robot stoi {distance} od doku (w odległości Manhattan). Każdy ruch to "
+        "nagroda {move}. Naiwna premia dodaje {bonus} za ruch, który zbliża robota do doku. "
+        "Potencjał to Φ(*s*) = −(odległość *s* od doku), a kształtowanie dodaje "
+        "*F* = γ · Φ(*s*′) − Φ(*s*), γ = {gamma}. Robot robi krok w stronę doku, a potem krok "
+        "z powrotem.",
+        "loop_header": ["Ruch", "Nagroda", "Naiwna premia", "*F* z potencjałem"],
+        "closer": "krok bliżej, odległość {a} → {b}",
+        "back": "krok z powrotem, odległość {a} → {b}",
+        "loop_sum": "Zwrot pętli to nagroda za pierwszy krok plus γ razy nagroda za drugi. "
+        "Z naiwną premią: {naive}. Z kształtowaniem przez potencjał: {potential}.",
+        "designs_intro": "Kałuża jest {puddle} od `R`, a dok {dock}. Bez poślizgu, γ = 1. "
+        "Każdy projekt daje nagrodę za każdy ruch (także odbicie od ściany), a do niej dodaje "
+        "karę za wjazd w kałużę i premię za dojazd do doku. Robot jedzie według najlepszej "
+        "polityki z iteracji wartości, a remis rozstrzyga kolejność N, E, S, W.",
+        "designs_header": ["Projekt", "Ruch", "Kałuża", "Dok"],
+        "returns": "Zwroty z pola `R`:",
+        "returns_header": [
+            "Projekt",
+            "Jazda do kałuży",
+            "Jazda do doku",
+            "Odbijanie się od ściany bez końca",
+            "Co robi robot",
+        ],  # fmt: skip
+        "does_puddle": "wjeżdża w kałużę",
+        "does_dock": "dojeżdża do doku",
+        "does_loop": "nigdy nie dojeżdża: jazda w kółko daje nagrodę bez końca, więc wartości "
+        "rosną bez ograniczenia",
+        "does_tie": "nigdy nie dojeżdża: odbicie od ściany jest warte tyle samo co ruch "
+        "w stronę doku, bo dok zawsze można zdobyć później, więc robot odkłada dojazd bez końca",
+        "does_never": "nigdy nie dojeżdża",
     },
     "en": {
         "sep": ", ",
@@ -224,6 +300,68 @@ _TEXT = {
         "policy_tie": "In cell {cell} {actions} tie: we take {first}, because it comes first "
         "in the order N, E, S, W.",
         "arrows": "The greedy policy on the map:",
+        "bellman_intro": "Cell {cell} in a hall with slip *p* = {slip}: the robot moves in "
+        "the chosen direction with probability {straight} and slides to each of the two sides "
+        "with probability {slip}. Every move, a bump into a wall too, earns {move}. Driving "
+        "into a puddle earns {splash} and ends the episode. γ = {gamma}.",
+        "bellman_values": "Current values: {values}.",
+        "wall_value": "a wall (the robot stays in the cell, whose current value is {value})",
+        "puddle": "a puddle",
+        "bellman_rule": "*Q*(*s*, *a*) is a sum over the outcomes of the action: probability · "
+        "(reward + γ · value of the next cell). When an outcome ends the episode, only "
+        "probability · reward remains.",
+        "bellman_header": [
+            "Action",
+            "Outcomes: direction, probability · (reward + γ · value)",
+            "*Q*(*s*, *a*)",
+        ],  # fmt: skip
+        "bellman_best": "Action {action} has the largest *Q*, so the cell's new value is "
+        "*V*(*s*) = max *Q*(*s*, ·) = {value}.",
+        "bellman_tie": "Actions {actions} share the largest *Q*; we take {first}, because it "
+        "comes first in the order N, E, S, W. ",
+        "legend_slow": "`~` a slow zone",
+        "sweeps_intro": "No slip, γ = {gamma}. The reward of a move is minus its cost: "
+        "{costs}. All values start at 0, and the dock always has the value 0. One sweep "
+        "computes every cell's new value from the values of the previous sweep.",
+        "costs_slow": "entering the slow zone costs 3, any other move or a bump into a wall 1",
+        "costs_plain": "every move or bump into a wall costs 1",
+        "sweep": "Sweep",
+        "change": "Largest change",
+        "sweeps_end": "Sweep {n} changes no value any more, so the iteration stops after {n} "
+        "sweeps.",
+        "loop_intro": "The robot is {distance} from the dock (in Manhattan distance). Every "
+        "move earns {move}. The naive bonus adds {bonus} for a move that brings the robot "
+        "closer to the dock. The potential is Φ(*s*) = −(the distance from *s* to the dock), "
+        "and shaping adds *F* = γ · Φ(*s*′) − Φ(*s*), γ = {gamma}. The robot takes a step "
+        "towards the dock, then a step back.",
+        "loop_header": ["Move", "Reward", "Naive bonus", "*F* with the potential"],
+        "closer": "a step closer, distance {a} → {b}",
+        "back": "a step back, distance {a} → {b}",
+        "loop_sum": "The return of the loop is the reward of the first step plus γ times the "
+        "reward of the second. With the naive bonus: {naive}. With potential shaping: "
+        "{potential}.",
+        "designs_intro": "The puddle is {puddle} from `R`, and the dock {dock}. No slip, "
+        "γ = 1. Each design gives a reward for every move (a bump into a wall too) and adds a "
+        "penalty for driving into a puddle and a bonus for reaching the dock. The robot "
+        "follows the best policy from value iteration, and a tie is decided by the order "
+        "N, E, S, W.",
+        "designs_header": ["Design", "Move", "Puddle", "Dock"],
+        "returns": "Returns from `R`:",
+        "returns_header": [
+            "Design",
+            "Driving to the puddle",
+            "Driving to the dock",
+            "Bumping into a wall forever",
+            "What the robot does",
+        ],  # fmt: skip
+        "does_puddle": "drives into the puddle",
+        "does_dock": "reaches the dock",
+        "does_loop": "never arrives: driving in circles earns a reward without end, so the "
+        "values grow without limit",
+        "does_tie": "never arrives: a bump into the wall is worth as much as a move towards the "
+        "dock, because the dock can always be reached later, so the robot puts off arriving "
+        "forever",
+        "does_never": "never arrives",
     },
 }
 
@@ -569,6 +707,193 @@ def render_policy_grid(params: dict[str, str]) -> str:
     return "\n\n".join(parts)
 
 
+# --- lessons 8.3 and 8.4 ------------------------------------------------------------------
+
+
+def _moves(n: int, lang: str) -> str:
+    """ "n moves" with the right Polish plural."""
+    if lang == "en":
+        return f"{n} move" if n == 1 else f"{n} moves"
+    if n == 1:
+        return "1 ruch"
+    if n % 10 in (2, 3, 4) and n % 100 not in (12, 13, 14):
+        return f"{n} ruchy"
+    return f"{n} ruchów"
+
+
+def _signed(value: float, lang: str) -> str:
+    return f"+{_p(value, lang)}" if value > 0 else _p(value, lang)
+
+
+def _map_block(map_text: str, lang: str, puddles: bool, slow: bool) -> list[str]:
+    text = _TEXT[lang]
+    legend = [text["legend_start"], text["legend_dock"]]
+    if puddles:
+        legend.append(text["legend_puddle"])
+    if slow:
+        legend.append(text["legend_slow"])
+    lines = map_text.strip("\n").splitlines()
+    return [text["map"].format(legend=", ".join(legend)), "```text\n" + "\n".join(lines) + "\n```"]
+
+
+def render_bellman_update(params: dict[str, str]) -> str:
+    ex, lang, inputs = _setup("bellman-update", params)
+    text = _TEXT[lang]
+    intro = text["bellman_intro"].format(
+        cell=_cell(ex.cell),
+        slip=_p(ex.slip, lang),
+        straight=_p(1 - 2 * ex.slip, lang),
+        move=_p(ex.move, lang),
+        splash=_p(-ex.splash, lang),
+        gamma=_p(ex.gamma, lang),
+    )
+    shown = []
+    for direction, (kind, value) in zip(ACTIONS, ex.neighbours, strict=True):
+        if kind == "wall":
+            shown.append(f"{direction}: " + text["wall_value"].format(value=_p(ex.own_value, lang)))
+        elif kind == "puddle":
+            shown.append(f"{direction}: {text['puddle']}")
+        else:
+            shown.append(f"{direction}: {_p(value, lang)}")
+    parts = [intro, text["bellman_values"].format(values=", ".join(shown))]
+    if inputs:
+        return "\n\n".join(parts)
+    gamma = "" if ex.gamma == 1 else f"{_p(ex.gamma, lang)} · "
+    rows = []
+    for action in ACTIONS:
+        outcomes, terms = [], []
+        for row in ex.outcomes(action):
+            if row.next_value is None:
+                outcomes.append(f"{row.direction}: {_p(row.probability, lang)} · "
+                                f"{_paren(row.reward, lang)}")  # fmt: skip
+            else:
+                outcomes.append(
+                    f"{row.direction}: {_p(row.probability, lang)} · ({_p(row.reward, lang)} + "
+                    f"{gamma}{_paren(row.next_value, lang)})"
+                )
+            terms.append(row.term)
+        rows.append([action, "; ".join(outcomes),
+                     f"{_sum_terms(terms, lang)} {_eq(ex.q(action), lang, 4)}"])  # fmt: skip
+    qs = [ex.q(a) for a in ACTIONS]
+    tied = [a for a, q in zip(ACTIONS, qs) if q >= max(qs) - 1e-9]
+    tie = (
+        text["bellman_tie"].format(actions=_list(tied, lang), first=tied[0])
+        if len(tied) > 1
+        else ""
+    )
+    best = ex.best()
+    parts += [
+        text["bellman_rule"],
+        _table(text["bellman_header"], rows),
+        tie + text["bellman_best"].format(action=best, value=_p(ex.q(best), lang)),
+    ]
+    return "\n\n".join(parts)
+
+
+def render_sweep_table(params: dict[str, str]) -> str:
+    ex, lang, inputs = _setup("sweep-table", params)
+    text = _TEXT[lang]
+    hall = ex.hall()
+    slow = bool(hall.map.slow)
+    parts = _map_block(ex.map_text, lang, bool(hall.map.puddles), slow)
+    parts.append(text["sweeps_intro"].format(
+        gamma=_p(ex.gamma, lang), costs=text["costs_slow" if slow else "costs_plain"]
+    ))  # fmt: skip
+    if inputs:
+        return "\n\n".join(parts)
+    rows = ex.rows()
+    if rows[-1].change != 0:
+        raise ReinforcementBlockError(
+            "sweep-table needs an example whose last sweep changes nothing"
+        )
+    header = [text["sweep"], *(_cell(c) for c in ex.cells()), text["change"]]
+    body = [[str(r.sweep), *(_p(v, lang) for v in r.values), _p(r.change, lang)] for r in rows]
+    parts += [_table(header, body), text["sweeps_end"].format(n=len(rows))]
+    return "\n\n".join(parts)
+
+
+def render_loop_return(params: dict[str, str]) -> str:
+    ex, lang, inputs = _setup("loop-return", params)
+    text = _TEXT[lang]
+    intro = text["loop_intro"].format(
+        distance=_moves(ex.distance, lang),
+        move=_p(ex.move, lang),
+        bonus=_signed(ex.bonus, lang),
+        gamma=_p(ex.gamma, lang),
+    )
+    if inputs:
+        return intro
+    closer, back = ex.rows()
+    d, near = ex.distance, ex.distance - 1
+    g = _p(ex.gamma, lang)
+
+    def shaping(to: int, frm: int, value: float) -> str:
+        return f"{g} · {_paren(-to, lang)} − {_paren(-frm, lang)} = {_p(value, lang)}"
+
+    rows = [
+        [text["closer"].format(a=d, b=near), _p(closer.reward, lang), _signed(closer.bonus, lang),
+         shaping(near, d, closer.shaping)],
+        [text["back"].format(a=near, b=d), _p(back.reward, lang), _signed(back.bonus, lang),
+         shaping(d, near, back.shaping)],
+    ]  # fmt: skip
+    discount = "" if ex.gamma == 1 else f"{g} · "
+
+    def total(first: float, second: float, value: float) -> str:
+        return (
+            f"({_p(closer.reward, lang)} + {_paren(first, lang)}) + {discount}"
+            f"({_p(back.reward, lang)} + {_paren(second, lang)}) = {_p(value, lang)}"
+        )
+
+    summary = text["loop_sum"].format(
+        naive=total(closer.bonus, back.bonus, ex.naive_total()),
+        potential=total(closer.shaping, back.shaping, ex.potential_total()),
+    )
+    return "\n\n".join([intro, _table(text["loop_header"], rows), summary])
+
+
+def _infinite(value: float) -> str:
+    if value == math.inf:
+        return "+∞"
+    if value == -math.inf:
+        return "−∞"
+    return "0"
+
+
+def render_reward_designs(params: dict[str, str]) -> str:
+    ex, lang, inputs = _setup("reward-designs", params)
+    text = _TEXT[lang]
+    hall = ex.hall()
+    parts = _map_block(ex.map_text, lang, True, bool(hall.map.slow))
+    puddle_moves, dock_moves = ex.puddle_moves(), ex.dock_moves()
+    parts.append(text["designs_intro"].format(puddle=_moves(puddle_moves, lang), dock=dock_moves))
+    rows = [
+        [d.name, _signed(d.move, lang), _signed(d.puddle, lang), _signed(d.dock, lang)]
+        for d in ex.designs
+    ]
+    parts.append(_table(text["designs_header"], rows))
+    if inputs:
+        return "\n\n".join(parts)
+    rows = []
+    for d in ex.designs:
+        outcome = ex.outcome(d.name)
+        stay = ex.stay_return(d.name)
+        if outcome == "never":
+            does = {math.inf: "does_loop", 0.0: "does_tie"}.get(stay, "does_never")
+        else:
+            does = f"does_{outcome}"
+        rows.append([
+            d.name,
+            f"{puddle_moves} · {_paren(d.move, lang)} + {_paren(d.puddle, lang)} = "
+            f"{_p(ex.puddle_return(d.name), lang)}",
+            f"{dock_moves} · {_paren(d.move, lang)} + {_paren(d.dock, lang)} = "
+            f"{_p(ex.dock_return(d.name), lang)}",
+            _infinite(stay),
+            text[does],
+        ])  # fmt: skip
+    parts += [text["returns"], _table(text["returns_header"], rows)]
+    return "\n\n".join(parts)
+
+
 RENDERERS = {
     "estimate-trace": render_estimate_trace,
     "epsilon-table": render_epsilon_table,
@@ -578,4 +903,8 @@ RENDERERS = {
     "return-table": render_return_table,
     "q-update": render_q_update,
     "policy-grid": render_policy_grid,
+    "bellman-update": render_bellman_update,
+    "sweep-table": render_sweep_table,
+    "loop-return": render_loop_return,
+    "reward-designs": render_reward_designs,
 }

@@ -95,8 +95,8 @@ Generated from `course.toml` — do not edit by hand. **Core** lessons form the 
 |---|---|---|---|---|
 | 8.1 | [Exploration and exploitation: multi-armed bandits](modules/08_reinforcement_learning/01_bandits/README.md) | core | 2.5, 6.3 | ready |
 | 8.2 | [MDPs and Q-learning](modules/08_reinforcement_learning/02_q_learning/README.md) | core | 8.1 | ready |
-| 8.3 | Value iteration | optional | 8.2 | planned |
-| 8.4 | Reward shaping and unintended behaviour | optional | 8.2 | planned |
+| 8.3 | [Value iteration](modules/08_reinforcement_learning/03_value_iteration/README.md) | optional | 8.2 | ready |
+| 8.4 | [Reward shaping and unintended behaviour](modules/08_reinforcement_learning/04_reward_shaping/README.md) | optional | 8.2 | ready |
 
 ## M9 · Modern AI and responsibility
 

@@ -362,7 +362,7 @@ Zacznij od `q = {}` i `totals = []`. Epizod: `state = env.reset()`, `total = 0.0
 ## Co dalej
 
 - Po własnej próbie porównaj się z rozwiązaniem i odpowiedziami w [solutions/08_reinforcement_learning/02_q_learning/](../../../solutions/08_reinforcement_learning/02_q_learning/).
-- Opcjonalne lekcje modułu 8, w przygotowaniu: 8.3 liczy najlepszą politykę iteracją wartości, gdy model poślizgu jest znany, a 8.4 pokazuje, jak źle dobrana nagroda prowadzi robota do zachowań, których nikt nie chciał.
+- Opcjonalne lekcje modułu 8: [8.3](../03_value_iteration/README.pl.md) liczy najlepszą politykę iteracją wartości, gdy model poślizgu jest znany, a [8.4](../04_reward_shaping/README.pl.md) pokazuje, jak źle dobrana nagroda prowadzi robota do zachowań, których nikt nie chciał.
 
 ## Bibliografia
 
