@@ -1,4 +1,4 @@
-"""Reference versions of what lessons 8.1–8.3 ask you to write.
+"""Reference versions of what lessons 8.1–8.4 ask you to write.
 
 Your ``task.py`` must not import this module.
 
@@ -22,6 +22,11 @@ Lesson 8.3 (value iteration for any MDP with ``states``, ``actions``, ``outcomes
 - ``action_value``: one Bellman backup of an action;
 - ``value_iteration`` and ``extract_policy``: the package's planning (synchronous sweeps;
   ties go to the first action in ``mdp.actions``).
+
+Lesson 8.4 (reward design):
+
+- ``reward``: time as a cost, and a puddle worse than any route on the hall;
+- ``potential_shaping``: γ · Φ(s′) − Φ(s), with Φ(s′) = 0 when the episode ends.
 """
 
 from __future__ import annotations
@@ -208,3 +213,27 @@ def extract_policy(mdp: Any, values: Mapping, gamma: float = 1.0) -> dict:
     from introai.reinforcement.planning import greedy_from_values
 
     return greedy_from_values(mdp, values, gamma=gamma)
+
+
+# --- lesson 8.4 -------------------------------------------------------------------------
+
+
+def reward(hall: Any, state: Any, next_state: Any) -> float:
+    """−1 for a move or a bump, −3 for entering a slow zone, and a puddle worse than any route.
+
+    The fastest route visits each cell at most once and pays at most 3 per cell, so a
+    penalty above 3 · (the number of cells) beats every route on that hall.
+    """
+    if next_state in hall.map.puddles:
+        return -3.0 * len(hall.states) - 1.0
+    if next_state != state and next_state in hall.map.slow:
+        return -3.0
+    return -1.0
+
+
+def potential_shaping(
+    potential: Callable[[Any], float], state: Any, next_state: Any, done: bool, gamma: float
+) -> float:
+    """γ · Φ(next_state) − Φ(state), with Φ(next_state) counted as 0 when ``done``."""
+    after = 0.0 if done else potential(next_state)
+    return gamma * after - potential(state)
