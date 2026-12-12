@@ -157,4 +157,4 @@ The reference version, on the same computer as for the previous lessons.
 | Experiment 4, the reward of a bump, −1 + *F* (γ = 0.9 / 0.99) | distance 5: −0.50 / −0.95; 10: 0.00 / −0.90; 20: +1.00 / −0.80; 32: +2.20 / −0.68 |
 | Experiment 5, Φ = −2 · distance, γ = 0.99 | the first 50 episodes 2120 steps (median), arrival 5 of 5 |
 | Outside the notebook: γ = 0.99, 10 seeds, limit 2000 steps, arrival after learning | no shaping 10 of 10, potential 10 of 10, naive bonus +3 0 of 10; with γ = 0.9 the potential 0 of 10, no shaping 10 of 10 |
-| Running time of the notebook | about 15 s per language version |
+| Running time of the notebook | 12–15 s per language version |

@@ -157,4 +157,4 @@ Wersja wzorcowa, ten sam komputer co przy poprzednich lekcjach.
 | Eksperyment 4, nagroda za odbicie, −1 + *F* (γ = 0,9 / 0,99) | odległość 5: −0,50 / −0,95; 10: 0,00 / −0,90; 20: +1,00 / −0,80; 32: +2,20 / −0,68 |
 | Eksperyment 5, Φ = −2 · odległość, γ = 0,99 | pierwsze 50 epizodów 2120 kroków (mediana), dojazd 5 z 5 |
 | Poza notebookiem: γ = 0,99, 10 ziaren, limit 2000 kroków, dojazd po nauce | bez kształtowania 10 z 10, potencjał 10 z 10, naiwna premia +3 0 z 10; przy γ = 0,9 potencjał 0 z 10, bez kształtowania 10 z 10 |
-| Czas działania notebooka | ok. 15 s na wersję językową |
+| Czas działania notebooka | 12–15 s na wersję językową |

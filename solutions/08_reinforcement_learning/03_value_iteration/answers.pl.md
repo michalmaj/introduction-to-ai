@@ -133,4 +133,4 @@ Wersja wzorcowa, ten sam komputer co przy poprzednich lekcjach.
 | Eksperyment 3, Q-learning z pakietu, 300 epizodów (α = 0,1, ε = 0,1, ziarno 0) | 9864 kroki, 29 ms, koszt 17,54; ta sama akcja w 25 z 29 pól; tam, gdzie akcje się różnią, jazda według Q-learningu kosztuje więcej, np. z pola (3, 3) 24,30 zamiast 12,75 |
 | Eksperyment 3, Q-learning, 2000 epizodów | 38 303 kroki, 110 ms, koszt 15,32; ta sama akcja we wszystkich 29 polach |
 | Eksperyment 4, prawdziwy poślizg 0,2: założony poślizg / obiecany koszt / prawdziwy koszt | 0: 9,00 / 41,85; 0,02: 11,77 / 25,23; 0,05: 13,03 / 22,19; 0,1: 15,32 / 22,19; 0,2: 22,19 / 22,19 |
-| Czas działania notebooka | ok. 12 s na wersję językową |
+| Czas działania notebooka | 10–13 s na wersję językową |

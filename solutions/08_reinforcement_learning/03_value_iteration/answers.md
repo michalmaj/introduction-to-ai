@@ -133,4 +133,4 @@ The reference version, on the same computer as for the previous lessons.
 | Experiment 3, the package's Q-learning, 300 episodes (α = 0.1, ε = 0.1, seed 0) | 9864 steps, 29 ms, cost 17.54; the same action in 25 of 29 cells; where the actions differ, driving by Q-learning costs more, e.g. from the cell (3, 3) 24.30 instead of 12.75 |
 | Experiment 3, Q-learning, 2000 episodes | 38,303 steps, 110 ms, cost 15.32; the same action in all 29 cells |
 | Experiment 4, true slip 0.2: assumed slip / promised cost / real cost | 0: 9.00 / 41.85; 0.02: 11.77 / 25.23; 0.05: 13.03 / 22.19; 0.1: 15.32 / 22.19; 0.2: 22.19 / 22.19 |
-| Running time of the notebook | about 12 s per language version |
+| Running time of the notebook | 10–13 s per language version |
