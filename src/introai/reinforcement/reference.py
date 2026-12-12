@@ -1,4 +1,4 @@
-"""Reference versions of what lessons 8.1 and 8.2 ask you to write.
+"""Reference versions of what lessons 8.1–8.3 ask you to write.
 
 Your ``task.py`` must not import this module.
 
@@ -15,6 +15,13 @@ count as 0):
 - ``greedy_action``: ties go to the first action in ``actions``;
 - ``q_update``: returns the new value and does not store it;
 - ``q_learning``: the loop of episodes.
+
+Lesson 8.3 (value iteration for any MDP with ``states``, ``actions``, ``outcomes`` and
+``is_terminal``):
+
+- ``action_value``: one Bellman backup of an action;
+- ``value_iteration`` and ``extract_policy``: the package's planning (synchronous sweeps;
+  ties go to the first action in ``mdp.actions``).
 """
 
 from __future__ import annotations
@@ -176,3 +183,28 @@ def q_learning(
                 break
         totals.append(total)
     return q, totals
+
+
+# --- lesson 8.3 -------------------------------------------------------------------------
+
+
+def action_value(mdp: Any, values: Mapping, state: Any, action: str, gamma: float) -> float:
+    """Σ probability · (reward + γ · values[next_state]); only the reward when ``done``."""
+    return sum(
+        o.probability * (o.reward + (0.0 if o.done else gamma * values[o.next_state]))
+        for o in mdp.outcomes(state, action)
+    )
+
+
+def value_iteration(mdp: Any, gamma: float = 1.0, tol: float = 1e-9) -> tuple[dict, int]:
+    """(values, sweeps): synchronous sweeps from 0 until the largest change is below ``tol``."""
+    from introai.reinforcement.planning import value_iteration as planned
+
+    return planned(mdp, gamma=gamma, tol=tol)
+
+
+def extract_policy(mdp: Any, values: Mapping, gamma: float = 1.0) -> dict:
+    """The action with the largest value in every non-terminal state (ties: the first)."""
+    from introai.reinforcement.planning import greedy_from_values
+
+    return greedy_from_values(mdp, values, gamma=gamma)
