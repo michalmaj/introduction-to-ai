@@ -122,8 +122,9 @@ def naive_bonus(hall: Hall, bonus: float) -> Shaping:
 def best_policy(model: Any, gamma: float = 1.0, max_iterations: int = 100_000) -> dict:
     """The best policy of ``model`` by the package's value iteration (ties: N, E, S, W).
 
-    Raises ``RuntimeError`` when the values do not settle within ``max_iterations`` sweeps,
-    for example when a loop earns a positive reward and γ = 1.
+    Raises :class:`~introai.reinforcement.planning.NotConverged` when the values do not
+    settle within ``max_iterations`` sweeps, for example when a loop earns a positive reward
+    and γ = 1.
     """
     values, _ = value_iteration(model, gamma=gamma, max_iterations=max_iterations)
     return greedy_from_values(model, values, gamma=gamma)

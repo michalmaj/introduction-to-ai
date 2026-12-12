@@ -151,3 +151,21 @@ def test_value_iteration_sweeps_on_the_strip_hall():
     sweeps = [value_iteration(load_hall("strip", slip=p), gamma=0.9)[1]
               for p in (0, 0.05, 0.1, 0.2)]  # fmt: skip
     assert sweeps == [12, 36, 48, 79]
+
+
+def test_value_iteration_reports_its_last_sweeps_when_it_does_not_settle():
+    from introai.reinforcement.planning import NotConverged
+    from introai.reinforcement.rewards import RewardedHall
+
+    hall = Hall(HallMap.from_text(CORRIDOR))
+    growing = RewardedHall(hall, lambda s, t: 1.0)
+    with pytest.raises(NotConverged) as caught:
+        value_iteration(growing, max_iterations=20)
+    assert isinstance(caught.value, RuntimeError)
+    error = caught.value
+    assert any(error.values[s] > error.previous[s] for s in hall.states)
+    slow = RewardedHall(hall, lambda s, t: -1e-4 if s == t else -1.0)
+    with pytest.raises(NotConverged) as caught:
+        value_iteration(slow, max_iterations=20)
+    error = caught.value
+    assert all(error.values[s] <= error.previous[s] for s in hall.states)

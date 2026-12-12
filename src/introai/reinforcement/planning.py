@@ -39,6 +39,19 @@ class MDP(Protocol):
     def is_terminal(self, state: Any) -> bool: ...
 
 
+class NotConverged(RuntimeError):
+    """Value iteration did not settle within its limit of sweeps.
+
+    ``values`` and ``previous`` are the values of the last two sweeps, so a caller can tell
+    values that keep growing (a loop that pays, with γ = 1) from values that settle slowly.
+    """
+
+    def __init__(self, sweeps: int, values: dict, previous: dict) -> None:
+        super().__init__(f"value iteration did not converge in {sweeps} sweeps")
+        self.values = values
+        self.previous = previous
+
+
 def _outcome_table(mdp: MDP, policy: Mapping[Any, str] | None = None) -> dict:
     """The outcomes of every action (or only the policy's) in every non-terminal state."""
     return {
@@ -67,10 +80,12 @@ def value_iteration(
 
     Stops after the first sweep in which no value changes by ``tol`` or more; returns the
     values and the number of sweeps. Terminal states keep the value 0. Raises
-    ``RuntimeError`` if the values have not settled after ``max_iterations`` sweeps.
+    :class:`NotConverged` (a ``RuntimeError``) if the values have not settled after
+    ``max_iterations`` sweeps.
     """
     table = _outcome_table(hall)
     values = {s: 0.0 for s in hall.states}
+    previous = values
     for iteration in range(1, max_iterations + 1):
         new = {
             s: 0.0
@@ -79,10 +94,10 @@ def value_iteration(
             for s in hall.states
         }
         delta = max(_change(new[s], values[s]) for s in hall.states)
-        values = new
+        previous, values = values, new
         if delta < tol:
             return values, iteration
-    raise RuntimeError(f"value iteration did not converge in {max_iterations} sweeps")
+    raise NotConverged(max_iterations, values, previous)
 
 
 def greedy_from_values(
