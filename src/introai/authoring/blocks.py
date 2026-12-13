@@ -22,6 +22,7 @@ from pathlib import Path
 from introai.authoring import (
     csp_blocks,
     game_blocks,
+    language_blocks,
     learning_blocks,
     logic_blocks,
     optimize_blocks,
@@ -325,6 +326,7 @@ def _game_block(render: Callable[[dict[str, str]], str]) -> Callable[[dict[str, 
             probability_blocks.ProbabilityBlockError,
             learning_blocks.LearningBlockError,
             reinforcement_blocks.ReinforcementBlockError,
+            language_blocks.LanguageBlockError,
         ) as error:
             raise BlockError(str(error)) from None
 
@@ -347,6 +349,7 @@ _RENDERERS: dict[str, Callable[[dict[str, str]], str]] = {
     **{kind: _game_block(render) for kind, render in probability_blocks.RENDERERS.items()},
     **{kind: _game_block(render) for kind, render in learning_blocks.RENDERERS.items()},
     **{kind: _game_block(render) for kind, render in reinforcement_blocks.RENDERERS.items()},
+    **{kind: _game_block(render) for kind, render in language_blocks.RENDERERS.items()},
 }
 _REVEALING = {"trace-table", "tree-levels", "search-tree"}
 
@@ -460,6 +463,7 @@ def process_file(path: Path, *, check: bool, repo_root: Path) -> list[str]:
             revealing = revealing or probability_blocks.reveals_answers(kind, params)
             revealing = revealing or learning_blocks.reveals_answers(kind, params)
             revealing = revealing or reinforcement_blocks.reveals_answers(kind, params)
+            revealing = revealing or language_blocks.reveals_answers(kind, params)
             if revealing and in_lessons:
                 raise BlockError(
                     f"{kind} blocks for {params.get('example')!r} would reveal Part A answers"

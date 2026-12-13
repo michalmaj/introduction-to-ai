@@ -169,9 +169,18 @@ class FormsExample:
     feminine_share: float
     temperatures: tuple[float, ...] = (0.5, 2.0)
 
+    def probabilities(self) -> dict[str, float]:
+        return {"masculine": self.masculine, "feminine": self.feminine_share}
+
+    def powered(self, temperature: float) -> dict[str, float]:
+        """p^(1/T) before normalizing."""
+        return {w: p ** (1 / temperature) for w, p in self.probabilities().items()}
+
+    def tempered(self, temperature: float) -> dict[str, float]:
+        return reference.with_temperature(self.probabilities(), temperature)
+
     def feminine(self, temperature: float) -> float:
-        probs = {"masculine": self.masculine, "feminine": self.feminine_share}
-        return reference.with_temperature(probs, temperature)["feminine"]
+        return self.tempered(temperature)["feminine"]
 
 
 @dataclass(frozen=True)
@@ -184,15 +193,33 @@ class CopyExample:
     def longest(self) -> int:
         return reference.longest_copy(self.generated.split(), _sentences(self.logs))
 
+    def runs(self) -> list[tuple[list[str], int]]:
+        """For each start in the generated log: the longest run from there that appears in
+        one training log, and the first such log (−1 when even one token is not there)."""
+        generated, logs = self.generated.split(), _sentences(self.logs)
+
+        def found(piece: list[str]) -> int:
+            for index, sentence in enumerate(logs):
+                if any(sentence[i : i + len(piece)] == piece for i in range(len(sentence))):
+                    return index
+            return -1
+
+        out = []
+        for start in range(len(generated)):
+            piece, where = [], -1
+            for end in range(start + 1, len(generated) + 1):
+                index = found(generated[start:end])
+                if index < 0:
+                    break
+                piece, where = generated[start:end], index
+            out.append((piece, where))
+        return out
+
     def run(self) -> tuple[list[str], int]:
         """The longest copied run (the first one found) and the training log it comes from."""
-        generated, best = self.generated.split(), self.longest()
-        for start in range(len(generated) - best + 1):
-            piece = generated[start : start + best]
-            for index, sentence in enumerate(_sentences(self.logs)):
-                if any(sentence[i : i + best] == piece for i in range(len(sentence))):
-                    return piece, index
-        return [], -1
+        runs = self.runs()
+        best = max(len(piece) for piece, _ in runs) if runs else 0
+        return next(((p, i) for p, i in runs if len(p) == best), ([], -1))
 
 
 def verdict_worked() -> VerdictExample:
