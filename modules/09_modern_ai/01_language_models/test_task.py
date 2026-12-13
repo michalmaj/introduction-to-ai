@@ -395,12 +395,35 @@ def check_perplexity(impl, counts, n, sentences, k, expected, hint):
                     f"{got!r}; expected {expected!r}. {hint}", pytrace=False)  # fmt: skip
 
 
+INFINITY_RULE = (
+    "A probability of 0 makes the text impossible for the model: return math.inf at once, "
+    "before taking math.log(0) and before asking next_word_probs about any later context, "
+    "which may never have been seen."
+)
+
+
+def check_infinite(impl, counts, n, sentences, why):
+    def thunk():
+        try:
+            return impl.perplexity(counts, n, sentences, VOCAB, 0)
+        except ValueError as error:  # math.log(0) or a later context never seen
+            return error
+
+    got = guarded(impl, "perplexity", thunk)
+    shown = [" ".join(s) for s in sentences]
+    if isinstance(got, ValueError):
+        pytest.fail(f"perplexity of {shown} without smoothing raised ValueError ({got}). {why} "
+                    f"{INFINITY_RULE}", pytrace=False)  # fmt: skip
+    if got != math.inf:
+        pytest.fail(f"perplexity of {shown} without smoothing returned {got!r:.60}; expected "
+                    f"math.inf. {why} {INFINITY_RULE}", pytrace=False)  # fmt: skip
+
+
 def test_perplexity_examples(impl):
     test_next_word_probs_examples(impl)
     rule = "Perplexity is exp(−mean of ln P) over every predicted token, END included."
     check_perplexity(impl, COUNTS, 2, [["start", "pick", "dock"]], 0, 0.5**-0.25, rule)
-    check_perplexity(impl, COUNTS, 2, [["start", "dock"]], 0, math.inf,
-                     "P(dock | start) = 0, so the perplexity is math.inf.")  # fmt: skip
+    check_infinite(impl, COUNTS, 2, [["start", "dock"]], "P(dock | start) = 0.")
     check_perplexity(impl, COUNTS, 2, [["start", "dock"]], 1, 32 ** (1 / 3), rule)
     unigrams = reference.ngram_counts([["start"], ["start", "start"]], 1)
     p_start, p_end = 3 / 5, 2 / 5
@@ -408,10 +431,9 @@ def test_perplexity_examples(impl):
     check_perplexity(impl, unigrams, 1, [["start"], ["start", "start"]], 0, expected,
                      "Two sentences, three words and two ENDs: N = 5. END is predicted and "
                      "counted; START is never predicted.")  # fmt: skip
-    check_perplexity(impl, reference.ngram_counts(LOGS, 3), 3, [["start", "dock", "dock"]], 0,
-                     math.inf, "P(dock | <s> start) = 0: return math.inf at once, before "
-                     "asking about the context ('dock', 'dock'), which was never "
-                     "seen.")  # fmt: skip
+    check_infinite(impl, reference.ngram_counts(LOGS, 3), 3, [["start", "dock", "dock"]],
+                   "With trigrams P(dock | <s> start) = 0, and the next context, ('start', "
+                   "'dock'), was never seen.")  # fmt: skip
     for sentences in ([["start", "fly"]], []):
         got = raises_value_error(impl, "perplexity", COUNTS, 2, sentences, VOCAB, 1)
         if got is not True:
