@@ -1,0 +1,260 @@
+"""Small examples of module 9: worked examples and Part A exercises.
+
+The examples use robot event logs (``start``, ``pick``, ``charge``, ``dock``), so the
+answers are the same in both languages. The generated blocks
+(``introai.authoring.language_blocks``) and the lesson tests read them from here, so the
+numbers in the READMEs, the answers and the tests stay the same.
+"""
+
+from __future__ import annotations
+
+from collections.abc import Callable
+from dataclasses import dataclass
+
+from introai.language import reference
+from introai.language.reports import Facts, Record
+from introai.language.text import vocabulary_of
+
+_WORKED_LOGS = ("start pick pick dock", "start charge pick dock", "start pick dock")
+_EXERCISE_LOGS = (
+    "start pick charge pick dock",
+    "start pick pick dock",
+    "start charge charge dock",
+    "start pick dock",
+)
+
+
+def _sentences(logs) -> list[list[str]]:
+    return [log.split() for log in logs]
+
+
+# --- lesson 9.1 ---------------------------------------------------------------------------
+
+
+@dataclass(frozen=True)
+class NgramExample:
+    """Event logs, a bigram model of them, and the probabilities asked about.
+
+    ``asked`` are (previous event, next event) pairs without smoothing, ``asked_smoothed``
+    pairs with add-``k``.
+    """
+
+    logs: tuple[str, ...]
+    asked: tuple[tuple[str, str], ...]
+    asked_smoothed: tuple[tuple[str, str], ...]
+    k: float = 1.0
+
+    def sentences(self) -> list[list[str]]:
+        return _sentences(self.logs)
+
+    def vocabulary(self) -> list[str]:
+        return vocabulary_of(self.sentences())
+
+    def counts(self) -> dict:
+        return reference.ngram_counts(self.sentences(), 2)
+
+    def probability(self, previous: str, word: str, k: float = 0.0) -> float:
+        return reference.next_word_probs(self.counts(), (previous,), self.vocabulary(), k)[word]
+
+
+@dataclass(frozen=True)
+class TemperatureExample:
+    """The bigram distribution after ``context`` in ``logs``, and the temperatures."""
+
+    logs: tuple[str, ...]
+    context: str = "start"
+    temperatures: tuple[float, ...] = (0.5, 2.0)
+
+    def probabilities(self) -> dict[str, float]:
+        """The words with a positive probability, in vocabulary order."""
+        sentences = _sentences(self.logs)
+        probs = reference.next_word_probs(
+            reference.ngram_counts(sentences, 2), (self.context,), vocabulary_of(sentences)
+        )
+        return {w: p for w, p in probs.items() if p > 0}
+
+    def powered(self, temperature: float) -> dict[str, float]:
+        """p^(1/T) before normalizing."""
+        return {w: p ** (1 / temperature) for w, p in self.probabilities().items()}
+
+    def tempered(self, temperature: float) -> dict[str, float]:
+        return reference.with_temperature(self.probabilities(), temperature)
+
+
+@dataclass(frozen=True)
+class PerplexityExample:
+    """A bigram model of ``logs`` and test logs, each with its *k*."""
+
+    logs: tuple[str, ...]
+    tests: tuple[tuple[str, float], ...]
+
+    def vocabulary(self) -> list[str]:
+        return vocabulary_of(_sentences(self.logs))
+
+    def steps(self, log: str, k: float) -> list[tuple[str, str, float]]:
+        """(context, word, P) for every predicted token; stops after the first P = 0."""
+        counts = reference.ngram_counts(_sentences(self.logs), 2)
+        tokens = ["<s>", *log.split(), "</s>"]
+        out = []
+        for previous, word in zip(tokens, tokens[1:]):
+            p = reference.next_word_probs(counts, (previous,), self.vocabulary(), k)[word]
+            out.append((previous, word, p))
+            if p == 0:
+                break
+        return out
+
+    def perplexity(self, log: str, k: float) -> float:
+        counts = reference.ngram_counts(_sentences(self.logs), 2)
+        return reference.perplexity(counts, 2, [log.split()], self.vocabulary(), k)
+
+
+def bigram_worked() -> NgramExample:
+    return NgramExample(
+        _WORKED_LOGS,
+        asked=(("start", "pick"), ("pick", "dock")),
+        asked_smoothed=(("charge", "pick"), ("pick", "dock"), ("pick", "start")),
+    )
+
+
+def bigram_exercise() -> NgramExample:
+    return NgramExample(
+        _EXERCISE_LOGS, asked=(("pick", "dock"),), asked_smoothed=(("charge", "pick"),)
+    )
+
+
+def temperature_worked() -> TemperatureExample:
+    return TemperatureExample(_WORKED_LOGS)
+
+
+def temperature_exercise() -> TemperatureExample:
+    return TemperatureExample(_EXERCISE_LOGS)
+
+
+def perplexity_worked() -> PerplexityExample:
+    return PerplexityExample(
+        _WORKED_LOGS, (("start pick dock", 0.0), ("start dock", 0.0), ("start dock", 1.0))
+    )
+
+
+def perplexity_exercise() -> PerplexityExample:
+    return PerplexityExample(_EXERCISE_LOGS, (("start charge pick dock", 0.0), ("start dock", 1.0)))
+
+
+# --- lesson 9.2 ---------------------------------------------------------------------------
+
+
+@dataclass(frozen=True)
+class VerdictExample:
+    """A small register and reports about its robots, each as (robot, symptoms, repairs)."""
+
+    register_rows: tuple[tuple[str, tuple[str, ...], str], ...]
+    reports: tuple[tuple[str, tuple[str, ...], tuple[str, ...]], ...]
+
+    def register(self) -> dict[str, Record]:
+        return {r: Record(frozenset(s), repair) for r, s, repair in self.register_rows}
+
+    def facts(self) -> list[Facts]:
+        return [Facts(r, frozenset(s), tuple(rep)) for r, s, rep in self.reports]
+
+    def verdicts(self) -> tuple[str, ...]:
+        register = self.register()
+        return tuple(reference.check_report(f, register) for f in self.facts())
+
+
+@dataclass(frozen=True)
+class FormsExample:
+    """The chance of the masculine and the feminine verb form at one point of a report."""
+
+    masculine: float
+    feminine_share: float
+    temperatures: tuple[float, ...] = (0.5, 2.0)
+
+    def feminine(self, temperature: float) -> float:
+        probs = {"masculine": self.masculine, "feminine": self.feminine_share}
+        return reference.with_temperature(probs, temperature)["feminine"]
+
+
+@dataclass(frozen=True)
+class CopyExample:
+    """Training logs and a generated log."""
+
+    logs: tuple[str, ...]
+    generated: str
+
+    def longest(self) -> int:
+        return reference.longest_copy(self.generated.split(), _sentences(self.logs))
+
+    def run(self) -> tuple[list[str], int]:
+        """The longest copied run (the first one found) and the training log it comes from."""
+        generated, best = self.generated.split(), self.longest()
+        for start in range(len(generated) - best + 1):
+            piece = generated[start : start + best]
+            for index, sentence in enumerate(_sentences(self.logs)):
+                if any(sentence[i : i + best] == piece for i in range(len(sentence))):
+                    return piece, index
+        return [], -1
+
+
+def verdict_worked() -> VerdictExample:
+    return VerdictExample(
+        (
+            ("r-0301", ("battery_light_red", "robot_slow"), "replace_battery"),
+            ("r-0302", ("motor_hot",), "wait"),
+        ),
+        (
+            ("r-0301", ("robot_slow", "battery_light_red"), ("replace_battery",)),
+            ("r-0302", ("motor_hot",), ("wait", "reduce_load")),
+            ("r-0399", ("motor_hot",), ("reduce_load",)),
+        ),
+    )
+
+
+def verdict_exercise() -> VerdictExample:
+    return VerdictExample(
+        (
+            ("r-0101", ("robot_slow", "motor_hot"), "reduce_load"),
+            ("r-0102", ("battery_light_red",), "replace_battery"),
+            ("r-0103", ("charging_slow",), "wait"),
+        ),
+        (
+            ("r-0101", ("motor_hot", "robot_slow"), ("reduce_load",)),
+            ("r-0102", ("battery_light_red",), ("repair_charger",)),
+            ("r-0107", ("charging_slow",), ("repair_charger",)),
+            ("r-0103", ("charging_slow", "robot_slow"), ("wait",)),
+        ),
+    )
+
+
+def forms_worked() -> FormsExample:
+    return FormsExample(0.8, 0.2)
+
+
+def forms_exercise() -> FormsExample:
+    return FormsExample(0.7, 0.3)
+
+
+def copy_worked() -> CopyExample:
+    return CopyExample(_WORKED_LOGS[:2], "start pick charge pick dock")
+
+
+def copy_exercise() -> CopyExample:
+    return CopyExample(_EXERCISE_LOGS, "start pick pick charge pick dock")
+
+
+LANGUAGE_EXAMPLES: dict[str, Callable[[], object]] = {
+    "bigram_worked": bigram_worked,
+    "bigram_exercise": bigram_exercise,
+    "temperature_worked": temperature_worked,
+    "temperature_exercise": temperature_exercise,
+    "perplexity_worked": perplexity_worked,
+    "perplexity_exercise": perplexity_exercise,
+    "verdict_worked": verdict_worked,
+    "verdict_exercise": verdict_exercise,
+    "forms_worked": forms_worked,
+    "forms_exercise": forms_exercise,
+    "copy_worked": copy_worked,
+    "copy_exercise": copy_exercise,
+}
+
+LANGUAGE_EXERCISES = {name for name in LANGUAGE_EXAMPLES if name.endswith("_exercise")}
+"""Examples whose results are Part A answers: blocks show them only with ``show=inputs``."""

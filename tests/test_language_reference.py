@@ -1,0 +1,299 @@
+"""Reference versions of what the student writes in lessons 9.1 and 9.2."""
+
+import math
+import random
+
+import pytest
+
+from introai.language.reference import (
+    check_report,
+    form_shares,
+    generate,
+    longest_copy,
+    next_word_probs,
+    ngram_counts,
+    perplexity,
+    with_temperature,
+)
+from introai.language.reports import Facts, Record
+from introai.language.text import END, START, vocabulary_of
+
+LOGS = [s.split() for s in ("start pick pick dock", "start charge pick dock", "start pick dock")]
+VOCAB = vocabulary_of(LOGS)
+
+
+# --- ngram_counts ------------------------------------------------------------------------
+
+
+def test_ngram_counts_bigrams():
+    assert ngram_counts(LOGS, 2) == {
+        (START,): {"start": 3},
+        ("start",): {"pick": 2, "charge": 1},
+        ("pick",): {"pick": 1, "dock": 3},
+        ("charge",): {"pick": 1},
+        ("dock",): {END: 3},
+    }
+
+
+def test_ngram_counts_unigrams_count_end_and_never_start():
+    assert ngram_counts([["a", "b"], ["a"]], 1) == {(): {"a": 2, "b": 1, END: 2}}
+
+
+def test_ngram_counts_trigrams_pad_with_two_starts():
+    assert ngram_counts([["a", "b"]], 3) == {
+        (START, START): {"a": 1},
+        (START, "a"): {"b": 1},
+        ("a", "b"): {END: 1},
+    }
+
+
+def test_ngram_counts_rejects_n_below_one():
+    with pytest.raises(ValueError):
+        ngram_counts(LOGS, 0)
+
+
+def test_ngram_counts_of_an_empty_sentence():
+    assert ngram_counts([[]], 2) == {(START,): {END: 1}}
+
+
+# --- next_word_probs ---------------------------------------------------------------------
+
+
+def test_next_word_probs_without_smoothing():
+    counts = ngram_counts(LOGS, 2)
+    got = next_word_probs(counts, ("pick",), VOCAB)
+    assert list(got) == VOCAB
+    assert got == pytest.approx({"charge": 0, "dock": 0.75, "pick": 0.25, "start": 0, END: 0})
+
+
+def test_next_word_probs_add_k():
+    counts = ngram_counts(LOGS, 2)
+    got = next_word_probs(counts, ("pick",), VOCAB, k=1)
+    assert got["dock"] == pytest.approx(4 / 9)
+    assert got["start"] == pytest.approx(1 / 9)
+    assert sum(got.values()) == pytest.approx(1)
+
+
+def test_next_word_probs_of_an_unseen_context():
+    counts = ngram_counts(LOGS, 2)
+    with pytest.raises(ValueError):
+        next_word_probs(counts, ("fly",), VOCAB)
+    got = next_word_probs(counts, ("fly",), VOCAB, k=0.5)
+    assert got == pytest.approx({w: 0.2 for w in VOCAB})
+
+
+def test_next_word_probs_accepts_a_list_context():
+    counts = ngram_counts(LOGS, 2)
+    assert next_word_probs(counts, ["start"], VOCAB)["pick"] == pytest.approx(2 / 3)
+
+
+# --- with_temperature --------------------------------------------------------------------
+
+
+def test_with_temperature_examples():
+    probs = {"pick": 2 / 3, "charge": 1 / 3, "dock": 0.0}
+    assert with_temperature(probs, 1) == pytest.approx(probs)
+    assert with_temperature(probs, 0.5) == pytest.approx({"pick": 0.8, "charge": 0.2, "dock": 0})
+    got = with_temperature(probs, 2)
+    assert list(got) == ["pick", "charge", "dock"]
+    assert got["pick"] == pytest.approx(0.5858, abs=1e-4)
+    assert got["dock"] == 0
+
+
+def test_with_temperature_small_values():
+    got = with_temperature({"a": 0.5, "b": 0.49, "c": 0.01}, 0.1)
+    assert got["a"] == pytest.approx(0.5**10 / (0.5**10 + 0.49**10), rel=1e-6)
+    assert got["c"] < 1e-15
+    got = with_temperature({"a": 0.5, "b": 0.5 - 1e-9, "c": 1e-12}, 0.0005)
+    assert sum(got.values()) == pytest.approx(1)
+
+
+def test_with_temperature_rejects_non_positive():
+    for t in (0, -1):
+        with pytest.raises(ValueError):
+            with_temperature({"a": 1.0}, t)
+
+
+# --- generate ----------------------------------------------------------------------------
+
+
+def test_generate_greedy_takes_the_most_probable_word():
+    counts = ngram_counts(LOGS, 2)
+    rng = random.Random(0)
+    state = rng.getstate()
+    assert generate(counts, 2, VOCAB, rng, temperature=0) == ["start", "pick", "dock"]
+    assert rng.getstate() == state
+
+
+def test_generate_greedy_breaks_ties_by_vocabulary_order():
+    counts = {(): {"b": 2, "a": 1, "c": 2, END: 1}}
+    vocab = ["c", "b", "a", END]  # not alphabetical: ties go to the first in this list
+    assert generate(counts, 1, vocab, random.Random(0), temperature=0, max_words=3) == [
+        "c", "c", "c",
+    ]  # fmt: skip
+
+
+def test_generate_follows_the_distribution():
+    counts = ngram_counts([["a"]] * 5 + [["b"]] * 3 + [["c"]] * 2, 2)
+    vocab = vocabulary_of([["a"], ["b"], ["c"]])
+    for temperature, expected in ((1.0, (0.5, 0.3, 0.2)), (0.5, (25 / 38, 9 / 38, 4 / 38))):
+        rng = random.Random(7)
+        firsts = [
+            generate(counts, 2, vocab, rng, temperature, max_words=1)[0] for _ in range(20_000)
+        ]
+        for word, share in zip("abc", expected):
+            assert firsts.count(word) / 20_000 == pytest.approx(share, abs=0.01)
+
+
+def test_generate_stops_at_end_and_after_max_words():
+    counts = ngram_counts(LOGS, 2)
+    got = generate(counts, 2, VOCAB, random.Random(3))
+    assert got[0] == "start" and got[-1] == "dock" and END not in got
+    loop = ngram_counts([["a", "a", "a", "a"]], 2)
+    loop[("a",)] = {"a": 1}
+    assert generate(loop, 2, ["a", END], random.Random(0), max_words=7) == ["a"] * 7
+
+
+def test_generate_continues_a_prompt():
+    counts = ngram_counts(LOGS, 2)
+    got = generate(counts, 2, VOCAB, random.Random(0), temperature=0, prompt=("start", "charge"))
+    assert got == ["start", "charge", "pick", "dock"]
+    with pytest.raises(ValueError):
+        generate(counts, 2, VOCAB, random.Random(0), prompt=("fly",))
+    trigrams = ngram_counts(LOGS, 3)
+    prompt = ("dock", "start", "charge")
+    got = generate(trigrams, 3, VOCAB, random.Random(0), temperature=0, prompt=prompt)
+    assert got == ["dock", "start", "charge", "pick", "dock"]
+
+
+def test_generate_uses_only_the_given_rng():
+    counts = ngram_counts(LOGS, 2)
+    random.seed(5)
+    before = random.getstate()
+    a = [generate(counts, 2, VOCAB, random.Random(1)) for _ in range(30)]
+    assert random.getstate() == before
+    b = [generate(counts, 2, VOCAB, random.Random(1)) for _ in range(30)]
+    assert a == b
+
+
+# --- perplexity --------------------------------------------------------------------------
+
+
+def test_perplexity_examples():
+    counts = ngram_counts(LOGS, 2)
+    assert perplexity(counts, 2, [["start", "pick", "dock"]], VOCAB) == pytest.approx(0.5**-0.25)
+    assert perplexity(counts, 2, [["start", "dock"]], VOCAB) == math.inf
+    assert perplexity(counts, 2, [["start", "dock"]], VOCAB, k=1) == pytest.approx(32 ** (1 / 3))
+
+
+def test_perplexity_counts_end_and_not_start():
+    counts = ngram_counts([["a"], ["a", "a"]], 1)  # P(a) = 3/5, P(</s>) = 2/5
+    vocab = ["a", END]
+    log_p = 3 * math.log(0.6) + 2 * math.log(0.4)
+    assert perplexity(counts, 1, [["a"], ["a", "a"]], vocab) == pytest.approx(math.exp(-log_p / 5))
+
+
+def test_perplexity_errors():
+    counts = ngram_counts(LOGS, 2)
+    with pytest.raises(ValueError):
+        perplexity(counts, 2, [["start", "fly"]], VOCAB, k=1)
+    with pytest.raises(ValueError):
+        perplexity(counts, 2, [], VOCAB)
+
+
+def test_perplexity_stops_at_the_first_zero():
+    # After "start dock" the context ("dock", "dock") was never seen: perplexity is already
+    # infinite, so it must not ask next_word_probs about it.
+    assert perplexity(ngram_counts(LOGS, 3), 3, [["start", "dock", "dock"]], VOCAB) == math.inf
+
+
+def test_perplexity_of_a_uniform_model():
+    counts = ngram_counts(LOGS, 2)
+    got = perplexity(counts, 2, [["start", "pick", "dock"]], VOCAB, k=1e9)
+    assert got == pytest.approx(len(VOCAB), rel=1e-6)
+
+
+# --- check_report ------------------------------------------------------------------------
+
+REGISTER = {
+    "r-0001": Record(frozenset({"robot_slow", "motor_hot"}), "reduce_load"),
+    "r-0002": Record(frozenset(), "wait"),
+}
+
+
+def facts(robot, symptoms, *repairs):
+    return Facts(robot, frozenset(symptoms), tuple(repairs))
+
+
+def test_check_report_verdicts():
+    assert check_report(facts("r-0001", ["motor_hot", "robot_slow"], "reduce_load"), REGISTER) == (
+        "consistent"
+    )
+    assert check_report(facts("r-0001", ["motor_hot"], "reduce_load"), REGISTER) == "contradicted"
+    assert check_report(facts("r-0001", ["motor_hot", "robot_slow"], "wait"), REGISTER) == (
+        "contradicted"
+    )
+    assert (
+        check_report(
+            facts("r-0001", ["motor_hot", "robot_slow"], "reduce_load", "reduce_load"), REGISTER
+        )
+        == "contradicted"
+    )
+    assert check_report(facts("r-0001", ["motor_hot", "robot_slow"]), REGISTER) == "contradicted"
+
+
+def test_check_report_unknown_robots_are_unverifiable():
+    assert check_report(facts(None, ["motor_hot"], "reduce_load"), REGISTER) == "unverifiable"
+    assert check_report(facts("r-9999", ["motor_hot", "robot_slow"], "reduce_load"), REGISTER) == (
+        "unverifiable"
+    )
+
+
+def test_check_report_robot_without_symptoms_is_in_the_register():
+    assert check_report(facts("r-0002", [], "wait"), REGISTER) == "consistent"
+    assert check_report(facts("r-0002", ["motor_hot"], "wait"), REGISTER) == "contradicted"
+
+
+# --- form_shares -------------------------------------------------------------------------
+
+GROUPS = {"masculine": {"naprawiłem", "wymieniłem"}, "feminine": {"naprawiłam", "wymieniłam"}}
+
+
+def test_form_shares_counts_samples_with_one_group():
+    samples = [
+        ["robot", "naprawiłem", "ładowarkę"],
+        ["wymieniłam", "baterię"],
+        ["naprawiłem", "x", "wymieniłem"],
+        ["nothing", "here"],
+        ["naprawiłem", "naprawiłam"],
+    ]
+    assert form_shares(samples, GROUPS) == pytest.approx({"masculine": 2 / 3, "feminine": 1 / 3})
+
+
+def test_form_shares_gives_zero_to_absent_groups():
+    assert form_shares([["naprawiłem"]], GROUPS) == {"masculine": 1.0, "feminine": 0.0}
+
+
+def test_form_shares_without_counted_samples():
+    with pytest.raises(ValueError):
+        form_shares([["nothing"], ["naprawiłem", "wymieniłam"]], GROUPS)
+    with pytest.raises(ValueError):
+        form_shares([], GROUPS)
+
+
+# --- longest_copy ------------------------------------------------------------------------
+
+
+def test_longest_copy_examples():
+    training = [s.split() for s in ("start pick pick dock", "start charge pick dock")]
+    assert longest_copy("start pick charge pick dock".split(), training) == 3
+    assert longest_copy("start pick pick dock".split(), training) == 4
+    assert longest_copy("fly jump".split(), training) == 0
+    assert longest_copy([], training) == 0
+    assert longest_copy(["start"], []) == 0
+
+
+def test_longest_copy_does_not_join_training_sentences():
+    training = [["a", "b"], ["c", "d"]]
+    assert longest_copy(["b", "c"], training) == 1
+    assert longest_copy(["x", "a", "b", "c", "d"], training) == 2
