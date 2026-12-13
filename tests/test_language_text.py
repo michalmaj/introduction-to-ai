@@ -38,6 +38,10 @@ def test_words_drops_digits_and_other_characters():
     assert words("") == []
 
 
+def test_words_drops_superscripts_and_fractions():
+    assert words("x² + y³ and ½ cup, 10⁻⁹ s") == ["x", "y", "and", "cup", ",", "s"]
+
+
 def test_words_does_not_split_ids_from_words():
     assert words("per-0005 r-12") == ["per", "r-12"]
 

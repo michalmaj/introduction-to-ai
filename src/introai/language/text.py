@@ -29,7 +29,15 @@ _SENTENCE_END = frozenset(".!?")
 
 def words(text: str) -> list[str]:
     """The lower-case tokens of ``text`` (see the module docstring)."""
-    return _TOKEN.findall(text.lower().replace("’", "'"))
+    out: list[str] = []
+    for token in _TOKEN.findall(text.lower().replace("’", "'")):
+        if token.isalpha() or token in _PUNCTUATION or _ID.match(token):
+            out.append(token)
+        elif all(part.isalpha() for part in token.split("'")):
+            out.append(token)
+        else:  # Python counts superscripts and fractions (², ½) as word characters
+            out += "".join(c if c.isalpha() else " " for c in token).split()
+    return out
 
 
 def detokenize(tokens: Sequence[str]) -> str:
