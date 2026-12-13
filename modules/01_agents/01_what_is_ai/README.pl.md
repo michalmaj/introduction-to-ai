@@ -46,7 +46,7 @@ Racjonalność to nie wszechwiedza. Liczy się najlepszy wybór przy wiedzy, kt�
 
 **AI wąska** dobrze rozwiązuje określone zadanie, na przykład gra w szachy, rozpoznaje mowę albo wyznacza trasę. Takie są niemal wszystkie działające dziś systemy.
 
-**AI ogólna** umiałaby uczyć się i rozwiązywać bardzo szeroki zakres zadań, podobnie jak człowiek. To cel badań i przedmiot sporów: nie ma zgody ani co do definicji, ani co do tego, czy i kiedy taki system powstanie. Współczesne duże modele językowe radzą sobie z wieloma różnymi zadaniami, ale ich ograniczenia (lekcja 9.2) pokazują, jak daleko jest do pewności w tej sprawie.
+**AI ogólna** umiałaby uczyć się i rozwiązywać bardzo szeroki zakres zadań, podobnie jak człowiek. To cel badań i przedmiot sporów: nie ma zgody ani co do definicji, ani co do tego, czy i kiedy taki system powstanie. Współczesne duże modele językowe radzą sobie z wieloma różnymi zadaniami, ale ich ograniczenia ([lekcja 9.2](../../09_modern_ai/02_limits_and_responsibility/README.pl.md)) pokazują, jak daleko jest do pewności w tej sprawie.
 
 ## Dwie tradycje: symboliczna i ucząca się
 

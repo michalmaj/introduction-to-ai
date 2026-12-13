@@ -102,7 +102,7 @@ Generated from `course.toml` — do not edit by hand. **Core** lessons form the 
 
 | ID | Lesson | Type | Requires | Status |
 |---|---|---|---|---|
-| 9.1 | Generative and language models | core | 6.3, 7.3 | planned |
-| 9.2 | Limits and responsibility | core | 9.1 | planned |
+| 9.1 | [Generative and language models](modules/09_modern_ai/01_language_models/README.md) | core | 6.3, 7.3 | ready |
+| 9.2 | [Limits and responsibility](modules/09_modern_ai/02_limits_and_responsibility/README.md) | core | 9.1 | ready |
 | 9.3 | Tokenization | optional | 9.2 | planned |
 | 9.4 | Evaluating AI answers | optional | 9.2 | planned |

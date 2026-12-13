@@ -93,7 +93,7 @@ Najlepsza polityka nadal jedzie do doku, bo wartości z kształtowaniem to tylko
 
 ## Kto ustala nagrodę
 
-Nagroda nie bierze się z natury. Ustalają ją ludzie: kierownik, który mówi, czego chce, i inżynier, który zamienia to na liczby. Każda liczba to decyzja o priorytetach. Ile ruchów warte jest ryzyko zwarcia? Czy robot ma omijać ludzi, jeśli to wydłuża drogę? Gdy agent robi coś niezamierzonego, nie ma sensu winić agenta. Za skutki odpowiadają ci, którzy ustalili cel, przetestowali go za słabo i wdrożyli system. Do tych pytań wraca moduł 9.
+Nagroda nie bierze się z natury. Ustalają ją ludzie: kierownik, który mówi, czego chce, i inżynier, który zamienia to na liczby. Każda liczba to decyzja o priorytetach. Ile ruchów warte jest ryzyko zwarcia? Czy robot ma omijać ludzi, jeśli to wydłuża drogę? Gdy agent robi coś niezamierzonego, nie ma sensu winić agenta. Za skutki odpowiadają ci, którzy ustalili cel, przetestowali go za słabo i wdrożyli system. Do tych pytań wraca [lekcja 9.2](../../09_modern_ai/02_limits_and_responsibility/README.pl.md).
 
 ## Pseudokod
 
@@ -302,7 +302,7 @@ Najszybsza droga do doku nigdy nie odwiedza dwa razy tego samego pola. Ile pól 
 ## Co dalej
 
 - Po własnej próbie porównaj się z rozwiązaniem i odpowiedziami w [solutions/08_reinforcement_learning/04_reward_shaping/](../../../solutions/08_reinforcement_learning/04_reward_shaping/).
-- To ostatnia lekcja modułu 8. Moduł 9 zajmuje się współczesną AI i odpowiedzialnością: pytanie, kto ustala cel systemu i kto odpowiada za jego skutki, wraca tam w pełnej wersji.
+- To ostatnia lekcja modułu 8. [Moduł 9](../../09_modern_ai/README.pl.md) zajmuje się współczesną AI i odpowiedzialnością: pytanie, kto ustala cel systemu i kto odpowiada za jego skutki, wraca tam w pełnej wersji.
 
 ## Bibliografia
 

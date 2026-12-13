@@ -46,4 +46,4 @@ Machine learning is a large field. This module shows its place in AI: learning a
 ## Where this leads
 
 - **[Module 8](../08_reinforcement_learning/README.md), reinforcement learning.** In this module every example has a label. A robot learning to drive around the warehouse gets only rewards and penalties for its moves. Module 8 shows how to learn from such signals, and compares it with the planning of module 2.
-- **Module 9, modern AI and responsibility.** Large language models are models learned from enormous data. The questions of lesson 7.2 (what the model saw while learning, how to evaluate it, who is responsible for its mistakes) come back there in full.
+- **[Module 9](../09_modern_ai/README.md), modern AI and responsibility.** Large language models are models learned from enormous data. The questions of lesson 7.2 (what the model saw while learning, how to evaluate it, who is responsible for its mistakes) come back there in full.

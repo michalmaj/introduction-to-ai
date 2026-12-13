@@ -46,4 +46,4 @@ Reinforcement learning is a large field. This module shows its foundations on sm
 
 ## Where this leads
 
-- **Module 9, modern AI and responsibility.** The robot optimizes exactly the reward it is given. The questions of who sets the reward, who bears the cost of exploration, and who answers for behaviour nobody wanted come back there in full. Modern language models are tuned with rewards too.
+- **[Module 9](../09_modern_ai/README.md), modern AI and responsibility.** The robot optimizes exactly the reward it is given. The questions of who sets the reward, who bears the cost of exploration, and who answers for behaviour nobody wanted come back there in full. Modern language models are tuned with rewards too.

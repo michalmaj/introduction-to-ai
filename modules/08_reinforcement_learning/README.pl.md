@@ -46,4 +46,4 @@ Uczenie ze wzmocnieniem to obszerna dziedzina. Ten moduł pokazuje jego podstawy
 
 ## Dokąd to prowadzi
 
-- **Moduł 9, współczesna AI i odpowiedzialność.** Robot optymalizuje dokładnie tę nagrodę, którą mu policzono. Pytanie, kto ustala nagrodę, kto ponosi koszt eksploracji i kto odpowiada za skutki zachowań, których nikt nie chciał, wraca tam w pełnej wersji. Współczesne modele językowe też są dostrajane nagrodami.
+- **[Moduł 9](../09_modern_ai/README.pl.md), współczesna AI i odpowiedzialność.** Robot optymalizuje dokładnie tę nagrodę, którą mu policzono. Pytanie, kto ustala nagrodę, kto ponosi koszt eksploracji i kto odpowiada za skutki zachowań, których nikt nie chciał, wraca tam w pełnej wersji. Współczesne modele językowe też są dostrajane nagrodami.

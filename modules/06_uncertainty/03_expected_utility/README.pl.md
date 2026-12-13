@@ -127,7 +127,7 @@ function REPAIR-UTILITY(repair, faults, downtime) returns a number
 ### Ograniczenia
 
 - **Skąd użyteczności.** Koszty napraw i przestoju ktoś musi ustalić, a od nich zależy każda decyzja (eksperymenty 1 i 5). Kierownik zmiany, serwisant i klient magazynu mogą wyceniać ten sam przestój zupełnie inaczej.
-- **Kto ponosi ryzyko.** Zasada MEU sumuje straty i zyski tak, jakby należały do jednego agenta. Gdy robot jeździ obok ludzi, koszt jego pomyłki ponosi ktoś inny niż ten, kto ustala użyteczności. Do tego wróci moduł 9 o odpowiedzialnej AI.
+- **Kto ponosi ryzyko.** Zasada MEU sumuje straty i zyski tak, jakby należały do jednego agenta. Gdy robot jeździ obok ludzi, koszt jego pomyłki ponosi ktoś inny niż ten, kto ustala użyteczności. Do tego wraca [lekcja 9.2](../../09_modern_ai/02_limits_and_responsibility/README.pl.md) o odpowiedzialności za systemy AI.
 - **Jedna decyzja zamiast ciągu decyzji.** Tutaj agent wybiera raz. Robot w hali decyduje ruch po ruchu, a wartość ruchu zależy od kolejnych ruchów. Takimi decyzjami zajmie się [moduł 8](../../08_reinforcement_learning/README.pl.md). Czasem też lepiej najpierw coś sprawdzić, a dopiero potem decydować. To wartość informacji z opcjonalnej lekcji 6.5.
 - **Prawdopodobieństwa z modelu.** Decyzja jest tak dobra jak tablice sieci. Eksperyment 4 sprawdza, jak bardzo zależy od ich błędów.
 

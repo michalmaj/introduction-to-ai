@@ -46,7 +46,7 @@ Rationality is not omniscience. What counts is the best choice given what the ag
 
 **Narrow AI** solves a particular task well, such as playing chess, recognizing speech or planning a route. Almost every system in use today is of this kind.
 
-**General AI** would be able to learn and solve a very wide range of tasks, as a person can. It is a research goal and a subject of debate: there is no agreement on its definition, nor on whether or when such a system will exist. Today's large language models handle many different tasks, but their limitations (lesson 9.2) show how far we are from certainty on this question.
+**General AI** would be able to learn and solve a very wide range of tasks, as a person can. It is a research goal and a subject of debate: there is no agreement on its definition, nor on whether or when such a system will exist. Today's large language models handle many different tasks, but their limitations ([lesson 9.2](../../09_modern_ai/02_limits_and_responsibility/README.md)) show how far we are from certainty on this question.
 
 ## Two traditions: symbolic and learning
 
