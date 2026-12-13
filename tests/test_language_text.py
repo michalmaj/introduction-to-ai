@@ -47,6 +47,7 @@ def test_detokenize_restores_spaces_and_capitals():
     assert detokenize(tokens) == "Robot r-0005. Objawy: wolna jazda i gorący silnik."
     assert detokenize(["what", "?", "yes", "!", "ok", ",", "fine", "."]) == "What? Yes! Ok, fine."
     assert detokenize([]) == ""
+    assert detokenize(["r-0654", "found", ".", "r-12"]) == "r-0654 found. r-12"
 
 
 def test_vocabulary_of_sorts_words_and_ends_with_end():

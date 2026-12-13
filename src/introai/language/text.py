@@ -22,6 +22,7 @@ END = "</s>"
 UNKNOWN = "<unk>"
 
 _TOKEN = re.compile(r"r-\d+|[^\W\d_]+(?:'[^\W\d_]+)?|[.,:;!?]")
+_ID = re.compile(r"r-\d+\Z")
 _PUNCTUATION = frozenset(".,:;!?")
 _SENTENCE_END = frozenset(".!?")
 
@@ -44,7 +45,7 @@ def detokenize(tokens: Sequence[str]) -> str:
             out.append(token)
             capital = token in _SENTENCE_END
             continue
-        word = token[0].upper() + token[1:] if capital and token else token
+        word = token[0].upper() + token[1:] if capital and not _ID.match(token) else token
         out.append(" " + word if out else word)
         capital = False
     return "".join(out)
