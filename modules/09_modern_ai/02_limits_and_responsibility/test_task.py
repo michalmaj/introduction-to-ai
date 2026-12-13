@@ -35,8 +35,8 @@ STEP_BUDGET = 5_000_000  # lines executed in task.py during one call
 Facts = namedtuple("Facts", "robot symptoms repairs")
 Record = namedtuple("Record", "symptoms repair")
 REGISTER = {
-    "r-0001": Record(frozenset({"robot_slow", "motor_hot"}), "reduce_load"),
-    "r-0002": Record(frozenset({"battery_light_red"}), "replace_battery"),
+    "r-0001": Record(frozenset({"battery_light_red", "charging_slow"}), "repair_charger"),
+    "r-0002": Record(frozenset({"motor_hot"}), "full_service"),
     "r-0003": Record(frozenset(), "wait"),
 }
 VERDICTS = ("consistent", "contradicted", "unverifiable")
@@ -64,8 +64,10 @@ def guarded(impl, name, thunk):
         )
     except StepBudgetExceeded:
         failure = (
-            f"{name} ran for too long (over {STEP_BUDGET:,} lines of task.py in one call). Is "
-            "there a loop that never ends?"
+            f"{name} ran for too long (over {STEP_BUDGET:,} lines of task.py in one call). "
+            "Either a loop never ends, or the function repeats far more work than it needs: "
+            "for longest_copy, extend a run while the tokens match instead of slicing every "
+            "run again."
         )
     pytest.fail(failure, pytrace=False)
 
@@ -149,24 +151,25 @@ def check(impl, facts, expected, why):
 
 
 def test_check_report_examples(impl):
-    check(impl, Facts("r-0001", ("robot_slow", "motor_hot"), ("reduce_load",)), "consistent",
+    light_and_charging = ("battery_light_red", "charging_slow")
+    check(impl, Facts("r-0001", light_and_charging, ("repair_charger",)), "consistent",
           "the symptoms and the repair are the register's; compare the symptoms as sets, "
           "since their order does not matter")  # fmt: skip
-    check(impl, Facts("r-0001", ("motor_hot", "robot_slow"), ("reduce_load",)), "consistent",
+    check(impl, Facts("r-0001", light_and_charging[::-1], ("repair_charger",)), "consistent",
           "the order in which a report names the symptoms does not matter: compare them as "
           "sets")  # fmt: skip
-    check(impl, Facts("r-0001", ("motor_hot",), ("reduce_load",)), "contradicted",
+    check(impl, Facts("r-0001", ("charging_slow",), ("repair_charger",)), "contradicted",
           "the register has two symptoms; a report lists every symptom the operator saw, so "
           "a missing one is a false statement")  # fmt: skip
-    check(impl, Facts("r-0001", ("robot_slow", "motor_hot"), ("wait",)), "contradicted",
+    check(impl, Facts("r-0001", ("battery_light_red", "charging_slow"), ("wait",)), "contradicted",
           "the repair differs from the register's")  # fmt: skip
-    check(impl, Facts("r-0001", ("robot_slow", "motor_hot"), ("reduce_load", "wait")),
+    check(impl, Facts("r-0001", ("battery_light_red", "charging_slow"), ("repair_charger", "wait")),
           "contradicted", "the register has one repair, the report states two")  # fmt: skip
-    check(impl, Facts("r-0001", ("robot_slow", "motor_hot"), ()), "contradicted",
+    check(impl, Facts("r-0001", ("battery_light_red", "charging_slow"), ()), "contradicted",
           "the report states no repair, the register has one")  # fmt: skip
     check(impl, Facts(None, ("battery_light_red",), ("replace_battery",)), "unverifiable",
           "a report that names no robot cannot be checked")  # fmt: skip
-    check(impl, Facts("r-9999", ("robot_slow", "motor_hot"), ("reduce_load",)), "unverifiable",
+    check(impl, Facts("r-9999", light_and_charging, ("repair_charger",)), "unverifiable",
           "the register has no robot r-9999, so even a plausible report about it cannot be "
           "checked; that is not the same as contradicted")  # fmt: skip
     check(impl, Facts("r-0003", (), ("wait",)), "consistent",
@@ -298,14 +301,14 @@ def test_tools_measure_the_model(impl):
             pytest.fail(f"at temperature {temperature} check_report gave other verdicts than "
                         "the course's measurement", pytrace=False)  # fmt: skip
     samples = [NgramModel(train, 7).sample(random.Random(seed)) for seed in range(4)]
-    got = guarded(impl, "longest_copy", lambda: [impl.longest_copy(s, train) for s in samples])
+    got = [run(impl, "longest_copy", s, train) for s in samples]  # each call has its own budget
     if got != copy_lengths(samples, train):
         pytest.fail(f"on four reports of a 7-gram model longest_copy gave {got}; the course's "
                     f"measurement is {copy_lengths(samples, train)}", pytrace=False)  # fmt: skip
 
 
 def test_inputs_unchanged(impl):
-    facts = Facts("r-0001", ["motor_hot", "robot_slow"], ["reduce_load"])
+    facts = Facts("r-0001", ["charging_slow", "battery_light_red"], ["repair_charger"])
     register = dict(REGISTER)
     samples = [["naprawiłem", "x"], ["wymieniłam"]]
     groups = {name: set(forms) for name, forms in GROUPS.items()}
@@ -315,7 +318,7 @@ def test_inputs_unchanged(impl):
     run(impl, "form_shares", samples, groups)
     run(impl, "longest_copy", generated, training)
     if (
-        facts != Facts("r-0001", ["motor_hot", "robot_slow"], ["reduce_load"])
+        facts != Facts("r-0001", ["charging_slow", "battery_light_red"], ["repair_charger"])
         or register != REGISTER
         or samples != [["naprawiłem", "x"], ["wymieniłam"]]
         or groups != GROUPS
