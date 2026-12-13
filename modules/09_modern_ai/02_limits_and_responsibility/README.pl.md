@@ -92,9 +92,9 @@ Model trigramów zapomina objawy, zanim dojdzie do naprawy: kontekst dwóch sł�
 Model z długim kontekstem trafia przy robotach widzianych, bo kopiuje ich raporty. Bez pytania model 7-gramów w 11,2% przypadków pisze słowo w słowo raport ze zbioru uczącego, a średnio najdłuższy skopiowany fragment ma 14,2 tokenu na ok. 17. Model trigramów kopiuje w całości 1,5% raportów.
 
 <!-- generated:copy-trace example=copy_worked lang=pl -->
-Logi uczące: 1. `start pick pick dock`, 2. `start charge pick dock`. Log wygenerowany: `start pick charge pick dock`.
+Dzienniki uczące: 1. `start pick pick dock`, 2. `start charge pick dock`. Dziennik wygenerowany: `start pick charge pick dock`.
 
-| Od tokenu | Najdłuższy fragment od tego miejsca, który jest w jednym logu uczącym | Długość | Log |
+| Od tokenu | Najdłuższy fragment od tego miejsca, który jest w jednym dzienniku uczącym | Długość | Dziennik |
 |---|---|---|---|
 | 1 | `start pick` | 2 | 1 |
 | 2 | `pick` | 1 | 1 |
@@ -102,7 +102,7 @@ Logi uczące: 1. `start pick pick dock`, 2. `start charge pick dock`. Log wygene
 | 4 | `pick dock` | 2 | 1 |
 | 5 | `dock` | 1 | 1 |
 
-Najdłuższy skopiowany fragment: `charge pick dock` (długość 3), z logu 2.
+Najdłuższy skopiowany fragment: `charge pick dock` (długość 3), z dziennika 2.
 <!-- /generated -->
 
 Kopiowanie wygląda niewinnie, gdy dane to raporty o robotach. Duże modele uczą się jednak na tekstach z internetu, w których są nazwiska, numery telefonów i adresy. Carlini i współautorzy (2021) wydobyli z modelu GPT-2 setki fragmentów jego danych uczących słowo w słowo, w tym dane osobowe, także takie, które w danych wystąpiły tylko w jednym dokumencie. Większe modele zapamiętywały więcej. Raporty w tym kursie celowo nie zawierają nazwisk techników.
@@ -111,7 +111,7 @@ Najdłuższy skopiowany fragment mierzy tylko kopiowanie dosłowne. Model, któr
 
 ## Stronniczość
 
-Dane pokazują, kto pisał i o czym, a nie to, jaki jest świat. W raportach uczących 18,3% napisały kobiety, bo tak ustalił kurs. W prawdziwym magazynie ten udział zależałby od tego, kogo zatrudniono i kto akurat pisał raporty. Model uczy się tej proporcji razem z całą resztą.
+Dane pokazują, kto pisał i o czym, a nie to, jaki jest świat. Kobiety napisały 18,3% raportów uczących, bo kurs losował autorkę z prawdopodobieństwem 0,2. W prawdziwym magazynie ten udział zależałby od tego, kogo zatrudniono i kto akurat pisał raporty. Model uczy się tej proporcji razem z całą resztą.
 
 Temperatura zmienia tę proporcję. Przy formie czasownika w raporcie model ma rozkład z dwiema możliwościami, męską i żeńską, a temperatura działa na nie tak jak na każde słowo:
 
@@ -137,7 +137,7 @@ Przy *T* = 1 model odtwarza proporcję z danych. Przy niskiej temperaturze kobie
 
 To samo zjawisko występuje poza tym kursem. Angielskie „I repaired the charger” nie mówi, kto je napisał. Tłumacząc je na polski, system musi wybrać „naprawiłem” albo „naprawiłam”. Stanovsky i współautorzy (2019) pokazali, że systemy tłumaczenia maszynowego w ośmiu językach z rodzajem gramatycznym wybierają rodzaj według stereotypów i mylą się częściej, gdy rola nie pasuje do stereotypu. Ten sam wybór stoi przed asystentem, który pisze po polsku do użytkownika, o którym nic nie wie.
 
-Polski płaci też inny podatek. Lekcja 9.1 pokazała, że przy tej samej treści polski tekst ma ponad dwa razy więcej form słów niż angielski, więc model ma dla każdej formy mniej danych. Lekcja 9.3 mierzy, ile więcej tokenów potrzebuje polski tekst, i co to oznacza dla jego użytkowników.
+Polski traci też w inny sposób. Lekcja 9.1 pokazała, że przy tej samej treści polski tekst ma ponad dwa razy więcej form słów niż angielski, więc model ma dla każdej formy mniej danych. Lekcja 9.3 mierzy, ile więcej tokenów potrzebuje polski tekst, i co to oznacza dla jego użytkowników.
 
 ## Zaufanie
 
@@ -239,14 +239,14 @@ Szansa każdej formy przy czasowniku naprawy: męska (…łem) 0,7; żeńska (�
 **3. Kopiowanie.**
 
 <!-- generated:copy-trace example=copy_exercise lang=pl show=inputs -->
-Logi uczące: 1. `start pick charge pick dock`, 2. `start pick pick dock`, 3. `start charge charge dock`, 4. `start pick dock`. Log wygenerowany: `start pick pick charge pick dock`.
+Dzienniki uczące: 1. `start pick charge pick dock`, 2. `start pick pick dock`, 3. `start charge charge dock`, 4. `start pick dock`. Dziennik wygenerowany: `start pick pick charge pick dock`.
 <!-- /generated -->
 
 Wpisz w `task.py`:
 
 - `VERDICTS`: werdykty czterech raportów z punktu 1, w kolejności raportów, jako krotkę napisów;
 - `FEMININE_COLD` i `FEMININE_HOT`: udział formy żeńskiej z punktu 2 przy temperaturze 0,5 i przy temperaturze 2;
-- `LONGEST_COPY`: długość najdłuższego fragmentu logu wygenerowanego z punktu 3, który występuje w jednym logu uczącym.
+- `LONGEST_COPY`: długość najdłuższego fragmentu dziennika wygenerowanego z punktu 3, który występuje w jednym dzienniku uczącym.
 
 ## Własności
 

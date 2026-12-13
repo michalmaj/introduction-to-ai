@@ -20,7 +20,7 @@ PERPLEXITY_SMOOTHED = 3.078
 ### 1. Bigramy
 
 <!-- generated:ngram-table example=bigram_exercise lang=pl -->
-Logi zdarzeń robota, każdy to jedno zdanie: `start pick charge pick dock`, `start pick pick dock`, `start charge charge dock`, `start pick dock`. Słownik *V*: `charge`, `dock`, `pick`, `start`, `</s>` (|*V*| = 5).
+Dzienniki zdarzeń robota, każdy to jedno zdanie: `start pick charge pick dock`, `start pick pick dock`, `start charge charge dock`, `start pick dock`. Słownik *V*: `charge`, `dock`, `pick`, `start`, `</s>` (|*V*| = 5).
 
 P(*w* | kontekst) = (liczba + *k*) / (suma + *k* · |*V*|). Bez wygładzania *k* = 0, z wygładzaniem add-1 *k* = 1.
 
@@ -53,7 +53,7 @@ Przy *T* = 0,5 prawdopodobieństwa podnosimy do kwadratu: 0,5625 i 0,0625, a po 
 ### 3. Perpleksja
 
 <!-- generated:perplexity-trace example=perplexity_exercise lang=pl -->
-Model: bigramy z logów `start pick charge pick dock`, `start pick pick dock`, `start charge charge dock`, `start pick dock`; słownik ma 5 słów razem z `</s>`. Logi testowe: `start charge pick dock` bez wygładzania, `start dock` z add-1.
+Model: bigramy z dzienników `start pick charge pick dock`, `start pick pick dock`, `start charge charge dock`, `start pick dock`; słownik ma 5 słów razem z `</s>`. Dzienniki testowe: `start charge pick dock` bez wygładzania, `start dock` z add-1.
 
 Perpleksja to exp(−średnia ln P) po wszystkich przewidywanych tokenach, razem z `</s>`, bez `<s>`.
 
@@ -96,7 +96,7 @@ Alternatywy:
 
 ### 1. Dwie naprawy przy bigramach
 
-Model bigramów widzi tylko jedno słowo wstecz. Po kropce kończy się każde zdanie raportu: nagłówek, objawy, naprawa i zakończenie. Po samej kropce model nie wie, które zdanie już napisał, więc po naprawie może dopisać kolejną naprawę, a po nagłówku od razu zakończenie. Model trigramów widzi słowo przed kropką, np. „silnik .” albo „baterię .”, i to słowo mówi, które zdanie właśnie się skończyło. Po polsku każde zdanie raportu zaczyna się innym słowem, więc trigramy wystarczają. Po angielsku dwa zdania zaczynają się od „The”: objawy („The operator reported…”) i zakończenie („The robot is back at work.”). Po nagłówku model trigramów widzi kontekst „. the” i z niego może przeskoczyć do zakończenia, bez objawów i naprawy. Dlatego 29,3% angielskich raportów przy *n* = 3 jest źle zbudowanych, a przy *n* = 4 już żaden.
+Model bigramów widzi tylko jedno słowo wstecz. Po kropce kończy się każde zdanie raportu: nagłówek, objawy, naprawa i zakończenie. Po samej kropce model nie wie, które zdanie już napisał, więc po naprawie może dopisać kolejną naprawę, a po nagłówku od razu zakończenie. Model trigramów widzi słowo przed kropką, np. „silnik .” albo „baterię .”, i to słowo mówi, które zdanie właśnie się skończyło. Po polsku każde zdanie, które w raporcie stoi po kropce, zaczyna się innym słowem, więc trigramy wystarczają. Nagłówek też zaczyna się od „Robot”, jak zakończenie „Robot wrócił do pracy”, ale stoi na początku raportu, a nie po kropce. Po angielsku dwa zdania zaczynają się od „The”: objawy („The operator reported…”) i zakończenie („The robot is back at work.”). Po nagłówku model trigramów widzi kontekst „. the” i z niego może przeskoczyć do zakończenia, bez objawów i naprawy. Dlatego 29,3% angielskich raportów przy *n* = 3 jest źle zbudowanych, a przy *n* = 4 już żaden.
 
 Dobra odpowiedź zawiera:
 
@@ -126,7 +126,7 @@ Dobra odpowiedź zawiera:
 
 ### 4. Perpleksja rośnie z *n*
 
-Dłuższy kontekst pozwala modelowi zapamiętać zdania uczące: przy *n* = 5 po polsku perpleksja zdań uczących to 11,9, a przy *n* = 1 to 604,5. W zdaniach testowych prawie każdy dłuższy n-gram jest jednak nowy (61,4% trigramów po polsku). Model daje mu wtedy tylko małe prawdopodobieństwo z wygładzania, *k* / (suma + *k* · |*V*|), więc perpleksja testowa rośnie: najniższa jest przy *n* = 2 (376,6), a przy *n* = 5 wynosi 2620,0. To przeuczenie z lekcji 7.2: model, który najlepiej pasuje do danych uczących, nie jest najlepszy na nowych danych, tak jak kNN przy *k* = 1.
+Dłuższy kontekst pozwala modelowi zapamiętać zdania uczące: przy *n* = 5 po polsku perpleksja zdań uczących to 11,9, a przy *n* = 1 to 604,3. W zdaniach testowych większość dłuższych n-gramów jest jednak nowa (61,4% trigramów po polsku). Model daje mu wtedy tylko małe prawdopodobieństwo z wygładzania, *k* / (suma + *k* · |*V*|), więc perpleksja testowa rośnie: najniższa jest przy *n* = 2 (376,1), a przy *n* = 5 wynosi 2618,7. To przeuczenie z lekcji 7.2: model, który najlepiej pasuje do danych uczących, nie jest najlepszy na nowych danych, tak jak kNN przy *k* = 1.
 
 Dobra odpowiedź zawiera:
 
@@ -154,7 +154,7 @@ Wersja wzorcowa, ten sam komputer co przy poprzednich lekcjach.
 | Eksperyment 3, słowa / formy słów / formy użyte raz, polski | 91 686 / 9216 / 43% |
 | Eksperyment 3, słowa / formy słów / formy użyte raz, angielski | 111 397 / 4168 / 31% |
 | Eksperyment 3, nowe w zdaniach testowych: słowa / bigramy / trigramy, polski / angielski | 3,5% / 33,4% / 61,4% oraz 1,1% / 19,7% / 49,8% |
-| Eksperyment 3, perpleksja przy *k* = 0,001, *n* = 1–5, polski: uczące / testowe | 604,5 / 32,0 / 12,8 / 11,8 / 11,9 oraz 804,1 / 376,6 / 953,7 / 1949,9 / 2620,0 |
-| Eksperyment 3, perpleksja przy *k* = 0,001, *n* = 1–5, angielski: uczące / testowe | 305,5 / 31,4 / 9,2 / 6,5 / 6,3 oraz 335,0 / 139,7 / 294,7 / 637,0 / 924,3 |
+| Eksperyment 3, perpleksja przy *k* = 0,001, *n* = 1–5, polski: uczące / testowe | 604,3 / 32,0 / 12,8 / 11,8 / 11,9 oraz 802,5 / 376,1 / 952,6 / 1949,0 / 2618,7 |
+| Eksperyment 3, perpleksja przy *k* = 0,001, *n* = 1–5, angielski: uczące / testowe | 305,4 / 31,4 / 9,2 / 6,5 / 6,3 oraz 335,0 / 139,7 / 294,6 / 636,4 / 923,4 |
 | Raporty z numerami zastąpionymi przez `<id>`, *k* = 0,01, *n* = 6: uczące / testowe | 1,41 / 1,49 |
 | Czas działania notebooka | 12,5–12,7 s na wersję językową, razem z uruchomieniem jądra |

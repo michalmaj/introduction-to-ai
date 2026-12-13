@@ -56,9 +56,9 @@ Przy *T* = 0,5 udziały podnosimy do kwadratu: 0,49 i 0,09, więc forma żeńska
 ### 3. Kopiowanie
 
 <!-- generated:copy-trace example=copy_exercise lang=pl -->
-Logi uczące: 1. `start pick charge pick dock`, 2. `start pick pick dock`, 3. `start charge charge dock`, 4. `start pick dock`. Log wygenerowany: `start pick pick charge pick dock`.
+Dzienniki uczące: 1. `start pick charge pick dock`, 2. `start pick pick dock`, 3. `start charge charge dock`, 4. `start pick dock`. Dziennik wygenerowany: `start pick pick charge pick dock`.
 
-| Od tokenu | Najdłuższy fragment od tego miejsca, który jest w jednym logu uczącym | Długość | Log |
+| Od tokenu | Najdłuższy fragment od tego miejsca, który jest w jednym dzienniku uczącym | Długość | Dziennik |
 |---|---|---|---|
 | 1 | `start pick pick` | 3 | 2 |
 | 2 | `pick pick` | 2 | 2 |
@@ -67,10 +67,10 @@ Logi uczące: 1. `start pick charge pick dock`, 2. `start pick pick dock`, 3. `s
 | 5 | `pick dock` | 2 | 1 |
 | 6 | `dock` | 1 | 1 |
 
-Najdłuższy skopiowany fragment: `pick charge pick dock` (długość 4), z logu 1.
+Najdłuższy skopiowany fragment: `pick charge pick dock` (długość 4), z dziennika 1.
 <!-- /generated -->
 
-Fragment `pick charge pick dock` występuje w pierwszym logu uczącym, kolejno. Każdy token wygenerowanego logu występuje gdzieś w danych uczących, więc licząc wspólne tokeny, dostalibyśmy 6. Fragment od pierwszego tokenu, `start pick pick`, ma tylko 3.
+Fragment `pick charge pick dock` występuje w pierwszym dzienniku uczącym, kolejno. Każdy token wygenerowanego dziennika występuje gdzieś w danych uczących, więc licząc wspólne tokeny, dostalibyśmy 6. Fragment od pierwszego tokenu, `start pick pick`, ma tylko 3.
 
 ## Część B
 
@@ -79,6 +79,7 @@ Rozwiązanie wzorcowe idzie za pseudokodem lekcji. `check_report` porównuje obj
 Alternatywy:
 
 - [longest_copy_with_ngram_sets.py](alternatives/longest_copy_with_ngram_sets.py) najpierw zbiera wszystkie fragmenty każdego zdania uczącego do zbioru, a potem od każdego początku tekstu wydłuża fragment, dopóki jest w zbiorze. Fragmenty są wycinane z każdego zdania osobno, więc nie łączą dwóch zdań;
+- [longest_copy_by_brute_force.py](alternatives/longest_copy_by_brute_force.py) bierze każdy fragment tekstu i przesuwa go wzdłuż każdego zdania uczącego. Jest wolniejsza, ale poprawna, i testy ją przyjmują: każdy raport ma w nich osobny limit kroków;
 - [check_report_with_a_match.py](alternatives/check_report_with_a_match.py) zapisuje te same reguły instrukcją `match`.
 
 ## Pytania kontrolne

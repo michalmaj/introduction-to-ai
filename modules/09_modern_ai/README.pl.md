@@ -2,7 +2,7 @@
 
 # Moduł 9 — Współczesna AI i odpowiedzialność
 
-Duże modele językowe piszą teksty, odpowiadają na pytania i tłumaczą. W tym kursie poznałeś już wszystkie składniki, z których są zbudowane: prawdopodobieństwa warunkowe (moduł 6), uczenie z danych i sieci neuronowe (moduł 7) oraz dostrajanie nagrodą (moduł 8). Ten moduł składa je w model językowy, który napiszesz sam: model n-gramowy uczony na raportach serwisowych robotów i na tekstach lekcji tego kursu. Potem pyta, co taki model wie, a czego nie. Jak często pisze płynnie, pewnie i nieprawdziwie? Co kopiuje z danych? Jak wzmacnia nierówności, które w danych już były? Na końcu pyta o ludzi: kto odpowiada za odpowiedź systemu i gdzie przy pracy z nim musi zostać człowiek.
+Duże modele językowe piszą teksty, odpowiadają na pytania i tłumaczą. Wszystkie składniki, z których są zbudowane, pojawiły się już w tym kursie: prawdopodobieństwa warunkowe (moduł 6), uczenie z danych i sieci neuronowe (moduł 7) oraz dostrajanie nagrodą (moduł 8). Ten moduł składa je w model językowy, który napiszesz sam: model n-gramowy uczony na raportach serwisowych robotów i na tekstach lekcji tego kursu. Potem pyta, co taki model wie, a czego nie. Jak często pisze płynnie, pewnie i nieprawdziwie? Co kopiuje z danych? Jak wzmacnia nierówności, które w danych już były? Na końcu pyta o ludzi: kto odpowiada za odpowiedź systemu i gdzie przy pracy z nim musi zostać człowiek.
 
 ## Cele modułu
 
@@ -31,7 +31,7 @@ Lekcje opcjonalne, po lekcji 9.2, są w przygotowaniu:
 ## Świat modułu
 
 - **Rejestr serwisu** (lekcje 9.1 i 9.2): 3000 robotów z lekcji 6.6, każdy z objawami i właściwą naprawą. W pakiecie kursu to `introai.language.reports.service_register()`.
-- **Raporty serwisowe** (lekcje 9.1 i 9.2): 595 raportów uczących i 304 testowe w `data/reports/`, po polsku i po angielsku. Wygenerował je kurs z rejestru, z szablonów. Udział raportów pisanych przez kobiety ustalił kurs (każdy raport losuje autorkę z prawdopodobieństwem 0,2). Raporty nie są prawdziwymi dokumentami i nie zawierają nazwisk.
+- **Raporty serwisowe** (lekcje 9.1 i 9.2): 595 raportów uczących i 304 testowe w `data/reports/`, po polsku i po angielsku. Wygenerował je kurs z rejestru, z szablonów. Udział raportów pisanych przez kobiety ustalił kurs: przy każdym raporcie losował płeć autora, kobietę z prawdopodobieństwem 0,2. Raporty nie są prawdziwymi dokumentami i nie zawierają nazwisk.
 - **Teksty lekcji kursu** (lekcja 9.1): zamrożone teksty lekcji modułów 0–8 w `data/texts/`, ok. 9000 zdań w każdym języku, o tej samej treści po polsku i po angielsku. Nagłówek plików podaje wersję, z której pochodzą, i zasady czyszczenia.
 - **Dzienniki zdarzeń robota** (przykłady do liczenia ręcznie): krótkie ciągi zdarzeń `start`, `pick`, `charge` i `dock`.
 

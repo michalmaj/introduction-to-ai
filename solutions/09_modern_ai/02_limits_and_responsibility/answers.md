@@ -79,6 +79,7 @@ The reference solution follows the lesson's pseudocode. `check_report` compares 
 Alternatives:
 
 - [longest_copy_with_ngram_sets.py](alternatives/longest_copy_with_ngram_sets.py) first collects every run of every training sentence into a set, then from each start of the text extends the run while it is in the set. Runs are cut from each sentence separately, so they never join two sentences;
+- [longest_copy_by_brute_force.py](alternatives/longest_copy_by_brute_force.py) takes every run of the text and slides it along every training sentence. It is slower but correct, and the tests accept it: each report gets its own step limit there;
 - [check_report_with_a_match.py](alternatives/check_report_with_a_match.py) writes the same rules as a `match` statement.
 
 ## Review questions

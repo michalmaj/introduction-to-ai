@@ -10,7 +10,7 @@ def render(kind, **params):
 
 
 NGRAM_WORKED_PL = """\
-Logi zdarzeń robota, każdy to jedno zdanie: `start pick pick dock`, \
+Dzienniki zdarzeń robota, każdy to jedno zdanie: `start pick pick dock`, \
 `start charge pick dock`, `start pick dock`. Słownik *V*: `charge`, `dock`, `pick`, \
 `start`, `</s>` (|*V*| = 5).
 
@@ -65,8 +65,8 @@ Raise each *p* to the power 1/*T*, then divide by the sum, so that the results a
 feminine ≈ 0.3333 |"""
 
 PERPLEXITY_WORKED_PL = """\
-Model: bigramy z logów `start pick pick dock`, `start charge pick dock`, `start pick dock`; \
-słownik ma 5 słów razem z `</s>`. Logi testowe: `start pick dock` bez wygładzania, \
+Model: bigramy z dzienników `start pick pick dock`, `start charge pick dock`, `start pick dock`; \
+słownik ma 5 słów razem z `</s>`. Dzienniki testowe: `start pick dock` bez wygładzania, \
 `start dock` bez wygładzania, `start dock` z add-1.
 
 Perpleksja to exp(−średnia ln P) po wszystkich przewidywanych tokenach, razem z `</s>`, \
@@ -140,11 +140,11 @@ Facts read from the reports:
 | 4 | r-0103 | `charging_slow`, `robot_slow` | `wait` |"""
 
 COPY_WORKED_PL = """\
-Logi uczące: 1. `start pick pick dock`, 2. `start charge pick dock`. Log wygenerowany: \
+Dzienniki uczące: 1. `start pick pick dock`, 2. `start charge pick dock`. Dziennik wygenerowany: \
 `start pick charge pick dock`.
 
-| Od tokenu | Najdłuższy fragment od tego miejsca, który jest w jednym logu uczącym | Długość \
-| Log |
+| Od tokenu | Najdłuższy fragment od tego miejsca, który jest w jednym dzienniku uczącym | Długość \
+| Dziennik |
 |---|---|---|---|
 | 1 | `start pick` | 2 | 1 |
 | 2 | `pick` | 1 | 1 |
@@ -152,7 +152,7 @@ Logi uczące: 1. `start pick pick dock`, 2. `start charge pick dock`. Log wygene
 | 4 | `pick dock` | 2 | 1 |
 | 5 | `dock` | 1 | 1 |
 
-Najdłuższy skopiowany fragment: `charge pick dock` (długość 3), z logu 2."""
+Najdłuższy skopiowany fragment: `charge pick dock` (długość 3), z dziennika 2."""
 
 COPY_EXERCISE_EN_INPUTS = """\
 Training logs: 1. `start pick charge pick dock`, 2. `start pick pick dock`, \

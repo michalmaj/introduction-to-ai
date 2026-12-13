@@ -24,7 +24,7 @@ Serwis magazynu prowadzi rejestr napraw. Przy każdym robocie zapisuje objawy, k
 
 W archiwum jest 595 takich raportów. Czy program, który je przeczytał, potrafi napisać kolejny? Co musiałby w tym celu wiedzieć?
 
-**Skąd są raporty.** Raporty w tym kursie nie są prawdziwymi dokumentami. Wygenerował je sam kurs z rejestru lekcji 6.6. Jest w nim 3000 robotów wylosowanych z sieci diagnostyki z lekcji 6.2: każdy ma objawy (czerwona lampka baterii, wolne ładowanie, wolna jazda, gorący silnik) i właściwą naprawę z lekcji 6.3. Każdy robot z co najmniej jednym objawem dostał raport złożony z szablonów: jeden z trzech sposobów opisu objawów, zdanie o naprawie i jedno z trzech zakończeń. Pierwsze 2000 robotów daje 595 raportów uczących, a kolejne 1000 daje 304 raporty testowe. Raporty nie podają żadnych nazwisk. Technik pisze w pierwszej osobie, więc po polsku forma czasownika zdradza, czy raport napisała kobieta („wymieniłam”), czy mężczyzna („wymieniłem”). Udział raportów pisanych przez kobiety ustalił kurs: każdy raport losuje autorkę z prawdopodobieństwem 0,2, a w raportach uczących wyszło 18,3%. Lekcja 9.2 wraca do tego wyboru. Każdy raport ma też wersję angielską o tej samej treści.
+**Skąd są raporty.** Raporty w tym kursie nie są prawdziwymi dokumentami. Wygenerował je sam kurs z rejestru lekcji 6.6. Jest w nim 3000 robotów wylosowanych z sieci diagnostyki z lekcji 6.2: każdy ma objawy (czerwona lampka baterii, wolne ładowanie, wolna jazda, gorący silnik) i właściwą naprawę z lekcji 6.3. Każdy robot z co najmniej jednym objawem dostał raport złożony z szablonów: jeden z trzech sposobów opisu objawów, zdanie o naprawie i jedno z trzech zakończeń. Pierwsze 2000 robotów daje 595 raportów uczących, a kolejne 1000 daje 304 raporty testowe. Raporty nie podają żadnych nazwisk. Technik pisze w pierwszej osobie, więc po polsku forma czasownika zdradza, czy raport napisała kobieta („wymieniłam”), czy mężczyzna („wymieniłem”). Udział raportów pisanych przez kobiety ustalił kurs: przy każdym raporcie losował płeć autora, kobietę z prawdopodobieństwem 0,2, a mężczyznę z prawdopodobieństwem 0,8. Kobiety napisały 18,3% raportów uczących. Lekcja 9.2 wraca do tego wyboru. Każdy raport ma też wersję angielską o tej samej treści.
 
 Żeby nie zależeć od szablonów kursu, druga część eksperymentów używa prawdziwego tekstu: zamrożonych tekstów lekcji 0–8 tego kursu, po polsku i po angielsku.
 
@@ -53,7 +53,7 @@ $$P(w \mid c) = \frac{\mathrm{liczba}(c, w)}{\mathrm{liczba}(c)}.$$
 Najmniejsze przykłady w tej lekcji to dzienniki zdarzeń robota. Każdy dziennik to jedno „zdanie” ze zdarzeniami `start`, `pick` (pobranie paczki), `charge` (ładowanie) i `dock` (powrót do doku):
 
 <!-- generated:ngram-table example=bigram_worked lang=pl -->
-Logi zdarzeń robota, każdy to jedno zdanie: `start pick pick dock`, `start charge pick dock`, `start pick dock`. Słownik *V*: `charge`, `dock`, `pick`, `start`, `</s>` (|*V*| = 5).
+Dzienniki zdarzeń robota, każdy to jedno zdanie: `start pick pick dock`, `start charge pick dock`, `start pick dock`. Słownik *V*: `charge`, `dock`, `pick`, `start`, `</s>` (|*V*| = 5).
 
 P(*w* | kontekst) = (liczba + *k*) / (suma + *k* · |*V*|). Bez wygładzania *k* = 0, z wygładzaniem add-1 *k* = 1.
 
@@ -115,7 +115,7 @@ gdzie suma idzie po wszystkich przewidywanych tokenach tekstu testowego, razem z
 Perpleksję czyta się jako **średnią liczbę równie prawdopodobnych możliwości**, spośród których model wybiera kolejne słowo. Model, który każdemu słowu słownika daje tę samą szansę 1/|*V*|, ma perpleksję |*V*|. Model, który zawsze zgaduje bezbłędnie, ma perpleksję 1. Im niższa, tym lepiej.
 
 <!-- generated:perplexity-trace example=perplexity_worked lang=pl -->
-Model: bigramy z logów `start pick pick dock`, `start charge pick dock`, `start pick dock`; słownik ma 5 słów razem z `</s>`. Logi testowe: `start pick dock` bez wygładzania, `start dock` bez wygładzania, `start dock` z add-1.
+Model: bigramy z dzienników `start pick pick dock`, `start charge pick dock`, `start pick dock`; słownik ma 5 słów razem z `</s>`. Dzienniki testowe: `start pick dock` bez wygładzania, `start dock` bez wygładzania, `start dock` z add-1.
 
 Perpleksja to exp(−średnia ln P) po wszystkich przewidywanych tokenach, razem z `</s>`, bez `<s>`.
 
@@ -156,14 +156,16 @@ Jeden token o prawdopodobieństwie 0 daje perpleksję nieskończoną. Dlatego na
 
 | *n* | 1 | 2 | 3 | 4 | 5 |
 |---|---|---|---|---|---|
-| polski, zdania uczące | 604,5 | 32,0 | 12,8 | 11,8 | 11,9 |
-| polski, zdania testowe | 804,1 | 376,6 | 953,7 | 1949,9 | 2620,0 |
-| angielski, zdania uczące | 305,5 | 31,4 | 9,2 | 6,5 | 6,3 |
-| angielski, zdania testowe | 335,0 | 139,7 | 294,7 | 637,0 | 924,3 |
+| polski, zdania uczące | 604,3 | 32,0 | 12,8 | 11,8 | 11,9 |
+| polski, zdania testowe | 802,5 | 376,1 | 952,6 | 1949,0 | 2618,7 |
+| angielski, zdania uczące | 305,4 | 31,4 | 9,2 | 6,5 | 6,3 |
+| angielski, zdania testowe | 335,0 | 139,7 | 294,6 | 636,4 | 923,4 |
 
-Na zdaniach uczących perpleksja spada wraz z *n*. Na testowych najniższa jest przy *n* = 2, a potem rośnie. Model z długim kontekstem pamięta zdania uczące, ale w nowym zdaniu prawie każdy trójwyraz jest dla niego nowy: po polsku 61,4% trigramów zdań testowych nie wystąpiło w zdaniach uczących. To przeuczenie z lekcji 7.2.
+Na zdaniach uczących perpleksja spada wraz z *n* aż do *n* = 4, a dalej prawie się nie zmienia. Na testowych najniższa jest przy *n* = 2, a potem rośnie. Model z długim kontekstem pamięta zdania uczące, ale w nowym zdaniu większość trójwyrazów jest dla niego nowa: po polsku 61,4% trigramów zdań testowych nie wystąpiło w zdaniach uczących. To przeuczenie z lekcji 7.2.
 
-Polski ma wyższą perpleksję niż angielski przy tej samej treści. Polski tekst kursu ma 91 686 słów i 9216 różnych form słów, a angielski 111 397 słów i tylko 4168 form. Przez odmianę jedno słowo ma po polsku wiele form („robot”, „robota”, „robotowi”, „robotem”), a każdą forma model liczy osobno. Po polsku 33,4% bigramów zdań testowych nie wystąpiło w zdaniach uczących, a po angielsku 19,7%. Lekcja 9.3 pokazuje, jak tokenizacja na części słów zmniejsza ten problem i co kosztuje.
+Wybór *k* też ma znaczenie. Przy *k* = 0,01 i ok. 9000 słów w słowniku każdy kontekst dostaje *k* · |*V*| ≈ 92 wyimaginowane wystąpienia. W rzadkich kontekstach przeważają one nad prawdziwymi, więc krzywa zdań uczących przestaje spadać już po *n* = 2. Eksperyment 4 pozwala to sprawdzić.
+
+Polski ma wyższą perpleksję niż angielski przy tej samej treści. Polski tekst kursu ma 91 686 słów i 9216 różnych form słów, a angielski 111 397 słów i tylko 4168 form. Przez odmianę jedno słowo ma po polsku wiele form („robot”, „robota”, „robotowi”, „robotem”), a model liczy każdą formę osobno. Po polsku 33,4% bigramów zdań testowych nie wystąpiło w zdaniach uczących, a po angielsku 19,7%. Lekcja 9.3 pokazuje, jak tokenizacja na części słów zmniejsza ten problem i co kosztuje.
 
 Na raportach serwisowych tego nie widać. Raporty powstały z kilku szablonów, więc gdy numer robota zastąpimy jednym tokenem `<id>`, trigram z raportu testowego prawie zawsze wystąpił już w raportach uczących. Nawet przy *n* = 6 perpleksja to 1,41 na raportach uczących i 1,49 na testowych. Dlatego przeuczenie mierzymy na prawdziwym tekście.
 
@@ -184,7 +186,7 @@ flowchart LR
 - **Sieć zamiast tabeli.** Tabela zliczeń traktuje każdy kontekst osobno. Wie, co było po „wymieniłem baterię”, ale nic z tego nie przenosi na „wymieniłam baterię”. Bengio i współautorzy (2003) zastąpili tabelę siecią neuronową, taką jak w lekcji 7.3. Każde słowo dostaje w niej wektor liczb, a słowa używane w podobnych kontekstach dostają podobne wektory. To, czego sieć nauczy się o jednym kontekście, przenosi się wtedy na podobne konteksty, także takie, których w danych nie było.
 - **Uwaga i Transformer.** Model n-gramowy widzi tylko *n* − 1 ostatnich tokenów, a zwiększanie *n* kończy się przeuczeniem. Architektura **Transformer** (Vaswani i in., 2017) zastępuje stały kontekst **uwagą** (*attention*): przy każdym tokenie sieć sama ustala, na które wcześniejsze tokeny tekstu patrzeć i z jaką wagą. Kontekst może mieć wtedy tysiące tokenów.
 - **Ogrom danych.** Duży model uczy się przewidywać następny token na ogromnych zbiorach tekstu. Minimalizuje przy tym średnią z −ln *P* następnego tokenu, czyli logarytm perpleksji. Twoja miara jakości jest więc jego celem uczenia.
-- **Dostrajanie nagrodą.** Model, który tylko kontynuuje tekst, nie odpowiada na pytania tak, jak chce użytkownik. Ouyang i współautorzy (2022) dostrajali go więc w dwóch krokach. Najpierw na przykładach dobrych odpowiedzi napisanych przez ludzi. Potem ludzie oceniali kilka odpowiedzi modelu, osobna sieć uczyła się z tych ocen przewidywać nagrodę, a model był dostrajany uczeniem ze wzmocnieniem, żeby tę nagrodę zwiększać. To lekcja 8.4 w praktyce: model optymalizuje nagrodę, którą zaprojektowali ludzie, a nie to, czego naprawdę chcieli.
+- **Dostrajanie nagrodą.** Model, który tylko kontynuuje tekst, nie odpowiada na pytania tak, jak chce użytkownik. Ouyang i współautorzy (2022) dostrajali go więc w dwóch krokach. Najpierw na przykładach dobrych odpowiedzi napisanych przez ludzi. Potem ludzie oceniali kilka odpowiedzi modelu, osobna sieć uczyła się z tych ocen przewidywać nagrodę, a model był dostrajany uczeniem ze wzmocnieniem, żeby tę nagrodę zwiększać. To lekcja 8.4 w praktyce: model optymalizuje nagrodę wyuczoną z ocen ludzi, a nie to, czego ludzie naprawdę chcieli.
 
 Co zostaje takie samo? Model wciąż przewiduje następny token na podstawie danych, wciąż losuje z temperaturą i wciąż wie tylko to, co dało się odczytać z tekstu. Lekcja 9.2 pokazuje, co z tego wynika.
 
@@ -255,7 +257,7 @@ Przykłady rozwiązane są w tekście wyżej: bigramy z wygładzaniem i bez, tem
 **1. Bigramy.** Inne dzienniki zdarzeń:
 
 <!-- generated:ngram-table example=bigram_exercise lang=pl show=inputs -->
-Logi zdarzeń robota, każdy to jedno zdanie: `start pick charge pick dock`, `start pick pick dock`, `start charge charge dock`, `start pick dock`. Słownik *V*: `charge`, `dock`, `pick`, `start`, `</s>` (|*V*| = 5).
+Dzienniki zdarzeń robota, każdy to jedno zdanie: `start pick charge pick dock`, `start pick pick dock`, `start charge charge dock`, `start pick dock`. Słownik *V*: `charge`, `dock`, `pick`, `start`, `</s>` (|*V*| = 5).
 <!-- /generated -->
 
 **2. Temperatura.**
@@ -267,7 +269,7 @@ Rozkład następnego zdarzenia po `start`: `pick` 0,75; `charge` 0,25. Temperatu
 **3. Perpleksja.**
 
 <!-- generated:perplexity-trace example=perplexity_exercise lang=pl show=inputs -->
-Model: bigramy z logów `start pick charge pick dock`, `start pick pick dock`, `start charge charge dock`, `start pick dock`; słownik ma 5 słów razem z `</s>`. Logi testowe: `start charge pick dock` bez wygładzania, `start dock` z add-1.
+Model: bigramy z dzienników `start pick charge pick dock`, `start pick pick dock`, `start charge charge dock`, `start pick dock`; słownik ma 5 słów razem z `</s>`. Dzienniki testowe: `start charge pick dock` bez wygładzania, `start dock` z add-1.
 <!-- /generated -->
 
 Wpisz w `task.py`:
@@ -291,7 +293,7 @@ Wpisz w `task.py`:
 
 ## Częste błędy
 
-1. **Bez END.** `ngram_counts` nie dopisuje END na końcu zdania. Model nie wie wtedy, kiedy skończyć, a jego rozkłady nie sumują się do 1 tam, gdzie zdanie się kończyło.
+1. **Bez END.** `ngram_counts` nie dopisuje END na końcu zdania. Model nigdy nie przewiduje wtedy końca, więc generowanie trwa aż do `max_words`, a kontekst, który w danych stał tylko na końcu zdania, nie ma żadnego rozkładu.
 2. **Jeden START dla każdego *n*.** `ngram_counts` dopisuje z przodu jeden START zamiast *n* − 1. Przy *n* = 3 pierwsze słowo zdania ma wtedy krótszy kontekst niż pozostałe.
 3. **Wygładzanie bez słownika.** `next_word_probs` dodaje do sumy *k* zamiast *k* · |*V*|. Prawdopodobieństwa przestają się wtedy sumować do 1.
 4. **T zamiast 1/T.** `with_temperature` podnosi *p* do potęgi *T*. Niska temperatura spłaszcza wtedy rozkład, zamiast go wyostrzać.
@@ -300,6 +302,7 @@ Wpisz w `task.py`:
 7. **END w tekście.** `generate` dopisuje END do zwracanych słów, zanim przerwie pętlę.
 8. **Perpleksja bez END.** `perplexity` nie przewiduje END na końcu zdania. Model, który nie umie kończyć zdań, wygląda wtedy lepiej, niż jest.
 9. **Globalny random.** `generate` losuje funkcją `random.random()` zamiast generatorem `rng`, więc ten sam `rng` nie daje tego samego tekstu.
+10. **Logarytm zera.** `perplexity` liczy ln *p*, zanim sprawdzi, czy *p* = 0, albo najpierw zbiera wszystkie prawdopodobieństwa i dopiero na końcu szuka zera. W pierwszym przypadku `math.log(0)` zgłasza błąd, a w drugim funkcja pyta jeszcze o konteksty po zerze, których mogło nie być w danych.
 
 Testy lekcji wykrywają każdy z tych błędów.
 
@@ -367,7 +370,7 @@ Otwórz [experiments.pl.ipynb](experiments.pl.ipynb). Przed każdym eksperymente
 3. Teksty lekcji kursu: zdania z modelu trigramów, liczba form słów, nowe n-gramy i perpleksja na zdaniach uczących i testowych.
 4. Twoja kolej: inne *n*, *k*, temperatura albo początek raportu.
 
-Do dużych pomiarów notebook używa modelu `NgramModel` z pakietu. Liczy to samo co Twoje funkcje, ale szybciej, a dla kontekstu, którego nie było w danych, umie skrócić kontekst (*backoff*). Pierwsza komórka sprawdza, że daje te same zliczenia, raporty i perpleksję co Twój kod.
+Do dużych pomiarów notebook używa modelu `NgramModel` z pakietu. Liczy to samo co Twoje funkcje, ale szybciej, a dla kontekstu, którego nie było w danych, umie skrócić kontekst (*backoff*). W perpleksji tekstów kursu słowo, którego nie było w zdaniach uczących, liczy jako jedno dodatkowe słowo słownika, `<unk>`. Twoje `perplexity` zgłosiłoby dla takiego słowa błąd. Pierwsza komórka sprawdza, że model daje te same zliczenia, raporty i perpleksję co Twój kod.
 
 ## Pytania kontrolne
 

@@ -24,7 +24,7 @@ The warehouse service keeps a repair register. For each robot it records the sym
 
 The archive holds 595 such reports. Can a program that has read them write another one? What would it have to know to do so?
 
-**Where the reports come from.** The reports in this course are not real documents. The course generated them itself from the register of lesson 6.6. The register holds 3000 robots drawn from the diagnostics network of lesson 6.2: each has symptoms (a red battery light, slow charging, slow driving, a hot motor) and the right repair from lesson 6.3. Every robot with at least one symptom got a report built from templates: one of three ways to describe the symptoms, a sentence about the repair and one of three closings. The first 2000 robots give 595 training reports, and the next 1000 give 304 test reports. The reports name no people. The technician writes in the first person, so in Polish the verb form shows whether a woman ("wymieniłam", I replaced) or a man ("wymieniłem") wrote the report. The course chose the share of reports written by women: each report draws a woman as its author with probability 0.2, which came out at 18.3% of the training reports. Lesson 9.2 comes back to this choice. Every report also has a Polish version with the same content.
+**Where the reports come from.** The reports in this course are not real documents. The course generated them itself from the register of lesson 6.6. The register holds 3000 robots drawn from the diagnostics network of lesson 6.2: each has symptoms (a red battery light, slow charging, slow driving, a hot motor) and the right repair from lesson 6.3. Every robot with at least one symptom got a report built from templates: one of three ways to describe the symptoms, a sentence about the repair and one of three closings. The first 2000 robots give 595 training reports, and the next 1000 give 304 test reports. The reports name no people. The technician writes in the first person, so in Polish the verb form shows whether a woman ("wymieniłam", I replaced) or a man ("wymieniłem") wrote the report. The course chose the share of reports written by women: for each report it drew the author's gender, a woman with probability 0.2 and a man with probability 0.8. Women wrote 18.3% of the training reports. Lesson 9.2 comes back to this choice. Every report also has a Polish version with the same content.
 
 So that the experiments do not depend on the course's templates alone, their second part uses real text: a frozen copy of the course's own lesson texts of modules 0–8, in Polish and in English.
 
@@ -156,12 +156,14 @@ One token with probability 0 makes the perplexity infinite. That is why perplexi
 
 | *n* | 1 | 2 | 3 | 4 | 5 |
 |---|---|---|---|---|---|
-| Polish, training sentences | 604.5 | 32.0 | 12.8 | 11.8 | 11.9 |
-| Polish, test sentences | 804.1 | 376.6 | 953.7 | 1949.9 | 2620.0 |
-| English, training sentences | 305.5 | 31.4 | 9.2 | 6.5 | 6.3 |
-| English, test sentences | 335.0 | 139.7 | 294.7 | 637.0 | 924.3 |
+| Polish, training sentences | 604.3 | 32.0 | 12.8 | 11.8 | 11.9 |
+| Polish, test sentences | 802.5 | 376.1 | 952.6 | 1949.0 | 2618.7 |
+| English, training sentences | 305.4 | 31.4 | 9.2 | 6.5 | 6.3 |
+| English, test sentences | 335.0 | 139.7 | 294.6 | 636.4 | 923.4 |
 
-On the training sentences perplexity falls as *n* grows. On the test sentences it is lowest at *n* = 2 and then grows. A model with a long context remembers the training sentences, but in a new sentence almost every three-word sequence is new to it: in Polish, 61.4% of the trigrams of the test sentences never occurred in the training sentences. This is the overfitting of lesson 7.2.
+On the training sentences perplexity falls as *n* grows up to *n* = 4, and then hardly changes. On the test sentences it is lowest at *n* = 2 and then grows. A model with a long context remembers the training sentences, but in a new sentence most three-word sequences are new to it: in Polish, 61.4% of the trigrams of the test sentences never occurred in the training sentences. This is the overfitting of lesson 7.2.
+
+The choice of *k* matters too. At *k* = 0.01 and about 9000 words in the vocabulary, every context gets *k* · |*V*| ≈ 92 imaginary occurrences. In rare contexts they outweigh the real ones, so the training curve stops falling already after *n* = 2. Experiment 4 lets you check this.
 
 Polish has a higher perplexity than English with the same content. The Polish course text has 91,686 words and 9216 different word forms, the English one 111,397 words and only 4168 forms. Polish inflection gives one word many forms ("robot", "robota", "robotowi", "robotem"), and the model counts each form separately. In Polish 33.4% of the bigrams of the test sentences never occurred in the training sentences, in English 19.7%. Lesson 9.3 shows how tokenizing into pieces of words reduces this problem, and what it costs.
 
@@ -184,7 +186,7 @@ flowchart LR
 - **A network instead of a table.** A table of counts treats every context separately. It knows what followed "I replaced the battery" but carries nothing of it over to "I changed the battery". Bengio and colleagues (2003) replaced the table with a neural network like the one in lesson 7.3. Each word gets a vector of numbers in it, and words used in similar contexts get similar vectors. What the network learns about one context then carries over to similar contexts, including ones that never occurred in the data.
 - **Attention and the Transformer.** An n-gram model sees only the last *n* − 1 tokens, and raising *n* ends in overfitting. The **Transformer** architecture (Vaswani et al., 2017) replaces the fixed context with **attention**: at every token the network itself decides which earlier tokens of the text to look at, and with what weight. The context can then be thousands of tokens long.
 - **Huge data.** A large model learns to predict the next token on huge collections of text. In doing so it minimizes the mean of −ln *P* of the next token, which is the logarithm of perplexity. Your quality measure is its training goal.
-- **Tuning with a reward.** A model that only continues text does not answer questions the way a user wants. Ouyang and colleagues (2022) therefore tuned it in two steps. First on examples of good answers written by people. Then people ranked several answers of the model, a separate network learned to predict a reward from these rankings, and the model was tuned with reinforcement learning to increase that reward. This is lesson 8.4 in practice: the model optimizes the reward people designed, not what they really wanted.
+- **Tuning with a reward.** A model that only continues text does not answer questions the way a user wants. Ouyang and colleagues (2022) therefore tuned it in two steps. First on examples of good answers written by people. Then people ranked several answers of the model, a separate network learned to predict a reward from these rankings, and the model was tuned with reinforcement learning to increase that reward. This is lesson 8.4 in practice: the model optimizes a reward learned from people's rankings, not what people really wanted.
 
 What stays the same? The model still predicts the next token from data, still draws with a temperature, and still knows only what could be read from the text. Lesson 9.2 shows what follows from this.
 
@@ -291,7 +293,7 @@ Fill in `task.py`:
 
 ## Common mistakes
 
-1. **No END.** `ngram_counts` does not append END to the sentence. The model then does not know when to stop, and its distributions do not sum to 1 where a sentence ended.
+1. **No END.** `ngram_counts` does not append END to the sentence. The model then never predicts the end, so generation runs until `max_words`, and a context that occurred in the data only at the end of a sentence has no distribution at all.
 2. **One START for every *n*.** `ngram_counts` puts one START in front instead of *n* − 1. At *n* = 3 the first word of a sentence then has a shorter context than the others.
 3. **Smoothing without the vocabulary.** `next_word_probs` adds *k* to the total instead of *k* · |*V*|. The probabilities then no longer sum to 1.
 4. **T instead of 1/T.** `with_temperature` raises *p* to the power *T*. A low temperature then flattens the distribution instead of sharpening it.
@@ -300,6 +302,7 @@ Fill in `task.py`:
 7. **END in the text.** `generate` appends END to the words it returns before it leaves the loop.
 8. **Perplexity without END.** `perplexity` does not predict END at the end of a sentence. A model that cannot end sentences then looks better than it is.
 9. **The global random.** `generate` draws with `random.random()` instead of the generator `rng`, so the same `rng` does not give the same text.
+10. **The log of zero.** `perplexity` takes ln *p* before checking whether *p* = 0, or collects all the probabilities first and looks for a zero only at the end. In the first case `math.log(0)` raises an error, and in the second the function still asks about the contexts after the zero, which may never have occurred in the data.
 
 The lesson's tests catch each of these mistakes.
 
@@ -367,7 +370,7 @@ Open [experiments.ipynb](experiments.ipynb). Before each experiment write down y
 3. The course's lesson texts: sentences from a trigram model, the number of word forms, new n-grams and the perplexity on the training and test sentences.
 4. Your turn: another *n*, *k*, temperature or start of a report.
 
-For the large measurements the notebook uses the package's `NgramModel`. It computes the same as your functions, but faster, and for a context never seen in the data it can shorten the context (*backoff*). The first cell checks that it gives the same counts, reports and perplexity as your code.
+For the large measurements the notebook uses the package's `NgramModel`. It computes the same as your functions, but faster, and for a context never seen in the data it can shorten the context (*backoff*). In the perplexity of the course texts, a word that never occurred in the training sentences counts as one extra word of the vocabulary, `<unk>`. Your `perplexity` would raise an error for such a word. The first cell checks that the model gives the same counts, reports and perplexity as your code.
 
 ## Review questions
 

@@ -96,7 +96,7 @@ Alternatives:
 
 ### 1. Two repairs with bigrams
 
-A bigram model sees only one word back. A full stop ends every sentence of a report: the header, the symptoms, the repair and the closing. After a full stop alone the model does not know which sentence it has just written, so after the repair it may add another repair, and after the header go straight to the closing. A trigram model sees the word before the full stop, e.g. "motor ." or "battery .", and that word tells it which sentence has just ended. In Polish every sentence of a report starts with a different word, so trigrams are enough. In English two sentences start with "The": the symptoms ("The operator reported…") and the closing ("The robot is back at work."). After the header the trigram model sees the context ". the" and from there can jump to the closing, without symptoms or a repair. That is why 29.3% of the English reports are badly formed at *n* = 3, and none at *n* = 4.
+A bigram model sees only one word back. A full stop ends every sentence of a report: the header, the symptoms, the repair and the closing. After a full stop alone the model does not know which sentence it has just written, so after the repair it may add another repair, and after the header go straight to the closing. A trigram model sees the word before the full stop, e.g. "motor ." or "battery .", and that word tells it which sentence has just ended. In Polish every sentence that follows a full stop in a report starts with a different word, so trigrams are enough. The header also starts with "Robot", like the closing "Robot wrócił do pracy" (The robot is back at work), but it stands at the start of the report, not after a full stop. In English two sentences start with "The": the symptoms ("The operator reported…") and the closing ("The robot is back at work."). After the header the trigram model sees the context ". the" and from there can jump to the closing, without symptoms or a repair. That is why 29.3% of the English reports are badly formed at *n* = 3, and none at *n* = 4.
 
 A good answer includes:
 
@@ -126,7 +126,7 @@ A good answer includes:
 
 ### 4. Perplexity grows with *n*
 
-A longer context lets the model remember the training sentences: at *n* = 5 in Polish the perplexity of the training sentences is 11.9, against 604.5 at *n* = 1. In the test sentences, however, almost every longer n-gram is new (61.4% of the trigrams in Polish). The model then gives it only the small probability of smoothing, *k* / (total + *k* · |*V*|), so the test perplexity grows: it is lowest at *n* = 2 (376.6) and 2620.0 at *n* = 5. This is the overfitting of lesson 7.2: the model that fits the training data best is not the best on new data, as with kNN at *k* = 1.
+A longer context lets the model remember the training sentences: at *n* = 5 in Polish the perplexity of the training sentences is 11.9, against 604.3 at *n* = 1. In the test sentences, however, most longer n-grams are new (61.4% of the trigrams in Polish). The model then gives it only the small probability of smoothing, *k* / (total + *k* · |*V*|), so the test perplexity grows: it is lowest at *n* = 2 (376.1) and 2618.7 at *n* = 5. This is the overfitting of lesson 7.2: the model that fits the training data best is not the best on new data, as with kNN at *k* = 1.
 
 A good answer includes:
 
@@ -154,7 +154,7 @@ Reference implementation, the same computer as for the earlier lessons.
 | Experiment 3, words / word forms / forms used once, Polish | 91,686 / 9216 / 43% |
 | Experiment 3, words / word forms / forms used once, English | 111,397 / 4168 / 31% |
 | Experiment 3, new in the test sentences: words / bigrams / trigrams, Polish / English | 3.5% / 33.4% / 61.4% and 1.1% / 19.7% / 49.8% |
-| Experiment 3, perplexity at *k* = 0.001, *n* = 1–5, Polish: training / test | 604.5 / 32.0 / 12.8 / 11.8 / 11.9 and 804.1 / 376.6 / 953.7 / 1949.9 / 2620.0 |
-| Experiment 3, perplexity at *k* = 0.001, *n* = 1–5, English: training / test | 305.5 / 31.4 / 9.2 / 6.5 / 6.3 and 335.0 / 139.7 / 294.7 / 637.0 / 924.3 |
+| Experiment 3, perplexity at *k* = 0.001, *n* = 1–5, Polish: training / test | 604.3 / 32.0 / 12.8 / 11.8 / 11.9 and 802.5 / 376.1 / 952.6 / 1949.0 / 2618.7 |
+| Experiment 3, perplexity at *k* = 0.001, *n* = 1–5, English: training / test | 305.4 / 31.4 / 9.2 / 6.5 / 6.3 and 335.0 / 139.7 / 294.6 / 636.4 / 923.4 |
 | Reports with the ids replaced by `<id>`, *k* = 0.01, *n* = 6: training / test | 1.41 / 1.49 |
 | Notebook run time | 12.5–12.7 s per language version, kernel start included |

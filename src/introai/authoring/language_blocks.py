@@ -52,7 +52,7 @@ class LanguageBlockError(ValueError):
 _TEXT = {
     "pl": {
         "and": " i ",
-        "logs": "Logi zdarzeń robota, każdy to jedno zdanie: {logs}. Słownik *V*: {vocab} "
+        "logs": "Dzienniki zdarzeń robota, każdy to jedno zdanie: {logs}. Słownik *V*: {vocab} "
         "(|*V*| = {size}).",
         "formula": "P(*w* | kontekst) = (liczba + *k*) / (suma + *k* · |*V*|). Bez wygładzania "
         "*k* = 0, z wygładzaniem add-{k} *k* = {k}.",
@@ -71,8 +71,8 @@ _TEXT = {
         "power_rule": "Każde *p* podnosimy do potęgi 1/*T*, a potem dzielimy przez sumę, żeby "
         "wyniki znów sumowały się do 1.",
         "temperature_header": ["*T*", "*p*<sup>1/*T*</sup>", "Suma", "Po normalizacji"],
-        "model": "Model: bigramy z logów {logs}; słownik ma {size} słów razem z `</s>`. Logi "
-        "testowe: {tests}.",
+        "model": "Model: bigramy z dzienników {logs}; słownik ma {size} słów razem z `</s>`. "
+        "Dzienniki testowe: {tests}.",
         "plain": "bez wygładzania",
         "smoothed": "z add-{k}",
         "smoothed_title": "add-{k}",
@@ -93,15 +93,16 @@ _TEXT = {
         "no_repair": "brak naprawy, a rejestr ma jedną",
         "many_repairs": "więcej niż jedna naprawa, a rejestr ma jedną",
         "repair_differs": "naprawa inna niż w rejestrze ({repair})",
-        "copy_logs": "Logi uczące: {logs}. Log wygenerowany: {generated}.",
+        "copy_logs": "Dzienniki uczące: {logs}. Dziennik wygenerowany: {generated}.",
         "copy_header": [
             "Od tokenu",
-            "Najdłuższy fragment od tego miejsca, który jest w jednym logu uczącym",
+            "Najdłuższy fragment od tego miejsca, który jest w jednym dzienniku uczącym",
             "Długość",
-            "Log",
+            "Dziennik",
         ],  # fmt: skip
-        "copy_result": "Najdłuższy skopiowany fragment: {run} (długość {length}), z logu {log}.",
-        "copy_none": "Żaden token wygenerowanego logu nie występuje w logach uczących.",
+        "copy_result": "Najdłuższy skopiowany fragment: {run} (długość {length}), z dziennika "
+        "{log}.",
+        "copy_none": "Żaden token wygenerowanego dziennika nie występuje w dziennikach uczących.",
     },
     "en": {
         "and": " and ",

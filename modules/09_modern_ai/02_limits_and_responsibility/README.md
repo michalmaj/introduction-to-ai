@@ -113,7 +113,7 @@ The longest copied run measures only word-for-word copying. A model that rewrite
 
 ## Bias
 
-Data show who wrote and about what, not what the world is like. Women wrote 18.3% of the training reports, because the course decided so. In a real warehouse this share would depend on who was hired and who happened to write the reports. The model learns this proportion along with everything else.
+Data show who wrote and about what, not what the world is like. Women wrote 18.3% of the training reports, because the course drew a woman as the author with probability 0.2. In a real warehouse this share would depend on who was hired and who happened to write the reports. The model learns this proportion along with everything else.
 
 Temperature changes the proportion. At the verb of a report the model has a distribution with two options, the masculine and the feminine form, and temperature acts on them as on any word:
 
@@ -139,7 +139,7 @@ At *T* = 1 the model reproduces the proportion of the data. At a low temperature
 
 The same thing happens outside this course. The English "I repaired the charger" does not say who wrote it. Translating it into Polish, a system must choose "naprawiłem" or "naprawiłam". Stanovsky and colleagues (2019) showed that machine translation systems, in eight languages with grammatical gender, choose the gender by stereotype and err more often when the role does not fit the stereotype. The same choice faces an assistant that writes in Polish to a user it knows nothing about.
 
-Polish also pays another tax. Lesson 9.1 showed that with the same content Polish text has more than twice as many word forms as English, so the model has less data for each form. Lesson 9.3 measures how many more tokens Polish text needs, and what that means for its users.
+Polish loses out in another way too. Lesson 9.1 showed that with the same content Polish text has more than twice as many word forms as English, so the model has less data for each form. Lesson 9.3 measures how many more tokens Polish text needs, and what that means for its users.
 
 ## Trust
 
