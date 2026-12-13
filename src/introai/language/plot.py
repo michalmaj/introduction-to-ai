@@ -66,7 +66,7 @@ def plot_distributions(
         ax.bar(x + (k - (len(labels) - 1) / 2) * width, values, width,
                color=SERIES_COLOURS[k % len(SERIES_COLOURS)], edgecolor=SURFACE, linewidth=1.5,
                label=label)  # fmt: skip
-    ax.set_xticks(x, words)
+    ax.set_xticks(x, words, rotation=20, ha="right", rotation_mode="anchor")
     ax.set_ylabel("probability of the next word", color=INK)
     ax.set_ylim(0, 1)
     ax.grid(axis="y", color=VISITED, linewidth=0.8)
