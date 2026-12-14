@@ -127,7 +127,7 @@ function REPAIR-UTILITY(repair, faults, downtime) returns a number
 ### Limitations
 
 - **Where the utilities come from.** Someone has to set the costs of the repairs and of the downtime, and every decision depends on them (experiments 1 and 5). The shift manager, the technician and the warehouse's customer may value the same downtime very differently.
-- **Who bears the risk.** The MEU principle adds up losses and gains as if they all belonged to one agent. When a robot drives next to people, the cost of its mistake falls on someone other than whoever sets the utilities. Module 9 on responsible AI returns to this.
+- **Who bears the risk.** The MEU principle adds up losses and gains as if they all belonged to one agent. When a robot drives next to people, the cost of its mistake falls on someone other than whoever sets the utilities. [Lesson 9.2](../../09_modern_ai/02_limits_and_responsibility/README.md) on responsibility for AI systems returns to this.
 - **One decision, not a sequence.** Here the agent chooses once. The robot in the hall decides move by move, and the value of a move depends on the moves that follow. [Module 8](../../08_reinforcement_learning/README.md) deals with such decisions. Sometimes it is also better to check something first and decide afterwards. That is the value of information of the optional lesson 6.5.
 - **Probabilities from a model.** The decision is only as good as the network's tables. Experiment 4 checks how much it depends on their errors.
 

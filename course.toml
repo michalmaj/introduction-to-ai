@@ -449,7 +449,7 @@ id = "9.1"
 dir = "01_language_models"
 title = { pl = "Modele generatywne i językowe", en = "Generative and language models" }
 kind = "core"
-status = "planned"
+status = "ready"
 requires = ["6.3", "7.3"]
 
 [[module.lesson]]
@@ -457,7 +457,7 @@ id = "9.2"
 dir = "02_limits_and_responsibility"
 title = { pl = "Ograniczenia i odpowiedzialność", en = "Limits and responsibility" }
 kind = "core"
-status = "planned"
+status = "ready"
 requires = ["9.1"]
 
 [[module.lesson]]

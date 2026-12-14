@@ -1,0 +1,596 @@
+robot,author,pl,en
+r-0005,m,Robot r-0005. Objawy: wolna jazda i gorący silnik. Zmniejszyłem obciążenie robota. Do obserwacji.,Robot r-0005. Symptoms: slow driving and hot motor. I reduced the robot's load. To be watched.
+r-0006,m,Robot r-0006. Operator zgłosił wolne ładowanie. Nie stwierdziłem usterki. Do obserwacji.,Robot r-0006. The operator reported slow charging. I found no fault. To be watched.
+r-0022,m,Robot r-0022. Operator zgłosił czerwoną lampkę baterii. Nie stwierdziłem usterki. Do obserwacji.,Robot r-0022. The operator reported a red battery light. I found no fault. To be watched.
+r-0023,m,Robot r-0023. Objawy: wolna jazda. Nie stwierdziłem usterki.,Robot r-0023. Symptoms: slow driving. I found no fault.
+r-0025,f,Robot r-0025. Objawy: gorący silnik. Zmniejszyłam obciążenie robota. Robot wrócił do pracy.,Robot r-0025. Symptoms: hot motor. I reduced the robot's load. The robot is back at work.
+r-0029,m,Robot r-0029. Podczas zmiany zauważono czerwoną lampkę baterii i gorący silnik. Nie stwierdziłem usterki.,Robot r-0029. During the shift we noticed a red battery light and a hot motor. I found no fault.
+r-0035,m,Robot r-0035. Objawy: wolne ładowanie. Nie stwierdziłem usterki. Do obserwacji.,Robot r-0035. Symptoms: slow charging. I found no fault. To be watched.
+r-0043,f,Robot r-0043. Objawy: wolne ładowanie. Nie stwierdziłam usterki.,Robot r-0043. Symptoms: slow charging. I found no fault.
+r-0046,m,Robot r-0046. Operator zgłosił gorący silnik i czerwoną lampkę baterii. Nie stwierdziłem usterki. Do obserwacji.,Robot r-0046. The operator reported a hot motor and a red battery light. I found no fault. To be watched.
+r-0052,m,Robot r-0052. Podczas zmiany zauważono czerwoną lampkę baterii. Nie stwierdziłem usterki. Robot wrócił do pracy.,Robot r-0052. During the shift we noticed a red battery light. I found no fault. The robot is back at work.
+r-0055,m,Robot r-0055. Operator zgłosił czerwoną lampkę baterii. Nie stwierdziłem usterki. Do obserwacji.,Robot r-0055. The operator reported a red battery light. I found no fault. To be watched.
+r-0056,m,"Robot r-0056. Podczas zmiany zauważono gorący silnik, wolne ładowanie i wolną jazdę. Skierowałem robota na pełny przegląd. Robot wrócił do pracy.","Robot r-0056. During the shift we noticed a hot motor, slow charging and slow driving. I sent the robot for a full service. The robot is back at work."
+r-0060,f,Robot r-0060. Podczas zmiany zauważono wolną jazdę i gorący silnik. Zmniejszyłam obciążenie robota.,Robot r-0060. During the shift we noticed slow driving and a hot motor. I reduced the robot's load.
+r-0061,m,Robot r-0061. Podczas zmiany zauważono wolne ładowanie. Nie stwierdziłem usterki. Do obserwacji.,Robot r-0061. During the shift we noticed slow charging. I found no fault. To be watched.
+r-0063,m,Robot r-0063. Operator zgłosił gorący silnik. Nie stwierdziłem usterki. Robot wrócił do pracy.,Robot r-0063. The operator reported a hot motor. I found no fault. The robot is back at work.
+r-0070,m,Robot r-0070. Podczas zmiany zauważono wolną jazdę. Zmniejszyłem obciążenie robota. Robot wrócił do pracy.,Robot r-0070. During the shift we noticed slow driving. I reduced the robot's load. The robot is back at work.
+r-0077,f,Robot r-0077. Objawy: gorący silnik i wolna jazda. Zmniejszyłam obciążenie robota. Robot wrócił do pracy.,Robot r-0077. Symptoms: hot motor and slow driving. I reduced the robot's load. The robot is back at work.
+r-0079,m,Robot r-0079. Operator zgłosił wolną jazdę. Zmniejszyłem obciążenie robota. Robot wrócił do pracy.,Robot r-0079. The operator reported slow driving. I reduced the robot's load. The robot is back at work.
+r-0088,f,Robot r-0088. Operator zgłosił wolną jazdę. Nie stwierdziłam usterki.,Robot r-0088. The operator reported slow driving. I found no fault.
+r-0093,m,Robot r-0093. Objawy: wolna jazda i gorący silnik. Zmniejszyłem obciążenie robota. Do obserwacji.,Robot r-0093. Symptoms: slow driving and hot motor. I reduced the robot's load. To be watched.
+r-0097,m,Robot r-0097. Podczas zmiany zauważono wolną jazdę. Zmniejszyłem obciążenie robota. Robot wrócił do pracy.,Robot r-0097. During the shift we noticed slow driving. I reduced the robot's load. The robot is back at work.
+r-0103,m,Robot r-0103. Podczas zmiany zauważono wolną jazdę. Nie stwierdziłem usterki. Robot wrócił do pracy.,Robot r-0103. During the shift we noticed slow driving. I found no fault. The robot is back at work.
+r-0108,m,Robot r-0108. Podczas zmiany zauważono wolną jazdę. Nie stwierdziłem usterki.,Robot r-0108. During the shift we noticed slow driving. I found no fault.
+r-0114,m,Robot r-0114. Operator zgłosił wolną jazdę. Zmniejszyłem obciążenie robota. Robot wrócił do pracy.,Robot r-0114. The operator reported slow driving. I reduced the robot's load. The robot is back at work.
+r-0121,m,Robot r-0121. Operator zgłosił wolną jazdę i gorący silnik. Zmniejszyłem obciążenie robota.,Robot r-0121. The operator reported slow driving and a hot motor. I reduced the robot's load.
+r-0122,m,Robot r-0122. Objawy: gorący silnik. Nie stwierdziłem usterki. Robot wrócił do pracy.,Robot r-0122. Symptoms: hot motor. I found no fault. The robot is back at work.
+r-0126,m,Robot r-0126. Podczas zmiany zauważono gorący silnik i wolną jazdę. Zmniejszyłem obciążenie robota.,Robot r-0126. During the shift we noticed a hot motor and slow driving. I reduced the robot's load.
+r-0131,m,Robot r-0131. Objawy: wolna jazda. Nie stwierdziłem usterki. Robot wrócił do pracy.,Robot r-0131. Symptoms: slow driving. I found no fault. The robot is back at work.
+r-0133,m,Robot r-0133. Objawy: wolna jazda. Nie stwierdziłem usterki. Robot wrócił do pracy.,Robot r-0133. Symptoms: slow driving. I found no fault. The robot is back at work.
+r-0134,m,Robot r-0134. Podczas zmiany zauważono wolne ładowanie i czerwoną lampkę baterii. Wymieniłem baterię.,Robot r-0134. During the shift we noticed slow charging and a red battery light. I replaced the battery.
+r-0135,m,Robot r-0135. Podczas zmiany zauważono czerwoną lampkę baterii. Nie stwierdziłem usterki.,Robot r-0135. During the shift we noticed a red battery light. I found no fault.
+r-0139,m,"Robot r-0139. Podczas zmiany zauważono wolną jazdę, gorący silnik i wolne ładowanie. Zmniejszyłem obciążenie robota.","Robot r-0139. During the shift we noticed slow driving, a hot motor and slow charging. I reduced the robot's load."
+r-0140,m,Robot r-0140. Operator zgłosił czerwoną lampkę baterii. Nie stwierdziłem usterki.,Robot r-0140. The operator reported a red battery light. I found no fault.
+r-0141,m,Robot r-0141. Operator zgłosił czerwoną lampkę baterii. Wymieniłem baterię.,Robot r-0141. The operator reported a red battery light. I replaced the battery.
+r-0144,m,"Robot r-0144. Objawy: czerwona lampka baterii, wolna jazda i gorący silnik. Skierowałem robota na pełny przegląd. Do obserwacji.","Robot r-0144. Symptoms: red battery light, slow driving and hot motor. I sent the robot for a full service. To be watched."
+r-0148,m,Robot r-0148. Podczas zmiany zauważono czerwoną lampkę baterii i gorący silnik. Nie stwierdziłem usterki.,Robot r-0148. During the shift we noticed a red battery light and a hot motor. I found no fault.
+r-0150,m,Robot r-0150. Objawy: czerwona lampka baterii. Nie stwierdziłem usterki. Robot wrócił do pracy.,Robot r-0150. Symptoms: red battery light. I found no fault. The robot is back at work.
+r-0154,f,Robot r-0154. Operator zgłosił gorący silnik. Nie stwierdziłam usterki. Robot wrócił do pracy.,Robot r-0154. The operator reported a hot motor. I found no fault. The robot is back at work.
+r-0158,m,Robot r-0158. Objawy: czerwona lampka baterii i wolna jazda. Nie stwierdziłem usterki. Do obserwacji.,Robot r-0158. Symptoms: red battery light and slow driving. I found no fault. To be watched.
+r-0160,m,Robot r-0160. Objawy: wolna jazda. Zmniejszyłem obciążenie robota. Robot wrócił do pracy.,Robot r-0160. Symptoms: slow driving. I reduced the robot's load. The robot is back at work.
+r-0163,m,Robot r-0163. Objawy: gorący silnik i wolna jazda. Zmniejszyłem obciążenie robota.,Robot r-0163. Symptoms: hot motor and slow driving. I reduced the robot's load.
+r-0168,m,Robot r-0168. Podczas zmiany zauważono wolną jazdę. Nie stwierdziłem usterki.,Robot r-0168. During the shift we noticed slow driving. I found no fault.
+r-0169,m,Robot r-0169. Objawy: wolna jazda. Zmniejszyłem obciążenie robota. Robot wrócił do pracy.,Robot r-0169. Symptoms: slow driving. I reduced the robot's load. The robot is back at work.
+r-0170,m,Robot r-0170. Podczas zmiany zauważono wolne ładowanie. Nie stwierdziłem usterki.,Robot r-0170. During the shift we noticed slow charging. I found no fault.
+r-0172,f,Robot r-0172. Operator zgłosił gorący silnik i wolną jazdę. Zmniejszyłam obciążenie robota. Robot wrócił do pracy.,Robot r-0172. The operator reported a hot motor and slow driving. I reduced the robot's load. The robot is back at work.
+r-0173,f,Robot r-0173. Objawy: gorący silnik i wolna jazda. Nie stwierdziłam usterki. Robot wrócił do pracy.,Robot r-0173. Symptoms: hot motor and slow driving. I found no fault. The robot is back at work.
+r-0174,m,Robot r-0174. Objawy: wolna jazda i gorący silnik. Zmniejszyłem obciążenie robota.,Robot r-0174. Symptoms: slow driving and hot motor. I reduced the robot's load.
+r-0176,m,"Robot r-0176. Podczas zmiany zauważono wolne ładowanie, czerwoną lampkę baterii i wolną jazdę. Naprawiłem ładowarkę. Do obserwacji.","Robot r-0176. During the shift we noticed slow charging, a red battery light and slow driving. I repaired the charger. To be watched."
+r-0180,m,Robot r-0180. Operator zgłosił wolną jazdę. Nie stwierdziłem usterki. Robot wrócił do pracy.,Robot r-0180. The operator reported slow driving. I found no fault. The robot is back at work.
+r-0181,m,Robot r-0181. Podczas zmiany zauważono wolną jazdę. Nie stwierdziłem usterki. Do obserwacji.,Robot r-0181. During the shift we noticed slow driving. I found no fault. To be watched.
+r-0182,m,Robot r-0182. Objawy: wolne ładowanie. Nie stwierdziłem usterki. Robot wrócił do pracy.,Robot r-0182. Symptoms: slow charging. I found no fault. The robot is back at work.
+r-0183,m,Robot r-0183. Podczas zmiany zauważono wolną jazdę i czerwoną lampkę baterii. Skierowałem robota na pełny przegląd. Robot wrócił do pracy.,Robot r-0183. During the shift we noticed slow driving and a red battery light. I sent the robot for a full service. The robot is back at work.
+r-0185,m,Robot r-0185. Objawy: wolna jazda i gorący silnik. Zmniejszyłem obciążenie robota. Do obserwacji.,Robot r-0185. Symptoms: slow driving and hot motor. I reduced the robot's load. To be watched.
+r-0190,m,Robot r-0190. Podczas zmiany zauważono wolną jazdę. Wymieniłem baterię. Do obserwacji.,Robot r-0190. During the shift we noticed slow driving. I replaced the battery. To be watched.
+r-0192,m,Robot r-0192. Podczas zmiany zauważono gorący silnik i wolną jazdę. Zmniejszyłem obciążenie robota.,Robot r-0192. During the shift we noticed a hot motor and slow driving. I reduced the robot's load.
+r-0196,m,Robot r-0196. Podczas zmiany zauważono gorący silnik i wolne ładowanie. Zmniejszyłem obciążenie robota. Robot wrócił do pracy.,Robot r-0196. During the shift we noticed a hot motor and slow charging. I reduced the robot's load. The robot is back at work.
+r-0197,m,Robot r-0197. Operator zgłosił wolne ładowanie. Nie stwierdziłem usterki.,Robot r-0197. The operator reported slow charging. I found no fault.
+r-0202,m,Robot r-0202. Podczas zmiany zauważono wolne ładowanie. Nie stwierdziłem usterki. Do obserwacji.,Robot r-0202. During the shift we noticed slow charging. I found no fault. To be watched.
+r-0203,m,Robot r-0203. Objawy: wolna jazda. Nie stwierdziłem usterki. Do obserwacji.,Robot r-0203. Symptoms: slow driving. I found no fault. To be watched.
+r-0206,m,Robot r-0206. Podczas zmiany zauważono czerwoną lampkę baterii. Naprawiłem ładowarkę.,Robot r-0206. During the shift we noticed a red battery light. I repaired the charger.
+r-0208,m,"Robot r-0208. Operator zgłosił czerwoną lampkę baterii, wolne ładowanie i wolną jazdę. Wymieniłem baterię.","Robot r-0208. The operator reported a red battery light, slow charging and slow driving. I replaced the battery."
+r-0209,m,Robot r-0209. Podczas zmiany zauważono czerwoną lampkę baterii. Nie stwierdziłem usterki.,Robot r-0209. During the shift we noticed a red battery light. I found no fault.
+r-0212,f,Robot r-0212. Podczas zmiany zauważono gorący silnik. Nie stwierdziłam usterki. Robot wrócił do pracy.,Robot r-0212. During the shift we noticed a hot motor. I found no fault. The robot is back at work.
+r-0214,m,Robot r-0214. Objawy: wolna jazda. Nie stwierdziłem usterki.,Robot r-0214. Symptoms: slow driving. I found no fault.
+r-0215,m,"Robot r-0215. Operator zgłosił wolną jazdę, wolne ładowanie i czerwoną lampkę baterii. Wymieniłem baterię.","Robot r-0215. The operator reported slow driving, slow charging and a red battery light. I replaced the battery."
+r-0216,m,Robot r-0216. Operator zgłosił wolną jazdę. Nie stwierdziłem usterki.,Robot r-0216. The operator reported slow driving. I found no fault.
+r-0217,m,Robot r-0217. Podczas zmiany zauważono gorący silnik. Nie stwierdziłem usterki.,Robot r-0217. During the shift we noticed a hot motor. I found no fault.
+r-0223,f,Robot r-0223. Operator zgłosił wolne ładowanie. Nie stwierdziłam usterki. Do obserwacji.,Robot r-0223. The operator reported slow charging. I found no fault. To be watched.
+r-0226,m,Robot r-0226. Podczas zmiany zauważono wolną jazdę. Zmniejszyłem obciążenie robota. Robot wrócił do pracy.,Robot r-0226. During the shift we noticed slow driving. I reduced the robot's load. The robot is back at work.
+r-0230,f,Robot r-0230. Objawy: gorący silnik. Zmniejszyłam obciążenie robota.,Robot r-0230. Symptoms: hot motor. I reduced the robot's load.
+r-0231,m,Robot r-0231. Objawy: gorący silnik i czerwona lampka baterii. Nie stwierdziłem usterki.,Robot r-0231. Symptoms: hot motor and red battery light. I found no fault.
+r-0234,m,Robot r-0234. Podczas zmiany zauważono czerwoną lampkę baterii. Nie stwierdziłem usterki.,Robot r-0234. During the shift we noticed a red battery light. I found no fault.
+r-0237,m,Robot r-0237. Operator zgłosił gorący silnik. Zmniejszyłem obciążenie robota. Robot wrócił do pracy.,Robot r-0237. The operator reported a hot motor. I reduced the robot's load. The robot is back at work.
+r-0238,m,Robot r-0238. Podczas zmiany zauważono wolną jazdę i gorący silnik. Zmniejszyłem obciążenie robota.,Robot r-0238. During the shift we noticed slow driving and a hot motor. I reduced the robot's load.
+r-0239,f,Robot r-0239. Objawy: czerwona lampka baterii i wolna jazda. Wymieniłam baterię. Do obserwacji.,Robot r-0239. Symptoms: red battery light and slow driving. I replaced the battery. To be watched.
+r-0244,m,Robot r-0244. Podczas zmiany zauważono wolną jazdę i gorący silnik. Zmniejszyłem obciążenie robota. Do obserwacji.,Robot r-0244. During the shift we noticed slow driving and a hot motor. I reduced the robot's load. To be watched.
+r-0245,m,Robot r-0245. Podczas zmiany zauważono wolną jazdę. Nie stwierdziłem usterki. Robot wrócił do pracy.,Robot r-0245. During the shift we noticed slow driving. I found no fault. The robot is back at work.
+r-0247,m,Robot r-0247. Operator zgłosił czerwoną lampkę baterii i wolną jazdę. Wymieniłem baterię. Do obserwacji.,Robot r-0247. The operator reported a red battery light and slow driving. I replaced the battery. To be watched.
+r-0255,m,Robot r-0255. Objawy: gorący silnik. Nie stwierdziłem usterki. Do obserwacji.,Robot r-0255. Symptoms: hot motor. I found no fault. To be watched.
+r-0258,f,Robot r-0258. Podczas zmiany zauważono wolną jazdę. Zmniejszyłam obciążenie robota. Robot wrócił do pracy.,Robot r-0258. During the shift we noticed slow driving. I reduced the robot's load. The robot is back at work.
+r-0262,m,Robot r-0262. Objawy: wolne ładowanie. Nie stwierdziłem usterki. Robot wrócił do pracy.,Robot r-0262. Symptoms: slow charging. I found no fault. The robot is back at work.
+r-0266,m,Robot r-0266. Podczas zmiany zauważono gorący silnik. Nie stwierdziłem usterki. Do obserwacji.,Robot r-0266. During the shift we noticed a hot motor. I found no fault. To be watched.
+r-0269,m,Robot r-0269. Objawy: gorący silnik i wolna jazda. Zmniejszyłem obciążenie robota.,Robot r-0269. Symptoms: hot motor and slow driving. I reduced the robot's load.
+r-0270,m,Robot r-0270. Objawy: gorący silnik i wolna jazda. Zmniejszyłem obciążenie robota. Robot wrócił do pracy.,Robot r-0270. Symptoms: hot motor and slow driving. I reduced the robot's load. The robot is back at work.
+r-0272,m,Robot r-0272. Objawy: gorący silnik. Zmniejszyłem obciążenie robota. Do obserwacji.,Robot r-0272. Symptoms: hot motor. I reduced the robot's load. To be watched.
+r-0274,m,"Robot r-0274. Operator zgłosił wolne ładowanie, wolną jazdę i czerwoną lampkę baterii. Naprawiłem ładowarkę. Do obserwacji.","Robot r-0274. The operator reported slow charging, slow driving and a red battery light. I repaired the charger. To be watched."
+r-0276,m,Robot r-0276. Operator zgłosił gorący silnik i wolną jazdę. Zmniejszyłem obciążenie robota. Do obserwacji.,Robot r-0276. The operator reported a hot motor and slow driving. I reduced the robot's load. To be watched.
+r-0283,m,Robot r-0283. Objawy: gorący silnik. Nie stwierdziłem usterki. Do obserwacji.,Robot r-0283. Symptoms: hot motor. I found no fault. To be watched.
+r-0285,f,Robot r-0285. Podczas zmiany zauważono wolne ładowanie. Nie stwierdziłam usterki.,Robot r-0285. During the shift we noticed slow charging. I found no fault.
+r-0286,m,Robot r-0286. Objawy: wolna jazda. Zmniejszyłem obciążenie robota. Robot wrócił do pracy.,Robot r-0286. Symptoms: slow driving. I reduced the robot's load. The robot is back at work.
+r-0288,m,Robot r-0288. Objawy: gorący silnik. Nie stwierdziłem usterki. Robot wrócił do pracy.,Robot r-0288. Symptoms: hot motor. I found no fault. The robot is back at work.
+r-0289,f,"Robot r-0289. Podczas zmiany zauważono czerwoną lampkę baterii, wolne ładowanie i wolną jazdę. Wymieniłam baterię. Do obserwacji.","Robot r-0289. During the shift we noticed a red battery light, slow charging and slow driving. I replaced the battery. To be watched."
+r-0290,m,Robot r-0290. Podczas zmiany zauważono gorący silnik. Zmniejszyłem obciążenie robota. Robot wrócił do pracy.,Robot r-0290. During the shift we noticed a hot motor. I reduced the robot's load. The robot is back at work.
+r-0293,m,Robot r-0293. Podczas zmiany zauważono wolne ładowanie. Nie stwierdziłem usterki.,Robot r-0293. During the shift we noticed slow charging. I found no fault.
+r-0298,m,Robot r-0298. Podczas zmiany zauważono czerwoną lampkę baterii i wolną jazdę. Wymieniłem baterię. Do obserwacji.,Robot r-0298. During the shift we noticed a red battery light and slow driving. I replaced the battery. To be watched.
+r-0300,m,Robot r-0300. Podczas zmiany zauważono wolne ładowanie. Naprawiłem ładowarkę. Robot wrócił do pracy.,Robot r-0300. During the shift we noticed slow charging. I repaired the charger. The robot is back at work.
+r-0304,m,Robot r-0304. Podczas zmiany zauważono wolne ładowanie. Nie stwierdziłem usterki. Do obserwacji.,Robot r-0304. During the shift we noticed slow charging. I found no fault. To be watched.
+r-0307,f,Robot r-0307. Operator zgłosił wolną jazdę i czerwoną lampkę baterii. Wymieniłam baterię. Do obserwacji.,Robot r-0307. The operator reported slow driving and a red battery light. I replaced the battery. To be watched.
+r-0308,m,Robot r-0308. Operator zgłosił wolną jazdę. Nie stwierdziłem usterki.,Robot r-0308. The operator reported slow driving. I found no fault.
+r-0310,f,"Robot r-0310. Objawy: wolne ładowanie, czerwona lampka baterii i wolna jazda. Naprawiłam ładowarkę. Do obserwacji.","Robot r-0310. Symptoms: slow charging, red battery light and slow driving. I repaired the charger. To be watched."
+r-0311,f,Robot r-0311. Podczas zmiany zauważono wolną jazdę. Zmniejszyłam obciążenie robota. Do obserwacji.,Robot r-0311. During the shift we noticed slow driving. I reduced the robot's load. To be watched.
+r-0315,m,Robot r-0315. Podczas zmiany zauważono wolną jazdę. Nie stwierdziłem usterki. Robot wrócił do pracy.,Robot r-0315. During the shift we noticed slow driving. I found no fault. The robot is back at work.
+r-0316,m,Robot r-0316. Operator zgłosił czerwoną lampkę baterii. Nie stwierdziłem usterki.,Robot r-0316. The operator reported a red battery light. I found no fault.
+r-0323,m,Robot r-0323. Objawy: gorący silnik. Zmniejszyłem obciążenie robota. Do obserwacji.,Robot r-0323. Symptoms: hot motor. I reduced the robot's load. To be watched.
+r-0324,f,Robot r-0324. Podczas zmiany zauważono czerwoną lampkę baterii. Nie stwierdziłam usterki.,Robot r-0324. During the shift we noticed a red battery light. I found no fault.
+r-0328,f,Robot r-0328. Operator zgłosił wolne ładowanie. Nie stwierdziłam usterki. Do obserwacji.,Robot r-0328. The operator reported slow charging. I found no fault. To be watched.
+r-0333,m,Robot r-0333. Objawy: gorący silnik. Zmniejszyłem obciążenie robota. Robot wrócił do pracy.,Robot r-0333. Symptoms: hot motor. I reduced the robot's load. The robot is back at work.
+r-0339,m,Robot r-0339. Operator zgłosił czerwoną lampkę baterii i wolną jazdę. Skierowałem robota na pełny przegląd. Do obserwacji.,Robot r-0339. The operator reported a red battery light and slow driving. I sent the robot for a full service. To be watched.
+r-0340,m,Robot r-0340. Operator zgłosił czerwoną lampkę baterii. Nie stwierdziłem usterki. Robot wrócił do pracy.,Robot r-0340. The operator reported a red battery light. I found no fault. The robot is back at work.
+r-0343,m,"Robot r-0343. Operator zgłosił czerwoną lampkę baterii, wolną jazdę i gorący silnik. Nie stwierdziłem usterki. Robot wrócił do pracy.","Robot r-0343. The operator reported a red battery light, slow driving and a hot motor. I found no fault. The robot is back at work."
+r-0347,m,"Robot r-0347. Objawy: wolne ładowanie, czerwona lampka baterii i wolna jazda. Wymieniłem baterię.","Robot r-0347. Symptoms: slow charging, red battery light and slow driving. I replaced the battery."
+r-0348,m,"Robot r-0348. Objawy: wolna jazda, czerwona lampka baterii i gorący silnik. Skierowałem robota na pełny przegląd. Robot wrócił do pracy.","Robot r-0348. Symptoms: slow driving, red battery light and hot motor. I sent the robot for a full service. The robot is back at work."
+r-0358,f,Robot r-0358. Objawy: gorący silnik. Nie stwierdziłam usterki. Robot wrócił do pracy.,Robot r-0358. Symptoms: hot motor. I found no fault. The robot is back at work.
+r-0363,m,Robot r-0363. Operator zgłosił gorący silnik i wolną jazdę. Zmniejszyłem obciążenie robota.,Robot r-0363. The operator reported a hot motor and slow driving. I reduced the robot's load.
+r-0364,m,Robot r-0364. Operator zgłosił czerwoną lampkę baterii i wolną jazdę. Wymieniłem baterię.,Robot r-0364. The operator reported a red battery light and slow driving. I replaced the battery.
+r-0365,m,Robot r-0365. Objawy: czerwona lampka baterii. Wymieniłem baterię. Do obserwacji.,Robot r-0365. Symptoms: red battery light. I replaced the battery. To be watched.
+r-0367,f,Robot r-0367. Operator zgłosił wolną jazdę i czerwoną lampkę baterii. Wymieniłam baterię.,Robot r-0367. The operator reported slow driving and a red battery light. I replaced the battery.
+r-0368,m,Robot r-0368. Objawy: czerwona lampka baterii i wolna jazda. Wymieniłem baterię. Do obserwacji.,Robot r-0368. Symptoms: red battery light and slow driving. I replaced the battery. To be watched.
+r-0374,f,Robot r-0374. Podczas zmiany zauważono gorący silnik. Nie stwierdziłam usterki. Robot wrócił do pracy.,Robot r-0374. During the shift we noticed a hot motor. I found no fault. The robot is back at work.
+r-0377,m,Robot r-0377. Operator zgłosił wolne ładowanie. Nie stwierdziłem usterki.,Robot r-0377. The operator reported slow charging. I found no fault.
+r-0381,m,Robot r-0381. Operator zgłosił gorący silnik. Nie stwierdziłem usterki. Do obserwacji.,Robot r-0381. The operator reported a hot motor. I found no fault. To be watched.
+r-0382,m,Robot r-0382. Objawy: wolna jazda i czerwona lampka baterii. Nie stwierdziłem usterki.,Robot r-0382. Symptoms: slow driving and red battery light. I found no fault.
+r-0383,f,Robot r-0383. Operator zgłosił gorący silnik i wolną jazdę. Zmniejszyłam obciążenie robota. Do obserwacji.,Robot r-0383. The operator reported a hot motor and slow driving. I reduced the robot's load. To be watched.
+r-0386,m,Robot r-0386. Objawy: czerwona lampka baterii. Nie stwierdziłem usterki. Robot wrócił do pracy.,Robot r-0386. Symptoms: red battery light. I found no fault. The robot is back at work.
+r-0388,m,Robot r-0388. Operator zgłosił gorący silnik. Nie stwierdziłem usterki. Robot wrócił do pracy.,Robot r-0388. The operator reported a hot motor. I found no fault. The robot is back at work.
+r-0407,m,Robot r-0407. Podczas zmiany zauważono wolne ładowanie. Nie stwierdziłem usterki.,Robot r-0407. During the shift we noticed slow charging. I found no fault.
+r-0413,m,Robot r-0413. Podczas zmiany zauważono czerwoną lampkę baterii i wolne ładowanie. Naprawiłem ładowarkę. Do obserwacji.,Robot r-0413. During the shift we noticed a red battery light and slow charging. I repaired the charger. To be watched.
+r-0418,m,Robot r-0418. Podczas zmiany zauważono wolną jazdę i gorący silnik. Zmniejszyłem obciążenie robota.,Robot r-0418. During the shift we noticed slow driving and a hot motor. I reduced the robot's load.
+r-0419,m,"Robot r-0419. Objawy: wolne ładowanie, czerwona lampka baterii i wolna jazda. Naprawiłem ładowarkę. Do obserwacji.","Robot r-0419. Symptoms: slow charging, red battery light and slow driving. I repaired the charger. To be watched."
+r-0429,m,Robot r-0429. Podczas zmiany zauważono wolną jazdę. Zmniejszyłem obciążenie robota. Do obserwacji.,Robot r-0429. During the shift we noticed slow driving. I reduced the robot's load. To be watched.
+r-0430,m,Robot r-0430. Podczas zmiany zauważono gorący silnik i wolną jazdę. Zmniejszyłem obciążenie robota. Robot wrócił do pracy.,Robot r-0430. During the shift we noticed a hot motor and slow driving. I reduced the robot's load. The robot is back at work.
+r-0432,m,Robot r-0432. Operator zgłosił gorący silnik i wolną jazdę. Zmniejszyłem obciążenie robota.,Robot r-0432. The operator reported a hot motor and slow driving. I reduced the robot's load.
+r-0437,m,Robot r-0437. Podczas zmiany zauważono czerwoną lampkę baterii. Nie stwierdziłem usterki. Do obserwacji.,Robot r-0437. During the shift we noticed a red battery light. I found no fault. To be watched.
+r-0439,f,"Robot r-0439. Objawy: wolne ładowanie, wolna jazda i czerwona lampka baterii. Wymieniłam baterię. Robot wrócił do pracy.","Robot r-0439. Symptoms: slow charging, slow driving and red battery light. I replaced the battery. The robot is back at work."
+r-0440,f,Robot r-0440. Objawy: wolna jazda i gorący silnik. Zmniejszyłam obciążenie robota. Do obserwacji.,Robot r-0440. Symptoms: slow driving and hot motor. I reduced the robot's load. To be watched.
+r-0441,m,Robot r-0441. Objawy: wolna jazda i czerwona lampka baterii. Wymieniłem baterię.,Robot r-0441. Symptoms: slow driving and red battery light. I replaced the battery.
+r-0443,m,Robot r-0443. Operator zgłosił wolne ładowanie. Nie stwierdziłem usterki.,Robot r-0443. The operator reported slow charging. I found no fault.
+r-0444,m,Robot r-0444. Podczas zmiany zauważono gorący silnik. Nie stwierdziłem usterki.,Robot r-0444. During the shift we noticed a hot motor. I found no fault.
+r-0452,f,Robot r-0452. Objawy: czerwona lampka baterii. Nie stwierdziłam usterki.,Robot r-0452. Symptoms: red battery light. I found no fault.
+r-0467,m,Robot r-0467. Podczas zmiany zauważono wolną jazdę. Zmniejszyłem obciążenie robota.,Robot r-0467. During the shift we noticed slow driving. I reduced the robot's load.
+r-0471,m,"Robot r-0471. Objawy: wolne ładowanie, wolna jazda i gorący silnik. Zmniejszyłem obciążenie robota. Do obserwacji.","Robot r-0471. Symptoms: slow charging, slow driving and hot motor. I reduced the robot's load. To be watched."
+r-0472,m,Robot r-0472. Podczas zmiany zauważono wolne ładowanie. Nie stwierdziłem usterki. Do obserwacji.,Robot r-0472. During the shift we noticed slow charging. I found no fault. To be watched.
+r-0475,m,Robot r-0475. Operator zgłosił czerwoną lampkę baterii i wolne ładowanie. Wymieniłem baterię.,Robot r-0475. The operator reported a red battery light and slow charging. I replaced the battery.
+r-0479,m,Robot r-0479. Objawy: wolna jazda. Nie stwierdziłem usterki.,Robot r-0479. Symptoms: slow driving. I found no fault.
+r-0480,m,Robot r-0480. Podczas zmiany zauważono wolne ładowanie. Naprawiłem ładowarkę. Robot wrócił do pracy.,Robot r-0480. During the shift we noticed slow charging. I repaired the charger. The robot is back at work.
+r-0482,m,Robot r-0482. Podczas zmiany zauważono wolne ładowanie. Nie stwierdziłem usterki. Do obserwacji.,Robot r-0482. During the shift we noticed slow charging. I found no fault. To be watched.
+r-0484,m,Robot r-0484. Operator zgłosił wolne ładowanie i gorący silnik. Zmniejszyłem obciążenie robota. Do obserwacji.,Robot r-0484. The operator reported slow charging and a hot motor. I reduced the robot's load. To be watched.
+r-0485,m,Robot r-0485. Operator zgłosił wolną jazdę. Nie stwierdziłem usterki. Do obserwacji.,Robot r-0485. The operator reported slow driving. I found no fault. To be watched.
+r-0486,f,Robot r-0486. Podczas zmiany zauważono gorący silnik. Nie stwierdziłam usterki. Robot wrócił do pracy.,Robot r-0486. During the shift we noticed a hot motor. I found no fault. The robot is back at work.
+r-0488,m,Robot r-0488. Podczas zmiany zauważono czerwoną lampkę baterii. Nie stwierdziłem usterki. Do obserwacji.,Robot r-0488. During the shift we noticed a red battery light. I found no fault. To be watched.
+r-0491,f,Robot r-0491. Operator zgłosił wolną jazdę i czerwoną lampkę baterii. Wymieniłam baterię. Do obserwacji.,Robot r-0491. The operator reported slow driving and a red battery light. I replaced the battery. To be watched.
+r-0501,f,"Robot r-0501. Podczas zmiany zauważono wolne ładowanie, czerwoną lampkę baterii i wolną jazdę. Naprawiłam ładowarkę.","Robot r-0501. During the shift we noticed slow charging, a red battery light and slow driving. I repaired the charger."
+r-0505,f,Robot r-0505. Operator zgłosił wolną jazdę i gorący silnik. Zmniejszyłam obciążenie robota. Robot wrócił do pracy.,Robot r-0505. The operator reported slow driving and a hot motor. I reduced the robot's load. The robot is back at work.
+r-0507,m,Robot r-0507. Operator zgłosił wolną jazdę i gorący silnik. Zmniejszyłem obciążenie robota. Robot wrócił do pracy.,Robot r-0507. The operator reported slow driving and a hot motor. I reduced the robot's load. The robot is back at work.
+r-0509,f,Robot r-0509. Objawy: wolna jazda. Nie stwierdziłam usterki. Robot wrócił do pracy.,Robot r-0509. Symptoms: slow driving. I found no fault. The robot is back at work.
+r-0512,f,Robot r-0512. Podczas zmiany zauważono wolne ładowanie i czerwoną lampkę baterii. Nie stwierdziłam usterki. Do obserwacji.,Robot r-0512. During the shift we noticed slow charging and a red battery light. I found no fault. To be watched.
+r-0513,f,Robot r-0513. Podczas zmiany zauważono czerwoną lampkę baterii. Nie stwierdziłam usterki.,Robot r-0513. During the shift we noticed a red battery light. I found no fault.
+r-0517,m,"Robot r-0517. Objawy: czerwona lampka baterii, wolna jazda i wolne ładowanie. Wymieniłem baterię. Robot wrócił do pracy.","Robot r-0517. Symptoms: red battery light, slow driving and slow charging. I replaced the battery. The robot is back at work."
+r-0519,m,Robot r-0519. Podczas zmiany zauważono wolną jazdę i gorący silnik. Zmniejszyłem obciążenie robota.,Robot r-0519. During the shift we noticed slow driving and a hot motor. I reduced the robot's load.
+r-0520,m,Robot r-0520. Podczas zmiany zauważono wolne ładowanie. Nie stwierdziłem usterki. Robot wrócił do pracy.,Robot r-0520. During the shift we noticed slow charging. I found no fault. The robot is back at work.
+r-0524,m,Robot r-0524. Podczas zmiany zauważono czerwoną lampkę baterii. Nie stwierdziłem usterki.,Robot r-0524. During the shift we noticed a red battery light. I found no fault.
+r-0530,m,Robot r-0530. Objawy: wolne ładowanie. Nie stwierdziłem usterki. Do obserwacji.,Robot r-0530. Symptoms: slow charging. I found no fault. To be watched.
+r-0531,m,Robot r-0531. Podczas zmiany zauważono gorący silnik i wolną jazdę. Zmniejszyłem obciążenie robota. Robot wrócił do pracy.,Robot r-0531. During the shift we noticed a hot motor and slow driving. I reduced the robot's load. The robot is back at work.
+r-0533,f,Robot r-0533. Operator zgłosił wolne ładowanie. Nie stwierdziłam usterki. Do obserwacji.,Robot r-0533. The operator reported slow charging. I found no fault. To be watched.
+r-0536,m,Robot r-0536. Objawy: wolne ładowanie. Nie stwierdziłem usterki. Do obserwacji.,Robot r-0536. Symptoms: slow charging. I found no fault. To be watched.
+r-0538,m,Robot r-0538. Podczas zmiany zauważono wolną jazdę. Wymieniłem baterię. Robot wrócił do pracy.,Robot r-0538. During the shift we noticed slow driving. I replaced the battery. The robot is back at work.
+r-0542,m,Robot r-0542. Operator zgłosił wolną jazdę i wolne ładowanie. Zmniejszyłem obciążenie robota. Do obserwacji.,Robot r-0542. The operator reported slow driving and slow charging. I reduced the robot's load. To be watched.
+r-0543,m,Robot r-0543. Podczas zmiany zauważono wolną jazdę. Nie stwierdziłem usterki.,Robot r-0543. During the shift we noticed slow driving. I found no fault.
+r-0545,m,Robot r-0545. Objawy: gorący silnik. Zmniejszyłem obciążenie robota. Robot wrócił do pracy.,Robot r-0545. Symptoms: hot motor. I reduced the robot's load. The robot is back at work.
+r-0552,f,Robot r-0552. Podczas zmiany zauważono czerwoną lampkę baterii i wolną jazdę. Wymieniłam baterię. Do obserwacji.,Robot r-0552. During the shift we noticed a red battery light and slow driving. I replaced the battery. To be watched.
+r-0557,m,Robot r-0557. Objawy: czerwona lampka baterii. Nie stwierdziłem usterki. Do obserwacji.,Robot r-0557. Symptoms: red battery light. I found no fault. To be watched.
+r-0560,m,Robot r-0560. Operator zgłosił wolne ładowanie. Nie stwierdziłem usterki. Robot wrócił do pracy.,Robot r-0560. The operator reported slow charging. I found no fault. The robot is back at work.
+r-0564,m,Robot r-0564. Operator zgłosił wolną jazdę. Zmniejszyłem obciążenie robota. Robot wrócił do pracy.,Robot r-0564. The operator reported slow driving. I reduced the robot's load. The robot is back at work.
+r-0574,f,Robot r-0574. Objawy: wolna jazda. Nie stwierdziłam usterki.,Robot r-0574. Symptoms: slow driving. I found no fault.
+r-0580,m,Robot r-0580. Operator zgłosił gorący silnik. Nie stwierdziłem usterki. Do obserwacji.,Robot r-0580. The operator reported a hot motor. I found no fault. To be watched.
+r-0583,m,Robot r-0583. Objawy: wolne ładowanie. Nie stwierdziłem usterki. Do obserwacji.,Robot r-0583. Symptoms: slow charging. I found no fault. To be watched.
+r-0592,m,Robot r-0592. Podczas zmiany zauważono wolną jazdę i gorący silnik. Zmniejszyłem obciążenie robota. Do obserwacji.,Robot r-0592. During the shift we noticed slow driving and a hot motor. I reduced the robot's load. To be watched.
+r-0599,f,Robot r-0599. Objawy: wolne ładowanie. Nie stwierdziłam usterki. Robot wrócił do pracy.,Robot r-0599. Symptoms: slow charging. I found no fault. The robot is back at work.
+r-0605,m,Robot r-0605. Operator zgłosił gorący silnik i czerwoną lampkę baterii. Nie stwierdziłem usterki. Do obserwacji.,Robot r-0605. The operator reported a hot motor and a red battery light. I found no fault. To be watched.
+r-0611,f,Robot r-0611. Operator zgłosił wolną jazdę i czerwoną lampkę baterii. Wymieniłam baterię. Robot wrócił do pracy.,Robot r-0611. The operator reported slow driving and a red battery light. I replaced the battery. The robot is back at work.
+r-0615,m,Robot r-0615. Objawy: czerwona lampka baterii. Wymieniłem baterię. Robot wrócił do pracy.,Robot r-0615. Symptoms: red battery light. I replaced the battery. The robot is back at work.
+r-0616,f,Robot r-0616. Podczas zmiany zauważono wolne ładowanie. Nie stwierdziłam usterki.,Robot r-0616. During the shift we noticed slow charging. I found no fault.
+r-0618,m,Robot r-0618. Objawy: wolna jazda. Zmniejszyłem obciążenie robota.,Robot r-0618. Symptoms: slow driving. I reduced the robot's load.
+r-0625,f,Robot r-0625. Podczas zmiany zauważono czerwoną lampkę baterii i wolną jazdę. Wymieniłam baterię. Robot wrócił do pracy.,Robot r-0625. During the shift we noticed a red battery light and slow driving. I replaced the battery. The robot is back at work.
+r-0631,m,Robot r-0631. Objawy: gorący silnik. Nie stwierdziłem usterki. Robot wrócił do pracy.,Robot r-0631. Symptoms: hot motor. I found no fault. The robot is back at work.
+r-0633,f,Robot r-0633. Objawy: czerwona lampka baterii. Nie stwierdziłam usterki. Do obserwacji.,Robot r-0633. Symptoms: red battery light. I found no fault. To be watched.
+r-0634,m,Robot r-0634. Objawy: wolna jazda i gorący silnik. Zmniejszyłem obciążenie robota. Robot wrócił do pracy.,Robot r-0634. Symptoms: slow driving and hot motor. I reduced the robot's load. The robot is back at work.
+r-0637,m,Robot r-0637. Operator zgłosił wolną jazdę. Nie stwierdziłem usterki. Do obserwacji.,Robot r-0637. The operator reported slow driving. I found no fault. To be watched.
+r-0640,m,Robot r-0640. Operator zgłosił wolną jazdę. Nie stwierdziłem usterki. Do obserwacji.,Robot r-0640. The operator reported slow driving. I found no fault. To be watched.
+r-0642,m,Robot r-0642. Podczas zmiany zauważono gorący silnik. Zmniejszyłem obciążenie robota.,Robot r-0642. During the shift we noticed a hot motor. I reduced the robot's load.
+r-0643,m,Robot r-0643. Objawy: wolna jazda i czerwona lampka baterii. Wymieniłem baterię.,Robot r-0643. Symptoms: slow driving and red battery light. I replaced the battery.
+r-0644,m,Robot r-0644. Objawy: wolne ładowanie. Wymieniłem baterię. Do obserwacji.,Robot r-0644. Symptoms: slow charging. I replaced the battery. To be watched.
+r-0645,m,Robot r-0645. Objawy: gorący silnik. Nie stwierdziłem usterki. Robot wrócił do pracy.,Robot r-0645. Symptoms: hot motor. I found no fault. The robot is back at work.
+r-0646,m,"Robot r-0646. Objawy: wolna jazda, gorący silnik i wolne ładowanie. Zmniejszyłem obciążenie robota. Do obserwacji.","Robot r-0646. Symptoms: slow driving, hot motor and slow charging. I reduced the robot's load. To be watched."
+r-0652,m,"Robot r-0652. Objawy: wolne ładowanie, czerwona lampka baterii i wolna jazda. Nie stwierdziłem usterki.","Robot r-0652. Symptoms: slow charging, red battery light and slow driving. I found no fault."
+r-0654,f,Robot r-0654. Objawy: gorący silnik. Nie stwierdziłam usterki.,Robot r-0654. Symptoms: hot motor. I found no fault.
+r-0656,f,Robot r-0656. Operator zgłosił czerwoną lampkę baterii. Wymieniłam baterię. Do obserwacji.,Robot r-0656. The operator reported a red battery light. I replaced the battery. To be watched.
+r-0657,m,Robot r-0657. Podczas zmiany zauważono wolną jazdę i czerwoną lampkę baterii. Nie stwierdziłem usterki. Do obserwacji.,Robot r-0657. During the shift we noticed slow driving and a red battery light. I found no fault. To be watched.
+r-0664,m,Robot r-0664. Operator zgłosił wolne ładowanie. Nie stwierdziłem usterki. Robot wrócił do pracy.,Robot r-0664. The operator reported slow charging. I found no fault. The robot is back at work.
+r-0665,m,Robot r-0665. Podczas zmiany zauważono wolną jazdę. Zmniejszyłem obciążenie robota. Do obserwacji.,Robot r-0665. During the shift we noticed slow driving. I reduced the robot's load. To be watched.
+r-0666,m,Robot r-0666. Operator zgłosił gorący silnik i wolną jazdę. Zmniejszyłem obciążenie robota. Do obserwacji.,Robot r-0666. The operator reported a hot motor and slow driving. I reduced the robot's load. To be watched.
+r-0675,f,Robot r-0675. Podczas zmiany zauważono wolną jazdę. Wymieniłam baterię. Do obserwacji.,Robot r-0675. During the shift we noticed slow driving. I replaced the battery. To be watched.
+r-0679,m,Robot r-0679. Operator zgłosił gorący silnik. Nie stwierdziłem usterki. Do obserwacji.,Robot r-0679. The operator reported a hot motor. I found no fault. To be watched.
+r-0681,m,Robot r-0681. Objawy: gorący silnik i wolna jazda. Nie stwierdziłem usterki. Robot wrócił do pracy.,Robot r-0681. Symptoms: hot motor and slow driving. I found no fault. The robot is back at work.
+r-0685,m,"Robot r-0685. Podczas zmiany zauważono wolne ładowanie, czerwoną lampkę baterii i wolną jazdę. Naprawiłem ładowarkę. Do obserwacji.","Robot r-0685. During the shift we noticed slow charging, a red battery light and slow driving. I repaired the charger. To be watched."
+r-0688,m,Robot r-0688. Operator zgłosił gorący silnik i wolne ładowanie. Nie stwierdziłem usterki. Do obserwacji.,Robot r-0688. The operator reported a hot motor and slow charging. I found no fault. To be watched.
+r-0691,f,"Robot r-0691. Operator zgłosił wolną jazdę, czerwoną lampkę baterii, wolne ładowanie i gorący silnik. Naprawiłam ładowarkę. Do obserwacji.","Robot r-0691. The operator reported slow driving, a red battery light, slow charging and a hot motor. I repaired the charger. To be watched."
+r-0692,m,Robot r-0692. Objawy: wolna jazda. Nie stwierdziłem usterki. Do obserwacji.,Robot r-0692. Symptoms: slow driving. I found no fault. To be watched.
+r-0701,m,"Robot r-0701. Podczas zmiany zauważono gorący silnik, wolne ładowanie i wolną jazdę. Skierowałem robota na pełny przegląd. Do obserwacji.","Robot r-0701. During the shift we noticed a hot motor, slow charging and slow driving. I sent the robot for a full service. To be watched."
+r-0705,m,Robot r-0705. Objawy: gorący silnik. Nie stwierdziłem usterki. Robot wrócił do pracy.,Robot r-0705. Symptoms: hot motor. I found no fault. The robot is back at work.
+r-0706,m,Robot r-0706. Podczas zmiany zauważono wolne ładowanie i wolną jazdę. Nie stwierdziłem usterki.,Robot r-0706. During the shift we noticed slow charging and slow driving. I found no fault.
+r-0709,f,Robot r-0709. Objawy: wolna jazda i gorący silnik. Zmniejszyłam obciążenie robota.,Robot r-0709. Symptoms: slow driving and hot motor. I reduced the robot's load.
+r-0712,m,Robot r-0712. Objawy: czerwona lampka baterii. Wymieniłem baterię.,Robot r-0712. Symptoms: red battery light. I replaced the battery.
+r-0714,m,"Robot r-0714. Objawy: wolne ładowanie, czerwona lampka baterii, gorący silnik i wolna jazda. Skierowałem robota na pełny przegląd. Do obserwacji.","Robot r-0714. Symptoms: slow charging, red battery light, hot motor and slow driving. I sent the robot for a full service. To be watched."
+r-0718,m,Robot r-0718. Objawy: wolna jazda. Nie stwierdziłem usterki. Robot wrócił do pracy.,Robot r-0718. Symptoms: slow driving. I found no fault. The robot is back at work.
+r-0719,m,Robot r-0719. Podczas zmiany zauważono wolną jazdę. Nie stwierdziłem usterki.,Robot r-0719. During the shift we noticed slow driving. I found no fault.
+r-0721,m,Robot r-0721. Operator zgłosił wolną jazdę. Nie stwierdziłem usterki. Robot wrócił do pracy.,Robot r-0721. The operator reported slow driving. I found no fault. The robot is back at work.
+r-0723,m,Robot r-0723. Operator zgłosił gorący silnik. Zmniejszyłem obciążenie robota. Do obserwacji.,Robot r-0723. The operator reported a hot motor. I reduced the robot's load. To be watched.
+r-0725,m,"Robot r-0725. Podczas zmiany zauważono wolne ładowanie, czerwoną lampkę baterii i wolną jazdę. Wymieniłem baterię. Robot wrócił do pracy.","Robot r-0725. During the shift we noticed slow charging, a red battery light and slow driving. I replaced the battery. The robot is back at work."
+r-0734,f,Robot r-0734. Operator zgłosił wolne ładowanie. Nie stwierdziłam usterki. Do obserwacji.,Robot r-0734. The operator reported slow charging. I found no fault. To be watched.
+r-0737,m,Robot r-0737. Podczas zmiany zauważono wolną jazdę i wolne ładowanie. Nie stwierdziłem usterki. Robot wrócił do pracy.,Robot r-0737. During the shift we noticed slow driving and slow charging. I found no fault. The robot is back at work.
+r-0739,m,Robot r-0739. Objawy: gorący silnik. Zmniejszyłem obciążenie robota. Robot wrócił do pracy.,Robot r-0739. Symptoms: hot motor. I reduced the robot's load. The robot is back at work.
+r-0740,m,Robot r-0740. Operator zgłosił czerwoną lampkę baterii i wolną jazdę. Nie stwierdziłem usterki.,Robot r-0740. The operator reported a red battery light and slow driving. I found no fault.
+r-0741,f,Robot r-0741. Podczas zmiany zauważono wolne ładowanie. Nie stwierdziłam usterki.,Robot r-0741. During the shift we noticed slow charging. I found no fault.
+r-0748,m,Robot r-0748. Objawy: czerwona lampka baterii. Wymieniłem baterię. Do obserwacji.,Robot r-0748. Symptoms: red battery light. I replaced the battery. To be watched.
+r-0750,m,"Robot r-0750. Podczas zmiany zauważono czerwoną lampkę baterii, wolne ładowanie i wolną jazdę. Naprawiłem ładowarkę. Do obserwacji.","Robot r-0750. During the shift we noticed a red battery light, slow charging and slow driving. I repaired the charger. To be watched."
+r-0754,m,Robot r-0754. Operator zgłosił gorący silnik. Nie stwierdziłem usterki.,Robot r-0754. The operator reported a hot motor. I found no fault.
+r-0755,m,Robot r-0755. Objawy: wolna jazda. Nie stwierdziłem usterki. Robot wrócił do pracy.,Robot r-0755. Symptoms: slow driving. I found no fault. The robot is back at work.
+r-0756,m,Robot r-0756. Operator zgłosił wolną jazdę. Zmniejszyłem obciążenie robota. Do obserwacji.,Robot r-0756. The operator reported slow driving. I reduced the robot's load. To be watched.
+r-0757,m,Robot r-0757. Objawy: wolne ładowanie. Nie stwierdziłem usterki.,Robot r-0757. Symptoms: slow charging. I found no fault.
+r-0762,m,Robot r-0762. Operator zgłosił wolną jazdę. Wymieniłem baterię.,Robot r-0762. The operator reported slow driving. I replaced the battery.
+r-0764,m,Robot r-0764. Operator zgłosił wolną jazdę. Nie stwierdziłem usterki. Robot wrócił do pracy.,Robot r-0764. The operator reported slow driving. I found no fault. The robot is back at work.
+r-0765,m,Robot r-0765. Podczas zmiany zauważono wolną jazdę. Nie stwierdziłem usterki.,Robot r-0765. During the shift we noticed slow driving. I found no fault.
+r-0766,m,Robot r-0766. Podczas zmiany zauważono czerwoną lampkę baterii. Nie stwierdziłem usterki. Robot wrócił do pracy.,Robot r-0766. During the shift we noticed a red battery light. I found no fault. The robot is back at work.
+r-0767,m,Robot r-0767. Objawy: wolna jazda. Zmniejszyłem obciążenie robota.,Robot r-0767. Symptoms: slow driving. I reduced the robot's load.
+r-0774,m,Robot r-0774. Podczas zmiany zauważono wolną jazdę. Zmniejszyłem obciążenie robota. Robot wrócił do pracy.,Robot r-0774. During the shift we noticed slow driving. I reduced the robot's load. The robot is back at work.
+r-0776,f,"Robot r-0776. Objawy: czerwona lampka baterii, wolna jazda i wolne ładowanie. Naprawiłam ładowarkę.","Robot r-0776. Symptoms: red battery light, slow driving and slow charging. I repaired the charger."
+r-0779,m,Robot r-0779. Podczas zmiany zauważono gorący silnik. Nie stwierdziłem usterki. Robot wrócił do pracy.,Robot r-0779. During the shift we noticed a hot motor. I found no fault. The robot is back at work.
+r-0780,m,Robot r-0780. Podczas zmiany zauważono czerwoną lampkę baterii. Nie stwierdziłem usterki.,Robot r-0780. During the shift we noticed a red battery light. I found no fault.
+r-0787,m,Robot r-0787. Objawy: wolna jazda i gorący silnik. Zmniejszyłem obciążenie robota. Robot wrócił do pracy.,Robot r-0787. Symptoms: slow driving and hot motor. I reduced the robot's load. The robot is back at work.
+r-0788,m,Robot r-0788. Podczas zmiany zauważono wolną jazdę i gorący silnik. Zmniejszyłem obciążenie robota.,Robot r-0788. During the shift we noticed slow driving and a hot motor. I reduced the robot's load.
+r-0791,m,Robot r-0791. Objawy: wolna jazda. Nie stwierdziłem usterki. Robot wrócił do pracy.,Robot r-0791. Symptoms: slow driving. I found no fault. The robot is back at work.
+r-0806,m,Robot r-0806. Operator zgłosił wolną jazdę. Nie stwierdziłem usterki. Robot wrócił do pracy.,Robot r-0806. The operator reported slow driving. I found no fault. The robot is back at work.
+r-0807,f,Robot r-0807. Podczas zmiany zauważono wolną jazdę i gorący silnik. Zmniejszyłam obciążenie robota. Do obserwacji.,Robot r-0807. During the shift we noticed slow driving and a hot motor. I reduced the robot's load. To be watched.
+r-0811,m,Robot r-0811. Operator zgłosił wolną jazdę. Nie stwierdziłem usterki. Do obserwacji.,Robot r-0811. The operator reported slow driving. I found no fault. To be watched.
+r-0812,m,Robot r-0812. Podczas zmiany zauważono wolną jazdę. Zmniejszyłem obciążenie robota. Do obserwacji.,Robot r-0812. During the shift we noticed slow driving. I reduced the robot's load. To be watched.
+r-0820,f,Robot r-0820. Podczas zmiany zauważono wolną jazdę. Nie stwierdziłam usterki. Robot wrócił do pracy.,Robot r-0820. During the shift we noticed slow driving. I found no fault. The robot is back at work.
+r-0836,m,Robot r-0836. Objawy: wolne ładowanie. Nie stwierdziłem usterki. Robot wrócił do pracy.,Robot r-0836. Symptoms: slow charging. I found no fault. The robot is back at work.
+r-0837,m,Robot r-0837. Operator zgłosił wolną jazdę i gorący silnik. Zmniejszyłem obciążenie robota. Do obserwacji.,Robot r-0837. The operator reported slow driving and a hot motor. I reduced the robot's load. To be watched.
+r-0839,m,Robot r-0839. Operator zgłosił czerwoną lampkę baterii i wolną jazdę. Wymieniłem baterię.,Robot r-0839. The operator reported a red battery light and slow driving. I replaced the battery.
+r-0840,m,Robot r-0840. Objawy: wolna jazda. Nie stwierdziłem usterki. Do obserwacji.,Robot r-0840. Symptoms: slow driving. I found no fault. To be watched.
+r-0848,m,Robot r-0848. Operator zgłosił gorący silnik i wolną jazdę. Zmniejszyłem obciążenie robota. Robot wrócił do pracy.,Robot r-0848. The operator reported a hot motor and slow driving. I reduced the robot's load. The robot is back at work.
+r-0850,m,"Robot r-0850. Operator zgłosił wolne ładowanie, wolną jazdę i czerwoną lampkę baterii. Naprawiłem ładowarkę. Robot wrócił do pracy.","Robot r-0850. The operator reported slow charging, slow driving and a red battery light. I repaired the charger. The robot is back at work."
+r-0857,m,Robot r-0857. Podczas zmiany zauważono wolną jazdę. Nie stwierdziłem usterki. Robot wrócił do pracy.,Robot r-0857. During the shift we noticed slow driving. I found no fault. The robot is back at work.
+r-0861,m,Robot r-0861. Operator zgłosił gorący silnik. Zmniejszyłem obciążenie robota.,Robot r-0861. The operator reported a hot motor. I reduced the robot's load.
+r-0864,f,Robot r-0864. Podczas zmiany zauważono wolną jazdę. Wymieniłam baterię. Do obserwacji.,Robot r-0864. During the shift we noticed slow driving. I replaced the battery. To be watched.
+r-0867,m,"Robot r-0867. Operator zgłosił czerwoną lampkę baterii, gorący silnik i wolną jazdę. Zmniejszyłem obciążenie robota. Robot wrócił do pracy.","Robot r-0867. The operator reported a red battery light, a hot motor and slow driving. I reduced the robot's load. The robot is back at work."
+r-0871,m,Robot r-0871. Podczas zmiany zauważono gorący silnik. Zmniejszyłem obciążenie robota.,Robot r-0871. During the shift we noticed a hot motor. I reduced the robot's load.
+r-0874,m,Robot r-0874. Podczas zmiany zauważono czerwoną lampkę baterii. Nie stwierdziłem usterki.,Robot r-0874. During the shift we noticed a red battery light. I found no fault.
+r-0877,m,Robot r-0877. Podczas zmiany zauważono gorący silnik. Nie stwierdziłem usterki. Do obserwacji.,Robot r-0877. During the shift we noticed a hot motor. I found no fault. To be watched.
+r-0879,m,Robot r-0879. Podczas zmiany zauważono gorący silnik. Nie stwierdziłem usterki. Do obserwacji.,Robot r-0879. During the shift we noticed a hot motor. I found no fault. To be watched.
+r-0881,m,Robot r-0881. Operator zgłosił wolne ładowanie. Nie stwierdziłem usterki. Robot wrócił do pracy.,Robot r-0881. The operator reported slow charging. I found no fault. The robot is back at work.
+r-0885,f,Robot r-0885. Objawy: wolne ładowanie. Wymieniłam baterię. Do obserwacji.,Robot r-0885. Symptoms: slow charging. I replaced the battery. To be watched.
+r-0898,f,Robot r-0898. Podczas zmiany zauważono wolne ładowanie. Nie stwierdziłam usterki. Robot wrócił do pracy.,Robot r-0898. During the shift we noticed slow charging. I found no fault. The robot is back at work.
+r-0899,f,Robot r-0899. Podczas zmiany zauważono wolną jazdę i gorący silnik. Nie stwierdziłam usterki. Robot wrócił do pracy.,Robot r-0899. During the shift we noticed slow driving and a hot motor. I found no fault. The robot is back at work.
+r-0903,m,Robot r-0903. Operator zgłosił czerwoną lampkę baterii. Wymieniłem baterię.,Robot r-0903. The operator reported a red battery light. I replaced the battery.
+r-0908,m,Robot r-0908. Operator zgłosił wolne ładowanie. Nie stwierdziłem usterki. Robot wrócił do pracy.,Robot r-0908. The operator reported slow charging. I found no fault. The robot is back at work.
+r-0920,m,Robot r-0920. Podczas zmiany zauważono wolne ładowanie i czerwoną lampkę baterii. Wymieniłem baterię. Robot wrócił do pracy.,Robot r-0920. During the shift we noticed slow charging and a red battery light. I replaced the battery. The robot is back at work.
+r-0927,m,Robot r-0927. Operator zgłosił gorący silnik. Nie stwierdziłem usterki.,Robot r-0927. The operator reported a hot motor. I found no fault.
+r-0931,m,Robot r-0931. Operator zgłosił wolne ładowanie. Nie stwierdziłem usterki. Do obserwacji.,Robot r-0931. The operator reported slow charging. I found no fault. To be watched.
+r-0932,f,"Robot r-0932. Objawy: wolna jazda, wolne ładowanie, gorący silnik i czerwona lampka baterii. Skierowałam robota na pełny przegląd. Robot wrócił do pracy.","Robot r-0932. Symptoms: slow driving, slow charging, hot motor and red battery light. I sent the robot for a full service. The robot is back at work."
+r-0934,m,"Robot r-0934. Objawy: wolna jazda, czerwona lampka baterii i wolne ładowanie. Naprawiłem ładowarkę. Do obserwacji.","Robot r-0934. Symptoms: slow driving, red battery light and slow charging. I repaired the charger. To be watched."
+r-0936,m,Robot r-0936. Podczas zmiany zauważono wolną jazdę. Nie stwierdziłem usterki. Do obserwacji.,Robot r-0936. During the shift we noticed slow driving. I found no fault. To be watched.
+r-0938,m,Robot r-0938. Operator zgłosił czerwoną lampkę baterii i wolną jazdę. Wymieniłem baterię. Do obserwacji.,Robot r-0938. The operator reported a red battery light and slow driving. I replaced the battery. To be watched.
+r-0945,m,Robot r-0945. Podczas zmiany zauważono wolne ładowanie. Nie stwierdziłem usterki. Robot wrócił do pracy.,Robot r-0945. During the shift we noticed slow charging. I found no fault. The robot is back at work.
+r-0946,f,Robot r-0946. Objawy: wolna jazda i wolne ładowanie. Zmniejszyłam obciążenie robota. Do obserwacji.,Robot r-0946. Symptoms: slow driving and slow charging. I reduced the robot's load. To be watched.
+r-0951,m,Robot r-0951. Objawy: wolna jazda i gorący silnik. Zmniejszyłem obciążenie robota. Do obserwacji.,Robot r-0951. Symptoms: slow driving and hot motor. I reduced the robot's load. To be watched.
+r-0954,m,Robot r-0954. Operator zgłosił gorący silnik. Nie stwierdziłem usterki. Do obserwacji.,Robot r-0954. The operator reported a hot motor. I found no fault. To be watched.
+r-0955,f,Robot r-0955. Objawy: gorący silnik. Nie stwierdziłam usterki. Robot wrócił do pracy.,Robot r-0955. Symptoms: hot motor. I found no fault. The robot is back at work.
+r-0956,f,Robot r-0956. Objawy: gorący silnik. Nie stwierdziłam usterki. Do obserwacji.,Robot r-0956. Symptoms: hot motor. I found no fault. To be watched.
+r-0958,m,Robot r-0958. Objawy: czerwona lampka baterii. Nie stwierdziłem usterki. Do obserwacji.,Robot r-0958. Symptoms: red battery light. I found no fault. To be watched.
+r-0959,m,Robot r-0959. Operator zgłosił czerwoną lampkę baterii. Wymieniłem baterię.,Robot r-0959. The operator reported a red battery light. I replaced the battery.
+r-0960,m,Robot r-0960. Operator zgłosił wolne ładowanie. Nie stwierdziłem usterki. Robot wrócił do pracy.,Robot r-0960. The operator reported slow charging. I found no fault. The robot is back at work.
+r-0962,m,Robot r-0962. Objawy: gorący silnik. Zmniejszyłem obciążenie robota. Do obserwacji.,Robot r-0962. Symptoms: hot motor. I reduced the robot's load. To be watched.
+r-0963,m,Robot r-0963. Operator zgłosił wolną jazdę. Nie stwierdziłem usterki. Do obserwacji.,Robot r-0963. The operator reported slow driving. I found no fault. To be watched.
+r-0966,m,Robot r-0966. Operator zgłosił gorący silnik. Nie stwierdziłem usterki. Robot wrócił do pracy.,Robot r-0966. The operator reported a hot motor. I found no fault. The robot is back at work.
+r-0967,m,"Robot r-0967. Podczas zmiany zauważono wolną jazdę, czerwoną lampkę baterii i wolne ładowanie. Skierowałem robota na pełny przegląd. Do obserwacji.","Robot r-0967. During the shift we noticed slow driving, a red battery light and slow charging. I sent the robot for a full service. To be watched."
+r-0975,m,Robot r-0975. Podczas zmiany zauważono wolne ładowanie. Naprawiłem ładowarkę.,Robot r-0975. During the shift we noticed slow charging. I repaired the charger.
+r-0980,m,Robot r-0980. Podczas zmiany zauważono wolne ładowanie. Nie stwierdziłem usterki. Do obserwacji.,Robot r-0980. During the shift we noticed slow charging. I found no fault. To be watched.
+r-0982,m,Robot r-0982. Objawy: gorący silnik i wolna jazda. Zmniejszyłem obciążenie robota.,Robot r-0982. Symptoms: hot motor and slow driving. I reduced the robot's load.
+r-0984,m,Robot r-0984. Objawy: gorący silnik i wolna jazda. Zmniejszyłem obciążenie robota.,Robot r-0984. Symptoms: hot motor and slow driving. I reduced the robot's load.
+r-0988,m,Robot r-0988. Objawy: wolna jazda. Zmniejszyłem obciążenie robota. Do obserwacji.,Robot r-0988. Symptoms: slow driving. I reduced the robot's load. To be watched.
+r-0992,m,Robot r-0992. Podczas zmiany zauważono wolne ładowanie. Nie stwierdziłem usterki. Robot wrócił do pracy.,Robot r-0992. During the shift we noticed slow charging. I found no fault. The robot is back at work.
+r-0994,m,Robot r-0994. Podczas zmiany zauważono wolne ładowanie. Nie stwierdziłem usterki. Do obserwacji.,Robot r-0994. During the shift we noticed slow charging. I found no fault. To be watched.
+r-0999,m,Robot r-0999. Operator zgłosił gorący silnik i wolną jazdę. Zmniejszyłem obciążenie robota.,Robot r-0999. The operator reported a hot motor and slow driving. I reduced the robot's load.
+r-1003,m,Robot r-1003. Podczas zmiany zauważono wolne ładowanie. Nie stwierdziłem usterki.,Robot r-1003. During the shift we noticed slow charging. I found no fault.
+r-1007,m,Robot r-1007. Podczas zmiany zauważono wolną jazdę. Nie stwierdziłem usterki.,Robot r-1007. During the shift we noticed slow driving. I found no fault.
+r-1011,m,Robot r-1011. Objawy: wolna jazda i gorący silnik. Zmniejszyłem obciążenie robota.,Robot r-1011. Symptoms: slow driving and hot motor. I reduced the robot's load.
+r-1013,m,Robot r-1013. Objawy: wolne ładowanie. Nie stwierdziłem usterki. Robot wrócił do pracy.,Robot r-1013. Symptoms: slow charging. I found no fault. The robot is back at work.
+r-1014,m,"Robot r-1014. Objawy: czerwona lampka baterii, wolne ładowanie i wolna jazda. Naprawiłem ładowarkę. Do obserwacji.","Robot r-1014. Symptoms: red battery light, slow charging and slow driving. I repaired the charger. To be watched."
+r-1018,m,Robot r-1018. Operator zgłosił wolne ładowanie. Nie stwierdziłem usterki.,Robot r-1018. The operator reported slow charging. I found no fault.
+r-1032,f,Robot r-1032. Objawy: gorący silnik. Nie stwierdziłam usterki.,Robot r-1032. Symptoms: hot motor. I found no fault.
+r-1034,m,"Robot r-1034. Objawy: gorący silnik, wolne ładowanie i wolna jazda. Nie stwierdziłem usterki. Do obserwacji.","Robot r-1034. Symptoms: hot motor, slow charging and slow driving. I found no fault. To be watched."
+r-1039,f,Robot r-1039. Objawy: wolne ładowanie. Nie stwierdziłam usterki.,Robot r-1039. Symptoms: slow charging. I found no fault.
+r-1041,m,Robot r-1041. Objawy: gorący silnik i wolna jazda. Zmniejszyłem obciążenie robota. Do obserwacji.,Robot r-1041. Symptoms: hot motor and slow driving. I reduced the robot's load. To be watched.
+r-1042,m,Robot r-1042. Objawy: wolna jazda i czerwona lampka baterii. Wymieniłem baterię.,Robot r-1042. Symptoms: slow driving and red battery light. I replaced the battery.
+r-1044,f,Robot r-1044. Objawy: czerwona lampka baterii. Nie stwierdziłam usterki. Do obserwacji.,Robot r-1044. Symptoms: red battery light. I found no fault. To be watched.
+r-1053,m,Robot r-1053. Podczas zmiany zauważono czerwoną lampkę baterii. Nie stwierdziłem usterki. Robot wrócił do pracy.,Robot r-1053. During the shift we noticed a red battery light. I found no fault. The robot is back at work.
+r-1054,m,Robot r-1054. Objawy: wolna jazda. Nie stwierdziłem usterki.,Robot r-1054. Symptoms: slow driving. I found no fault.
+r-1058,m,Robot r-1058. Podczas zmiany zauważono wolne ładowanie. Nie stwierdziłem usterki.,Robot r-1058. During the shift we noticed slow charging. I found no fault.
+r-1060,m,Robot r-1060. Operator zgłosił wolną jazdę. Nie stwierdziłem usterki. Do obserwacji.,Robot r-1060. The operator reported slow driving. I found no fault. To be watched.
+r-1064,f,Robot r-1064. Objawy: gorący silnik. Nie stwierdziłam usterki.,Robot r-1064. Symptoms: hot motor. I found no fault.
+r-1066,m,Robot r-1066. Podczas zmiany zauważono gorący silnik. Nie stwierdziłem usterki. Do obserwacji.,Robot r-1066. During the shift we noticed a hot motor. I found no fault. To be watched.
+r-1067,m,Robot r-1067. Podczas zmiany zauważono wolną jazdę. Nie stwierdziłem usterki. Do obserwacji.,Robot r-1067. During the shift we noticed slow driving. I found no fault. To be watched.
+r-1070,m,Robot r-1070. Podczas zmiany zauważono czerwoną lampkę baterii. Nie stwierdziłem usterki. Robot wrócił do pracy.,Robot r-1070. During the shift we noticed a red battery light. I found no fault. The robot is back at work.
+r-1074,m,Robot r-1074. Podczas zmiany zauważono czerwoną lampkę baterii i wolne ładowanie. Wymieniłem baterię. Robot wrócił do pracy.,Robot r-1074. During the shift we noticed a red battery light and slow charging. I replaced the battery. The robot is back at work.
+r-1077,m,Robot r-1077. Operator zgłosił wolne ładowanie. Nie stwierdziłem usterki. Do obserwacji.,Robot r-1077. The operator reported slow charging. I found no fault. To be watched.
+r-1079,m,Robot r-1079. Objawy: wolna jazda. Naprawiłem ładowarkę. Robot wrócił do pracy.,Robot r-1079. Symptoms: slow driving. I repaired the charger. The robot is back at work.
+r-1087,m,Robot r-1087. Operator zgłosił gorący silnik i wolną jazdę. Zmniejszyłem obciążenie robota. Do obserwacji.,Robot r-1087. The operator reported a hot motor and slow driving. I reduced the robot's load. To be watched.
+r-1088,m,Robot r-1088. Podczas zmiany zauważono gorący silnik. Nie stwierdziłem usterki.,Robot r-1088. During the shift we noticed a hot motor. I found no fault.
+r-1093,m,Robot r-1093. Operator zgłosił wolne ładowanie. Naprawiłem ładowarkę.,Robot r-1093. The operator reported slow charging. I repaired the charger.
+r-1094,f,Robot r-1094. Operator zgłosił wolne ładowanie i czerwoną lampkę baterii. Wymieniłam baterię.,Robot r-1094. The operator reported slow charging and a red battery light. I replaced the battery.
+r-1095,m,Robot r-1095. Podczas zmiany zauważono gorący silnik. Nie stwierdziłem usterki.,Robot r-1095. During the shift we noticed a hot motor. I found no fault.
+r-1097,f,Robot r-1097. Objawy: wolna jazda. Zmniejszyłam obciążenie robota. Do obserwacji.,Robot r-1097. Symptoms: slow driving. I reduced the robot's load. To be watched.
+r-1102,m,Robot r-1102. Objawy: wolne ładowanie. Nie stwierdziłem usterki. Robot wrócił do pracy.,Robot r-1102. Symptoms: slow charging. I found no fault. The robot is back at work.
+r-1104,f,"Robot r-1104. Objawy: wolna jazda, wolne ładowanie i czerwona lampka baterii. Naprawiłam ładowarkę. Robot wrócił do pracy.","Robot r-1104. Symptoms: slow driving, slow charging and red battery light. I repaired the charger. The robot is back at work."
+r-1109,m,Robot r-1109. Podczas zmiany zauważono gorący silnik. Nie stwierdziłem usterki. Do obserwacji.,Robot r-1109. During the shift we noticed a hot motor. I found no fault. To be watched.
+r-1112,f,Robot r-1112. Objawy: wolna jazda. Nie stwierdziłam usterki. Do obserwacji.,Robot r-1112. Symptoms: slow driving. I found no fault. To be watched.
+r-1114,m,Robot r-1114. Operator zgłosił wolną jazdę. Nie stwierdziłem usterki. Do obserwacji.,Robot r-1114. The operator reported slow driving. I found no fault. To be watched.
+r-1115,f,Robot r-1115. Operator zgłosił wolną jazdę. Nie stwierdziłam usterki.,Robot r-1115. The operator reported slow driving. I found no fault.
+r-1120,m,Robot r-1120. Podczas zmiany zauważono gorący silnik. Nie stwierdziłem usterki. Do obserwacji.,Robot r-1120. During the shift we noticed a hot motor. I found no fault. To be watched.
+r-1126,m,Robot r-1126. Operator zgłosił czerwoną lampkę baterii. Nie stwierdziłem usterki. Do obserwacji.,Robot r-1126. The operator reported a red battery light. I found no fault. To be watched.
+r-1130,m,"Robot r-1130. Objawy: czerwona lampka baterii, wolna jazda i gorący silnik. Wymieniłem baterię.","Robot r-1130. Symptoms: red battery light, slow driving and hot motor. I replaced the battery."
+r-1134,m,Robot r-1134. Operator zgłosił czerwoną lampkę baterii i wolną jazdę. Nie stwierdziłem usterki. Robot wrócił do pracy.,Robot r-1134. The operator reported a red battery light and slow driving. I found no fault. The robot is back at work.
+r-1140,f,Robot r-1140. Objawy: czerwona lampka baterii. Nie stwierdziłam usterki.,Robot r-1140. Symptoms: red battery light. I found no fault.
+r-1141,m,"Robot r-1141. Objawy: wolna jazda, czerwona lampka baterii i gorący silnik. Wymieniłem baterię. Do obserwacji.","Robot r-1141. Symptoms: slow driving, red battery light and hot motor. I replaced the battery. To be watched."
+r-1142,m,"Robot r-1142. Objawy: wolna jazda, gorący silnik i wolne ładowanie. Zmniejszyłem obciążenie robota. Robot wrócił do pracy.","Robot r-1142. Symptoms: slow driving, hot motor and slow charging. I reduced the robot's load. The robot is back at work."
+r-1143,m,Robot r-1143. Podczas zmiany zauważono wolną jazdę. Nie stwierdziłem usterki.,Robot r-1143. During the shift we noticed slow driving. I found no fault.
+r-1145,f,Robot r-1145. Objawy: wolna jazda. Nie stwierdziłam usterki. Do obserwacji.,Robot r-1145. Symptoms: slow driving. I found no fault. To be watched.
+r-1146,m,Robot r-1146. Podczas zmiany zauważono gorący silnik. Nie stwierdziłem usterki. Robot wrócił do pracy.,Robot r-1146. During the shift we noticed a hot motor. I found no fault. The robot is back at work.
+r-1148,m,"Robot r-1148. Podczas zmiany zauważono wolną jazdę, czerwoną lampkę baterii i wolne ładowanie. Wymieniłem baterię.","Robot r-1148. During the shift we noticed slow driving, a red battery light and slow charging. I replaced the battery."
+r-1152,f,Robot r-1152. Operator zgłosił czerwoną lampkę baterii. Wymieniłam baterię.,Robot r-1152. The operator reported a red battery light. I replaced the battery.
+r-1155,m,Robot r-1155. Objawy: wolna jazda. Zmniejszyłem obciążenie robota.,Robot r-1155. Symptoms: slow driving. I reduced the robot's load.
+r-1156,m,Robot r-1156. Objawy: gorący silnik. Nie stwierdziłem usterki. Do obserwacji.,Robot r-1156. Symptoms: hot motor. I found no fault. To be watched.
+r-1159,f,"Robot r-1159. Operator zgłosił wolną jazdę, czerwoną lampkę baterii i wolne ładowanie. Naprawiłam ładowarkę. Robot wrócił do pracy.","Robot r-1159. The operator reported slow driving, a red battery light and slow charging. I repaired the charger. The robot is back at work."
+r-1161,m,Robot r-1161. Objawy: wolna jazda. Nie stwierdziłem usterki.,Robot r-1161. Symptoms: slow driving. I found no fault.
+r-1165,m,Robot r-1165. Operator zgłosił wolne ładowanie. Nie stwierdziłem usterki. Do obserwacji.,Robot r-1165. The operator reported slow charging. I found no fault. To be watched.
+r-1166,m,Robot r-1166. Objawy: wolna jazda i gorący silnik. Zmniejszyłem obciążenie robota. Do obserwacji.,Robot r-1166. Symptoms: slow driving and hot motor. I reduced the robot's load. To be watched.
+r-1167,m,Robot r-1167. Operator zgłosił wolną jazdę. Nie stwierdziłem usterki.,Robot r-1167. The operator reported slow driving. I found no fault.
+r-1168,m,Robot r-1168. Objawy: wolna jazda. Nie stwierdziłem usterki.,Robot r-1168. Symptoms: slow driving. I found no fault.
+r-1173,m,Robot r-1173. Podczas zmiany zauważono wolną jazdę i gorący silnik. Zmniejszyłem obciążenie robota. Robot wrócił do pracy.,Robot r-1173. During the shift we noticed slow driving and a hot motor. I reduced the robot's load. The robot is back at work.
+r-1174,m,Robot r-1174. Podczas zmiany zauważono wolne ładowanie. Nie stwierdziłem usterki. Robot wrócił do pracy.,Robot r-1174. During the shift we noticed slow charging. I found no fault. The robot is back at work.
+r-1180,m,Robot r-1180. Operator zgłosił wolną jazdę. Nie stwierdziłem usterki. Robot wrócił do pracy.,Robot r-1180. The operator reported slow driving. I found no fault. The robot is back at work.
+r-1187,f,Robot r-1187. Podczas zmiany zauważono gorący silnik. Nie stwierdziłam usterki. Robot wrócił do pracy.,Robot r-1187. During the shift we noticed a hot motor. I found no fault. The robot is back at work.
+r-1188,m,Robot r-1188. Podczas zmiany zauważono wolne ładowanie i wolną jazdę. Nie stwierdziłem usterki. Robot wrócił do pracy.,Robot r-1188. During the shift we noticed slow charging and slow driving. I found no fault. The robot is back at work.
+r-1192,m,Robot r-1192. Podczas zmiany zauważono wolną jazdę. Nie stwierdziłem usterki. Do obserwacji.,Robot r-1192. During the shift we noticed slow driving. I found no fault. To be watched.
+r-1194,m,Robot r-1194. Objawy: wolna jazda i gorący silnik. Zmniejszyłem obciążenie robota. Robot wrócił do pracy.,Robot r-1194. Symptoms: slow driving and hot motor. I reduced the robot's load. The robot is back at work.
+r-1195,m,Robot r-1195. Operator zgłosił wolną jazdę. Nie stwierdziłem usterki. Robot wrócił do pracy.,Robot r-1195. The operator reported slow driving. I found no fault. The robot is back at work.
+r-1201,m,Robot r-1201. Podczas zmiany zauważono wolne ładowanie. Naprawiłem ładowarkę.,Robot r-1201. During the shift we noticed slow charging. I repaired the charger.
+r-1205,m,Robot r-1205. Objawy: czerwona lampka baterii i wolna jazda. Wymieniłem baterię. Robot wrócił do pracy.,Robot r-1205. Symptoms: red battery light and slow driving. I replaced the battery. The robot is back at work.
+r-1207,m,"Robot r-1207. Podczas zmiany zauważono wolną jazdę, wolne ładowanie i gorący silnik. Zmniejszyłem obciążenie robota. Robot wrócił do pracy.","Robot r-1207. During the shift we noticed slow driving, slow charging and a hot motor. I reduced the robot's load. The robot is back at work."
+r-1208,m,Robot r-1208. Operator zgłosił czerwoną lampkę baterii. Wymieniłem baterię. Do obserwacji.,Robot r-1208. The operator reported a red battery light. I replaced the battery. To be watched.
+r-1209,m,Robot r-1209. Operator zgłosił gorący silnik. Nie stwierdziłem usterki. Do obserwacji.,Robot r-1209. The operator reported a hot motor. I found no fault. To be watched.
+r-1215,m,Robot r-1215. Operator zgłosił wolną jazdę. Nie stwierdziłem usterki.,Robot r-1215. The operator reported slow driving. I found no fault.
+r-1216,m,Robot r-1216. Objawy: wolna jazda. Nie stwierdziłem usterki. Robot wrócił do pracy.,Robot r-1216. Symptoms: slow driving. I found no fault. The robot is back at work.
+r-1218,m,Robot r-1218. Operator zgłosił gorący silnik i wolną jazdę. Zmniejszyłem obciążenie robota. Robot wrócił do pracy.,Robot r-1218. The operator reported a hot motor and slow driving. I reduced the robot's load. The robot is back at work.
+r-1222,m,Robot r-1222. Objawy: wolna jazda. Zmniejszyłem obciążenie robota.,Robot r-1222. Symptoms: slow driving. I reduced the robot's load.
+r-1223,m,Robot r-1223. Podczas zmiany zauważono wolne ładowanie. Nie stwierdziłem usterki.,Robot r-1223. During the shift we noticed slow charging. I found no fault.
+r-1227,m,Robot r-1227. Podczas zmiany zauważono czerwoną lampkę baterii. Nie stwierdziłem usterki.,Robot r-1227. During the shift we noticed a red battery light. I found no fault.
+r-1235,f,Robot r-1235. Operator zgłosił czerwoną lampkę baterii i wolną jazdę. Wymieniłam baterię. Robot wrócił do pracy.,Robot r-1235. The operator reported a red battery light and slow driving. I replaced the battery. The robot is back at work.
+r-1236,m,Robot r-1236. Objawy: wolna jazda. Nie stwierdziłem usterki.,Robot r-1236. Symptoms: slow driving. I found no fault.
+r-1238,m,Robot r-1238. Podczas zmiany zauważono wolną jazdę. Zmniejszyłem obciążenie robota. Robot wrócił do pracy.,Robot r-1238. During the shift we noticed slow driving. I reduced the robot's load. The robot is back at work.
+r-1239,m,Robot r-1239. Podczas zmiany zauważono gorący silnik. Zmniejszyłem obciążenie robota.,Robot r-1239. During the shift we noticed a hot motor. I reduced the robot's load.
+r-1251,m,Robot r-1251. Operator zgłosił wolną jazdę i gorący silnik. Zmniejszyłem obciążenie robota. Do obserwacji.,Robot r-1251. The operator reported slow driving and a hot motor. I reduced the robot's load. To be watched.
+r-1252,m,Robot r-1252. Operator zgłosił wolną jazdę. Wymieniłem baterię.,Robot r-1252. The operator reported slow driving. I replaced the battery.
+r-1253,m,Robot r-1253. Podczas zmiany zauważono wolną jazdę i gorący silnik. Zmniejszyłem obciążenie robota.,Robot r-1253. During the shift we noticed slow driving and a hot motor. I reduced the robot's load.
+r-1254,m,Robot r-1254. Objawy: czerwona lampka baterii i wolna jazda. Wymieniłem baterię.,Robot r-1254. Symptoms: red battery light and slow driving. I replaced the battery.
+r-1255,m,Robot r-1255. Objawy: gorący silnik i czerwona lampka baterii. Zmniejszyłem obciążenie robota.,Robot r-1255. Symptoms: hot motor and red battery light. I reduced the robot's load.
+r-1259,f,"Robot r-1259. Operator zgłosił czerwoną lampkę baterii, wolne ładowanie i wolną jazdę. Naprawiłam ładowarkę. Do obserwacji.","Robot r-1259. The operator reported a red battery light, slow charging and slow driving. I repaired the charger. To be watched."
+r-1264,m,Robot r-1264. Podczas zmiany zauważono czerwoną lampkę baterii i wolne ładowanie. Naprawiłem ładowarkę.,Robot r-1264. During the shift we noticed a red battery light and slow charging. I repaired the charger.
+r-1268,m,Robot r-1268. Objawy: wolna jazda. Nie stwierdziłem usterki. Robot wrócił do pracy.,Robot r-1268. Symptoms: slow driving. I found no fault. The robot is back at work.
+r-1271,m,Robot r-1271. Objawy: wolna jazda. Zmniejszyłem obciążenie robota.,Robot r-1271. Symptoms: slow driving. I reduced the robot's load.
+r-1277,f,Robot r-1277. Operator zgłosił wolną jazdę. Zmniejszyłam obciążenie robota.,Robot r-1277. The operator reported slow driving. I reduced the robot's load.
+r-1282,m,Robot r-1282. Objawy: wolna jazda. Zmniejszyłem obciążenie robota.,Robot r-1282. Symptoms: slow driving. I reduced the robot's load.
+r-1285,m,Robot r-1285. Operator zgłosił gorący silnik i wolną jazdę. Zmniejszyłem obciążenie robota. Robot wrócił do pracy.,Robot r-1285. The operator reported a hot motor and slow driving. I reduced the robot's load. The robot is back at work.
+r-1302,m,Robot r-1302. Operator zgłosił wolne ładowanie. Nie stwierdziłem usterki. Robot wrócił do pracy.,Robot r-1302. The operator reported slow charging. I found no fault. The robot is back at work.
+r-1304,m,Robot r-1304. Objawy: wolne ładowanie. Zmniejszyłem obciążenie robota.,Robot r-1304. Symptoms: slow charging. I reduced the robot's load.
+r-1309,m,Robot r-1309. Objawy: wolna jazda i czerwona lampka baterii. Wymieniłem baterię. Robot wrócił do pracy.,Robot r-1309. Symptoms: slow driving and red battery light. I replaced the battery. The robot is back at work.
+r-1310,m,Robot r-1310. Objawy: wolne ładowanie. Nie stwierdziłem usterki. Do obserwacji.,Robot r-1310. Symptoms: slow charging. I found no fault. To be watched.
+r-1311,m,Robot r-1311. Operator zgłosił wolną jazdę i gorący silnik. Zmniejszyłem obciążenie robota. Do obserwacji.,Robot r-1311. The operator reported slow driving and a hot motor. I reduced the robot's load. To be watched.
+r-1318,m,Robot r-1318. Podczas zmiany zauważono czerwoną lampkę baterii i wolną jazdę. Wymieniłem baterię. Do obserwacji.,Robot r-1318. During the shift we noticed a red battery light and slow driving. I replaced the battery. To be watched.
+r-1320,f,Robot r-1320. Objawy: wolne ładowanie. Nie stwierdziłam usterki. Do obserwacji.,Robot r-1320. Symptoms: slow charging. I found no fault. To be watched.
+r-1324,f,Robot r-1324. Operator zgłosił gorący silnik. Nie stwierdziłam usterki. Robot wrócił do pracy.,Robot r-1324. The operator reported a hot motor. I found no fault. The robot is back at work.
+r-1332,m,Robot r-1332. Operator zgłosił wolne ładowanie. Nie stwierdziłem usterki. Do obserwacji.,Robot r-1332. The operator reported slow charging. I found no fault. To be watched.
+r-1340,m,Robot r-1340. Podczas zmiany zauważono czerwoną lampkę baterii. Nie stwierdziłem usterki.,Robot r-1340. During the shift we noticed a red battery light. I found no fault.
+r-1341,m,Robot r-1341. Objawy: wolna jazda. Nie stwierdziłem usterki.,Robot r-1341. Symptoms: slow driving. I found no fault.
+r-1344,m,Robot r-1344. Podczas zmiany zauważono gorący silnik. Nie stwierdziłem usterki. Robot wrócił do pracy.,Robot r-1344. During the shift we noticed a hot motor. I found no fault. The robot is back at work.
+r-1346,m,"Robot r-1346. Objawy: czerwona lampka baterii, wolna jazda i wolne ładowanie. Naprawiłem ładowarkę. Do obserwacji.","Robot r-1346. Symptoms: red battery light, slow driving and slow charging. I repaired the charger. To be watched."
+r-1347,m,"Robot r-1347. Objawy: wolna jazda, wolne ładowanie i gorący silnik. Zmniejszyłem obciążenie robota. Robot wrócił do pracy.","Robot r-1347. Symptoms: slow driving, slow charging and hot motor. I reduced the robot's load. The robot is back at work."
+r-1348,m,Robot r-1348. Operator zgłosił wolną jazdę i gorący silnik. Zmniejszyłem obciążenie robota. Robot wrócił do pracy.,Robot r-1348. The operator reported slow driving and a hot motor. I reduced the robot's load. The robot is back at work.
+r-1353,f,Robot r-1353. Podczas zmiany zauważono czerwoną lampkę baterii. Nie stwierdziłam usterki. Robot wrócił do pracy.,Robot r-1353. During the shift we noticed a red battery light. I found no fault. The robot is back at work.
+r-1367,m,Robot r-1367. Operator zgłosił wolne ładowanie. Nie stwierdziłem usterki. Robot wrócił do pracy.,Robot r-1367. The operator reported slow charging. I found no fault. The robot is back at work.
+r-1368,m,Robot r-1368. Objawy: gorący silnik. Zmniejszyłem obciążenie robota. Do obserwacji.,Robot r-1368. Symptoms: hot motor. I reduced the robot's load. To be watched.
+r-1369,m,Robot r-1369. Objawy: wolna jazda. Nie stwierdziłem usterki.,Robot r-1369. Symptoms: slow driving. I found no fault.
+r-1373,m,Robot r-1373. Podczas zmiany zauważono gorący silnik i wolną jazdę. Zmniejszyłem obciążenie robota. Robot wrócił do pracy.,Robot r-1373. During the shift we noticed a hot motor and slow driving. I reduced the robot's load. The robot is back at work.
+r-1378,m,Robot r-1378. Operator zgłosił wolną jazdę. Nie stwierdziłem usterki.,Robot r-1378. The operator reported slow driving. I found no fault.
+r-1379,f,Robot r-1379. Objawy: wolna jazda. Nie stwierdziłam usterki. Robot wrócił do pracy.,Robot r-1379. Symptoms: slow driving. I found no fault. The robot is back at work.
+r-1381,m,Robot r-1381. Podczas zmiany zauważono wolne ładowanie i czerwoną lampkę baterii. Wymieniłem baterię.,Robot r-1381. During the shift we noticed slow charging and a red battery light. I replaced the battery.
+r-1385,f,Robot r-1385. Objawy: czerwona lampka baterii i wolne ładowanie. Nie stwierdziłam usterki. Do obserwacji.,Robot r-1385. Symptoms: red battery light and slow charging. I found no fault. To be watched.
+r-1388,m,Robot r-1388. Objawy: wolna jazda. Nie stwierdziłem usterki. Robot wrócił do pracy.,Robot r-1388. Symptoms: slow driving. I found no fault. The robot is back at work.
+r-1391,m,Robot r-1391. Operator zgłosił wolną jazdę. Zmniejszyłem obciążenie robota. Robot wrócił do pracy.,Robot r-1391. The operator reported slow driving. I reduced the robot's load. The robot is back at work.
+r-1392,m,Robot r-1392. Operator zgłosił gorący silnik. Nie stwierdziłem usterki.,Robot r-1392. The operator reported a hot motor. I found no fault.
+r-1394,m,Robot r-1394. Operator zgłosił czerwoną lampkę baterii. Nie stwierdziłem usterki.,Robot r-1394. The operator reported a red battery light. I found no fault.
+r-1395,m,Robot r-1395. Operator zgłosił wolną jazdę i wolne ładowanie. Wymieniłem baterię.,Robot r-1395. The operator reported slow driving and slow charging. I replaced the battery.
+r-1399,f,Robot r-1399. Podczas zmiany zauważono wolną jazdę i czerwoną lampkę baterii. Nie stwierdziłam usterki.,Robot r-1399. During the shift we noticed slow driving and a red battery light. I found no fault.
+r-1402,f,Robot r-1402. Objawy: czerwona lampka baterii i wolna jazda. Wymieniłam baterię. Robot wrócił do pracy.,Robot r-1402. Symptoms: red battery light and slow driving. I replaced the battery. The robot is back at work.
+r-1407,m,Robot r-1407. Podczas zmiany zauważono czerwoną lampkę baterii i wolne ładowanie. Nie stwierdziłem usterki. Robot wrócił do pracy.,Robot r-1407. During the shift we noticed a red battery light and slow charging. I found no fault. The robot is back at work.
+r-1408,m,Robot r-1408. Podczas zmiany zauważono wolną jazdę i czerwoną lampkę baterii. Wymieniłem baterię. Do obserwacji.,Robot r-1408. During the shift we noticed slow driving and a red battery light. I replaced the battery. To be watched.
+r-1413,m,Robot r-1413. Operator zgłosił wolne ładowanie i czerwoną lampkę baterii. Naprawiłem ładowarkę.,Robot r-1413. The operator reported slow charging and a red battery light. I repaired the charger.
+r-1419,f,Robot r-1419. Objawy: wolne ładowanie. Nie stwierdziłam usterki.,Robot r-1419. Symptoms: slow charging. I found no fault.
+r-1421,m,Robot r-1421. Objawy: wolna jazda. Zmniejszyłem obciążenie robota. Robot wrócił do pracy.,Robot r-1421. Symptoms: slow driving. I reduced the robot's load. The robot is back at work.
+r-1427,m,Robot r-1427. Operator zgłosił wolne ładowanie. Nie stwierdziłem usterki.,Robot r-1427. The operator reported slow charging. I found no fault.
+r-1428,m,Robot r-1428. Operator zgłosił gorący silnik. Nie stwierdziłem usterki.,Robot r-1428. The operator reported a hot motor. I found no fault.
+r-1429,m,Robot r-1429. Objawy: wolne ładowanie i czerwona lampka baterii. Wymieniłem baterię. Do obserwacji.,Robot r-1429. Symptoms: slow charging and red battery light. I replaced the battery. To be watched.
+r-1430,m,Robot r-1430. Objawy: czerwona lampka baterii. Nie stwierdziłem usterki.,Robot r-1430. Symptoms: red battery light. I found no fault.
+r-1431,f,Robot r-1431. Operator zgłosił wolne ładowanie. Nie stwierdziłam usterki.,Robot r-1431. The operator reported slow charging. I found no fault.
+r-1433,f,Robot r-1433. Operator zgłosił wolną jazdę. Nie stwierdziłam usterki.,Robot r-1433. The operator reported slow driving. I found no fault.
+r-1434,f,Robot r-1434. Operator zgłosił czerwoną lampkę baterii. Nie stwierdziłam usterki. Do obserwacji.,Robot r-1434. The operator reported a red battery light. I found no fault. To be watched.
+r-1437,m,Robot r-1437. Operator zgłosił gorący silnik i wolną jazdę. Zmniejszyłem obciążenie robota. Robot wrócił do pracy.,Robot r-1437. The operator reported a hot motor and slow driving. I reduced the robot's load. The robot is back at work.
+r-1442,m,Robot r-1442. Operator zgłosił czerwoną lampkę baterii. Nie stwierdziłem usterki. Do obserwacji.,Robot r-1442. The operator reported a red battery light. I found no fault. To be watched.
+r-1443,m,"Robot r-1443. Podczas zmiany zauważono czerwoną lampkę baterii, wolne ładowanie, gorący silnik i wolną jazdę. Skierowałem robota na pełny przegląd. Do obserwacji.","Robot r-1443. During the shift we noticed a red battery light, slow charging, a hot motor and slow driving. I sent the robot for a full service. To be watched."
+r-1444,m,Robot r-1444. Objawy: wolne ładowanie. Wymieniłem baterię. Do obserwacji.,Robot r-1444. Symptoms: slow charging. I replaced the battery. To be watched.
+r-1446,m,Robot r-1446. Operator zgłosił gorący silnik i wolną jazdę. Zmniejszyłem obciążenie robota. Robot wrócił do pracy.,Robot r-1446. The operator reported a hot motor and slow driving. I reduced the robot's load. The robot is back at work.
+r-1452,m,Robot r-1452. Objawy: wolna jazda. Nie stwierdziłem usterki. Robot wrócił do pracy.,Robot r-1452. Symptoms: slow driving. I found no fault. The robot is back at work.
+r-1453,m,Robot r-1453. Objawy: wolna jazda. Zmniejszyłem obciążenie robota. Do obserwacji.,Robot r-1453. Symptoms: slow driving. I reduced the robot's load. To be watched.
+r-1459,m,Robot r-1459. Podczas zmiany zauważono czerwoną lampkę baterii. Nie stwierdziłem usterki. Robot wrócił do pracy.,Robot r-1459. During the shift we noticed a red battery light. I found no fault. The robot is back at work.
+r-1462,m,Robot r-1462. Podczas zmiany zauważono wolną jazdę. Zmniejszyłem obciążenie robota.,Robot r-1462. During the shift we noticed slow driving. I reduced the robot's load.
+r-1463,m,Robot r-1463. Operator zgłosił wolną jazdę i gorący silnik. Zmniejszyłem obciążenie robota. Robot wrócił do pracy.,Robot r-1463. The operator reported slow driving and a hot motor. I reduced the robot's load. The robot is back at work.
+r-1468,m,Robot r-1468. Podczas zmiany zauważono gorący silnik. Zmniejszyłem obciążenie robota. Do obserwacji.,Robot r-1468. During the shift we noticed a hot motor. I reduced the robot's load. To be watched.
+r-1470,m,Robot r-1470. Operator zgłosił czerwoną lampkę baterii. Nie stwierdziłem usterki. Robot wrócił do pracy.,Robot r-1470. The operator reported a red battery light. I found no fault. The robot is back at work.
+r-1473,m,Robot r-1473. Objawy: wolne ładowanie i czerwona lampka baterii. Wymieniłem baterię. Do obserwacji.,Robot r-1473. Symptoms: slow charging and red battery light. I replaced the battery. To be watched.
+r-1477,m,Robot r-1477. Objawy: wolna jazda. Zmniejszyłem obciążenie robota. Do obserwacji.,Robot r-1477. Symptoms: slow driving. I reduced the robot's load. To be watched.
+r-1483,m,Robot r-1483. Podczas zmiany zauważono gorący silnik i wolną jazdę. Nie stwierdziłem usterki.,Robot r-1483. During the shift we noticed a hot motor and slow driving. I found no fault.
+r-1484,m,"Robot r-1484. Operator zgłosił wolną jazdę, wolne ładowanie, gorący silnik i czerwoną lampkę baterii. Skierowałem robota na pełny przegląd. Robot wrócił do pracy.","Robot r-1484. The operator reported slow driving, slow charging, a hot motor and a red battery light. I sent the robot for a full service. The robot is back at work."
+r-1485,m,"Robot r-1485. Objawy: wolne ładowanie, czerwona lampka baterii i wolna jazda. Wymieniłem baterię. Robot wrócił do pracy.","Robot r-1485. Symptoms: slow charging, red battery light and slow driving. I replaced the battery. The robot is back at work."
+r-1489,m,Robot r-1489. Objawy: wolna jazda. Nie stwierdziłem usterki.,Robot r-1489. Symptoms: slow driving. I found no fault.
+r-1491,m,Robot r-1491. Objawy: czerwona lampka baterii i wolne ładowanie. Wymieniłem baterię. Do obserwacji.,Robot r-1491. Symptoms: red battery light and slow charging. I replaced the battery. To be watched.
+r-1493,m,"Robot r-1493. Objawy: czerwona lampka baterii, wolne ładowanie i wolna jazda. Naprawiłem ładowarkę. Robot wrócił do pracy.","Robot r-1493. Symptoms: red battery light, slow charging and slow driving. I repaired the charger. The robot is back at work."
+r-1496,m,"Robot r-1496. Objawy: czerwona lampka baterii, wolna jazda i wolne ładowanie. Wymieniłem baterię. Robot wrócił do pracy.","Robot r-1496. Symptoms: red battery light, slow driving and slow charging. I replaced the battery. The robot is back at work."
+r-1500,m,Robot r-1500. Objawy: wolna jazda. Zmniejszyłem obciążenie robota. Do obserwacji.,Robot r-1500. Symptoms: slow driving. I reduced the robot's load. To be watched.
+r-1501,m,Robot r-1501. Operator zgłosił gorący silnik i wolną jazdę. Zmniejszyłem obciążenie robota.,Robot r-1501. The operator reported a hot motor and slow driving. I reduced the robot's load.
+r-1506,m,Robot r-1506. Objawy: czerwona lampka baterii. Nie stwierdziłem usterki.,Robot r-1506. Symptoms: red battery light. I found no fault.
+r-1510,f,Robot r-1510. Operator zgłosił wolną jazdę. Nie stwierdziłam usterki.,Robot r-1510. The operator reported slow driving. I found no fault.
+r-1523,m,Robot r-1523. Objawy: gorący silnik. Zmniejszyłem obciążenie robota. Robot wrócił do pracy.,Robot r-1523. Symptoms: hot motor. I reduced the robot's load. The robot is back at work.
+r-1532,f,Robot r-1532. Podczas zmiany zauważono wolną jazdę i gorący silnik. Zmniejszyłam obciążenie robota. Robot wrócił do pracy.,Robot r-1532. During the shift we noticed slow driving and a hot motor. I reduced the robot's load. The robot is back at work.
+r-1535,f,Robot r-1535. Objawy: wolna jazda. Nie stwierdziłam usterki.,Robot r-1535. Symptoms: slow driving. I found no fault.
+r-1536,m,Robot r-1536. Objawy: wolne ładowanie. Nie stwierdziłem usterki.,Robot r-1536. Symptoms: slow charging. I found no fault.
+r-1540,m,Robot r-1540. Objawy: gorący silnik. Zmniejszyłem obciążenie robota. Do obserwacji.,Robot r-1540. Symptoms: hot motor. I reduced the robot's load. To be watched.
+r-1543,m,Robot r-1543. Podczas zmiany zauważono wolną jazdę i gorący silnik. Nie stwierdziłem usterki. Robot wrócił do pracy.,Robot r-1543. During the shift we noticed slow driving and a hot motor. I found no fault. The robot is back at work.
+r-1544,m,Robot r-1544. Operator zgłosił wolną jazdę. Nie stwierdziłem usterki.,Robot r-1544. The operator reported slow driving. I found no fault.
+r-1545,m,Robot r-1545. Objawy: czerwona lampka baterii i wolne ładowanie. Wymieniłem baterię. Robot wrócił do pracy.,Robot r-1545. Symptoms: red battery light and slow charging. I replaced the battery. The robot is back at work.
+r-1550,m,Robot r-1550. Podczas zmiany zauważono wolne ładowanie. Nie stwierdziłem usterki. Do obserwacji.,Robot r-1550. During the shift we noticed slow charging. I found no fault. To be watched.
+r-1551,m,Robot r-1551. Operator zgłosił gorący silnik. Nie stwierdziłem usterki. Do obserwacji.,Robot r-1551. The operator reported a hot motor. I found no fault. To be watched.
+r-1557,m,Robot r-1557. Operator zgłosił wolną jazdę. Zmniejszyłem obciążenie robota. Robot wrócił do pracy.,Robot r-1557. The operator reported slow driving. I reduced the robot's load. The robot is back at work.
+r-1560,m,Robot r-1560. Podczas zmiany zauważono gorący silnik i wolną jazdę. Zmniejszyłem obciążenie robota. Do obserwacji.,Robot r-1560. During the shift we noticed a hot motor and slow driving. I reduced the robot's load. To be watched.
+r-1563,m,Robot r-1563. Podczas zmiany zauważono gorący silnik. Zmniejszyłem obciążenie robota. Robot wrócił do pracy.,Robot r-1563. During the shift we noticed a hot motor. I reduced the robot's load. The robot is back at work.
+r-1565,m,Robot r-1565. Podczas zmiany zauważono wolną jazdę i gorący silnik. Zmniejszyłem obciążenie robota. Do obserwacji.,Robot r-1565. During the shift we noticed slow driving and a hot motor. I reduced the robot's load. To be watched.
+r-1567,m,Robot r-1567. Podczas zmiany zauważono wolne ładowanie. Nie stwierdziłem usterki.,Robot r-1567. During the shift we noticed slow charging. I found no fault.
+r-1568,m,Robot r-1568. Operator zgłosił gorący silnik i wolną jazdę. Zmniejszyłem obciążenie robota. Robot wrócił do pracy.,Robot r-1568. The operator reported a hot motor and slow driving. I reduced the robot's load. The robot is back at work.
+r-1577,m,Robot r-1577. Operator zgłosił gorący silnik. Nie stwierdziłem usterki.,Robot r-1577. The operator reported a hot motor. I found no fault.
+r-1578,f,Robot r-1578. Objawy: czerwona lampka baterii. Nie stwierdziłam usterki. Robot wrócił do pracy.,Robot r-1578. Symptoms: red battery light. I found no fault. The robot is back at work.
+r-1579,m,Robot r-1579. Objawy: gorący silnik. Nie stwierdziłem usterki. Do obserwacji.,Robot r-1579. Symptoms: hot motor. I found no fault. To be watched.
+r-1580,m,Robot r-1580. Operator zgłosił wolne ładowanie. Nie stwierdziłem usterki. Do obserwacji.,Robot r-1580. The operator reported slow charging. I found no fault. To be watched.
+r-1581,m,Robot r-1581. Podczas zmiany zauważono wolną jazdę. Zmniejszyłem obciążenie robota. Do obserwacji.,Robot r-1581. During the shift we noticed slow driving. I reduced the robot's load. To be watched.
+r-1584,m,Robot r-1584. Objawy: czerwona lampka baterii. Nie stwierdziłem usterki. Robot wrócił do pracy.,Robot r-1584. Symptoms: red battery light. I found no fault. The robot is back at work.
+r-1586,m,Robot r-1586. Operator zgłosił wolną jazdę. Nie stwierdziłem usterki. Robot wrócił do pracy.,Robot r-1586. The operator reported slow driving. I found no fault. The robot is back at work.
+r-1592,m,Robot r-1592. Operator zgłosił wolną jazdę. Wymieniłem baterię.,Robot r-1592. The operator reported slow driving. I replaced the battery.
+r-1593,f,Robot r-1593. Operator zgłosił wolną jazdę i gorący silnik. Zmniejszyłam obciążenie robota. Robot wrócił do pracy.,Robot r-1593. The operator reported slow driving and a hot motor. I reduced the robot's load. The robot is back at work.
+r-1594,m,"Robot r-1594. Objawy: wolne ładowanie, czerwona lampka baterii, wolna jazda i gorący silnik. Wymieniłem baterię. Do obserwacji.","Robot r-1594. Symptoms: slow charging, red battery light, slow driving and hot motor. I replaced the battery. To be watched."
+r-1597,f,Robot r-1597. Podczas zmiany zauważono wolne ładowanie. Nie stwierdziłam usterki. Do obserwacji.,Robot r-1597. During the shift we noticed slow charging. I found no fault. To be watched.
+r-1598,m,Robot r-1598. Podczas zmiany zauważono wolną jazdę. Nie stwierdziłem usterki. Robot wrócił do pracy.,Robot r-1598. During the shift we noticed slow driving. I found no fault. The robot is back at work.
+r-1616,m,Robot r-1616. Operator zgłosił czerwoną lampkę baterii. Nie stwierdziłem usterki. Robot wrócił do pracy.,Robot r-1616. The operator reported a red battery light. I found no fault. The robot is back at work.
+r-1619,m,Robot r-1619. Operator zgłosił wolną jazdę. Zmniejszyłem obciążenie robota. Do obserwacji.,Robot r-1619. The operator reported slow driving. I reduced the robot's load. To be watched.
+r-1620,m,Robot r-1620. Operator zgłosił czerwoną lampkę baterii. Nie stwierdziłem usterki. Robot wrócił do pracy.,Robot r-1620. The operator reported a red battery light. I found no fault. The robot is back at work.
+r-1622,f,Robot r-1622. Objawy: wolna jazda i gorący silnik. Zmniejszyłam obciążenie robota. Robot wrócił do pracy.,Robot r-1622. Symptoms: slow driving and hot motor. I reduced the robot's load. The robot is back at work.
+r-1623,m,Robot r-1623. Operator zgłosił wolną jazdę. Zmniejszyłem obciążenie robota. Do obserwacji.,Robot r-1623. The operator reported slow driving. I reduced the robot's load. To be watched.
+r-1624,f,Robot r-1624. Podczas zmiany zauważono wolną jazdę. Nie stwierdziłam usterki.,Robot r-1624. During the shift we noticed slow driving. I found no fault.
+r-1625,m,Robot r-1625. Podczas zmiany zauważono wolną jazdę i gorący silnik. Zmniejszyłem obciążenie robota.,Robot r-1625. During the shift we noticed slow driving and a hot motor. I reduced the robot's load.
+r-1631,m,Robot r-1631. Objawy: wolne ładowanie. Nie stwierdziłem usterki. Robot wrócił do pracy.,Robot r-1631. Symptoms: slow charging. I found no fault. The robot is back at work.
+r-1633,m,Robot r-1633. Objawy: wolna jazda. Zmniejszyłem obciążenie robota. Robot wrócił do pracy.,Robot r-1633. Symptoms: slow driving. I reduced the robot's load. The robot is back at work.
+r-1636,m,Robot r-1636. Operator zgłosił wolną jazdę. Nie stwierdziłem usterki. Do obserwacji.,Robot r-1636. The operator reported slow driving. I found no fault. To be watched.
+r-1638,m,Robot r-1638. Podczas zmiany zauważono czerwoną lampkę baterii i wolną jazdę. Nie stwierdziłem usterki. Do obserwacji.,Robot r-1638. During the shift we noticed a red battery light and slow driving. I found no fault. To be watched.
+r-1642,m,Robot r-1642. Operator zgłosił wolne ładowanie. Nie stwierdziłem usterki. Do obserwacji.,Robot r-1642. The operator reported slow charging. I found no fault. To be watched.
+r-1644,m,Robot r-1644. Operator zgłosił czerwoną lampkę baterii. Nie stwierdziłem usterki.,Robot r-1644. The operator reported a red battery light. I found no fault.
+r-1649,m,Robot r-1649. Operator zgłosił wolną jazdę. Nie stwierdziłem usterki.,Robot r-1649. The operator reported slow driving. I found no fault.
+r-1651,m,Robot r-1651. Podczas zmiany zauważono czerwoną lampkę baterii i wolne ładowanie. Wymieniłem baterię.,Robot r-1651. During the shift we noticed a red battery light and slow charging. I replaced the battery.
+r-1653,m,Robot r-1653. Operator zgłosił gorący silnik i wolną jazdę. Zmniejszyłem obciążenie robota. Do obserwacji.,Robot r-1653. The operator reported a hot motor and slow driving. I reduced the robot's load. To be watched.
+r-1656,m,Robot r-1656. Operator zgłosił czerwoną lampkę baterii. Nie stwierdziłem usterki.,Robot r-1656. The operator reported a red battery light. I found no fault.
+r-1657,m,Robot r-1657. Operator zgłosił gorący silnik. Zmniejszyłem obciążenie robota. Do obserwacji.,Robot r-1657. The operator reported a hot motor. I reduced the robot's load. To be watched.
+r-1660,m,"Robot r-1660. Objawy: wolna jazda, czerwona lampka baterii i gorący silnik. Wymieniłem baterię. Robot wrócił do pracy.","Robot r-1660. Symptoms: slow driving, red battery light and hot motor. I replaced the battery. The robot is back at work."
+r-1667,m,Robot r-1667. Podczas zmiany zauważono wolną jazdę i wolne ładowanie. Nie stwierdziłem usterki.,Robot r-1667. During the shift we noticed slow driving and slow charging. I found no fault.
+r-1670,m,Robot r-1670. Operator zgłosił gorący silnik i wolną jazdę. Zmniejszyłem obciążenie robota.,Robot r-1670. The operator reported a hot motor and slow driving. I reduced the robot's load.
+r-1674,m,"Robot r-1674. Objawy: wolna jazda, wolne ładowanie i czerwona lampka baterii. Wymieniłem baterię. Robot wrócił do pracy.","Robot r-1674. Symptoms: slow driving, slow charging and red battery light. I replaced the battery. The robot is back at work."
+r-1678,f,Robot r-1678. Podczas zmiany zauważono wolną jazdę i gorący silnik. Zmniejszyłam obciążenie robota. Do obserwacji.,Robot r-1678. During the shift we noticed slow driving and a hot motor. I reduced the robot's load. To be watched.
+r-1679,m,Robot r-1679. Podczas zmiany zauważono wolne ładowanie. Wymieniłem baterię. Do obserwacji.,Robot r-1679. During the shift we noticed slow charging. I replaced the battery. To be watched.
+r-1685,m,Robot r-1685. Podczas zmiany zauważono czerwoną lampkę baterii i wolną jazdę. Nie stwierdziłem usterki. Do obserwacji.,Robot r-1685. During the shift we noticed a red battery light and slow driving. I found no fault. To be watched.
+r-1686,m,Robot r-1686. Objawy: wolna jazda i czerwona lampka baterii. Wymieniłem baterię.,Robot r-1686. Symptoms: slow driving and red battery light. I replaced the battery.
+r-1687,m,Robot r-1687. Objawy: gorący silnik. Nie stwierdziłem usterki.,Robot r-1687. Symptoms: hot motor. I found no fault.
+r-1690,m,Robot r-1690. Objawy: gorący silnik. Nie stwierdziłem usterki. Robot wrócił do pracy.,Robot r-1690. Symptoms: hot motor. I found no fault. The robot is back at work.
+r-1693,m,Robot r-1693. Objawy: gorący silnik. Zmniejszyłem obciążenie robota.,Robot r-1693. Symptoms: hot motor. I reduced the robot's load.
+r-1699,m,Robot r-1699. Podczas zmiany zauważono czerwoną lampkę baterii. Nie stwierdziłem usterki. Robot wrócił do pracy.,Robot r-1699. During the shift we noticed a red battery light. I found no fault. The robot is back at work.
+r-1701,m,Robot r-1701. Podczas zmiany zauważono wolną jazdę. Nie stwierdziłem usterki. Do obserwacji.,Robot r-1701. During the shift we noticed slow driving. I found no fault. To be watched.
+r-1702,m,Robot r-1702. Podczas zmiany zauważono wolną jazdę. Nie stwierdziłem usterki. Robot wrócił do pracy.,Robot r-1702. During the shift we noticed slow driving. I found no fault. The robot is back at work.
+r-1704,m,Robot r-1704. Objawy: gorący silnik. Nie stwierdziłem usterki. Do obserwacji.,Robot r-1704. Symptoms: hot motor. I found no fault. To be watched.
+r-1706,m,Robot r-1706. Operator zgłosił wolne ładowanie. Nie stwierdziłem usterki. Robot wrócił do pracy.,Robot r-1706. The operator reported slow charging. I found no fault. The robot is back at work.
+r-1710,m,Robot r-1710. Operator zgłosił czerwoną lampkę baterii i wolne ładowanie. Wymieniłem baterię. Robot wrócił do pracy.,Robot r-1710. The operator reported a red battery light and slow charging. I replaced the battery. The robot is back at work.
+r-1713,m,Robot r-1713. Operator zgłosił czerwoną lampkę baterii. Nie stwierdziłem usterki. Robot wrócił do pracy.,Robot r-1713. The operator reported a red battery light. I found no fault. The robot is back at work.
+r-1714,m,Robot r-1714. Operator zgłosił gorący silnik i wolną jazdę. Zmniejszyłem obciążenie robota.,Robot r-1714. The operator reported a hot motor and slow driving. I reduced the robot's load.
+r-1715,m,Robot r-1715. Podczas zmiany zauważono gorący silnik. Nie stwierdziłem usterki. Do obserwacji.,Robot r-1715. During the shift we noticed a hot motor. I found no fault. To be watched.
+r-1721,m,Robot r-1721. Objawy: gorący silnik. Zmniejszyłem obciążenie robota. Robot wrócił do pracy.,Robot r-1721. Symptoms: hot motor. I reduced the robot's load. The robot is back at work.
+r-1724,m,Robot r-1724. Objawy: wolna jazda. Nie stwierdziłem usterki. Do obserwacji.,Robot r-1724. Symptoms: slow driving. I found no fault. To be watched.
+r-1725,m,Robot r-1725. Operator zgłosił wolną jazdę i czerwoną lampkę baterii. Nie stwierdziłem usterki. Robot wrócił do pracy.,Robot r-1725. The operator reported slow driving and a red battery light. I found no fault. The robot is back at work.
+r-1726,m,Robot r-1726. Operator zgłosił gorący silnik. Nie stwierdziłem usterki. Do obserwacji.,Robot r-1726. The operator reported a hot motor. I found no fault. To be watched.
+r-1727,m,Robot r-1727. Operator zgłosił gorący silnik. Nie stwierdziłem usterki.,Robot r-1727. The operator reported a hot motor. I found no fault.
+r-1741,f,"Robot r-1741. Objawy: wolna jazda, czerwona lampka baterii i wolne ładowanie. Wymieniłam baterię. Do obserwacji.","Robot r-1741. Symptoms: slow driving, red battery light and slow charging. I replaced the battery. To be watched."
+r-1743,f,Robot r-1743. Objawy: gorący silnik. Nie stwierdziłam usterki. Robot wrócił do pracy.,Robot r-1743. Symptoms: hot motor. I found no fault. The robot is back at work.
+r-1744,m,Robot r-1744. Objawy: wolne ładowanie. Nie stwierdziłem usterki.,Robot r-1744. Symptoms: slow charging. I found no fault.
+r-1746,f,Robot r-1746. Podczas zmiany zauważono gorący silnik. Nie stwierdziłam usterki. Robot wrócił do pracy.,Robot r-1746. During the shift we noticed a hot motor. I found no fault. The robot is back at work.
+r-1759,f,Robot r-1759. Podczas zmiany zauważono czerwoną lampkę baterii i wolne ładowanie. Naprawiłam ładowarkę.,Robot r-1759. During the shift we noticed a red battery light and slow charging. I repaired the charger.
+r-1760,m,Robot r-1760. Podczas zmiany zauważono czerwoną lampkę baterii i wolną jazdę. Wymieniłem baterię.,Robot r-1760. During the shift we noticed a red battery light and slow driving. I replaced the battery.
+r-1774,f,Robot r-1774. Podczas zmiany zauważono wolną jazdę i gorący silnik. Zmniejszyłam obciążenie robota. Do obserwacji.,Robot r-1774. During the shift we noticed slow driving and a hot motor. I reduced the robot's load. To be watched.
+r-1775,m,Robot r-1775. Objawy: wolna jazda i gorący silnik. Zmniejszyłem obciążenie robota.,Robot r-1775. Symptoms: slow driving and hot motor. I reduced the robot's load.
+r-1779,f,"Robot r-1779. Operator zgłosił wolną jazdę, wolne ładowanie i czerwoną lampkę baterii. Naprawiłam ładowarkę. Do obserwacji.","Robot r-1779. The operator reported slow driving, slow charging and a red battery light. I repaired the charger. To be watched."
+r-1782,m,Robot r-1782. Operator zgłosił gorący silnik. Zmniejszyłem obciążenie robota. Do obserwacji.,Robot r-1782. The operator reported a hot motor. I reduced the robot's load. To be watched.
+r-1785,m,Robot r-1785. Podczas zmiany zauważono wolne ładowanie. Nie stwierdziłem usterki. Do obserwacji.,Robot r-1785. During the shift we noticed slow charging. I found no fault. To be watched.
+r-1789,f,Robot r-1789. Podczas zmiany zauważono wolne ładowanie i gorący silnik. Nie stwierdziłam usterki. Do obserwacji.,Robot r-1789. During the shift we noticed slow charging and a hot motor. I found no fault. To be watched.
+r-1790,m,Robot r-1790. Operator zgłosił wolną jazdę. Zmniejszyłem obciążenie robota. Do obserwacji.,Robot r-1790. The operator reported slow driving. I reduced the robot's load. To be watched.
+r-1793,m,Robot r-1793. Objawy: gorący silnik i wolna jazda. Zmniejszyłem obciążenie robota. Do obserwacji.,Robot r-1793. Symptoms: hot motor and slow driving. I reduced the robot's load. To be watched.
+r-1801,m,Robot r-1801. Podczas zmiany zauważono gorący silnik. Nie stwierdziłem usterki. Do obserwacji.,Robot r-1801. During the shift we noticed a hot motor. I found no fault. To be watched.
+r-1805,m,Robot r-1805. Operator zgłosił wolną jazdę i gorący silnik. Zmniejszyłem obciążenie robota. Do obserwacji.,Robot r-1805. The operator reported slow driving and a hot motor. I reduced the robot's load. To be watched.
+r-1806,m,Robot r-1806. Operator zgłosił gorący silnik i wolną jazdę. Zmniejszyłem obciążenie robota. Do obserwacji.,Robot r-1806. The operator reported a hot motor and slow driving. I reduced the robot's load. To be watched.
+r-1808,m,Robot r-1808. Operator zgłosił wolne ładowanie. Nie stwierdziłem usterki. Robot wrócił do pracy.,Robot r-1808. The operator reported slow charging. I found no fault. The robot is back at work.
+r-1810,m,Robot r-1810. Operator zgłosił wolne ładowanie. Nie stwierdziłem usterki.,Robot r-1810. The operator reported slow charging. I found no fault.
+r-1812,m,Robot r-1812. Operator zgłosił czerwoną lampkę baterii i wolną jazdę. Wymieniłem baterię. Do obserwacji.,Robot r-1812. The operator reported a red battery light and slow driving. I replaced the battery. To be watched.
+r-1817,m,"Robot r-1817. Objawy: czerwona lampka baterii, wolne ładowanie i wolna jazda. Naprawiłem ładowarkę. Do obserwacji.","Robot r-1817. Symptoms: red battery light, slow charging and slow driving. I repaired the charger. To be watched."
+r-1825,m,Robot r-1825. Operator zgłosił wolną jazdę i czerwoną lampkę baterii. Naprawiłem ładowarkę. Robot wrócił do pracy.,Robot r-1825. The operator reported slow driving and a red battery light. I repaired the charger. The robot is back at work.
+r-1827,m,Robot r-1827. Podczas zmiany zauważono gorący silnik i wolną jazdę. Zmniejszyłem obciążenie robota. Robot wrócił do pracy.,Robot r-1827. During the shift we noticed a hot motor and slow driving. I reduced the robot's load. The robot is back at work.
+r-1828,m,"Robot r-1828. Objawy: czerwona lampka baterii, wolna jazda i wolne ładowanie. Naprawiłem ładowarkę. Robot wrócił do pracy.","Robot r-1828. Symptoms: red battery light, slow driving and slow charging. I repaired the charger. The robot is back at work."
+r-1830,m,Robot r-1830. Operator zgłosił wolną jazdę. Nie stwierdziłem usterki. Do obserwacji.,Robot r-1830. The operator reported slow driving. I found no fault. To be watched.
+r-1832,m,Robot r-1832. Podczas zmiany zauważono wolną jazdę. Nie stwierdziłem usterki.,Robot r-1832. During the shift we noticed slow driving. I found no fault.
+r-1835,m,Robot r-1835. Podczas zmiany zauważono czerwoną lampkę baterii i wolną jazdę. Nie stwierdziłem usterki. Do obserwacji.,Robot r-1835. During the shift we noticed a red battery light and slow driving. I found no fault. To be watched.
+r-1839,m,Robot r-1839. Operator zgłosił wolne ładowanie. Nie stwierdziłem usterki.,Robot r-1839. The operator reported slow charging. I found no fault.
+r-1847,m,Robot r-1847. Operator zgłosił wolną jazdę i czerwoną lampkę baterii. Wymieniłem baterię. Do obserwacji.,Robot r-1847. The operator reported slow driving and a red battery light. I replaced the battery. To be watched.
+r-1849,m,Robot r-1849. Objawy: wolna jazda. Zmniejszyłem obciążenie robota. Do obserwacji.,Robot r-1849. Symptoms: slow driving. I reduced the robot's load. To be watched.
+r-1851,m,Robot r-1851. Podczas zmiany zauważono wolną jazdę. Zmniejszyłem obciążenie robota. Robot wrócił do pracy.,Robot r-1851. During the shift we noticed slow driving. I reduced the robot's load. The robot is back at work.
+r-1853,m,Robot r-1853. Objawy: czerwona lampka baterii i wolna jazda. Wymieniłem baterię.,Robot r-1853. Symptoms: red battery light and slow driving. I replaced the battery.
+r-1856,m,Robot r-1856. Objawy: gorący silnik. Zmniejszyłem obciążenie robota. Robot wrócił do pracy.,Robot r-1856. Symptoms: hot motor. I reduced the robot's load. The robot is back at work.
+r-1858,m,Robot r-1858. Objawy: czerwona lampka baterii i wolna jazda. Nie stwierdziłem usterki. Robot wrócił do pracy.,Robot r-1858. Symptoms: red battery light and slow driving. I found no fault. The robot is back at work.
+r-1864,m,"Robot r-1864. Podczas zmiany zauważono gorący silnik, wolną jazdę i czerwoną lampkę baterii. Wymieniłem baterię. Robot wrócił do pracy.","Robot r-1864. During the shift we noticed a hot motor, slow driving and a red battery light. I replaced the battery. The robot is back at work."
+r-1867,f,Robot r-1867. Objawy: wolna jazda i czerwona lampka baterii. Wymieniłam baterię.,Robot r-1867. Symptoms: slow driving and red battery light. I replaced the battery.
+r-1871,m,"Robot r-1871. Objawy: wolna jazda, wolne ładowanie i czerwona lampka baterii. Wymieniłem baterię.","Robot r-1871. Symptoms: slow driving, slow charging and red battery light. I replaced the battery."
+r-1874,f,Robot r-1874. Objawy: gorący silnik i wolna jazda. Zmniejszyłam obciążenie robota. Do obserwacji.,Robot r-1874. Symptoms: hot motor and slow driving. I reduced the robot's load. To be watched.
+r-1876,m,Robot r-1876. Objawy: wolna jazda. Nie stwierdziłem usterki. Do obserwacji.,Robot r-1876. Symptoms: slow driving. I found no fault. To be watched.
+r-1885,m,Robot r-1885. Objawy: wolne ładowanie. Nie stwierdziłem usterki.,Robot r-1885. Symptoms: slow charging. I found no fault.
+r-1886,m,Robot r-1886. Objawy: wolna jazda. Zmniejszyłem obciążenie robota.,Robot r-1886. Symptoms: slow driving. I reduced the robot's load.
+r-1889,m,Robot r-1889. Operator zgłosił gorący silnik. Nie stwierdziłem usterki. Do obserwacji.,Robot r-1889. The operator reported a hot motor. I found no fault. To be watched.
+r-1892,m,Robot r-1892. Podczas zmiany zauważono gorący silnik. Nie stwierdziłem usterki. Robot wrócił do pracy.,Robot r-1892. During the shift we noticed a hot motor. I found no fault. The robot is back at work.
+r-1896,m,Robot r-1896. Objawy: wolne ładowanie. Nie stwierdziłem usterki. Do obserwacji.,Robot r-1896. Symptoms: slow charging. I found no fault. To be watched.
+r-1898,m,Robot r-1898. Podczas zmiany zauważono wolną jazdę. Nie stwierdziłem usterki. Robot wrócił do pracy.,Robot r-1898. During the shift we noticed slow driving. I found no fault. The robot is back at work.
+r-1902,m,Robot r-1902. Podczas zmiany zauważono wolne ładowanie i czerwoną lampkę baterii. Nie stwierdziłem usterki.,Robot r-1902. During the shift we noticed slow charging and a red battery light. I found no fault.
+r-1908,f,Robot r-1908. Podczas zmiany zauważono gorący silnik i wolną jazdę. Zmniejszyłam obciążenie robota.,Robot r-1908. During the shift we noticed a hot motor and slow driving. I reduced the robot's load.
+r-1909,m,Robot r-1909. Operator zgłosił gorący silnik. Nie stwierdziłem usterki.,Robot r-1909. The operator reported a hot motor. I found no fault.
+r-1911,m,Robot r-1911. Podczas zmiany zauważono gorący silnik i wolną jazdę. Zmniejszyłem obciążenie robota. Do obserwacji.,Robot r-1911. During the shift we noticed a hot motor and slow driving. I reduced the robot's load. To be watched.
+r-1913,f,Robot r-1913. Operator zgłosił wolną jazdę i gorący silnik. Zmniejszyłam obciążenie robota. Robot wrócił do pracy.,Robot r-1913. The operator reported slow driving and a hot motor. I reduced the robot's load. The robot is back at work.
+r-1919,m,Robot r-1919. Objawy: wolna jazda i gorący silnik. Zmniejszyłem obciążenie robota. Do obserwacji.,Robot r-1919. Symptoms: slow driving and hot motor. I reduced the robot's load. To be watched.
+r-1920,m,"Robot r-1920. Objawy: gorący silnik, wolna jazda i czerwona lampka baterii. Zmniejszyłem obciążenie robota. Do obserwacji.","Robot r-1920. Symptoms: hot motor, slow driving and red battery light. I reduced the robot's load. To be watched."
+r-1923,m,Robot r-1923. Operator zgłosił wolną jazdę i gorący silnik. Zmniejszyłem obciążenie robota. Robot wrócił do pracy.,Robot r-1923. The operator reported slow driving and a hot motor. I reduced the robot's load. The robot is back at work.
+r-1924,m,Robot r-1924. Objawy: gorący silnik. Nie stwierdziłem usterki.,Robot r-1924. Symptoms: hot motor. I found no fault.
+r-1925,m,Robot r-1925. Objawy: czerwona lampka baterii i wolna jazda. Wymieniłem baterię. Do obserwacji.,Robot r-1925. Symptoms: red battery light and slow driving. I replaced the battery. To be watched.
+r-1937,m,Robot r-1937. Operator zgłosił czerwoną lampkę baterii i gorący silnik. Nie stwierdziłem usterki. Robot wrócił do pracy.,Robot r-1937. The operator reported a red battery light and a hot motor. I found no fault. The robot is back at work.
+r-1945,m,Robot r-1945. Operator zgłosił gorący silnik. Nie stwierdziłem usterki. Do obserwacji.,Robot r-1945. The operator reported a hot motor. I found no fault. To be watched.
+r-1960,m,Robot r-1960. Podczas zmiany zauważono gorący silnik. Zmniejszyłem obciążenie robota. Robot wrócił do pracy.,Robot r-1960. During the shift we noticed a hot motor. I reduced the robot's load. The robot is back at work.
+r-1962,m,Robot r-1962. Objawy: gorący silnik i wolna jazda. Zmniejszyłem obciążenie robota. Do obserwacji.,Robot r-1962. Symptoms: hot motor and slow driving. I reduced the robot's load. To be watched.
+r-1965,m,Robot r-1965. Podczas zmiany zauważono wolną jazdę. Zmniejszyłem obciążenie robota.,Robot r-1965. During the shift we noticed slow driving. I reduced the robot's load.
+r-1969,f,Robot r-1969. Objawy: gorący silnik. Zmniejszyłam obciążenie robota. Robot wrócił do pracy.,Robot r-1969. Symptoms: hot motor. I reduced the robot's load. The robot is back at work.
+r-1974,m,Robot r-1974. Operator zgłosił wolną jazdę. Nie stwierdziłem usterki.,Robot r-1974. The operator reported slow driving. I found no fault.
+r-1975,m,Robot r-1975. Operator zgłosił czerwoną lampkę baterii. Nie stwierdziłem usterki. Do obserwacji.,Robot r-1975. The operator reported a red battery light. I found no fault. To be watched.
+r-1976,m,"Robot r-1976. Objawy: czerwona lampka baterii, wolna jazda i wolne ładowanie. Wymieniłem baterię. Robot wrócił do pracy.","Robot r-1976. Symptoms: red battery light, slow driving and slow charging. I replaced the battery. The robot is back at work."
+r-1982,m,Robot r-1982. Operator zgłosił czerwoną lampkę baterii. Wymieniłem baterię.,Robot r-1982. The operator reported a red battery light. I replaced the battery.
+r-1985,m,Robot r-1985. Objawy: wolna jazda. Zmniejszyłem obciążenie robota.,Robot r-1985. Symptoms: slow driving. I reduced the robot's load.
+r-1987,m,Robot r-1987. Podczas zmiany zauważono gorący silnik. Nie stwierdziłem usterki.,Robot r-1987. During the shift we noticed a hot motor. I found no fault.
+r-1989,m,Robot r-1989. Podczas zmiany zauważono czerwoną lampkę baterii. Nie stwierdziłem usterki.,Robot r-1989. During the shift we noticed a red battery light. I found no fault.
+r-1997,m,Robot r-1997. Podczas zmiany zauważono wolną jazdę i gorący silnik. Zmniejszyłem obciążenie robota.,Robot r-1997. During the shift we noticed slow driving and a hot motor. I reduced the robot's load.
+r-1998,m,Robot r-1998. Objawy: czerwona lampka baterii i wolne ładowanie. Nie stwierdziłem usterki. Robot wrócił do pracy.,Robot r-1998. Symptoms: red battery light and slow charging. I found no fault. The robot is back at work.
+r-2000,m,Robot r-2000. Podczas zmiany zauważono wolne ładowanie. Nie stwierdziłem usterki. Do obserwacji.,Robot r-2000. During the shift we noticed slow charging. I found no fault. To be watched.

@@ -93,7 +93,7 @@ The best policy still drives to the dock, because the shaped values are just *V*
 
 ## Who sets the reward
 
-A reward does not come from nature. People set it: the manager who says what they want, and the engineer who turns it into numbers. Every number is a decision about priorities. How many moves is the risk of a short circuit worth? Should the robot avoid people if that makes the way longer? When an agent does something unintended, there is no point in blaming the agent. Those who set the goal, tested it too little and deployed the system answer for the effects. Module 9 comes back to these questions.
+A reward does not come from nature. People set it: the manager who says what they want, and the engineer who turns it into numbers. Every number is a decision about priorities. How many moves is the risk of a short circuit worth? Should the robot avoid people if that makes the way longer? When an agent does something unintended, there is no point in blaming the agent. Those who set the goal, tested it too little and deployed the system answer for the effects. [Lesson 9.2](../../09_modern_ai/02_limits_and_responsibility/README.md) comes back to these questions.
 
 ## Pseudocode
 
@@ -302,7 +302,7 @@ A fastest way to the dock never visits the same cell twice. How many cells can i
 ## What next
 
 - After your own attempt, compare your work with the solution and the answers in [solutions/08_reinforcement_learning/04_reward_shaping/](../../../solutions/08_reinforcement_learning/04_reward_shaping/).
-- This is the last lesson of module 8. Module 9 is about modern AI and responsibility: the question of who sets a system's goal and who answers for its effects comes back there in full.
+- This is the last lesson of module 8. [Module 9](../../09_modern_ai/README.md) is about modern AI and responsibility: the question of who sets a system's goal and who answers for its effects comes back there in full.
 
 ## References
 

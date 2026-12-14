@@ -102,7 +102,7 @@ Plik generowany z `course.toml` — nie edytuj go ręcznie. Lekcje **core** twor
 
 | ID | Lekcja | Rodzaj | Wymaga | Status |
 |---|---|---|---|---|
-| 9.1 | Modele generatywne i językowe | core | 6.3, 7.3 | w przygotowaniu |
-| 9.2 | Ograniczenia i odpowiedzialność | core | 9.1 | w przygotowaniu |
+| 9.1 | [Modele generatywne i językowe](modules/09_modern_ai/01_language_models/README.pl.md) | core | 6.3, 7.3 | gotowa |
+| 9.2 | [Ograniczenia i odpowiedzialność](modules/09_modern_ai/02_limits_and_responsibility/README.pl.md) | core | 9.1 | gotowa |
 | 9.3 | Tokenizacja | opcjonalna | 9.2 | w przygotowaniu |
 | 9.4 | Ocena odpowiedzi systemów AI | opcjonalna | 9.2 | w przygotowaniu |
