@@ -257,3 +257,200 @@ def test_exercise_answers_are_refused_in_lessons(tmp_path: Path, line, refused):
 def test_bad_blocks_are_refused(kind, params):
     with pytest.raises(BlockError):
         render_block(kind, params)
+
+
+# --- lessons 9.3 and 9.4 ------------------------------------------------------------------
+
+BPE_WORKED_PL = """\
+Słowa z dziennika robota i ich liczby: `pick` 4, `picked` 3, `dock` 3, `docked` 2. \
+Liczba scaleń: 3.
+
+Każde słowo zaczyna jako ciąg swoich znaków zakończony `</w>`. W każdym kroku liczymy \
+pary sąsiednich symboli, każdą tyle razy, ile razy występuje jej słowo, i scalamy \
+najczęstszą parę. Przy remisie wybieramy najmniejszą parę: porównujemy lewe symbole, \
+a gdy są równe, prawe, tak jak Python porównuje krotki napisów.
+
+| Krok | Najczęstsze pary (liczba) | Scalamy | Słowa po scaleniu (liczby) |
+|---|---|---|---|
+| 1 | (`c`, `k`): 12 | `c` + `k` → `ck` | `p i ck </w>` 4, `p i ck e d </w>` 3, \
+`d o ck </w>` 3, `d o ck e d </w>` 2 |
+| 2 | (`ck`, `</w>`), (`i`, `ck`), (`p`, `i`): 7 | `ck` + `</w>` → `ck</w>` | \
+`p i ck</w>` 4, `p i ck e d </w>` 3, `d o ck</w>` 3, `d o ck e d </w>` 2 |
+| 3 | (`p`, `i`): 7 | `p` + `i` → `pi` | `pi ck</w>` 4, `pi ck e d </w>` 3, \
+`d o ck</w>` 3, `d o ck e d </w>` 2 |
+
+Reguły w kolejności nauki: 1. (`c`, `k`), 2. (`ck`, `</w>`), 3. (`p`, `i`)."""
+
+ENCODE_WORKED_PL = """\
+Reguły w kolejności: 1. (`c`, `k`), 2. (`ck`, `</w>`), 3. (`p`, `i`). \
+Słowa: `picking`, `dock`.
+
+Słowo dzielimy na znaki i `</w>`, a potem stosujemy reguły po kolei, każdą w całym \
+słowie, od lewej do prawej.
+
+| Słowo | Krok | Czy zmienia słowo | Symbole |
+|---|---|---|---|
+| `picking` | podział na znaki | — | `p i c k i n g </w>` |
+| | 1. (`c`, `k`) | tak | `p i ck i n g </w>` |
+| | 2. (`ck`, `</w>`) | nie | `p i ck i n g </w>` |
+| | 3. (`p`, `i`) | tak | `pi ck i n g </w>` |
+| `dock` | podział na znaki | — | `d o c k </w>` |
+| | 1. (`c`, `k`) | tak | `d o ck </w>` |
+| | 2. (`ck`, `</w>`) | tak | `d o ck</w>` |
+| | 3. (`p`, `i`) | nie | `d o ck</w>` |
+
+Tokeny: `picking` → `pi`, `ck`, `i`, `n`, `g`, `</w>`; `dock` → `d`, `o`, `ck</w>`."""
+
+F1_WORKED_PL = """\
+Pytanie: „Gdzie leży mleko?” Odpowiedź wzorcowa: „chłodnia”, tokeny: `chłodnia`.
+
+Tokeny porównujemy bez interpunkcji. Wspólne tokeny liczymy z powtórzeniami: token, \
+który jest dwa razy w obu listach, liczy się dwa razy. Precyzja P = wspólne / tokeny \
+odpowiedzi, pełność R = wspólne / tokeny wzorca, F1 = 2PR / (P + R); bez wspólnych \
+tokenów F1 = 0.
+
+| Odpowiedź | Tokeny bez interpunkcji | Wspólne | P | R | F1 | Dokładna zgodność | Prawdziwa? |
+|---|---|---|---|---|---|---|---|
+| „Chłodnia.” | `chłodnia` | 1 | 1 | 1 | 1 | tak | tak |
+| „Mleko leży w chłodni.” | `mleko leży w chłodni` | 0 | 0 | 0 | 0 | nie | tak |
+| „Mleko nie leży w chłodni.” | `mleko nie leży w chłodni` | 0 | 0 | 0 | 0 | nie | nie |
+| „Nie wiem.” | `nie wiem` | 0 | 0 | 0 | 0 | nie | bez odpowiedzi |"""
+
+F1_WORKED_EN_ROWS = """\
+| "Cold room." | `cold room` | 2 | 1 | 1 | 1 | yes | yes |
+| "Milk is in the cold room." | `milk is in the cold room` | 2 | ≈ 0.333 | 1 | 0.5 | no | yes |
+| "Milk is not in the cold room." | `milk is not in the cold room` | 2 | ≈ 0.286 | 1 | \
+≈ 0.444 | no | no |
+| "I don't know." | `i don't know` | 0 | 0 | 0 | 0 | no | no answer |"""
+
+SCORE_WORKED_PL = """\
+8 pytań, dwa systemy: ✓ odpowiedź poprawna, ✗ błędna, ? „nie wiem”. \
+Wynik = (poprawne − kara · błędne) / liczba pytań, więc „nie wiem” daje 0.
+
+| System | Odpowiedzi | Poprawne | Błędne | „Nie wiem” | Wynik, kara 0 | Wynik, kara 1 |
+|---|---|---|---|---|---|---|
+| ostrożny | ✓ ? ✓ ✓ ? ✓ ? ✓ | 5 | 0 | 3 | 0,625 | 0,625 |
+| zgadujący | ✓ ✗ ✓ ✓ ✓ ✗ ✓ ✓ | 6 | 2 | 0 | 0,75 | 0,5 |"""
+
+CALIBRATION_WORKED_PL = """\
+Odpowiedzi od najpewniejszej: 0,95 ✓, 0,9 ✓, 0,85 ✗, 0,75 ✓, 0,6 ✓, 0,55 ✗, 0,35 ✗, \
+0,15 ✓ (✓ poprawna, ✗ błędna). Przedziały: 4 o szerokości 0,25. Pewność równa granicy \
+trafia do wyższego przedziału, a 1 do ostatniego.
+
+| Przedział pewności | Odpowiedzi | Średnia pewność | Trafność | Liczba |
+|---|---|---|---|---|
+| [0; 0,25) | 0,15 ✓ | 0,15 | 1 | 1 |
+| [0,25; 0,5) | 0,35 ✗ | 0,35 | 0 | 1 |
+| [0,5; 0,75) | 0,6 ✓, 0,55 ✗ | 0,575 | 0,5 | 2 |
+| [0,75; 1] | 0,95 ✓, 0,9 ✓, 0,85 ✗, 0,75 ✓ | 0,8625 | 0,75 | 4 |"""
+
+
+@pytest.mark.parametrize(
+    ("kind", "example", "expected"),
+    [
+        ("bpe-trace", "bpe_worked", BPE_WORKED_PL),
+        ("encode-trace", "encode_worked", ENCODE_WORKED_PL),
+        ("f1-table", "f1_worked", F1_WORKED_PL),
+        ("score-table", "score_worked", SCORE_WORKED_PL),
+        ("calibration-table", "calibration_worked", CALIBRATION_WORKED_PL),
+    ],
+)
+def test_worked_blocks_of_lessons_9_3_and_9_4(kind, example, expected):
+    assert render(kind, example=example, lang="pl") == expected
+
+
+def test_english_blocks_of_lessons_9_3_and_9_4():
+    text = render("bpe-trace", example="bpe_worked", lang="en")
+    assert text.startswith("Words from a robot's log and their counts: `pick` 4,")
+    assert "| 2 | (`ck`, `</w>`), (`i`, `ck`), (`p`, `i`): 7 | `ck` + `</w>` → `ck</w>` |" in text
+    assert text.endswith(
+        "The rules in the order learned: 1. (`c`, `k`), 2. (`ck`, `</w>`), 3. (`p`, `i`)."
+    )
+    text = render("encode-trace", example="encode_worked", lang="en")
+    assert "| `dock` | split into characters | — | `d o c k </w>` |" in text
+    assert "| | 2. (`ck`, `</w>`) | yes | `d o ck</w>` |" in text
+    assert text.endswith(
+        "Tokens: `picking` → `pi`, `ck`, `i`, `n`, `g`, `</w>`; `dock` → `d`, `o`, `ck</w>`."
+    )
+    text = render("f1-table", example="f1_worked", lang="en")
+    assert text.startswith(
+        'Question: "Where is the milk stored?" Reference answer: "cold room", '
+        "tokens: `cold`, `room`."
+    )
+    assert text.endswith(F1_WORKED_EN_ROWS)
+    text = render("score-table", example="score_worked", lang="en")
+    assert "| careful | ✓ ? ✓ ✓ ? ✓ ? ✓ | 5 | 0 | 3 | 0.625 | 0.625 |" in text
+    assert '| System | Answers | Correct | Wrong | "I don\'t know" | Score, penalty 0 |' in text
+    text = render("calibration-table", example="calibration_worked", lang="en")
+    assert "| [0.75, 1] | 0.95 ✓, 0.9 ✓, 0.85 ✗, 0.75 ✓ | 0.8625 | 0.75 | 4 |" in text
+
+
+def test_inputs_of_the_exercises_of_lessons_9_3_and_9_4():
+    assert render("bpe-trace", example="bpe_exercise", lang="pl", show="inputs") == (
+        "Słowa z dziennika robota i ich liczby: `dock` 5, `docks` 2, `stock` 3, `stocks` 2, "
+        "`sock` 1. Liczba scaleń: 3."
+    )
+    assert render("encode-trace", example="encode_exercise", lang="en", show="inputs") == (
+        "The rules in order: 1. (`o`, `c`), 2. (`oc`, `k`), 3. (`k`, `s`), 4. (`d`, `oc`). "
+        "Words: `docks`."
+    )
+    assert render("f1-table", example="f1_exercise", lang="pl", show="inputs") == (
+        "Pytanie: „Który robot potrzebuje nowej baterii?” Odpowiedź wzorcowa: „r-0102”, "
+        "tokeny: `r-0102`.\n\nOdpowiedzi: 1. „Nie r-0102.” (fałszywa); "
+        "2. „To jest robot r-0102.” (prawdziwa)."
+    )
+    assert render("score-table", example="score_exercise", lang="en", show="inputs") == (
+        '10 questions, two systems: ✓ a correct answer, ✗ a wrong one, ? "I don\'t know". '
+        "The penalty for a wrong answer: 3.\n\n"
+        "| System | Answers |\n|---|---|\n"
+        "| careful | ✓ ? ✓ ✗ ✓ ? ✓ ✓ ? ✓ |\n| guesser | ✓ ✗ ✓ ✓ ✗ ✓ ✓ ✗ ✓ ✓ |"
+    )
+
+
+def test_answers_of_the_exercises_of_lessons_9_3_and_9_4_in_full_blocks():
+    assert "1. (`c`, `k`), 2. (`o`, `ck`), 3. (`ock`, `</w>`)" in render(
+        "bpe-trace", example="bpe_exercise", lang="pl"
+    )
+    assert "`docks` → `d`, `ock`, `s`, `</w>`" in render(
+        "encode-trace", example="encode_exercise", lang="en"
+    )
+    assert "≈ 0,667" in render("f1-table", example="f1_exercise", lang="pl")
+    assert "−0,2" in render("score-table", example="score_exercise", lang="pl")
+
+
+@pytest.mark.parametrize(
+    ("line", "refused"),
+    [
+        ("bpe-trace example=bpe_exercise lang=pl", True),
+        ("bpe-trace example=bpe_exercise lang=pl show=inputs", False),
+        ("bpe-trace example=bpe_worked lang=pl", False),
+        ("encode-trace example=encode_exercise lang=en", True),
+        ("encode-trace example=encode_exercise lang=en show=inputs", False),
+        ("f1-table example=f1_exercise lang=pl", True),
+        ("f1-table example=f1_exercise lang=pl show=inputs", False),
+        ("score-table example=score_exercise lang=en", True),
+        ("score-table example=score_exercise lang=en show=inputs", False),
+        ("calibration-table example=calibration_worked lang=pl", False),
+    ],
+)
+def test_exercise_answers_of_lessons_9_3_and_9_4_are_refused(tmp_path: Path, line, refused):
+    lesson = tmp_path / "modules" / "09_x" / "03_y"
+    lesson.mkdir(parents=True)
+    page = lesson / "README.md"
+    page.write_text(f"<!-- generated:{line} -->\n<!-- /generated -->\n")
+    assert bool(process_file(page, check=False, repo_root=tmp_path)) == refused
+
+
+@pytest.mark.parametrize(
+    ("kind", "params"),
+    [
+        ("bpe-trace", {"example": "encode_worked", "lang": "pl"}),
+        ("encode-trace", {"example": "nope", "lang": "en"}),
+        ("f1-table", {"example": "f1_worked", "lang": "de"}),
+        ("score-table", {"example": "score_worked", "lang": "pl", "show": "answers"}),
+        ("calibration-table", {"example": "score_worked", "lang": "pl"}),
+    ],
+)
+def test_bad_blocks_of_lessons_9_3_and_9_4_are_refused(kind, params):
+    with pytest.raises(BlockError):
+        render_block(kind, params)
