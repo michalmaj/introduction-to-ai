@@ -1,4 +1,4 @@
-"""The worked examples and Part A exercises of lessons 9.1–9.3."""
+"""The worked examples and Part A exercises of lessons 9.1–9.4."""
 
 import math
 from collections import Counter
@@ -9,20 +9,27 @@ from introai.language.bpe import END_OF_WORD
 from introai.language.examples import (
     LANGUAGE_EXAMPLES,
     LANGUAGE_EXERCISES,
+    THRESHOLD_PENALTIES_WORKED,
+    THRESHOLD_PENALTY_EXERCISE,
     TOKEN_RATIO_EXERCISE,
     TOKEN_RATIO_WORKED,
     bigram_exercise,
     bigram_worked,
     bpe_exercise,
     bpe_worked,
+    calibration_worked,
     copy_exercise,
     copy_worked,
     encode_exercise,
     encode_worked,
+    f1_exercise,
+    f1_worked,
     forms_exercise,
     forms_worked,
     perplexity_exercise,
     perplexity_worked,
+    score_exercise,
+    score_worked,
     temperature_exercise,
     temperature_worked,
     verdict_exercise,
@@ -93,7 +100,7 @@ def test_copy_examples():
 def test_registries():
     assert LANGUAGE_EXERCISES <= set(LANGUAGE_EXAMPLES)
     assert all(name.endswith("_exercise") for name in LANGUAGE_EXERCISES)
-    assert len(LANGUAGE_EXAMPLES) == 16 and len(LANGUAGE_EXERCISES) == 8
+    assert len(LANGUAGE_EXAMPLES) == 21 and len(LANGUAGE_EXERCISES) == 10
     for make in LANGUAGE_EXAMPLES.values():
         assert make() == make()
 
@@ -199,3 +206,55 @@ def test_token_ratios():
     assert r3(pl_words * pl_rate / (en_words * en_rate)) == 1.75
     pl_words, pl_rate, en_words, en_rate = TOKEN_RATIO_EXERCISE
     assert r3(pl_words * pl_rate / (en_words * en_rate)) == 2.571
+
+
+# --- lesson 9.4 ---------------------------------------------------------------------------
+
+
+def test_f1_worked():
+    ex = f1_worked()
+    assert ex.question_pl == "Gdzie leży mleko?" and ex.reference_en == "cold room"
+    assert [r3(row.f1) for row in ex.rows("pl")] == [1.0, 0.0, 0.0, 0.0]
+    assert [r3(row.f1) for row in ex.rows("en")] == [1.0, 0.5, 0.444, 0.0]
+    assert [row.exact for row in ex.rows("pl")] == [True, False, False, False]
+    assert [row.exact for row in ex.rows("en")] == [True, False, False, False]
+    second = ex.rows("en")[1]
+    assert second.tokens == ["milk", "is", "in", "the", "cold", "room"]
+    assert (second.common, r3(second.precision), second.recall) == (2, 0.333, 1.0)
+    assert [row.outcome for row in ex.rows("pl")] == ["correct", "correct", "wrong", "abstained"]
+
+
+def test_f1_exercise():
+    ex = f1_exercise()
+    for lang in ("pl", "en"):
+        rows = ex.rows(lang)
+        assert [r3(row.f1) for row in rows] == [0.667, 0.4]
+        assert [row.outcome for row in rows] == ["wrong", "correct"]
+        assert [len(row.tokens) for row in rows] == [2, 4]
+
+
+def test_score_examples():
+    worked = score_worked()
+    assert worked.penalties == (0, 1)
+    assert worked.counts() == {"careful": (5, 0, 3), "guesser": (6, 2, 0)}
+    assert worked.scores() == {"careful": [0.625, 0.625], "guesser": [0.75, 0.5]}
+    ex = score_exercise()
+    assert ex.penalties == (3,)
+    assert ex.counts() == {"careful": (6, 1, 3), "guesser": (7, 3, 0)}
+    scores = ex.scores()
+    assert (r3(scores["careful"][0]), r3(scores["guesser"][0])) == (0.3, -0.2)
+    for systems in (worked.systems, ex.systems):
+        for outcomes in systems.values():  # mixed, not sorted by outcome
+            assert list(outcomes) != sorted(outcomes) and list(outcomes) != sorted(outcomes)[::-1]
+
+
+def test_thresholds():
+    assert [p / (1 + p) for p in THRESHOLD_PENALTIES_WORKED] == [0.5, 0.9]
+    assert r3(THRESHOLD_PENALTY_EXERCISE / (1 + THRESHOLD_PENALTY_EXERCISE)) == 0.8
+
+
+def test_calibration_worked():
+    ex = calibration_worked()
+    rows = [tuple(round(x, 4) for x in row) for row in ex.table()]
+    assert rows == [(0.15, 1.0, 1), (0.35, 0.0, 1), (0.575, 0.5, 2), (0.8625, 0.75, 4)]
+    assert ex.bins == 4 and ex.sorted()[0] == (0.95, True)

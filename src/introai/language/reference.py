@@ -1,4 +1,4 @@
-"""Reference versions of what the student writes in lessons 9.1–9.3.
+"""Reference versions of what the student writes in lessons 9.1–9.4.
 
 Lesson 9.1, an n-gram language model:
 
@@ -21,6 +21,12 @@ Lesson 9.3, byte pair encoding on characters:
 - :func:`learn_bpe` learns the merge rules;
 - :func:`encode` splits a word with the rules.
 
+Lesson 9.4, checking answers against a source of truth:
+
+- :func:`exact_match` and :func:`token_f1` compare an answer with the reference answer;
+- :func:`penalized_score` scores outcomes with a penalty for wrong answers;
+- :func:`calibration_table` compares confidence with accuracy, bin by bin.
+
 The conventions (tokens, :data:`~introai.language.text.START`,
 :data:`~introai.language.text.END`, vocabularies) are in :mod:`introai.language.text`.
 """
@@ -32,7 +38,7 @@ import random
 from collections.abc import Mapping, Sequence
 
 from introai.language.bpe import END_OF_WORD
-from introai.language.text import END, START
+from introai.language.text import END, PUNCTUATION, START
 
 Counts = dict[tuple[str, ...], dict[str, int]]
 
@@ -285,3 +291,82 @@ def encode(word: str, rules: Sequence[tuple[str, str]]) -> list[str]:
     for rule in rules:
         symbols = merge_pair(symbols, tuple(rule))
     return list(symbols)
+
+
+# --- lesson 9.4 ---------------------------------------------------------------------------
+
+
+def _without_punctuation(tokens: Sequence[str]) -> list[str]:
+    return [t for t in tokens if t not in PUNCTUATION]
+
+
+def exact_match(answer: Sequence[str], reference: Sequence[str]) -> bool:
+    """True when the two token lists are equal once punctuation is dropped."""
+    return _without_punctuation(answer) == _without_punctuation(reference)
+
+
+def token_f1(answer: Sequence[str], reference: Sequence[str]) -> float:
+    """F1 of the tokens (punctuation dropped), with common tokens counted as a multiset.
+
+    precision = common / len(answer), recall = common / len(reference),
+    F1 = 2PR / (P + R). Both empty give 1.0; one empty or nothing in common gives 0.0.
+    """
+    answer, reference = _without_punctuation(answer), _without_punctuation(reference)
+    if not answer and not reference:
+        return 1.0
+    left: dict[str, int] = {}
+    for token in reference:
+        left[token] = left.get(token, 0) + 1
+    common = 0
+    for token in answer:
+        if left.get(token, 0) > 0:
+            left[token] -= 1
+            common += 1
+    if common == 0:
+        return 0.0
+    precision, recall = common / len(answer), common / len(reference)
+    return 2 * precision * recall / (precision + recall)
+
+
+_OUTCOMES = ("correct", "wrong", "abstained")
+
+
+def penalized_score(outcomes: Sequence[str], penalty: float) -> float:
+    """(correct − penalty · wrong) / number of outcomes; an abstention scores 0.
+
+    An empty list, an outcome other than "correct", "wrong" or "abstained", or a negative
+    penalty raise a ValueError.
+    """
+    if not outcomes:
+        raise ValueError("the score needs at least one outcome")
+    if penalty < 0:
+        raise ValueError(f"the penalty must not be negative, got {penalty}")
+    for outcome in outcomes:
+        if outcome not in _OUTCOMES:
+            raise ValueError(f"an outcome is correct, wrong or abstained, got {outcome!r}")
+    correct = sum(1 for o in outcomes if o == "correct")
+    wrong = sum(1 for o in outcomes if o == "wrong")
+    return (correct - penalty * wrong) / len(outcomes)
+
+
+def calibration_table(
+    confidences: Sequence[float], correct: Sequence[bool], bins: int
+) -> list[tuple[float, float, int] | None]:
+    """One entry per bin, in order: (mean confidence, accuracy, count), or None when empty.
+
+    A confidence *c* goes to bin ``min(int(c * bins), bins - 1)``, so 1.0 is in the last
+    bin. Unequal lengths, a confidence outside [0, 1] or ``bins < 1`` raise a ValueError.
+    """
+    if bins < 1:
+        raise ValueError(f"at least one bin is needed, got {bins}")
+    if len(confidences) != len(correct):
+        raise ValueError("confidences and correct must have the same length")
+    sums = [[0.0, 0, 0] for _ in range(bins)]
+    for c, ok in zip(confidences, correct):
+        if not 0 <= c <= 1:
+            raise ValueError(f"a confidence is between 0 and 1, got {c}")
+        row = sums[min(int(c * bins), bins - 1)]
+        row[0] += c
+        row[1] += bool(ok)
+        row[2] += 1
+    return [(s / n, k / n, n) if n else None for s, k, n in sums]

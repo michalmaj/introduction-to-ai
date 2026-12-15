@@ -1,4 +1,4 @@
-"""Reference versions of what the student writes in lessons 9.1–9.3."""
+"""Reference versions of what the student writes in lessons 9.1–9.4."""
 
 import math
 import random
@@ -7,8 +7,10 @@ import pytest
 
 from introai.language.bpe import END_OF_WORD
 from introai.language.reference import (
+    calibration_table,
     check_report,
     encode,
+    exact_match,
     form_shares,
     generate,
     learn_bpe,
@@ -17,11 +19,13 @@ from introai.language.reference import (
     next_word_probs,
     ngram_counts,
     pair_counts,
+    penalized_score,
     perplexity,
+    token_f1,
     with_temperature,
 )
 from introai.language.reports import Facts, Record
-from introai.language.text import END, START, vocabulary_of
+from introai.language.text import END, PUNCTUATION, START, vocabulary_of, words
 
 LOGS = [s.split() for s in ("start pick pick dock", "start charge pick dock", "start pick dock")]
 VOCAB = vocabulary_of(LOGS)
@@ -391,3 +395,89 @@ def test_encode_keeps_characters_no_rule_mentions():
 def test_encode_applies_a_repeated_rule_again():
     # the second (a, b) never applies: the first one merged every a, b
     assert encode("abc", [("a", "b"), ("b", "c"), ("a", "b")]) == ["ab", "c", W]
+
+
+# --- lesson 9.4: exact_match, token_f1, penalized_score, calibration_table -----------------
+
+
+def test_punctuation():
+    assert PUNCTUATION == (".", ",", ":", ";", "!", "?")
+
+
+def test_exact_match_drops_punctuation():
+    assert exact_match(["chłodnia", "."], ["chłodnia"])
+    assert exact_match(["cold", "room"], ["cold", "room"])
+    assert not exact_match(["room", "cold"], ["cold", "room"])
+    assert not exact_match(["cold", "room", "room"], ["cold", "room"])
+    assert exact_match([], [])
+    assert exact_match(["!", "?"], [])
+
+
+def test_token_f1_worked_values():
+    reference = words("cold room")
+    assert token_f1(words("Cold room."), reference) == 1.0
+    assert round(token_f1(words("Milk is in the cold room."), reference), 3) == 0.5
+    assert round(token_f1(words("Milk is not in the cold room."), reference), 3) == 0.444
+    assert token_f1(words("I don't know."), reference) == 0.0
+    assert token_f1(words("Mleko leży w chłodni."), words("chłodnia")) == 0.0
+
+
+def test_token_f1_counts_repeated_tokens_as_a_multiset():
+    # common = 1: "a" is in the reference once
+    assert round(token_f1(["a", "a"], ["a", "b"]), 3) == 0.5
+    assert token_f1(["a", "b"], ["b", "a"]) == 1.0
+    assert round(token_f1(["a", "a", "b"], ["a", "a", "c"]), 3) == 0.667
+
+
+def test_token_f1_of_empty_answers():
+    assert token_f1([], []) == 1.0
+    assert token_f1([".", "!"], []) == 1.0
+    assert token_f1([], ["a"]) == 0.0
+    assert token_f1(["."], ["a"]) == 0.0
+    assert token_f1(["a"], []) == 0.0
+    assert token_f1(["x", "y"], ["a"]) == 0.0
+
+
+def test_token_f1_is_symmetric_and_in_range():
+    pairs = [(["a", "b", "c"], ["a"]), (["a", "a"], ["a", "b", "b"]), (["x"], ["x", "y", "."])]
+    for a, b in pairs:
+        assert token_f1(a, b) == token_f1(b, a)
+        assert 0.0 <= token_f1(a, b) <= 1.0
+
+
+def test_penalized_score():
+    careful = ["correct"] * 5 + ["abstained"] * 3
+    guesser = ["correct"] * 6 + ["wrong"] * 2
+    assert penalized_score(careful, 0) == penalized_score(careful, 1) == 0.625
+    assert penalized_score(guesser, 0) == 0.75 and penalized_score(guesser, 1) == 0.5
+    assert penalized_score(["abstained"] * 4, 3) == 0.0
+    assert round(penalized_score(["correct"] * 6 + ["wrong"] + ["abstained"] * 3, 3), 3) == 0.3
+
+
+def test_penalized_score_errors():
+    for outcomes, penalty in (([], 1), (["correct", "right"], 1), (["correct"], -1)):
+        with pytest.raises(ValueError):
+            penalized_score(outcomes, penalty)
+
+
+def test_calibration_table_worked():
+    confidences = [0.95, 0.9, 0.85, 0.75, 0.6, 0.55, 0.35, 0.15]
+    correct = [True, True, False, True, True, False, False, True]
+    rows = calibration_table(confidences, correct, 4)
+    rounded = [tuple(round(x, 4) for x in row) for row in rows]
+    assert rounded == [(0.15, 1.0, 1), (0.35, 0.0, 1), (0.575, 0.5, 2), (0.8625, 0.75, 4)]
+
+
+def test_calibration_table_edges_and_empty_bins():
+    rows = calibration_table([0.0, 0.25, 0.5, 0.75, 1.0], [True, False, True, False, True], 4)
+    assert rows == [(0.0, 1.0, 1), (0.25, 0.0, 1), (0.5, 1.0, 1), (0.875, 0.5, 2)]
+    assert calibration_table([0.9, 1.0], [True, False], 4) == [None, None, None, (0.95, 0.5, 2)]
+    assert calibration_table([0.3], [True], 1) == [(0.3, 1.0, 1)]
+    assert calibration_table([], [], 2) == [None, None]
+
+
+def test_calibration_table_errors():
+    for args in (([0.5], [True, False], 2), ([1.5], [True], 2), ([-0.1], [True], 2),
+                 ([0.5], [True], 0)):  # fmt: skip
+        with pytest.raises(ValueError):
+            calibration_table(*args)

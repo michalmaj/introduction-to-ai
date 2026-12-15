@@ -1,10 +1,12 @@
 """Small examples of module 9: worked examples and Part A exercises.
 
 The examples of 9.1–9.2 use robot event logs (``start``, ``pick``, ``charge``, ``dock``),
-and those of 9.3 English words from such logs, so the answers are the same in both
-languages. The generated blocks
-(``introai.authoring.language_blocks``) and the lesson tests read them from here, so the
-numbers in the READMEs, the answers and the tests stay the same.
+those of 9.3 English words from such logs, and the Part A exercise of 9.4 robot ids and
+outcome counts, so the answers are the same in both languages. The worked F1 example of
+9.4 differs between the languages on purpose: it shows what Polish inflection does.
+
+The generated blocks (``introai.authoring.language_blocks``) and the lesson tests read the
+examples from here, so the numbers in the READMEs, the answers and the tests stay the same.
 """
 
 from __future__ import annotations
@@ -15,7 +17,7 @@ from dataclasses import dataclass
 from introai.language import reference
 from introai.language.bpe import END_OF_WORD
 from introai.language.reports import Facts, Record
-from introai.language.text import vocabulary_of
+from introai.language.text import PUNCTUATION, vocabulary_of, words
 
 _WORKED_LOGS = ("start pick pick dock", "start charge pick dock", "start pick dock")
 _EXERCISE_LOGS = (
@@ -366,6 +368,158 @@ TOKEN_RATIO_EXERCISE = (45, 4.0, 56, 1.25)
 """The same for the Part A exercise of lesson 9.3."""
 
 
+# --- lesson 9.4 ---------------------------------------------------------------------------
+
+
+@dataclass(frozen=True)
+class F1Row:
+    """One answer compared with the reference: its tokens without punctuation, the common
+    tokens, precision, recall, F1, exact match and the outcome known by construction."""
+
+    text: str
+    tokens: list
+    common: int
+    precision: float
+    recall: float
+    f1: float
+    exact: bool
+    outcome: str
+
+
+@dataclass(frozen=True)
+class F1Example:
+    """A question, its reference answer and answers given as (PL, EN, outcome)."""
+
+    question_pl: str
+    question_en: str
+    reference_pl: str
+    reference_en: str
+    answers: tuple[tuple[str, str, str], ...]
+
+    def question(self, lang: str) -> str:
+        return self.question_pl if lang == "pl" else self.question_en
+
+    def reference(self, lang: str) -> list[str]:
+        return words(self.reference_pl if lang == "pl" else self.reference_en)
+
+    def rows(self, lang: str) -> list[F1Row]:
+        reference_tokens = self.reference(lang)
+        out = []
+        for pl, en, outcome in self.answers:
+            text = pl if lang == "pl" else en
+            tokens = [t for t in words(text) if t not in PUNCTUATION]
+            left = list(reference_tokens)
+            common = 0
+            for token in tokens:
+                if token in left:
+                    left.remove(token)
+                    common += 1
+            precision = common / len(tokens) if tokens else 0.0
+            recall = common / len(reference_tokens) if reference_tokens else 0.0
+            f1 = reference.token_f1(tokens, reference_tokens)
+            exact = reference.exact_match(tokens, reference_tokens)
+            out.append(F1Row(text, tokens, common, precision, recall, f1, exact, outcome))
+        return out
+
+
+@dataclass(frozen=True)
+class ScoreExample:
+    """The outcomes of two systems on the same questions, and the penalties to score with."""
+
+    systems: dict
+    penalties: tuple[float, ...]
+
+    def counts(self) -> dict[str, tuple[int, int, int]]:
+        """{system: (correct, wrong, abstained)}."""
+        return {
+            name: tuple(outcomes.count(o) for o in ("correct", "wrong", "abstained"))
+            for name, outcomes in self.systems.items()
+        }
+
+    def scores(self) -> dict[str, list[float]]:
+        return {
+            name: [reference.penalized_score(outcomes, p) for p in self.penalties]
+            for name, outcomes in self.systems.items()
+        }
+
+
+@dataclass(frozen=True)
+class CalibrationExample:
+    """Confidences of answers, whether each was right, and the number of bins."""
+
+    confidences: tuple[float, ...]
+    correct: tuple[bool, ...]
+    bins: int
+
+    def sorted(self) -> list[tuple[float, bool]]:
+        """The answers from the most confident."""
+        return sorted(zip(self.confidences, self.correct), key=lambda a: -a[0])
+
+    def table(self) -> list:
+        return reference.calibration_table(self.confidences, self.correct, self.bins)
+
+
+def f1_worked() -> F1Example:
+    return F1Example(
+        "Gdzie leży mleko?",
+        "Where is the milk stored?",
+        "chłodnia",
+        "cold room",
+        (
+            ("Chłodnia.", "Cold room.", "correct"),
+            ("Mleko leży w chłodni.", "Milk is in the cold room.", "correct"),
+            ("Mleko nie leży w chłodni.", "Milk is not in the cold room.", "wrong"),
+            ("Nie wiem.", "I don't know.", "abstained"),
+        ),
+    )
+
+
+def f1_exercise() -> F1Example:
+    return F1Example(
+        "Który robot potrzebuje nowej baterii?",
+        "Which robot needs a new battery?",
+        "r-0102",
+        "r-0102",
+        (
+            ("Nie r-0102.", "Not r-0102.", "wrong"),
+            ("To jest robot r-0102.", "It is robot r-0102.", "correct"),
+        ),
+    )
+
+
+def score_worked() -> ScoreExample:
+    c, w, a = "correct", "wrong", "abstained"
+    return ScoreExample(
+        {"careful": (c, a, c, c, a, c, a, c), "guesser": (c, w, c, c, c, w, c, c)}, (0, 1)
+    )
+
+
+def score_exercise() -> ScoreExample:
+    c, w, a = "correct", "wrong", "abstained"
+    return ScoreExample(
+        {
+            "careful": (c, a, c, w, c, a, c, c, a, c),
+            "guesser": (c, w, c, c, w, c, c, w, c, c),
+        },
+        (3,),
+    )
+
+
+def calibration_worked() -> CalibrationExample:
+    return CalibrationExample(
+        (0.95, 0.9, 0.85, 0.75, 0.6, 0.55, 0.35, 0.15),
+        (True, True, False, True, True, False, False, True),
+        4,
+    )
+
+
+THRESHOLD_PENALTIES_WORKED = (1, 9)
+"""Penalties for a wrong answer whose break-even confidences the README works out."""
+
+THRESHOLD_PENALTY_EXERCISE = 4
+"""The penalty of the Part A exercise of lesson 9.4."""
+
+
 LANGUAGE_EXAMPLES: dict[str, Callable[[], object]] = {
     "bigram_worked": bigram_worked,
     "bigram_exercise": bigram_exercise,
@@ -383,6 +537,11 @@ LANGUAGE_EXAMPLES: dict[str, Callable[[], object]] = {
     "bpe_exercise": bpe_exercise,
     "encode_worked": encode_worked,
     "encode_exercise": encode_exercise,
+    "f1_worked": f1_worked,
+    "f1_exercise": f1_exercise,
+    "score_worked": score_worked,
+    "score_exercise": score_exercise,
+    "calibration_worked": calibration_worked,
 }
 
 LANGUAGE_EXERCISES = {name for name in LANGUAGE_EXAMPLES if name.endswith("_exercise")}
