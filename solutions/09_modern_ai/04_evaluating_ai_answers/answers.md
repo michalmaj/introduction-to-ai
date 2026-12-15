@@ -123,5 +123,5 @@ Reference implementation, the same computer as for the earlier lessons.
 | Experiment 2, calibration (mean confidence → accuracy, number of answers) | network: 0.42 → 0.29 (28), 0.68 → 0.62 (178), 0.91 → 0.91 (98); *n* = 3: 0.41 → 0.45 (80), 0.57 → 0.47 (200), 0.78 → 0.83 (24); *n* = 5: 0.38 → 0.43 (46), 0.60 → 0.57 (159), 0.84 → 0.76 (99); *n* = 7: 0.42 → 0.62 (13), 0.60 → 0.56 (124), 0.88 → 0.76 (167) |
 | Experiment 3, score at threshold *t* / best (threshold), *n* = 7 | penalty 0: 0.671 / 0.671 (0); penalty 1: 0.296 / 0.345 (0.30); penalty 3: 0.099 / 0.128 (0.85); penalty 9: −0.046 / 0.003 (0.95) |
 | Experiment 3, the same for the network system | penalty 0: 0.684 / 0.684 (0); penalty 1: 0.408 / 0.408 (0.50); penalty 3: 0.204 / 0.204 (0.75); penalty 9: 0.059 / 0.059 (0.90) |
-| Experiment 4, penalty 10 (20 and 200 minutes), threshold 0.909 | network: 48 answers, 3 wrong, +0.99 minutes per question; *n* = 3: 0 answers; *n* = 5: 20 answers, 2 wrong, −0.13; *n* = 7: 56 answers, 7 wrong, −1.38 |
+| Experiment 4, penalty (200 − 20) / 20 = 9, threshold 0.9 | network: 48 answers, 3 wrong, +1.18 minutes per question; *n* = 3: 0 answers; *n* = 5: 20 answers, 2 wrong, 0.00; *n* = 7: 56 answers, 7 wrong, −0.92 |
 | Notebook run time | 9.7–10.0 s per language version, environment and kernel start included |

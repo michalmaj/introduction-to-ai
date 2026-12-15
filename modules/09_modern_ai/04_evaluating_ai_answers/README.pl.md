@@ -36,7 +36,7 @@ Odpowiedź i odpowiedź wzorcową dzielimy na tokeny funkcją `words` z lekcji 9
 - **Wspólne tokeny liczymy z powtórzeniami.** Token, który jest dwa razy w odpowiedzi i raz we wzorcu, daje jeden wspólny token, a nie dwa.
 - **Puste odpowiedzi.** Dwie puste listy zgadzają się całkowicie, więc F1 = 1. Gdy pusta jest tylko jedna albo nie ma wspólnych tokenów, F1 = 0.
 
-Precyzję i pełność znasz już z innej strony: w lekcji 7.2 trafność i macierz pomyłek oceniały klasyfikator. Tu te same pojęcia mierzą słowa odpowiedzi. Rajpurkar i in. (2016) użyli pary „dokładna zgodność i F1” do oceny odpowiedzi w zbiorze SQuAD, gdzie odpowiedź to krótki fragment tekstu.
+W lekcji 7.2 klasyfikator oceniały trafność i macierz pomyłek. Precyzja i pełność to dwie nowe miary tego samego rodzaju, a tu liczymy je na słowach odpowiedzi. Rajpurkar i in. (2016) użyli pary „dokładna zgodność i F1” do oceny odpowiedzi w zbiorze SQuAD, gdzie odpowiedź to krótki fragment tekstu.
 
 <!-- generated:f1-table example=f1_worked lang=pl -->
 Pytanie: „Gdzie leży mleko?” Odpowiedź wzorcowa: „chłodnia”, tokeny: `chłodnia`.
@@ -51,7 +51,7 @@ Tokeny porównujemy bez interpunkcji. Wspólne tokeny liczymy z powtórzeniami: 
 | „Nie wiem.” | `nie wiem` | 0 | 0 | 0 | 0 | nie | bez odpowiedzi |
 <!-- /generated -->
 
-Po angielsku zdanie prawdziwe „Milk is in the cold room.” ma F1 = 0,5, a fałszywe „Milk is not in the cold room.” ≈ 0,444. Po polsku oba mają F1 = 0, bo „chłodni” to inny token niż „chłodnia”. Miary na tokenach mają kilka **martwych punktów**:
+Po angielsku zdanie prawdziwe „Milk is in the cold room.” ma F1 = 0,5, a fałszywe „Milk is not in the cold room.” ≈ 0,444. Po polsku oba mają F1 = 0, bo „chłodni” to inny token niż „chłodnia”. Miary na tokenach mają kilka **słabych punktów**:
 
 - **Zaprzeczenie.** Jedno słowo „nie” odwraca sens, a F1 spada tylko trochę.
 - **Parafraza i odmiana.** Prawdziwa odpowiedź innymi słowami albo w innym przypadku dostaje niskie F1. Po polsku odmiana psuje F1 bardzo często.
@@ -112,7 +112,7 @@ Kalibracja to nie trafność. Skalibrowany system może często się mylić. W n
 
 ## Kiedy potrzebny jest człowiek
 
-Pytanie, przy którym system mówi „nie wiem”, nie znika. Trafia do człowieka: technik sprawdza robota sam. Próg jest więc decyzją o kosztach. Kara mówi, ile razy bardziej boli błędna odpowiedź niż cieszy poprawna. Jeśli zła naprawa zostawia robota zepsutego na całą zmianę (200 minut przestoju z lekcji 6.3), a sprawdzenie przez technika zajmuje 20 minut, kara wynosi 200 / 20 = 10, a próg 10 / 11 ≈ 0,91. Te koszty ponoszą różni ludzie: przestój obciąża magazyn, a sprawdzenie zabiera czas technikom. Dlatego próg powinna wybrać organizacja, która odpowiada za system, i umieć ten wybór uzasadnić.
+Pytanie, przy którym system mówi „nie wiem”, nie znika. Trafia do człowieka: technik sprawdza robota sam. Próg jest więc decyzją o kosztach. Kara mówi, ile razy bardziej boli błędna odpowiedź niż cieszy poprawna, obie w porównaniu z „nie wiem”. Niech sprawdzenie przez technika zajmuje 20 minut. Poprawna odpowiedź je oszczędza, więc zyskuje 20 minut. Błędna też je oszczędza, ale zła naprawa zostawia robota zepsutego na całą zmianę, czyli 200 minut przestoju z lekcji 6.3. Traci więc 200 − 20 = 180 minut. Kara wynosi 180 / 20 = 9, a próg 9 / 10 = 0,9. Te koszty ponoszą różni ludzie: przestój obciąża magazyn, a sprawdzenie zabiera czas technikom. Dlatego próg powinna wybrać organizacja, która odpowiada za system, i umieć ten wybór uzasadnić.
 
 Odpowiedzi powyżej progu też trzeba czasem sprawdzać, na losowej próbce. Bez tego ludzie przestają zauważać błędy systemu, któremu zwykle mogą ufać. To błąd automatyzacji z lekcji 9.2.
 
@@ -276,7 +276,7 @@ Zacznij od `exact_match` i `token_f1`, potem napisz `penalized_score` i `calibra
 
 Otwórz [experiments.pl.ipynb](experiments.pl.ipynb). Przed każdym eksperymentem zapisz swoje przewidywanie, a potem je sprawdź:
 
-1. Miary na przygotowanych odpowiedziach: Twoje `exact_match` i `token_f1` na 250 odpowiedziach po polsku i po angielsku, tabela dla każdego rodzaju odpowiedzi i przykład każdego martwego punktu.
+1. Miary na przygotowanych odpowiedziach: Twoje `exact_match` i `token_f1` na 250 odpowiedziach po polsku i po angielsku, tabela dla każdego rodzaju odpowiedzi i przykład każdego słabego punktu.
 2. Nasze systemy odpowiadają: model n-gramów przy *n* = 3, 5 i 7 oraz system znający sieć z lekcji 6.2 odpowiadają na pytania o naprawę 304 robotów testowych. Trafność i Twoja tabela kalibracji na diagramie niezawodności.
 3. Odpowiadać czy odmawiać: trafność wśród odpowiedzi wobec części pytań, na które system odpowiada, oraz Twój `penalized_score` w zależności od progu przy karach 0, 1, 3 i 9.
 4. Twoja kolej: wybierz karę z kosztu złej naprawy i kosztu sprawdzenia przez technika, a potem próg.
@@ -286,7 +286,7 @@ Otwórz [experiments.pl.ipynb](experiments.pl.ipynb). Przed każdym eksperymente
 1. Dlaczego F1 na tokenach może ocenić fałszywą odpowiedź wyżej niż prawdziwą? Czego potrzebuje lepsze sprawdzenie?
 2. Dlaczego przy ocenie „1 za poprawną, 0 za resztę” system, który zgaduje, wygrywa z systemem, który mówi „nie wiem”? Co zmienia kara za błędną odpowiedź?
 3. Test odejmuje 9 punktów za błędną odpowiedź. Od jakiej pewności opłaca się odpowiadać i co musi być prawdą o tej pewności, żeby reguła działała?
-4. Model n-gramów jest zbyt pewny siebie przy najwyższej pewności. Co to robi z jego wynikiem, jeśli ufa swojej pewności? Jak dobrać dla niego próg?
+4. Model n-gramów przy *n* = 7 jest zbyt pewny siebie przy najwyższej pewności. Co to robi z jego wynikiem, jeśli ufa swojej pewności? Jak dobrać dla niego próg?
 5. Kto odpowiadał za błędy w sprawie Mata v. Avianca, jakich sprawdzeń zabrakło i co sąd napisał o korzystaniu z narzędzi AI?
 
 ## Jeśli utkniesz

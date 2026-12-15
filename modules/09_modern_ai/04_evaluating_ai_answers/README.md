@@ -36,7 +36,7 @@ The answer and the reference answer are split into tokens by the function `words
 - **Common tokens are counted with repetitions.** A token that is twice in the answer and once in the reference gives one common token, not two.
 - **Empty answers.** Two empty lists agree completely, so F1 = 1. When only one is empty, or there is no common token, F1 = 0.
 
-You have met precision and recall from another side: in lesson 7.2 accuracy and the confusion matrix judged a classifier. Here the same ideas measure the words of an answer. Rajpurkar et al. (2016) used the pair "exact match and F1" to evaluate the answers in the SQuAD dataset, where an answer is a short piece of text.
+In lesson 7.2 accuracy and the confusion matrix judged a classifier. Precision and recall are two new measures of the same kind, and here we compute them on the words of an answer. Rajpurkar et al. (2016) used the pair "exact match and F1" to evaluate the answers in the SQuAD dataset, where an answer is a short piece of text.
 
 <!-- generated:f1-table example=f1_worked lang=en -->
 Question: "Where is the milk stored?" Reference answer: "cold room", tokens: `cold`, `room`.
@@ -112,7 +112,7 @@ Calibration is not accuracy. A calibrated system can be wrong often. In the note
 
 ## When a person is needed
 
-A question on which the system says "I don't know" does not go away. It goes to a person: a technician checks the robot. So the threshold is a decision about costs. The penalty says how many times more a wrong answer hurts than a right one helps. If a wrong repair leaves the robot broken for a whole shift (200 minutes of downtime, as in lesson 6.3) and a technician's check takes 20 minutes, the penalty is 200 / 20 = 10 and the threshold 10 / 11 ≈ 0.91. Different people bear these costs: downtime burdens the warehouse, and checks take the technicians' time. That is why the threshold should be chosen by the organization that is responsible for the system, and it should be able to justify the choice.
+A question on which the system says "I don't know" does not go away. It goes to a person: a technician checks the robot. So the threshold is a decision about costs. The penalty says how many times more a wrong answer hurts than a right one helps, both compared with "I don't know". Let a technician's check take 20 minutes. A right answer saves it, so it gains 20 minutes. A wrong one saves it too, but the wrong repair leaves the robot broken for a whole shift, 200 minutes of downtime as in lesson 6.3. So it loses 200 − 20 = 180 minutes. The penalty is 180 / 20 = 9, and the threshold 9 / 10 = 0.9. Different people bear these costs: downtime burdens the warehouse, and checks take the technicians' time. That is why the threshold should be chosen by the organization that is responsible for the system, and it should be able to justify the choice.
 
 Answers above the threshold also need checking from time to time, on a random sample. Without it, people stop noticing the mistakes of a system they can usually trust. That is automation bias, from lesson 9.2.
 
@@ -286,7 +286,7 @@ Open [experiments.ipynb](experiments.ipynb). Before each experiment write down y
 1. Why can token F1 rate a false answer above a true one? What does a better check need?
 2. Under the score "1 for a right answer, 0 for anything else", why does a system that guesses beat a system that says "I don't know"? What does a penalty for wrong answers change?
 3. A test takes 9 points for a wrong answer. From what confidence does answering pay, and what must be true of that confidence for the rule to work?
-4. The n-gram model is overconfident at its highest confidence. What does that do to its score if it trusts its confidence? How would you choose its threshold?
+4. The n-gram model at *n* = 7 is overconfident at its highest confidence. What does that do to its score if it trusts its confidence? How would you choose its threshold?
 5. Who was responsible for the mistakes in Mata v. Avianca, which checks were skipped, and what did the court write about using AI tools?
 
 ## If you get stuck

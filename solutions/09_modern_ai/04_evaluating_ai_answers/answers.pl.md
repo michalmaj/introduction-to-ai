@@ -123,5 +123,5 @@ Wersja wzorcowa, ten sam komputer co przy poprzednich lekcjach.
 | Eksperyment 2, kalibracja (średnia pewność → trafność, liczba odpowiedzi) | network: 0,42 → 0,29 (28), 0,68 → 0,62 (178), 0,91 → 0,91 (98); *n* = 3: 0,41 → 0,45 (80), 0,57 → 0,47 (200), 0,78 → 0,83 (24); *n* = 5: 0,38 → 0,43 (46), 0,60 → 0,57 (159), 0,84 → 0,76 (99); *n* = 7: 0,42 → 0,62 (13), 0,60 → 0,56 (124), 0,88 → 0,76 (167) |
 | Eksperyment 3, wynik przy progu *t* / najlepszy (próg), *n* = 7 | kara 0: 0,671 / 0,671 (0); kara 1: 0,296 / 0,345 (0,30); kara 3: 0,099 / 0,128 (0,85); kara 9: −0,046 / 0,003 (0,95) |
 | Eksperyment 3, to samo dla systemu network | kara 0: 0,684 / 0,684 (0); kara 1: 0,408 / 0,408 (0,50); kara 3: 0,204 / 0,204 (0,75); kara 9: 0,059 / 0,059 (0,90) |
-| Eksperyment 4, kara 10 (20 i 200 minut), próg 0,909 | network: 48 odpowiedzi, 3 błędne, +0,99 minuty na pytanie; *n* = 3: 0 odpowiedzi; *n* = 5: 20 odpowiedzi, 2 błędne, −0,13; *n* = 7: 56 odpowiedzi, 7 błędnych, −1,38 |
+| Eksperyment 4, kara (200 − 20) / 20 = 9, próg 0,9 | network: 48 odpowiedzi, 3 błędne, +1,18 minuty na pytanie; *n* = 3: 0 odpowiedzi; *n* = 5: 20 odpowiedzi, 2 błędne, 0,00; *n* = 7: 56 odpowiedzi, 7 błędnych, −0,92 |
 | Czas działania notebooka | 9,7–10,0 s na wersję językową, razem z uruchomieniem środowiska i jądra |

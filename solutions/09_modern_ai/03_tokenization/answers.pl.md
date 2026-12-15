@@ -54,7 +54,7 @@ Po regule 2 w słowie nie ma już osobnego `k` ani `oc`, więc reguły 3 i 4 nic
 
 ### 3. Podatek językowy
 
-Wersja polska ma 45 · 4 = 180 tokenów, a angielska 56 · 1,25 = 70. Polska ma więc 180 / 70 ≈ 2,571 razy więcej tokenów, choć ma mniej słów. Częsty błąd to podzielenie samych tokenów na słowo, 4 / 1,25 = 3,2, czyli porównanie słowa ze słowem zamiast treści z treścią.
+Wersja polska ma 45 · 4 = 180 tokenów, a angielska 56 · 1,25 = 70. Wersja polska ma więc 180 / 70 ≈ 2,571 razy więcej tokenów, choć ma mniej słów. Częsty błąd to podzielenie samych tokenów na słowo, 4 / 1,25 = 3,2, czyli porównanie słowa ze słowem zamiast treści z treścią.
 
 ## Część B
 

@@ -105,7 +105,7 @@ To ma praktyczne skutki:
 - okno kontekstu, czyli to, ile tekstu model widzi naraz, liczy się w tokenach, więc w takim języku mieści się w nim mniej treści;
 - dłuższy ciąg tokenów dłużej się przetwarza.
 
-Jak to zmierzyć? Tokeny tej samej treści to liczba słów razy średnia liczba tokenów na słowo. Tokeny na słowo trzeba mierzyć na tekście, którego tokenizer nie widział przy uczeniu, bo na swoim tekście uczącym wypada lepiej. Przykład: ta sama instrukcja ma po polsku 30 słów, a po angielsku 40. Tokenizer daje 3,5 tokenu na polskie słowo i 1,5 tokenu na angielskie. Wersja polska ma 30 · 3,5 = 105 tokenów, a angielska 40 · 1,5 = 60. Polska kosztuje więc 105 / 60 = 1,75 razy więcej tokenów, choć ma mniej słów. Notebook mierzy to samo na tekstach kursu.
+Jak to zmierzyć? Tokeny tej samej treści to liczba słów razy średnia liczba tokenów na słowo. Tokeny na słowo trzeba mierzyć na tekście, którego tokenizer nie widział przy uczeniu, bo na swoim tekście uczącym wypada lepiej. Przykład: ta sama instrukcja ma po polsku 30 słów, a po angielsku 40. Tokenizer daje 3,5 tokenu na polskie słowo i 1,5 tokenu na angielskie. Wersja polska ma 30 · 3,5 = 105 tokenów, a angielska 40 · 1,5 = 60. Wersja polska kosztuje więc 105 / 60 = 1,75 razy więcej tokenów, choć ma mniej słów. Notebook mierzy to samo na tekstach kursu.
 
 ## Tokeny w modelu językowym
 
