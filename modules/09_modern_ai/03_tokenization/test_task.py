@@ -265,7 +265,8 @@ def test_encode_examples(impl):
 
 def test_encode_round_trip(impl):
     test_encode_examples(impl)
-    counts = word_counts(words(r.pl) for r in reports_train())
+    reports = reports_train()
+    counts = word_counts(words(r.pl) for r in reports) + word_counts(words(r.en) for r in reports)
     rules = learn(counts, 100)
     got = guarded(impl, "encode", lambda: {w: impl.encode(w, rules) for w in counts})
     for word, pieces in got.items():

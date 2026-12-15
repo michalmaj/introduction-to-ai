@@ -1,6 +1,5 @@
 """The package's fast BPE, checked against the reference functions of lesson 9.3."""
 
-import random
 from collections import Counter
 
 import pytest
@@ -77,14 +76,20 @@ def test_learn_leaves_its_input_unchanged():
 
 
 def test_encode_matches_the_reference(report_words, course):
-    rng = random.Random(0)
     for lang in ("pl", "en"):
         _, types, rules = course[lang]
         tokenizer = Tokenizer(rules)
-        sample = sorted(set(report_words["pl"]) | set(report_words["en"]))
-        sample += rng.sample(types, 300)
-        for word in sample:
+        every = sorted(set(report_words["pl"]) | set(report_words["en"]) | set(types))
+        for word in every:
             assert tokenizer.encode(word) == reference.encode(word, rules), word
+
+
+def test_encode_continues_after_the_last_rule_applied():
+    # (abc, </w>) comes before (ab, c), so in order it is tried while there is no abc yet.
+    # Taking the lowest rank present at every step would apply it after (ab, c) as well.
+    rules = [("a", "b"), ("b", "c"), ("a", "bc"), ("abc", W), ("ab", "c")]
+    assert reference.encode("abc", rules) == ["abc", W]
+    assert Tokenizer(rules).encode("abc") == ["abc", W]
 
 
 def test_encode_applies_a_repeated_rule_again():
