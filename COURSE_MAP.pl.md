@@ -104,5 +104,5 @@ Plik generowany z `course.toml` — nie edytuj go ręcznie. Lekcje **core** twor
 |---|---|---|---|---|
 | 9.1 | [Modele generatywne i językowe](modules/09_modern_ai/01_language_models/README.pl.md) | core | 6.3, 7.3 | gotowa |
 | 9.2 | [Ograniczenia i odpowiedzialność](modules/09_modern_ai/02_limits_and_responsibility/README.pl.md) | core | 9.1 | gotowa |
-| 9.3 | Tokenizacja | opcjonalna | 9.2 | w przygotowaniu |
-| 9.4 | Ocena odpowiedzi systemów AI | opcjonalna | 9.2 | w przygotowaniu |
+| 9.3 | [Tokenizacja](modules/09_modern_ai/03_tokenization/README.pl.md) | opcjonalna | 9.2 | gotowa |
+| 9.4 | [Ocena odpowiedzi systemów AI](modules/09_modern_ai/04_evaluating_ai_answers/README.pl.md) | opcjonalna | 9.2 | gotowa |

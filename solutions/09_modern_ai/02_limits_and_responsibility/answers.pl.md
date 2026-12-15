@@ -86,7 +86,7 @@ Alternatywy:
 
 ### 1. Dlaczego model nie mówi „nie wiem”
 
-Model kontynuuje tekst tak, jak kontynuowano go w danych. W raportach nikt nie napisał „nie wiem”, więc ta odpowiedź ma prawdopodobieństwo 0. Model zawsze dopisze najbardziej prawdopodobny ciąg dalszy, także o robocie, którego nie zna, a nawet o takim, którego nie ma. Żeby mówił „nie wiem”, trzeba zmienić coś poza samym liczeniem słów: dodać do danych odpowiedzi „nie wiem” tam, gdzie fakty są nieznane, sprawdzać pytanie w rejestrze przed odpowiedzią albo odmawiać odpowiedzi, gdy robot jest nieznany. Pewność modelu się do tego nie nadaje, bo w eksperymencie 5 raporty sprzeczne były prawie tak samo prawdopodobne jak zgodne. Trzeba też oceniać model tak, żeby „nie wiem” nie przegrywało ze zgadywaniem. Do tego wraca lekcja 9.4.
+Model kontynuuje tekst tak, jak kontynuowano go w danych. W raportach nikt nie napisał „nie wiem”, więc ta odpowiedź ma prawdopodobieństwo 0. Model zawsze dopisze najbardziej prawdopodobny ciąg dalszy, także o robocie, którego nie zna, a nawet o takim, którego nie ma. Żeby mówił „nie wiem”, trzeba zmienić coś poza samym liczeniem słów: dodać do danych odpowiedzi „nie wiem” tam, gdzie fakty są nieznane, sprawdzać pytanie w rejestrze przed odpowiedzią albo odmawiać odpowiedzi, gdy robot jest nieznany. Pewność modelu się do tego nie nadaje, bo w eksperymencie 5 raporty sprzeczne były prawie tak samo prawdopodobne jak zgodne. Trzeba też oceniać model tak, żeby „nie wiem” nie przegrywało ze zgadywaniem. Do tego wraca [lekcja 9.4](../../../modules/09_modern_ai/04_evaluating_ai_answers/README.pl.md).
 
 Dobra odpowiedź zawiera:
 

@@ -13,7 +13,21 @@
   with its verdict and why (``show=inputs``: without the verdict and why);
 - ``copy-trace example=NAME lang=pl|en [show=inputs]``: the training logs and a generated
   log, the longest run from each token, and the longest copied run (``show=inputs``: the
-  logs only).
+  logs only);
+- ``bpe-trace example=NAME lang=pl|en [show=inputs]``: word counts, then one row per merge:
+  the most frequent pairs (all tied ones), the chosen pair and the words after the merge
+  (``show=inputs``: the word counts and the number of merges);
+- ``encode-trace example=NAME lang=pl|en [show=inputs]``: rules in order, then for each
+  word one row per rule: whether it changed the word and the symbols after it
+  (``show=inputs``: the rules and the words);
+- ``f1-table example=NAME lang=pl|en [show=inputs]``: a question and its reference answer,
+  then one row per answer: the tokens without punctuation, common tokens, P, R, F1, exact
+  match and whether the answer is true (``show=inputs``: the question, the reference and
+  the answers with their truth);
+- ``score-table example=NAME lang=pl|en [show=inputs]``: each system's outcomes, their
+  counts and the score at each penalty (``show=inputs``: the outcomes and the penalties);
+- ``calibration-table example=NAME lang=pl|en``: answers sorted by confidence, then one
+  row per bin with the mean confidence, the accuracy and the count.
 
 The numbers come from ``introai.language.examples``. For the Part A exercises
 (``LANGUAGE_EXERCISES``) lesson pages may show only the inputs.
@@ -27,10 +41,15 @@ from introai.authoring.probability_blocks import _eq, _num, _plain, _table
 from introai.language.examples import (
     LANGUAGE_EXAMPLES,
     LANGUAGE_EXERCISES,
+    BpeExample,
+    CalibrationExample,
     CopyExample,
+    EncodeExample,
+    F1Example,
     FormsExample,
     NgramExample,
     PerplexityExample,
+    ScoreExample,
     TemperatureExample,
     VerdictExample,
 )
@@ -42,6 +61,11 @@ KINDS = {
     "perplexity-trace": (PerplexityExample,),
     "verdict-table": (VerdictExample,),
     "copy-trace": (CopyExample,),
+    "bpe-trace": (BpeExample,),
+    "encode-trace": (EncodeExample,),
+    "f1-table": (F1Example,),
+    "score-table": (ScoreExample,),
+    "calibration-table": (CalibrationExample,),
 }
 
 
@@ -159,6 +183,122 @@ _TEXT = {
         "copy_none": "No token of the generated log appears in the training logs.",
     },
 }
+
+_MORE_TEXT = {
+    "pl": {
+        "bpe_words": "Słowa z dziennika robota i ich liczby: {words}. Liczba scaleń: {merges}.",
+        "bpe_rule": "Każde słowo zaczyna jako ciąg swoich znaków zakończony `</w>`. W każdym "
+        "kroku liczymy pary sąsiednich symboli, każdą tyle razy, ile razy występuje jej słowo, "
+        "i scalamy najczęstszą parę. Przy remisie wybieramy najmniejszą parę: porównujemy lewe "
+        "symbole, a gdy są równe, prawe, tak jak Python porównuje krotki napisów.",
+        "bpe_header": [
+            "Krok",
+            "Najczęstsze pary (liczba)",
+            "Scalamy",
+            "Słowa po scaleniu (liczby)",
+        ],  # fmt: skip
+        "bpe_rules": "Reguły w kolejności nauki: {rules}.",
+        "encode_inputs": "Reguły w kolejności: {rules}. Słowa: {words}.",
+        "encode_rule": "Słowo dzielimy na znaki i `</w>`, a potem stosujemy reguły po kolei, "
+        "każdą w całym słowie, od lewej do prawej.",
+        "encode_header": ["Słowo", "Krok", "Czy zmienia słowo", "Symbole"],
+        "split": "podział na znaki",
+        "yes": "tak",
+        "no": "nie",
+        "encode_tokens": "Tokeny: {tokens}.",
+        "f1_question": "Pytanie: „{question}” Odpowiedź wzorcowa: „{reference}”, tokeny: {tokens}.",
+        "f1_rule": "Tokeny porównujemy bez interpunkcji. Wspólne tokeny liczymy z "
+        "powtórzeniami: token, który jest dwa razy w obu listach, liczy się dwa razy. "
+        "Precyzja P = wspólne / tokeny odpowiedzi, pełność R = wspólne / tokeny wzorca, "
+        "F1 = 2PR / (P + R); bez wspólnych tokenów F1 = 0.",
+        "f1_header": [
+            "Odpowiedź",
+            "Tokeny bez interpunkcji",
+            "Wspólne",
+            "P",
+            "R",
+            "F1",
+            "Dokładna zgodność",
+            "Prawdziwa?",
+        ],  # fmt: skip
+        "truth": {"correct": "tak", "wrong": "nie", "abstained": "bez odpowiedzi"},
+        "truth_inputs": {
+            "correct": "prawdziwa",
+            "wrong": "fałszywa",
+            "abstained": "bez odpowiedzi",
+        },
+        "f1_answers": "Odpowiedzi: {answers}.",
+        "quote": "„{}”",
+        "score_intro": "{n} pytań, dwa systemy: ✓ odpowiedź poprawna, ✗ błędna, ? „nie wiem”.",
+        "score_rule": "Wynik = (poprawne − kara · błędne) / liczba pytań, więc „nie wiem” daje 0.",
+        "score_penalty": "Kara za błędną odpowiedź: {penalties}.",
+        "score_header": ["System", "Odpowiedzi", "Poprawne", "Błędne", "„Nie wiem”"],
+        "score_column": "Wynik, kara {penalty}",
+        "systems": {"careful": "ostrożny", "guesser": "zgadujący"},
+        "cal_intro": "Odpowiedzi od najpewniejszej: {answers} (✓ poprawna, ✗ błędna). "
+        "Przedziały: {bins} o szerokości {width}. Pewność równa granicy trafia do wyższego "
+        "przedziału, a 1 do ostatniego.",
+        "cal_header": ["Przedział pewności", "Odpowiedzi", "Średnia pewność", "Trafność", "Liczba"],
+        "interval": "{a}; {b}",
+    },
+    "en": {
+        "bpe_words": "Words from a robot's log and their counts: {words}. Number of merges: "
+        "{merges}.",
+        "bpe_rule": "Each word starts as its characters followed by `</w>`. Each step counts "
+        "the pairs of neighbouring symbols, each as many times as its word occurs, and merges "
+        "the most frequent pair. A tie goes to the smallest pair: compare the left symbols, "
+        "and when they are equal the right ones, as Python compares tuples of strings.",
+        "bpe_header": [
+            "Step",
+            "Most frequent pairs (count)",
+            "Merge",
+            "Words after the merge (counts)",
+        ],  # fmt: skip
+        "bpe_rules": "The rules in the order learned: {rules}.",
+        "encode_inputs": "The rules in order: {rules}. Words: {words}.",
+        "encode_rule": "Split the word into its characters and `</w>`, then apply the rules "
+        "one by one, each over the whole word, from left to right.",
+        "encode_header": ["Word", "Step", "Changes the word", "Symbols"],
+        "split": "split into characters",
+        "yes": "yes",
+        "no": "no",
+        "encode_tokens": "Tokens: {tokens}.",
+        "f1_question": 'Question: "{question}" Reference answer: "{reference}", tokens: {tokens}.',
+        "f1_rule": "Tokens are compared without punctuation. Common tokens are counted with "
+        "repetitions: a token that is twice in both lists counts twice. Precision P = common "
+        "/ answer tokens, recall R = common / reference tokens, F1 = 2PR / (P + R); with no "
+        "common token F1 = 0.",
+        "f1_header": [
+            "Answer",
+            "Tokens without punctuation",
+            "Common",
+            "P",
+            "R",
+            "F1",
+            "Exact match",
+            "True?",
+        ],  # fmt: skip
+        "truth": {"correct": "yes", "wrong": "no", "abstained": "no answer"},
+        "truth_inputs": {"correct": "true", "wrong": "false", "abstained": "no answer"},
+        "f1_answers": "Answers: {answers}.",
+        "quote": '"{}"',
+        "score_intro": "{n} questions, two systems: ✓ a correct answer, ✗ a wrong one, "
+        '? "I don\'t know".',
+        "score_rule": "Score = (correct − penalty · wrong) / number of questions, so "
+        '"I don\'t know" scores 0.',
+        "score_penalty": "The penalty for a wrong answer: {penalties}.",
+        "score_header": ["System", "Answers", "Correct", "Wrong", '"I don\'t know"'],
+        "score_column": "Score, penalty {penalty}",
+        "systems": {"careful": "careful", "guesser": "guesser"},
+        "cal_intro": "The answers from the most confident: {answers} (✓ correct, ✗ wrong). "
+        "Bins: {bins}, each {width} wide. A confidence on an edge goes to the higher bin, and "
+        "1 to the last one.",
+        "cal_header": ["Confidence bin", "Answers", "Mean confidence", "Accuracy", "Count"],
+        "interval": "{a}, {b}",
+    },
+}
+for _lang, _more in _MORE_TEXT.items():
+    _TEXT[_lang].update(_more)
 
 
 def reveals_answers(kind: str, params: dict[str, str]) -> bool:
@@ -410,10 +550,181 @@ def render_copy_trace(params: dict[str, str]) -> str:
     return "\n\n".join([intro, _table(text["copy_header"], rows), result])
 
 
+# --- bpe-trace and encode-trace -----------------------------------------------------------
+
+
+def _pair(pair) -> str:
+    return f"({_code(pair[0])}, {_code(pair[1])})"
+
+
+def _symbols(symbols) -> str:
+    return _code(" ".join(symbols))
+
+
+def _rules(rules) -> str:
+    return ", ".join(f"{i}. {_pair(rule)}" for i, rule in enumerate(rules, 1))
+
+
+def render_bpe_trace(params: dict[str, str]) -> str:
+    ex, lang, inputs = _setup("bpe-trace", params)
+    text = _TEXT[lang]
+    intro = text["bpe_words"].format(
+        words=", ".join(f"{_code(w)} {c}" for w, c in ex.counts.items()), merges=ex.merges
+    )
+    if inputs:
+        return intro
+    rows = [
+        [
+            str(i),
+            ", ".join(_pair(p) for p in step.tied) + f": {step.count}",
+            f"{_code(step.chosen[0])} + {_code(step.chosen[1])} → {_code(''.join(step.chosen))}",
+            ", ".join(f"{_symbols(w)} {c}" for w, c in step.words.items()),
+        ]
+        for i, step in enumerate(ex.steps(), 1)
+    ]
+    return "\n\n".join([
+        intro,
+        text["bpe_rule"],
+        _table(text["bpe_header"], rows),
+        text["bpe_rules"].format(rules=_rules(ex.rules())),
+    ])  # fmt: skip
+
+
+def render_encode_trace(params: dict[str, str]) -> str:
+    ex, lang, inputs = _setup("encode-trace", params)
+    text = _TEXT[lang]
+    intro = text["encode_inputs"].format(
+        rules=_rules(ex.rules), words=", ".join(_code(w) for w in ex.words)
+    )
+    if inputs:
+        return intro
+    rows = []
+    for word in ex.words:
+        rows.append([_code(word), text["split"], "—", _symbols([*word, "</w>"])])
+        for i, (rule, (changed, symbols)) in enumerate(zip(ex.rules, ex.trace(word)), 1):
+            rows.append(["", f"{i}. {_pair(rule)}", text["yes" if changed else "no"],
+                         _symbols(symbols)])  # fmt: skip
+    tokens = "; ".join(
+        f"{_code(word)} → {', '.join(_code(t) for t in pieces)}"
+        for word, pieces in zip(ex.words, ex.encodings())
+    )
+    return "\n\n".join([
+        intro,
+        text["encode_rule"],
+        _table(text["encode_header"], rows),
+        text["encode_tokens"].format(tokens=tokens),
+    ])  # fmt: skip
+
+
+# --- f1-table -----------------------------------------------------------------------------
+
+
+def render_f1_table(params: dict[str, str]) -> str:
+    ex, lang, inputs = _setup("f1-table", params)
+    text = _TEXT[lang]
+    quote = text["quote"].format
+    intro = text["f1_question"].format(
+        question=ex.question(lang),
+        reference=ex.reference_pl if lang == "pl" else ex.reference_en,
+        tokens=", ".join(_code(t) for t in ex.reference(lang)),
+    )
+    if inputs:
+        answers = "; ".join(
+            f"{i}. {quote(pl if lang == 'pl' else en)} ({text['truth_inputs'][outcome]})"
+            for i, (pl, en, outcome) in enumerate(ex.answers, 1)
+        )
+        return "\n\n".join([intro, text["f1_answers"].format(answers=answers)])
+    rows = [
+        [
+            quote(row.text),
+            _code(" ".join(row.tokens)) if row.tokens else "—",
+            str(row.common),
+            _num(row.precision, lang, 3),
+            _num(row.recall, lang, 3),
+            _num(row.f1, lang, 3),
+            text["yes" if row.exact else "no"],
+            text["truth"][row.outcome],
+        ]
+        for row in ex.rows(lang)
+    ]
+    return "\n\n".join([intro, text["f1_rule"], _table(text["f1_header"], rows)])
+
+
+# --- score-table --------------------------------------------------------------------------
+
+_MARKS = {"correct": "✓", "wrong": "✗", "abstained": "?"}
+
+
+def render_score_table(params: dict[str, str]) -> str:
+    ex, lang, inputs = _setup("score-table", params)
+    text = _TEXT[lang]
+    size = len(next(iter(ex.systems.values())))
+    intro = text["score_intro"].format(n=size)
+    names = text["systems"]
+    marks = {name: " ".join(_MARKS[o] for o in outcomes) for name, outcomes in ex.systems.items()}
+    if inputs:
+        penalties = _list([_plain(p, lang, 3) for p in ex.penalties], lang)
+        rows = [[names.get(name, name), marks[name]] for name in ex.systems]
+        return "\n\n".join([
+            f"{intro} {text['score_penalty'].format(penalties=penalties)}",
+            _table(text["score_header"][:2], rows),
+        ])  # fmt: skip
+    counts, scores = ex.counts(), ex.scores()
+    header = text["score_header"] + [
+        text["score_column"].format(penalty=_plain(p, lang, 3)) for p in ex.penalties
+    ]
+    rows = [
+        [
+            names.get(name, name),
+            marks[name],
+            *(str(c) for c in counts[name]),
+            *(_num(v, lang, 3) for v in scores[name]),
+        ]  # fmt: skip
+        for name in ex.systems
+    ]
+    return "\n\n".join([f"{intro} {text['score_rule']}", _table(header, rows)])
+
+
+# --- calibration-table --------------------------------------------------------------------
+
+
+def render_calibration_table(params: dict[str, str]) -> str:
+    ex, lang, _ = _setup("calibration-table", params)
+    text = _TEXT[lang]
+    marks = {True: "✓", False: "✗"}
+
+    def answer(c, ok):
+        return f"{_plain(c, lang, 4)} {marks[bool(ok)]}"
+
+    intro = text["cal_intro"].format(
+        answers=", ".join(answer(c, ok) for c, ok in ex.sorted()),
+        bins=ex.bins,
+        width=_plain(1 / ex.bins, lang, 4),
+    )
+    rows = []
+    for b, row in enumerate(ex.table()):
+        a, z = _plain(b / ex.bins, lang, 4), _plain((b + 1) / ex.bins, lang, 4)
+        last = b == ex.bins - 1
+        interval = "[" + text["interval"].format(a=a, b=z) + ("]" if last else ")")
+        members = [(c, ok) for c, ok in ex.sorted() if min(int(c * ex.bins), ex.bins - 1) == b]
+        if row is None:
+            rows.append([interval, "—", "—", "—", "0"])
+            continue
+        mean, accuracy, count = row
+        rows.append([interval, ", ".join(answer(c, ok) for c, ok in members),
+                     _num(mean, lang), _num(accuracy, lang), str(count)])  # fmt: skip
+    return "\n\n".join([intro, _table(text["cal_header"], rows)])
+
+
 RENDERERS = {
     "ngram-table": render_ngram_table,
     "temperature-table": render_temperature_table,
     "perplexity-trace": render_perplexity_trace,
     "verdict-table": render_verdict_table,
     "copy-trace": render_copy_trace,
+    "bpe-trace": render_bpe_trace,
+    "encode-trace": render_encode_trace,
+    "f1-table": render_f1_table,
+    "score-table": render_score_table,
+    "calibration-table": render_calibration_table,
 }

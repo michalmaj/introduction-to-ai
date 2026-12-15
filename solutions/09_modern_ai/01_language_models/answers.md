@@ -116,7 +116,7 @@ A good answer includes:
 
 ### 3. More new bigrams in Polish
 
-Polish inflects words. The same word has many forms ("robot", "robota", "robotowi"), and an n-gram model counts each form as a separate word. The Polish course text has 9216 forms in 91,686 words, the English one 4168 forms in 111,397 words. The counts therefore spread over more, rarer n-grams, and in a new sentence more pairs of words are new: 33.4% of the bigrams of the test sentences in Polish, 19.7% in English. The freer word order of Polish may add to this. Lesson 9.3 shows how splitting words into pieces helps.
+Polish inflects words. The same word has many forms ("robot", "robota", "robotowi"), and an n-gram model counts each form as a separate word. The Polish course text has 9216 forms in 91,686 words, the English one 4168 forms in 111,397 words. The counts therefore spread over more, rarer n-grams, and in a new sentence more pairs of words are new: 33.4% of the bigrams of the test sentences in Polish, 19.7% in English. The freer word order of Polish may add to this. [Lesson 9.3](../../../modules/09_modern_ai/03_tokenization/README.md) shows how splitting words into pieces helps.
 
 A good answer includes:
 

@@ -8,9 +8,14 @@ import pytest  # noqa: E402
 from introai.language.plot import (  # noqa: E402
     SERIES_COLOURS,
     VERDICT_COLOURS,
+    plot_answer_types,
+    plot_coverage,
     plot_distributions,
     plot_perplexity,
+    plot_reliability,
+    plot_scores,
     plot_shares,
+    plot_tokens_per_word,
     plot_verdicts,
 )
 
@@ -22,7 +27,7 @@ def close_figures():
 
 
 def test_palette():
-    assert SERIES_COLOURS == ["#2a78d6", "#eb6834", "#1baf7a"]
+    assert SERIES_COLOURS == ["#2a78d6", "#eb6834", "#1baf7a", "#b04fb0"]
     assert list(VERDICT_COLOURS) == ["consistent", "contradicted", "unverifiable"]
 
 
@@ -73,3 +78,76 @@ def test_plot_verdicts_stacks_shares():
     assert [t.get_text() for t in ax.get_yticklabels()] == ["seen, n = 7", "r-9999"]
     assert any(t.get_text() == "100%" for t in ax.texts)
     assert ax.get_xlim() == (0, 1)
+
+
+def test_plot_tokens_per_word_colours_by_text_and_styles_by_tokenizer():
+    merges = [0, 250, 1000]
+    curves = {
+        ("Polish", "Polish"): (merges, [6.4, 2.9, 1.9]),
+        ("Polish", "English"): (merges, [6.4, 4.6, 4.2]),
+        ("English", "English"): (merges, [5.4, 2.2, 1.5]),
+        ("English", "Polish"): (merges, [5.4, 3.6, 2.9]),
+    }
+    ax = plot_tokens_per_word(curves)
+    lines = ax.get_lines()
+    assert len(lines) == 4
+    assert [line.get_linestyle() for line in lines] == ["-", "--", "-", "--"]
+    assert lines[0].get_color() == lines[1].get_color() != lines[2].get_color()
+    legend = [t.get_text() for t in ax.get_legend().get_texts()]
+    assert legend[1] == "Polish text, English tokenizer"
+    assert len(ax.texts) == 4 and ax.get_xlabel() and ax.get_ylabel()
+    assert ax.get_ylim()[0] == 0
+
+
+def test_plot_answer_types_groups_three_measures_per_kind():
+    rows = {
+        "exact": (1.0, 1.0, 1.0, "correct"),
+        "sentence": (0.0, 0.35, 0.3, "correct"),
+        "negation": (0.0, 0.32, 0.25, "wrong"),
+    }
+    ax = plot_answer_types(rows)
+    assert len(ax.patches) == 9
+    ticks = [t.get_text() for t in ax.get_xticklabels()]
+    assert ticks[0] == "exact\n(correct)" and ticks[2] == "negation\n(wrong)"
+    assert len(ax.get_legend().get_texts()) == 3
+    assert ax.get_ylim() == (0, 1) and ax.get_ylabel()
+
+
+def test_plot_reliability_skips_empty_bins():
+    tables = {
+        "network": [None, (0.42, 0.29, 28), (0.68, 0.62, 178), (0.92, 0.91, 98)],
+        "n = 7": [(0.2, 0.5, 2), None, (0.6, 0.56, 124), (0.88, 0.76, 167)],
+    }
+    ax = plot_reliability(tables)
+    points = [len(c.get_offsets()) for c in ax.collections]
+    assert points == [3, 3]
+    sizes = ax.collections[0].get_sizes()
+    assert sizes[1] > sizes[2] > sizes[0]  # area grows with the count
+    diagonal = ax.get_lines()[0]
+    assert diagonal.get_linestyle() == "--" and list(diagonal.get_xdata()) == [0, 1]
+    assert [t.get_text() for t in ax.get_legend().get_texts()][-2:] == ["network", "n = 7"]
+    assert ax.get_xlim() == (0, 1) and ax.get_ylim() == (0, 1)
+    assert ax.get_xlabel() and ax.get_ylabel()
+
+
+def test_plot_coverage_draws_one_line_per_system():
+    curves = {"network": ([1.0, 0.6, 0.3], [0.68, 0.8, 0.9]), "n = 7": ([1.0, 0.5], [0.67, 0.8])}
+    ax = plot_coverage(curves)
+    assert len(ax.get_lines()) == 2
+    assert [t.get_text() for t in ax.get_legend().get_texts()] == ["network", "n = 7"]
+    assert ax.get_xlim()[1] >= 1 and ax.get_xlabel() and ax.get_ylabel()
+
+
+def test_plot_scores_marks_each_maximum_and_threshold():
+    thresholds = [0.0, 0.25, 0.5, 0.75, 1.0]
+    scores = {0: [0.6, 0.6, 0.5, 0.3, 0.0], 3: [-0.4, -0.2, 0.1, 0.05, 0.0]}
+    ax = plot_scores(thresholds, scores)
+    labels = [t.get_text() for t in ax.get_legend().get_texts()]
+    assert labels == ["penalty 0", "penalty 3"]
+    maxima = [line for line in ax.get_lines() if line.get_marker() == "*"]
+    assert [(list(m.get_xdata()), list(m.get_ydata())) for m in maxima] == [
+        ([0.0], [0.6]), ([0.5], [0.1]),
+    ]  # fmt: skip
+    verticals = [line for line in ax.get_lines() if line.get_linestyle() == ":"]
+    assert sorted(line.get_xdata()[0] for line in verticals) == [0.0, 0.75]
+    assert ax.get_xlabel() and ax.get_ylabel()

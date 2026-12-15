@@ -77,7 +77,7 @@ We ask the model about 300 robots whose reports it saw in training, about 300 te
 
 All 2100 answers are well-formed reports. None says "I don't know". The model with a long context gets the seen robots right because it remembers their reports. For the unseen robots it guesses. It names the right repair for 34.7% of them, while the rule "always `wait`" would give 50.0%. So the model does worse than the simplest rule, though it sounds more confident.
 
-**Why this happens.** In the reports every robot occurs exactly once. There is no pattern from which the symptoms of robot r-2005 could be inferred from its id alone. Kalai and Vempala (2024) and Kalai and colleagues (2025) showed that for such facts without a pattern, e.g. the birthdays of particular people, a pretrained model errs at least as often as the share of the facts that occurred only once in the data. The theorem has its assumptions, but the conclusion is simple: a fact seen once is almost a fact never seen, for the model. Kalai and colleagues give a second reason: the tests on which models are compared usually give a point for a right answer and zero for "I don't know". A model that guesses then scores better than a model that honestly abstains. Lesson 9.4 comes back to how answers should be scored.
+**Why this happens.** In the reports every robot occurs exactly once. There is no pattern from which the symptoms of robot r-2005 could be inferred from its id alone. Kalai and Vempala (2024) and Kalai and colleagues (2025) showed that for such facts without a pattern, e.g. the birthdays of particular people, a pretrained model errs at least as often as the share of the facts that occurred only once in the data. The theorem has its assumptions, but the conclusion is simple: a fact seen once is almost a fact never seen, for the model. Kalai and colleagues give a second reason: the tests on which models are compared usually give a point for a right answer and zero for "I don't know". A model that guesses then scores better than a model that honestly abstains. [Lesson 9.4](../04_evaluating_ai_answers/README.md) comes back to how answers should be scored.
 
 **Repairs that do not fit the symptoms.** From the diagnostics network of lesson 6.2 one can compute how probable each repair is given the symptoms in a report. A repair with a probability below 0.05 we call **unsupported by the symptoms**. Among the true training reports 4.0% have one: rare, but possible. Among reports generated without a question:
 
@@ -139,7 +139,7 @@ At *T* = 1 the model reproduces the proportion of the data. At a low temperature
 
 The same thing happens outside this course. The English "I repaired the charger" does not say who wrote it. Translating it into Polish, a system must choose "naprawiłem" or "naprawiłam". Stanovsky and colleagues (2019) showed that machine translation systems, in eight languages with grammatical gender, choose the gender by stereotype and err more often when the role does not fit the stereotype. The same choice faces an assistant that writes in Polish to a user it knows nothing about.
 
-Polish loses out in another way too. Lesson 9.1 showed that with the same content Polish text has more than twice as many word forms as English, so the model has less data for each form. Lesson 9.3 measures how many more tokens Polish text needs, and what that means for its users.
+Polish loses out in another way too. Lesson 9.1 showed that with the same content Polish text has more than twice as many word forms as English, so the model has less data for each form. [Lesson 9.3](../03_tokenization/README.md) measures how many more tokens Polish text needs, and what that means for its users.
 
 ## Trust
 
@@ -373,7 +373,7 @@ For every training sentence, every start `i` in the text and every start `j` in 
 ## What next
 
 - After your own attempt, compare with the solution and answers in [solutions/09_modern_ai/02_limits_and_responsibility/](../../../solutions/09_modern_ai/02_limits_and_responsibility/).
-- The optional lessons 9.3 (tokenization) and 9.4 (evaluating AI answers) are in preparation. The first measures how many more tokens Polish text needs, and the second shows how to score answers so that "I don't know" does not lose to guessing.
+- The optional lessons [9.3 Tokenization](../03_tokenization/README.md) and [9.4 Evaluating AI answers](../04_evaluating_ai_answers/README.md) can be done in either order. The first measures how many more tokens Polish text needs, and the second shows how to score answers so that "I don't know" does not lose to guessing.
 
 ## References
 

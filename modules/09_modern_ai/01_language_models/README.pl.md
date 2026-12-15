@@ -165,7 +165,7 @@ Na zdaniach uczących perpleksja spada wraz z *n* aż do *n* = 4, a dalej prawie
 
 Wybór *k* też ma znaczenie. Przy *k* = 0,01 i ok. 9000 słów w słowniku każdy kontekst dostaje *k* · |*V*| ≈ 92 wyimaginowane wystąpienia. W rzadkich kontekstach przeważają one nad prawdziwymi, więc krzywa zdań uczących przestaje spadać już po *n* = 2. Eksperyment 4 pozwala to sprawdzić.
 
-Polski ma wyższą perpleksję niż angielski przy tej samej treści. Polski tekst kursu ma 91 686 słów i 9216 różnych form słów, a angielski 111 397 słów i tylko 4168 form. Przez odmianę jedno słowo ma po polsku wiele form („robot”, „robota”, „robotowi”, „robotem”), a model liczy każdą formę osobno. Po polsku 33,4% bigramów zdań testowych nie wystąpiło w zdaniach uczących, a po angielsku 19,7%. Lekcja 9.3 pokazuje, jak tokenizacja na części słów zmniejsza ten problem i co kosztuje.
+Polski ma wyższą perpleksję niż angielski przy tej samej treści. Polski tekst kursu ma 91 686 słów i 9216 różnych form słów, a angielski 111 397 słów i tylko 4168 form. Przez odmianę jedno słowo ma po polsku wiele form („robot”, „robota”, „robotowi”, „robotem”), a model liczy każdą formę osobno. Po polsku 33,4% bigramów zdań testowych nie wystąpiło w zdaniach uczących, a po angielsku 19,7%. [Lekcja 9.3](../03_tokenization/README.pl.md) pokazuje, jak tokenizacja na części słów zmniejsza ten problem i co kosztuje.
 
 Na raportach serwisowych tego nie widać. Raporty powstały z kilku szablonów, więc gdy numer robota zastąpimy jednym tokenem `<id>`, trigram z raportu testowego prawie zawsze wystąpił już w raportach uczących. Nawet przy *n* = 6 perpleksja to 1,41 na raportach uczących i 1,49 na testowych. Dlatego przeuczenie mierzymy na prawdziwym tekście.
 

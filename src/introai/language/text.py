@@ -21,9 +21,12 @@ START = "<s>"
 END = "</s>"
 UNKNOWN = "<unk>"
 
+PUNCTUATION = (".", ",", ":", ";", "!", "?")
+"""The punctuation tokens of :func:`words`."""
+
 _TOKEN = re.compile(r"r-\d+|[^\W\d_]+(?:'[^\W\d_]+)?|[.,:;!?]")
 _ID = re.compile(r"r-\d+\Z")
-_PUNCTUATION = frozenset(".,:;!?")
+_PUNCTUATION = frozenset(PUNCTUATION)
 _SENTENCE_END = frozenset(".!?")
 
 
