@@ -1,17 +1,22 @@
-"""Reference versions of what the student writes in lessons 9.1 and 9.2."""
+"""Reference versions of what the student writes in lessons 9.1–9.3."""
 
 import math
 import random
 
 import pytest
 
+from introai.language.bpe import END_OF_WORD
 from introai.language.reference import (
     check_report,
+    encode,
     form_shares,
     generate,
+    learn_bpe,
     longest_copy,
+    merge_pair,
     next_word_probs,
     ngram_counts,
+    pair_counts,
     perplexity,
     with_temperature,
 )
@@ -297,3 +302,92 @@ def test_longest_copy_does_not_join_training_sentences():
     training = [["a", "b"], ["c", "d"]]
     assert longest_copy(["b", "c"], training) == 1
     assert longest_copy(["x", "a", "b", "c", "d"], training) == 2
+
+
+# --- lesson 9.3: pair_counts, merge_pair, learn_bpe, encode --------------------------------
+
+W = END_OF_WORD
+
+
+def test_end_of_word():
+    assert END_OF_WORD == "</w>"
+
+
+def test_pair_counts_weights_by_the_count_of_each_word():
+    assert pair_counts({("a", "b", "c"): 2, ("b", "c"): 3}) == {("a", "b"): 2, ("b", "c"): 5}
+    assert pair_counts({("a", "a", "a"): 1}) == {("a", "a"): 2}
+
+
+def test_pair_counts_of_one_symbol_words():
+    assert pair_counts({("ab" + W,): 4}) == {}
+    assert pair_counts({}) == {}
+
+
+def test_merge_pair_scans_left_to_right_without_overlaps():
+    assert merge_pair(("a", "a", "a"), ("a", "a")) == ("aa", "a")
+    assert merge_pair(("a", "a", "a", "a"), ("a", "a")) == ("aa", "aa")
+    assert merge_pair(("a", "b", "c", "a", "b"), ("a", "b")) == ("ab", "c", "ab")
+
+
+def test_merge_pair_compares_whole_symbols():
+    assert merge_pair(("ca", "b"), ("a", "b")) == ("ca", "b")
+    assert merge_pair(("x", "y"), ("a", "b")) == ("x", "y")
+    assert merge_pair(["a", "b"], ("a", "b")) == ("ab",)
+    assert merge_pair((), ("a", "b")) == ()
+
+
+def test_learn_bpe_worked_example():
+    counts = {"pick": 4, "picked": 3, "dock": 3, "docked": 2}
+    assert learn_bpe(counts, 3) == [("c", "k"), ("ck", W), ("p", "i")]
+
+
+def test_learn_bpe_breaks_ties_by_the_smallest_pair():
+    # (b, c) is seen first and (c, a) is the largest; all three pairs occur once
+    assert learn_bpe({"bca": 1}, 1) == [("a", W)]
+
+
+def test_learn_bpe_counts_the_pairs_again_after_each_merge():
+    # without counting again, the third merge would be (b, a)
+    assert learn_bpe({"aba": 1}, 3) == [("a", W), ("a", "b"), ("ab", "a" + W)]
+
+
+def test_learn_bpe_adds_the_end_of_word_marker():
+    # without the marker the only pair would be (a, b)
+    assert learn_bpe({"ab": 2, "b": 3}, 1) == [("b", W)]
+
+
+def test_learn_bpe_stops_when_every_word_is_one_symbol():
+    assert learn_bpe({"ab": 1}, 10) == [("a", "b"), ("ab", W)]
+    assert learn_bpe({"a": 3, "b": 1}, 5) == [("a", W), ("b", W)]
+    assert learn_bpe({"pick": 1}, 0) == []
+    assert learn_bpe({}, 3) == []
+
+
+def test_learn_bpe_rejects_negative_merges():
+    with pytest.raises(ValueError):
+        learn_bpe({"pick": 1}, -1)
+
+
+def test_learn_bpe_leaves_its_input_unchanged():
+    counts = {"pick": 4, "dock": 3}
+    learn_bpe(counts, 5)
+    assert counts == {"pick": 4, "dock": 3}
+
+
+def test_encode_applies_the_rules_in_order():
+    rules = [("c", "k"), ("ck", W), ("p", "i")]
+    assert encode("picking", rules) == ["pi", "ck", "i", "n", "g", W]
+    assert encode("dock", rules) == ["d", "o", "ck" + W]
+    # longest match on the tokens bc and ab would give ab, c
+    assert encode("abc", [("b", "c"), ("a", "b")]) == ["a", "bc", W]
+
+
+def test_encode_keeps_characters_no_rule_mentions():
+    assert encode("żck", [("c", "k"), ("ck", W)]) == ["ż", "ck" + W]
+    assert encode("ab", []) == ["a", "b", W]
+    assert encode("", [("a", "b")]) == [W]
+
+
+def test_encode_applies_a_repeated_rule_again():
+    # the second (a, b) never applies: the first one merged every a, b
+    assert encode("abc", [("a", "b"), ("b", "c"), ("a", "b")]) == ["ab", "c", W]

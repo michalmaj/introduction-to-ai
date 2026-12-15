@@ -1,16 +1,24 @@
-"""The worked examples and Part A exercises of lessons 9.1 and 9.2."""
+"""The worked examples and Part A exercises of lessons 9.1–9.3."""
 
 import math
+from collections import Counter
 
 import pytest
 
+from introai.language.bpe import END_OF_WORD
 from introai.language.examples import (
     LANGUAGE_EXAMPLES,
     LANGUAGE_EXERCISES,
+    TOKEN_RATIO_EXERCISE,
+    TOKEN_RATIO_WORKED,
     bigram_exercise,
     bigram_worked,
+    bpe_exercise,
+    bpe_worked,
     copy_exercise,
     copy_worked,
+    encode_exercise,
+    encode_worked,
     forms_exercise,
     forms_worked,
     perplexity_exercise,
@@ -85,7 +93,7 @@ def test_copy_examples():
 def test_registries():
     assert LANGUAGE_EXERCISES <= set(LANGUAGE_EXAMPLES)
     assert all(name.endswith("_exercise") for name in LANGUAGE_EXERCISES)
-    assert len(LANGUAGE_EXAMPLES) == 12 and len(LANGUAGE_EXERCISES) == 6
+    assert len(LANGUAGE_EXAMPLES) == 16 and len(LANGUAGE_EXERCISES) == 8
     for make in LANGUAGE_EXAMPLES.values():
         assert make() == make()
 
@@ -93,3 +101,101 @@ def test_registries():
 @pytest.mark.parametrize("name", ["bigram_exercise", "temperature_exercise", "copy_exercise"])
 def test_exercises_use_the_exercise_logs(name):
     assert LANGUAGE_EXAMPLES[name]().logs == bigram_exercise().logs
+
+
+# --- lesson 9.3 ---------------------------------------------------------------------------
+
+W = END_OF_WORD
+
+
+def _merge(symbols, pair):
+    out, i = [], 0
+    while i < len(symbols):
+        if tuple(symbols[i : i + 2]) == pair:
+            out.append(pair[0] + pair[1])
+            i += 2
+        else:
+            out.append(symbols[i])
+            i += 1
+    return tuple(out)
+
+
+def _variant(counts, merges, tie="smallest", recount=True, marker=True):
+    """BPE with one rule changed, as the mutants of lesson 9.3 change it."""
+    words = {tuple(w) + ((W,) if marker else ()): c for w, c in counts.items()}
+
+    def pairs():
+        out = Counter()
+        for word, c in words.items():
+            for p in zip(word, word[1:]):
+                out[p] += c
+        return out
+
+    first, rules = pairs(), []
+    for _ in range(merges):
+        current = {p: c for p, c in (pairs() if recount else first).items() if p not in rules}
+        if not current:
+            break
+        if tie == "smallest":
+            best = min(current, key=lambda p: (-current[p], p))
+        elif tie == "first":
+            best = max(current, key=current.get)
+        else:
+            best = max(current, key=lambda p: (current[p], p))
+        rules.append(best)
+        words = {_merge(w, best): c for w, c in words.items()}
+    return rules
+
+
+def test_bpe_worked():
+    ex = bpe_worked()
+    assert ex.rules() == [("c", "k"), ("ck", W), ("p", "i")]
+    steps = ex.steps()
+    assert [(s.count, s.tied, s.chosen) for s in steps] == [
+        (12, (("c", "k"),), ("c", "k")),
+        (7, (("ck", W), ("i", "ck"), ("p", "i")), ("ck", W)),
+        (7, (("p", "i"),), ("p", "i")),
+    ]
+    assert steps[0].words[("p", "i", "ck", W)] == 4
+    assert steps[-1].words[("pi", "ck", "e", "d", W)] == 3
+
+
+def test_bpe_exercise():
+    ex = bpe_exercise()
+    assert tuple(ex.rules()) == (("c", "k"), ("o", "ck"), ("ock", W))
+    first = ex.steps()[0]
+    assert first.count == 13 and first.tied == (("c", "k"), ("o", "c"))
+    # each mistake of the lesson gives other rules
+    assert _variant(ex.counts, 3, tie="first")[0] == ("o", "c")
+    assert _variant(ex.counts, 3, tie="largest")[0] == ("o", "c")
+    assert _variant(ex.counts, 3, recount=False) == [("c", "k"), ("o", "c"), ("k", W)]
+    assert _variant(ex.counts, 3, marker=False) == [("c", "k"), ("o", "ck"), ("d", "ock")]
+    assert _variant(ex.counts, 3) == ex.rules()
+
+
+def test_encode_worked():
+    ex = encode_worked()
+    assert ex.rules == tuple(bpe_worked().rules())
+    assert ex.encodings() == [["pi", "ck", "i", "n", "g", W], ["d", "o", "ck" + W]]
+    trace = ex.trace("dock")
+    assert [(applied, symbols) for applied, symbols in trace] == [
+        (True, ("d", "o", "ck", W)),
+        (True, ("d", "o", "ck" + W)),
+        (False, ("d", "o", "ck" + W)),
+    ]
+
+
+def test_encode_exercise():
+    ex = encode_exercise()
+    assert ex.words == ("docks",)
+    assert tuple(ex.encodings()[0]) == ("d", "ock", "s", W)
+    assert [applied for applied, _ in ex.trace("docks")] == [True, True, False, False]
+    assert ex.longest_match("docks") == ["doc", "ks", W]
+
+
+def test_token_ratios():
+    pl_words, pl_rate, en_words, en_rate = TOKEN_RATIO_WORKED
+    assert (pl_words, pl_rate, en_words, en_rate) == (30, 3.5, 40, 1.5)
+    assert r3(pl_words * pl_rate / (en_words * en_rate)) == 1.75
+    pl_words, pl_rate, en_words, en_rate = TOKEN_RATIO_EXERCISE
+    assert r3(pl_words * pl_rate / (en_words * en_rate)) == 2.571

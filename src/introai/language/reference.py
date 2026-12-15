@@ -1,4 +1,4 @@
-"""Reference versions of what the student writes in lessons 9.1 and 9.2.
+"""Reference versions of what the student writes in lessons 9.1–9.3.
 
 Lesson 9.1, an n-gram language model:
 
@@ -14,6 +14,13 @@ Lesson 9.2, measuring what the model says:
 - :func:`form_shares` counts which group of word forms the samples use;
 - :func:`longest_copy` finds the longest run copied from one training sentence.
 
+Lesson 9.3, byte pair encoding on characters:
+
+- :func:`pair_counts` counts neighbouring symbols, weighted by the count of each word;
+- :func:`merge_pair` joins every occurrence of one pair in a word;
+- :func:`learn_bpe` learns the merge rules;
+- :func:`encode` splits a word with the rules.
+
 The conventions (tokens, :data:`~introai.language.text.START`,
 :data:`~introai.language.text.END`, vocabularies) are in :mod:`introai.language.text`.
 """
@@ -24,6 +31,7 @@ import math
 import random
 from collections.abc import Mapping, Sequence
 
+from introai.language.bpe import END_OF_WORD
 from introai.language.text import END, START
 
 Counts = dict[tuple[str, ...], dict[str, int]]
@@ -210,3 +218,70 @@ def longest_copy(generated: Sequence[str], training: Sequence[Sequence[str]]) ->
                     best = max(best, current[j])
             previous = current
     return best
+
+
+# --- lesson 9.3 ---------------------------------------------------------------------------
+
+
+def pair_counts(words: Mapping[tuple[str, ...], int]) -> dict[tuple[str, str], int]:
+    """``{(left, right): count}`` over every pair of neighbouring symbols of every word
+    of ``{word as a tuple of symbols: count}``, each weighted by the word's count."""
+    counts: dict[tuple[str, str], int] = {}
+    for symbols, count in words.items():
+        for pair in zip(symbols, symbols[1:]):
+            counts[pair] = counts.get(pair, 0) + count
+    return counts
+
+
+def merge_pair(symbols: Sequence[str], pair: tuple[str, str]) -> tuple[str, ...]:
+    """``symbols`` with each occurrence of ``pair`` joined into one symbol.
+
+    The scan goes left to right and occurrences never overlap: ``("a", "a", "a")`` with
+    ``("a", "a")`` gives ``("aa", "a")``. Symbols are compared whole.
+    """
+    left, right = pair
+    out: list[str] = []
+    i = 0
+    while i < len(symbols):
+        if i + 1 < len(symbols) and symbols[i] == left and symbols[i + 1] == right:
+            out.append(left + right)
+            i += 2
+        else:
+            out.append(symbols[i])
+            i += 1
+    return tuple(out)
+
+
+def learn_bpe(word_counts: Mapping[str, int], merges: int) -> list[tuple[str, str]]:
+    """The merge rules of BPE on ``{word: count}``, in the order learned.
+
+    Every word starts as its characters followed by END_OF_WORD. Each step counts the
+    pairs again, takes the most frequent (ties: the smallest pair), records it and merges
+    it in every word. It stops after ``merges`` steps, or earlier when no word has two
+    symbols. ``merges < 0`` raises a ValueError.
+    """
+    if merges < 0:
+        raise ValueError(f"the number of merges must not be negative, got {merges}")
+    words = {(*word, END_OF_WORD): count for word, count in word_counts.items()}
+    rules: list[tuple[str, str]] = []
+    for _ in range(merges):
+        counts = pair_counts(words)
+        if not counts:
+            break
+        best = min(counts, key=lambda pair: (-counts[pair], pair))
+        rules.append(best)
+        merged: dict[tuple[str, ...], int] = {}
+        for symbols, count in words.items():
+            new = merge_pair(symbols, best)
+            merged[new] = merged.get(new, 0) + count
+        words = merged
+    return rules
+
+
+def encode(word: str, rules: Sequence[tuple[str, str]]) -> list[str]:
+    """The pieces of ``word``: its characters and END_OF_WORD, then each rule in order,
+    merged with :func:`merge_pair` over the whole word."""
+    symbols: tuple[str, ...] = (*word, END_OF_WORD)
+    for rule in rules:
+        symbols = merge_pair(symbols, tuple(rule))
+    return list(symbols)

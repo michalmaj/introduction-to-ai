@@ -1,7 +1,8 @@
 """Small examples of module 9: worked examples and Part A exercises.
 
-The examples use robot event logs (``start``, ``pick``, ``charge``, ``dock``), so the
-answers are the same in both languages. The generated blocks
+The examples of 9.1–9.2 use robot event logs (``start``, ``pick``, ``charge``, ``dock``),
+and those of 9.3 English words from such logs, so the answers are the same in both
+languages. The generated blocks
 (``introai.authoring.language_blocks``) and the lesson tests read them from here, so the
 numbers in the READMEs, the answers and the tests stay the same.
 """
@@ -12,6 +13,7 @@ from collections.abc import Callable
 from dataclasses import dataclass
 
 from introai.language import reference
+from introai.language.bpe import END_OF_WORD
 from introai.language.reports import Facts, Record
 from introai.language.text import vocabulary_of
 
@@ -268,6 +270,102 @@ def copy_exercise() -> CopyExample:
     return CopyExample(_EXERCISE_LOGS, "start pick pick charge pick dock")
 
 
+# --- lesson 9.3 ---------------------------------------------------------------------------
+
+
+@dataclass(frozen=True)
+class BpeStep:
+    """One merge: the highest pair count, the pairs that have it (sorted), the chosen pair
+    and the words after the merge (``{symbols: count}``)."""
+
+    count: int
+    tied: tuple[tuple[str, str], ...]
+    chosen: tuple[str, str]
+    words: dict
+
+
+@dataclass(frozen=True)
+class BpeExample:
+    """Word counts and the number of merges to learn from them."""
+
+    counts: dict
+    merges: int
+
+    def rules(self) -> list[tuple[str, str]]:
+        return reference.learn_bpe(self.counts, self.merges)
+
+    def start(self) -> dict:
+        """The words split into characters and END_OF_WORD, with their counts."""
+        return {(*word, END_OF_WORD): count for word, count in self.counts.items()}
+
+    def steps(self) -> list[BpeStep]:
+        words, out = self.start(), []
+        for chosen in self.rules():
+            counts = reference.pair_counts(words)
+            top = counts[chosen]
+            tied = tuple(sorted(p for p, c in counts.items() if c == top))
+            words = {reference.merge_pair(w, chosen): c for w, c in words.items()}
+            out.append(BpeStep(top, tied, chosen, words))
+        return out
+
+
+@dataclass(frozen=True)
+class EncodeExample:
+    """Rules in their order and the words to encode with them."""
+
+    rules: tuple[tuple[str, str], ...]
+    words: tuple[str, ...]
+
+    def encodings(self) -> list[list[str]]:
+        return [reference.encode(word, self.rules) for word in self.words]
+
+    def trace(self, word: str) -> list[tuple[bool, tuple[str, ...]]]:
+        """For each rule in order: whether it changed the word, and the symbols after it."""
+        symbols: tuple[str, ...] = (*word, END_OF_WORD)
+        out = []
+        for rule in self.rules:
+            after = reference.merge_pair(symbols, rule)
+            out.append((after != symbols, after))
+            symbols = after
+        return out
+
+    def longest_match(self, word: str) -> list[str]:
+        """The common mistake: from the left, always the longest symbol the rules make."""
+        made = {a + b for a, b in self.rules}
+        symbols, out, i = [*word, END_OF_WORD], [], 0
+        while i < len(symbols):
+            j = max(
+                (j for j in range(i + 1, len(symbols) + 1) if "".join(symbols[i:j]) in made),
+                default=i + 1,
+            )
+            out.append("".join(symbols[i:j]))
+            i = j
+        return out
+
+
+def bpe_worked() -> BpeExample:
+    return BpeExample({"pick": 4, "picked": 3, "dock": 3, "docked": 2}, 3)
+
+
+def bpe_exercise() -> BpeExample:
+    return BpeExample({"dock": 5, "docks": 2, "stock": 3, "stocks": 2, "sock": 1}, 3)
+
+
+def encode_worked() -> EncodeExample:
+    return EncodeExample(tuple(bpe_worked().rules()), ("picking", "dock"))
+
+
+def encode_exercise() -> EncodeExample:
+    return EncodeExample((("o", "c"), ("oc", "k"), ("k", "s"), ("d", "oc")), ("docks",))
+
+
+TOKEN_RATIO_WORKED = (30, 3.5, 40, 1.5)
+"""Polish words, Polish tokens per word, English words, English tokens per word."""
+
+TOKEN_RATIO_EXERCISE = (45, 4.0, 56, 1.25)
+"""The same for the Part A exercise of lesson 9.3."""
+
+
 LANGUAGE_EXAMPLES: dict[str, Callable[[], object]] = {
     "bigram_worked": bigram_worked,
     "bigram_exercise": bigram_exercise,
@@ -281,6 +379,10 @@ LANGUAGE_EXAMPLES: dict[str, Callable[[], object]] = {
     "forms_exercise": forms_exercise,
     "copy_worked": copy_worked,
     "copy_exercise": copy_exercise,
+    "bpe_worked": bpe_worked,
+    "bpe_exercise": bpe_exercise,
+    "encode_worked": encode_worked,
+    "encode_exercise": encode_exercise,
 }
 
 LANGUAGE_EXERCISES = {name for name in LANGUAGE_EXAMPLES if name.endswith("_exercise")}
