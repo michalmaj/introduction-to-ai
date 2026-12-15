@@ -325,7 +325,7 @@ Start from `tuple(word) + (END_OF_WORD,)` and, for each rule in turn, replace th
 ## What next
 
 - After your own attempt, compare with the solution and the answers in [solutions/09_modern_ai/03_tokenization/](../../../solutions/09_modern_ai/03_tokenization/).
-- The optional lesson 9.4 (evaluating AI answers) shows how to check a system's answers against a source of truth and how to score them so that "I don't know" does not lose to guessing.
+- The optional lesson [9.4 Evaluating AI answers](../04_evaluating_ai_answers/README.md) shows how to check a system's answers against a source of truth and how to score them so that "I don't know" does not lose to guessing.
 
 ## References
 

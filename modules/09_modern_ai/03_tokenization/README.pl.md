@@ -325,7 +325,7 @@ Zacznij od `tuple(word) + (END_OF_WORD,)` i dla każdej reguły po kolei zastąp
 ## Co dalej
 
 - Po własnej próbie porównaj się z rozwiązaniem i odpowiedziami w [solutions/09_modern_ai/03_tokenization/](../../../solutions/09_modern_ai/03_tokenization/).
-- Lekcja opcjonalna 9.4 (ocena odpowiedzi systemów AI) pokazuje, jak sprawdzać odpowiedzi systemu w źródle prawdy i jak je oceniać, żeby „nie wiem” nie przegrywało ze zgadywaniem.
+- Lekcja opcjonalna [9.4 Ocena odpowiedzi systemów AI](../04_evaluating_ai_answers/README.pl.md) pokazuje, jak sprawdzać odpowiedzi systemu w źródle prawdy i jak je oceniać, żeby „nie wiem” nie przegrywało ze zgadywaniem.
 
 ## Bibliografia
 

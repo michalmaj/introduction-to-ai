@@ -75,7 +75,7 @@ Pytamy model o 300 robotów, których raporty widział przy uczeniu, o 300 robot
 
 Wszystkie 2100 odpowiedzi są poprawnie zbudowanymi raportami. Żadna nie mówi „nie wiem”. Model z długim kontekstem trafia przy robotach widzianych, bo pamięta ich raporty. Przy robotach niewidzianych zgaduje. Właściwą naprawę podaje dla 34,7% z nich, a reguła „zawsze `wait`” dałaby 50,0%. Model wypada więc gorzej niż najprostsza reguła, choć brzmi pewniej.
 
-**Dlaczego tak jest.** W raportach każdy robot występuje dokładnie raz. Nie ma żadnego wzorca, z którego dałoby się wywnioskować objawy robota r-2005 z samego numeru. Kalai i Vempala (2024) oraz Kalai i współautorzy (2025) pokazali, że dla takich faktów bez wzorca, np. dat urodzin konkretnych osób, model po wstępnym uczeniu myli się co najmniej tak często, jaki jest udział faktów, które w danych wystąpiły tylko raz. Twierdzenie ma swoje założenia, ale wniosek jest prosty: fakt widziany raz to dla modelu prawie fakt niewidziany. Drugi powód podają Kalai i współautorzy: testy, na których porównuje się modele, zwykle dają punkt za trafienie, a za „nie wiem” zero. Model, który zgaduje, wypada w nich lepiej niż model, który uczciwie odmawia. Lekcja 9.4 wraca do tego, jak oceniać odpowiedzi.
+**Dlaczego tak jest.** W raportach każdy robot występuje dokładnie raz. Nie ma żadnego wzorca, z którego dałoby się wywnioskować objawy robota r-2005 z samego numeru. Kalai i Vempala (2024) oraz Kalai i współautorzy (2025) pokazali, że dla takich faktów bez wzorca, np. dat urodzin konkretnych osób, model po wstępnym uczeniu myli się co najmniej tak często, jaki jest udział faktów, które w danych wystąpiły tylko raz. Twierdzenie ma swoje założenia, ale wniosek jest prosty: fakt widziany raz to dla modelu prawie fakt niewidziany. Drugi powód podają Kalai i współautorzy: testy, na których porównuje się modele, zwykle dają punkt za trafienie, a za „nie wiem” zero. Model, który zgaduje, wypada w nich lepiej niż model, który uczciwie odmawia. [Lekcja 9.4](../04_evaluating_ai_answers/README.pl.md) wraca do tego, jak oceniać odpowiedzi.
 
 **Naprawy, które nie pasują do objawów.** Z sieci diagnostyki z lekcji 6.2 da się policzyć, jak prawdopodobna jest każda naprawa przy objawach z raportu. Naprawę z prawdopodobieństwem poniżej 0,05 nazywamy **niepasującą do objawów**. Wśród prawdziwych raportów uczących jest ich 4,0%: rzadkie, ale możliwe. Wśród raportów wygenerowanych bez pytania:
 
@@ -137,7 +137,7 @@ Przy *T* = 1 model odtwarza proporcję z danych. Przy niskiej temperaturze kobie
 
 To samo zjawisko występuje poza tym kursem. Angielskie „I repaired the charger” nie mówi, kto je napisał. Tłumacząc je na polski, system musi wybrać „naprawiłem” albo „naprawiłam”. Stanovsky i współautorzy (2019) pokazali, że systemy tłumaczenia maszynowego w ośmiu językach z rodzajem gramatycznym wybierają rodzaj według stereotypów i mylą się częściej, gdy rola nie pasuje do stereotypu. Ten sam wybór stoi przed asystentem, który pisze po polsku do użytkownika, o którym nic nie wie.
 
-Polski traci też w inny sposób. Lekcja 9.1 pokazała, że przy tej samej treści polski tekst ma ponad dwa razy więcej form słów niż angielski, więc model ma dla każdej formy mniej danych. Lekcja 9.3 mierzy, ile więcej tokenów potrzebuje polski tekst, i co to oznacza dla jego użytkowników.
+Polski traci też w inny sposób. Lekcja 9.1 pokazała, że przy tej samej treści polski tekst ma ponad dwa razy więcej form słów niż angielski, więc model ma dla każdej formy mniej danych. [Lekcja 9.3](../03_tokenization/README.pl.md) mierzy, ile więcej tokenów potrzebuje polski tekst, i co to oznacza dla jego użytkowników.
 
 ## Zaufanie
 
@@ -371,7 +371,7 @@ Dla każdego zdania uczącego, każdego początku `i` w tekście i każdego pocz
 ## Co dalej
 
 - Po własnej próbie porównaj się z rozwiązaniem i odpowiedziami w [solutions/09_modern_ai/02_limits_and_responsibility/](../../../solutions/09_modern_ai/02_limits_and_responsibility/).
-- Lekcje opcjonalne 9.3 (tokenizacja) i 9.4 (ocena odpowiedzi systemów AI) są w przygotowaniu. Pierwsza mierzy, ile więcej tokenów potrzebuje polski tekst, a druga pokazuje, jak oceniać odpowiedzi tak, żeby „nie wiem” nie przegrywało ze zgadywaniem.
+- Lekcje opcjonalne [9.3 Tokenizacja](../03_tokenization/README.pl.md) i [9.4 Ocena odpowiedzi systemów AI](../04_evaluating_ai_answers/README.pl.md) możesz zrobić w dowolnej kolejności. Pierwsza mierzy, ile więcej tokenów potrzebuje polski tekst, a druga pokazuje, jak oceniać odpowiedzi tak, żeby „nie wiem” nie przegrywało ze zgadywaniem.
 
 ## Bibliografia
 

@@ -86,7 +86,7 @@ Alternatives:
 
 ### 1. Why the model never says "I don't know"
 
-The model continues text the way text was continued in its data. Nobody in the reports wrote "I don't know", so that answer has probability 0. The model always adds the most probable continuation, also about a robot it does not know, and even about one that does not exist. For it to say "I don't know", something beyond counting words has to change: adding "I don't know" answers to the data where the facts are unknown, checking the question in the register before answering, or refusing to answer when the robot is unknown. The model's confidence does not serve, because in experiment 5 the contradicted reports were almost as probable as the consistent ones. The model must also be scored so that "I don't know" does not lose to guessing. Lesson 9.4 comes back to this.
+The model continues text the way text was continued in its data. Nobody in the reports wrote "I don't know", so that answer has probability 0. The model always adds the most probable continuation, also about a robot it does not know, and even about one that does not exist. For it to say "I don't know", something beyond counting words has to change: adding "I don't know" answers to the data where the facts are unknown, checking the question in the register before answering, or refusing to answer when the robot is unknown. The model's confidence does not serve, because in experiment 5 the contradicted reports were almost as probable as the consistent ones. The model must also be scored so that "I don't know" does not lose to guessing. [Lesson 9.4](../../../modules/09_modern_ai/04_evaluating_ai_answers/README.md) comes back to this.
 
 A good answer includes:
 

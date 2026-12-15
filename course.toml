@@ -465,7 +465,7 @@ id = "9.3"
 dir = "03_tokenization"
 title = { pl = "Tokenizacja", en = "Tokenization" }
 kind = "optional"
-status = "planned"
+status = "ready"
 requires = ["9.2"]
 
 [[module.lesson]]
@@ -473,5 +473,5 @@ id = "9.4"
 dir = "04_evaluating_ai_answers"
 title = { pl = "Ocena odpowiedzi systemów AI", en = "Evaluating AI answers" }
 kind = "optional"
-status = "planned"
+status = "ready"
 requires = ["9.2"]

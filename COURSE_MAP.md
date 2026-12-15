@@ -104,5 +104,5 @@ Generated from `course.toml` — do not edit by hand. **Core** lessons form the 
 |---|---|---|---|---|
 | 9.1 | [Generative and language models](modules/09_modern_ai/01_language_models/README.md) | core | 6.3, 7.3 | ready |
 | 9.2 | [Limits and responsibility](modules/09_modern_ai/02_limits_and_responsibility/README.md) | core | 9.1 | ready |
-| 9.3 | Tokenization | optional | 9.2 | planned |
-| 9.4 | Evaluating AI answers | optional | 9.2 | planned |
+| 9.3 | [Tokenization](modules/09_modern_ai/03_tokenization/README.md) | optional | 9.2 | ready |
+| 9.4 | [Evaluating AI answers](modules/09_modern_ai/04_evaluating_ai_answers/README.md) | optional | 9.2 | ready |

@@ -116,7 +116,7 @@ Dobra odpowiedź zawiera:
 
 ### 3. Więcej nowych bigramów po polsku
 
-Polski odmienia słowa. To samo słowo ma wiele form („robot”, „robota”, „robotowi”), a model n-gramowy liczy każdą formę jak osobne słowo. Polski tekst kursu ma 9216 form na 91 686 słów, a angielski 4168 form na 111 397 słów. Zliczenia rozkładają się więc na więcej rzadszych n-gramów i w nowym zdaniu więcej par słów jest nowych: 33,4% bigramów zdań testowych po polsku i 19,7% po angielsku. Swobodniejszy szyk polskiego zdania może to jeszcze zwiększać. Lekcja 9.3 pokazuje, jak pomaga podział słów na części.
+Polski odmienia słowa. To samo słowo ma wiele form („robot”, „robota”, „robotowi”), a model n-gramowy liczy każdą formę jak osobne słowo. Polski tekst kursu ma 9216 form na 91 686 słów, a angielski 4168 form na 111 397 słów. Zliczenia rozkładają się więc na więcej rzadszych n-gramów i w nowym zdaniu więcej par słów jest nowych: 33,4% bigramów zdań testowych po polsku i 19,7% po angielsku. Swobodniejszy szyk polskiego zdania może to jeszcze zwiększać. [Lekcja 9.3](../../../modules/09_modern_ai/03_tokenization/README.pl.md) pokazuje, jak pomaga podział słów na części.
 
 Dobra odpowiedź zawiera:
 
