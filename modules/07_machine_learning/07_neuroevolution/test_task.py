@@ -69,11 +69,12 @@ def raises_value_error(impl, name, *args):
     except ValueError:
         return True
     except NotImplementedError as error:
-        pytest.fail(str(error), pytrace=False)
+        failure = str(error)
     except Exception as error:  # noqa: BLE001 — any other crash becomes the hint
-        pytest.fail(f"{name} raised {type(error).__name__} ({error}): raise a ValueError",
-                    pytrace=False)  # fmt: skip
-    return got
+        failure = f"{name} raised {type(error).__name__} ({error}): raise a ValueError"
+    else:
+        return got
+    pytest.fail(failure, pytrace=False)
 
 
 def shape(network):

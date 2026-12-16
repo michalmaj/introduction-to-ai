@@ -66,15 +66,13 @@ def call_evaluate(impl, game, state, player):
         with step_budget(impl.__file__, STEP_BUDGET):
             return impl.evaluate(game, state, player)
     except NotImplementedError:
-        pytest.fail("evaluate is not written yet", pytrace=False)
+        failure = "evaluate is not written yet"
     except StepBudgetExceeded:
-        pytest.fail("evaluate ran for too long — is there a loop that never ends?", pytrace=False)
+        failure = "evaluate ran for too long — is there a loop that never ends?"
     except Exception as error:  # the student's code may fail in any way
         board = " / ".join(state)
-        pytest.fail(
-            f"evaluate(game, {board!r}, {player!r}) raised {type(error).__name__}: {error}",
-            pytrace=False,
-        )
+        failure = f"evaluate(game, {board!r}, {player!r}) raised {type(error).__name__}: {error}"
+    pytest.fail(failure, pytrace=False)
 
 
 def open_line_difference(state):
@@ -285,13 +283,13 @@ def test_evaluation_beats_a_player_without_one(impl):
     def evaluate(game, state, player):
         return call_evaluate(impl, game, state, player)
 
+    failure = None
     try:
         table = match(BOARD, alpha_beta_player(2, evaluate), alpha_beta_player(2, zero_evaluation))
     except TypeError as error:
-        pytest.fail(
-            f"the match stopped: {error}. Does evaluate always return a number?",
-            pytrace=False,
-        )
+        failure = f"the match stopped: {error}. Does evaluate always return a number?"
+    if failure:
+        pytest.fail(failure, pytrace=False)
     games = 2 * len(MATCH_OPENINGS)
     wins, draws, losses = table["win"], table["draw"], table["loss"]
     if wins < games // 2 or wins <= losses:

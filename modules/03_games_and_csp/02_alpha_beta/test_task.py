@@ -212,6 +212,7 @@ def test_alpha_beta_accepts_either_rule_on_ties(impl):
 
 def test_alpha_beta_visits_far_fewer_positions_than_minimax(impl):
     limit = MINIMAX_RESULTS // 2
+    failure = None
     try:
         with (
             record(limit=limit, kinds={"result"}),
@@ -219,14 +220,15 @@ def test_alpha_beta_visits_far_fewer_positions_than_minimax(impl):
         ):
             value, move = impl.alpha_beta_search(TIC_TAC_TOE, TIC_TAC_TOE.initial)
     except TraceLimitExceeded:
-        pytest.fail(
+        failure = (
             f"from the empty board alpha_beta_search called game.result more than {limit} "
             f"times, half of what minimax needs ({MINIMAX_RESULTS}). Is it pruning? To "
-            f"prune, {PRUNING_HINT}.",
-            pytrace=False,
+            f"prune, {PRUNING_HINT}."
         )
     except StepBudgetExceeded:
-        pytest.fail("alpha_beta_search ran for too long on the empty board", pytrace=False)
+        failure = "alpha_beta_search ran for too long on the empty board"
+    if failure:
+        pytest.fail(failure, pytrace=False)
     assert value == 0, f"the empty board is worth 0 (a draw), not {value!r}"
     assert move in TIC_TAC_TOE.actions(TIC_TAC_TOE.initial), f"{move!r} is not a legal move"
 

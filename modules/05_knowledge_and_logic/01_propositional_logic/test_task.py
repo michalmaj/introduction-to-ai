@@ -118,7 +118,8 @@ def cells_of(name, given):
     try:
         return {(int(r), int(c)) for r, c in given}
     except (TypeError, ValueError):
-        pytest.fail(f"Part A: {name} must be a list of (row, column) pairs", pytrace=False)
+        pass
+    pytest.fail(f"Part A: {name} must be a list of (row, column) pairs", pytrace=False)
 
 
 def test_part_a_models(impl):
@@ -205,6 +206,8 @@ def test_describe_cell_examples(impl, cell, is_damp, where):
     try:
         mentioned = set().union(*(symbols(f) for f in got))
     except TypeError:
+        mentioned = None
+    if mentioned is None:
         pytest.fail(f"describe_cell returned {got!r}: every element must be a formula",
                     pytrace=False)  # fmt: skip
     expected = conjoin(course_describe(HALL, cell, is_damp))
