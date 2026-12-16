@@ -10,8 +10,9 @@ from introai.authoring.leaks import (
     find_leaks,
     lesson_texts,
     main,
+    occurrences,
     part_a_answers,
-    search_patterns,
+    searched,
 )
 
 REPO = Path(__file__).resolve().parents[1]
@@ -23,6 +24,9 @@ SCORE: float | None = None
 WHOLE: int | None = None
 SMALL: int | None = None
 VERDICTS: tuple | None = None
+SIZES: dict = {"A": None, "B": None}
+ROWS: list = [None] * 3
+EMPTY: list = []
 END_OF_WORD = "</w>"
 
 
@@ -36,6 +40,9 @@ SCORE: float | None = -0.25
 WHOLE: int | None = 6620
 SMALL: int | None = 99
 VERDICTS: tuple | None = ("consistent", "contradicted", "unverifiable")
+SIZES: dict = {"A": 0.135, "B": 2}
+ROWS: list = [0.25, 0.5, 0.75]
+EMPTY: list = [1]
 END_OF_WORD = "</w>"
 """
 
@@ -70,7 +77,7 @@ def found(root: Path) -> list[tuple[str, str, int]]:
 
 
 def matches(value, text: str) -> bool:
-    return any(pattern.search(text) for pattern in search_patterns(value))
+    return bool(occurrences(value, text))
 
 
 def test_answers_come_from_the_starter_and_the_solution(tmp_path):
@@ -80,7 +87,9 @@ def test_answers_come_from_the_starter_and_the_solution(tmp_path):
     assert answers == {
         "F1": 0.667, "SCORE": -0.25, "WHOLE": 6620, "SMALL": 99,
         "VERDICTS": ("consistent", "contradicted", "unverifiable"),
+        "SIZES": {"A": 0.135, "B": 2}, "ROWS": [0.25, 0.5, 0.75],
     }  # fmt: skip
+    # a container placeholder counts when every leaf is None; an empty one does not
 
 
 def test_non_literal_answer_is_reported(tmp_path):
@@ -93,15 +102,18 @@ def test_non_literal_answer_is_reported(tmp_path):
 
 def test_number_forms():
     assert matches(0.667, "F1 = 0.667 here") and matches(0.667, "F1 ≈ 0,667.")
-    assert matches(0.667, "≈ 0.667")
-    assert not matches(0.667, "0.6670") and not matches(0.667, "10.667")
-    assert search_patterns(-0.2) == [] and search_patterns(0.3) == [] and search_patterns(1.5) == []
+    assert matches(0.667, "≈ 0.667") and matches(0.667, "0.6670")
+    assert matches(0.667, "0,6667") and matches(2.571, "2.5714") and matches(0.667, "66.7%")
+    assert matches(0.421, "[0.053,0.421]")
+    assert not matches(0.667, "10.667") and not matches(0.667, "0.67")
+    assert not searched(-0.2) and not searched(0.3) and not searched(1.5)
     assert matches(-0.25, "wynik −0,25") and matches(-0.25, "score -0.25")
-    for text in ("6620", "6,620", "6 620", "6 620"):
+    assert not matches(-0.25, "score 0.25")
+    for text in ("6620", "6,620", "6 620", "6\u00a0620", "6\u202f620"):
         assert matches(6620, f"took {text} checks"), text
     assert not matches(6620, "66200")
-    assert search_patterns(99) == [] and search_patterns(True) == [] and search_patterns(None) == []
-    assert search_patterns(-150.0) and matches(-150.0, "reward −150")
+    assert not searched(99) and not searched(True) and not searched(None)
+    assert searched(-150.0) and matches(-150.0, "reward −150")
 
 
 def test_sequence_separators():
@@ -110,10 +122,11 @@ def test_sequence_separators():
     assert not matches(verdicts, "consistent, unverifiable, contradicted")
     merges = (("c", "k"), ("o", "ck"))
     assert matches(merges, "rules (`c`, `k`), (`o`, `ck`) then")
-    assert search_patterns(["g", "d"]) == []
-    assert search_patterns((1.0, 0.0, 0.0)) == []
-    assert search_patterns({"a", "b", "c"}) == [] and search_patterns("ramp") == []
+    assert not searched(["g", "d"]) and not searched((1.0, 0.0, 0.0))
+    assert not searched({"a", "b", "c"}) and not searched("ramp")
     assert matches({"A": 0.125, "B": 3}, "sizes 0,125; 3")
+    # a specific number inside a sequence answer is found on its own too
+    assert matches({"A": 0.125, "B": 3}, "the first is 0.125") and matches([0.25, 0.5], "0,25")
 
 
 def test_notebook_sources_are_searched_and_outputs_are_not(tmp_path):
@@ -162,6 +175,14 @@ def test_empty_reason_is_a_problem(tmp_path):
     root = make_repo(tmp_path, {"README.md": "0.667\n"})
     listed = allowlist(tmp_path / "allow.toml", ("F1", ["README.md"], " "))
     assert check(root, listed) == [f"allowlist entry without a reason: {LESSON} F1"]
+
+
+def test_main_reports_a_non_literal_answer(tmp_path, capsys):
+    root = make_repo(tmp_path, {}, solution="F1 = 1 / 3\n")
+    empty = allowlist(tmp_path / "empty.toml")
+    assert main(["--repo-root", str(root), "--allowlist", str(empty)]) == 1
+    out = capsys.readouterr().out
+    assert "F1" in out and "not a literal" in out and "Traceback" not in out
 
 
 def test_main_exit_codes(tmp_path, capsys):
