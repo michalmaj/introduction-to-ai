@@ -45,7 +45,7 @@ def run(impl, name, *args):
         )
     except TypeError as error:
         failure = f"{name} raised TypeError: {error}."
-        if "positional argument" in str(error):
+        if any(callee in str(error) for callee in ("__call__()", "<lambda>()", "ask()")):
             failure += (
                 " Call ask(observation, chain), where chain is the list of goals above the "
                 "observation."

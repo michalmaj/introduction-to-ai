@@ -31,8 +31,17 @@ def test_3_8_max_of_an_empty_list_gets_a_hint(run_lesson):
                       "    while not node.untried:\n")  # fmt: skip
     output = run_lesson(lesson, source)
     assert "failed" in output
-    assert "no children" in output
+    assert "select called max() or min() on an empty list" in output
     assert "ValueError: max()" not in output
+
+
+def test_3_8_terminal_root_gets_its_own_hint(run_lesson):
+    lesson = "03_games_and_csp/08_mcts"
+    source = solution(lesson, "    if not root.children:\n        return None, root\n", "")
+    output = run_lesson(lesson, source, "test_mcts_at_the_end_of_the_game")
+    assert "1 failed" in output
+    assert "return (None, root)" in output
+    assert "SELECT must stop" not in output
 
 
 def test_4_2_ga_tests_check_the_crossover_first(run_lesson):
@@ -74,4 +83,13 @@ def test_5_3_type_error_hint_names_the_cause(run_lesson):
     output = run_lesson(lesson, other)
     assert "failed" in output
     assert "can only concatenate" in output
+    assert "Call ask(observation, chain)" not in output
+
+
+def test_5_3_ask_hint_is_not_given_for_own_helpers(run_lesson):
+    lesson = "05_knowledge_and_logic/03_backward_chaining"
+    source = solution(lesson, "proof = prove(premise, chain + [fact])", "proof = prove(premise)")
+    output = run_lesson(lesson, source)
+    assert "failed" in output
+    assert "prove() missing 1 required positional argument" in output
     assert "Call ask(observation, chain)" not in output

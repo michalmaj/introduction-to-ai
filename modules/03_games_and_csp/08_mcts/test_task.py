@@ -39,6 +39,14 @@ WIN_IN_ONE = (".....", ".O...", ".XXX.", "..O..", "...O.")
 ONE_LEFT = ("XOX", "OXO", "OX.")  # X to move; the last move wins
 
 
+def innermost_function(error):
+    """The name of the function in which error was raised."""
+    tb = error.__traceback__
+    while tb.tb_next is not None:
+        tb = tb.tb_next
+    return tb.tb_frame.f_code.co_name
+
+
 def call(impl, name, *args, limit=LIMIT):
     """Call impl.<name>(*args); turn a missing, endless or crashing function into a hint."""
     failure = None
@@ -55,14 +63,20 @@ def call(impl, name, *args, limit=LIMIT):
     except RecursionError:
         failure = f"{name} recursed too deeply — does it stop?"
     except ValueError as error:
-        if "empty" in str(error):
-            failure = (
-                f"{name} called max() or min() on an empty list. A terminal node has no "
-                "children to choose from: SELECT must stop at a node with untried moves or with "
-                "no children."
-            )
-        else:
-            failure = f"{name} raised ValueError: {error}"
+        failure = f"{name} raised ValueError: {error}"
+        if str(error).startswith(("max()", "min()")):
+            where = innermost_function(error)
+            failure = f"{where} called max() or min() on an empty list."
+            if where == "select":
+                failure += (
+                    " A terminal node has no children to choose from: SELECT must stop at a "
+                    "node with untried moves or with no children."
+                )
+            elif where == "mcts_search":
+                failure += (
+                    " When the root itself is terminal there are no moves to choose from: "
+                    "return (None, root)."
+                )
     except StepBudgetExceeded:
         failure = (
             f"{name} ran for too long — is there a loop that never ends? SELECT must stop at "

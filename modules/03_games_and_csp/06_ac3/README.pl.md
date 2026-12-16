@@ -135,7 +135,7 @@ Spójność łuków to warunek konieczny, ale nie wystarczający:
 
 - **Mapa w trzech kolorach jest spójna łukowo.** Każdy kolor województwa ma u każdego sąsiada inny kolor jako wsparcie, więc AC-3 nie usuwa nic. Rozwiązania jednak nie ma. Przeszkodą jest cykl siedmiu sąsiadów WP z lekcji 3.5, a tego AC-3 nie widzi, bo patrzy zawsze na jedną parę zmiennych.
 - **Dzień `overbooked` traci 22 wartości, ale żadna dziedzina nie zostaje pusta.** AC-3 nie widzi, że dziewięć godzin dostaw chłodzonych nie zmieści się w ośmiu godzinach rampy R1, bo to warunek na wszystkie dostawy chłodzone naraz, a nie na pary.
-- **Sudoku: pojedyncze cyfry tak, ukryte nie.** AC-3 rozwiązuje sudoku `easy` w 6 620 sprawdzeniach. Wykrywa **pola z jedną możliwą cyfrą** (*naked singles*): taką cyfrę usuwa wszystkim sąsiadom pola. W sudoku `medium` zostaje jednak z 51 rozstrzygniętymi polami na 81. Nie widzi **cyfr z jednym możliwym polem** (*hidden singles*). Po AC-3 w wierszu 2 (licząc od 0) cyfra 3 może stać już tylko w polu (2, 5), którego dziedzina to {3, 4}. Każdy łuk patrzy jednak na dwa pola, a z żadnej pary nie wynika, że to pole musi mieć 3. Tę wiedzę daje dopiero „wszystkie różne” jako jedno ograniczenie globalne na cały wiersz.
+- **Sudoku: pola z jedną cyfrą tak, cyfry z jednym polem nie.** AC-3 rozwiązuje sudoku `easy` w 6 620 sprawdzeniach. Wykrywa **pola z jedną możliwą cyfrą** (*naked singles*): taką cyfrę usuwa wszystkim sąsiadom pola. W sudoku `medium` zostaje jednak z 51 rozstrzygniętymi polami na 81. Nie widzi **cyfr z jednym możliwym polem** (*hidden singles*). Po AC-3 w wierszu 2 (licząc od 0) cyfra 3 może stać już tylko w polu (2, 5), którego dziedzina to {3, 4}. Każdy łuk patrzy jednak na dwa pola, a z żadnej pary nie wynika, że to pole musi mieć 3. Tę wiedzę daje dopiero „wszystkie różne” jako jedno ograniczenie globalne na cały wiersz.
 
 Spójność łuków to jeden z poziomów spójności:
 
@@ -235,7 +235,7 @@ Gdy `revise(csp, domains, x, y)` zwróci `True`, sprawdź najpierw, czy `domains
 - Łuk (*X*, *Y*) jest spójny, gdy każda wartość *X* ma wsparcie w *Y*. AC-3 przywraca spójność wszystkich łuków i dopisuje łuki (*Z*, *X*) po każdej zmianie *X*.
 - Wynik AC-3 nie zależy od kolejności łuków. Kosztuje *O*(*c*·*d*<sup>3</sup>).
 - MAC to AC-3 po każdym przypisaniu: mniej przypisań kosztem większej liczby sprawdzeń.
-- Pusta dziedzina dowodzi braku rozwiązania, ale spójność łuków nie dowodzi jego istnienia. AC-3 patrzy zawsze na dwie zmienne naraz, więc nie widzi nieparzystych cykli, warunków na sumę godzin ani ukrytych jedynek.
+- Pusta dziedzina dowodzi braku rozwiązania, ale spójność łuków nie dowodzi jego istnienia. AC-3 patrzy zawsze na dwie zmienne naraz, więc nie widzi nieparzystych cykli, warunków na sumę godzin ani cyfr z jednym możliwym polem.
 
 ## Co dalej
 
