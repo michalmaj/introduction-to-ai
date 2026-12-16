@@ -80,6 +80,7 @@ def child_of(got):
 
 def evolve(impl, problem, population_size, generations, seed, mutation_rate=0.2):
     """Run the student's GA; check the shape of what it returns."""
+    child_of(call(impl, "order_crossover", [1, 2, 3, 4, 5], [5, 4, 3, 2, 1], 1, 2))
     result, trace = run(
         impl,
         "genetic_algorithm",

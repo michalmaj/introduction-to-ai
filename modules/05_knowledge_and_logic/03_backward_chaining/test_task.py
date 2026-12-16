@@ -44,10 +44,12 @@ def run(impl, name, *args):
             "proving b needs a: a goal that is already being proved higher up must fail."
         )
     except TypeError as error:
-        failure = (
-            f"{name} raised TypeError: {error}. Call ask(observation, chain), where chain is "
-            "the list of goals above the observation."
-        )
+        failure = f"{name} raised TypeError: {error}."
+        if "positional argument" in str(error):
+            failure += (
+                " Call ask(observation, chain), where chain is the list of goals above the "
+                "observation."
+            )
     pytest.fail(failure, pytrace=False)
 
 

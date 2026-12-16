@@ -54,6 +54,15 @@ def call(impl, name, *args, limit=LIMIT):
         )
     except RecursionError:
         failure = f"{name} recursed too deeply — does it stop?"
+    except ValueError as error:
+        if "empty" in str(error):
+            failure = (
+                f"{name} called max() or min() on an empty list. A terminal node has no "
+                "children to choose from: SELECT must stop at a node with untried moves or with "
+                "no children."
+            )
+        else:
+            failure = f"{name} raised ValueError: {error}"
     except StepBudgetExceeded:
         failure = (
             f"{name} ran for too long — is there a loop that never ends? SELECT must stop at "

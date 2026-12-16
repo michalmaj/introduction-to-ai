@@ -1,0 +1,77 @@
+"""What a student sees when common wrong code meets a lesson's tests (lessons 3.4–5.3).
+
+Each case runs the lesson's real test_task.py on the reference solution changed in one
+place, and checks that the failure names the rule instead of showing a raw exception.
+"""
+
+from pathlib import Path
+
+REPO = Path(__file__).resolve().parents[1]
+
+
+def solution(lesson: str, old: str, new: str) -> str:
+    """The reference solution of ``lesson`` with ``old`` replaced once by ``new``."""
+    source = (REPO / "solutions" / lesson / "task.py").read_text(encoding="utf-8")
+    assert source.count(old) == 1, f"{old!r} is not in the solution of {lesson} exactly once"
+    return source.replace(old, new)
+
+
+def test_3_4_repeated_domain_values_get_a_hint(run_lesson):
+    lesson = "03_games_and_csp/04_csp_modelling"
+    source = solution(lesson, "        domains[d.name] = [\n",
+                      "        domains[d.name] = 2 * [\n")  # fmt: skip
+    output = run_lesson(lesson, source, "test_domains_follow_hours_and_cooling")
+    assert "failed" in output
+    assert "each value once" in output
+
+
+def test_3_8_max_of_an_empty_list_gets_a_hint(run_lesson):
+    lesson = "03_games_and_csp/08_mcts"
+    source = solution(lesson, "    while not node.untried and node.children:\n",
+                      "    while not node.untried:\n")  # fmt: skip
+    output = run_lesson(lesson, source)
+    assert "failed" in output
+    assert "no children" in output
+    assert "ValueError: max()" not in output
+
+
+def test_4_2_ga_tests_check_the_crossover_first(run_lesson):
+    lesson = "04_nature_inspired/02_genetic_algorithms"
+    docstring = '    """Order crossover (OX): a child that keeps p1[i…j] in place."""\n'
+    source = solution(lesson, docstring, docstring + "    return None\n")
+    output = run_lesson(lesson, source, "test_genetic_algorithm_returns_a_tour_and_its_history")
+    assert "1 failed" in output
+    assert "it must return the child, a new list" in output
+    assert "TypeError" not in output
+
+
+def test_5_1_robot_test_checks_describe_cell(run_lesson):
+    lesson = "05_knowledge_and_logic/01_propositional_logic"
+    source = solution(lesson, "    return [Not(water(cell)), rule, percept]\n",
+                      "    return And(Not(water(cell)), rule, percept)\n")  # fmt: skip
+    output = run_lesson(lesson, source, "test_the_robot_reaches_the_dry_cells")
+    assert "1 failed" in output
+    assert "it must return a list of formulas" in output
+
+
+def test_5_1_query_symbols_with_a_default_get_the_rule(run_lesson):
+    lesson = "05_knowledge_and_logic/01_propositional_logic"
+    source = solution(lesson, "        return model[formula.name]\n",
+                      "        return model.get(formula.name, False)\n")  # fmt: skip
+    source = source.replace("    names = sorted(symbols(kb) | symbols(query))\n",
+                            "    names = sorted(symbols(kb))\n")  # fmt: skip
+    output = run_lesson(lesson, source, "test_tt_entails_examples")
+    assert "1 failed" in output
+    assert "in every assignment to the symbols of both" in output
+
+
+def test_5_3_type_error_hint_names_the_cause(run_lesson):
+    lesson = "05_knowledge_and_logic/03_backward_chaining"
+    wrong_call = solution(lesson, "bool(ask(fact, chain))", "bool(ask(fact))")
+    output = run_lesson(lesson, wrong_call)
+    assert "Call ask(observation, chain)" in output
+    other = solution(lesson, "bool(ask(fact, chain))", "bool(ask(fact, chain + fact))")
+    output = run_lesson(lesson, other)
+    assert "failed" in output
+    assert "can only concatenate" in output
+    assert "Call ask(observation, chain)" not in output
