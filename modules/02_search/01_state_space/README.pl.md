@@ -264,7 +264,7 @@ Wypełnij w `task.py` dwie liczby dla grafu z sekcji „Twoja kolej”: `TREE_NO
 Zaimplementuj w `task.py` dwie funkcje:
 
 - `expand(problem, node)` zwraca listę dzieci węzła, po jednym na każdą akcję, w kolejności `problem.actions(node.state)`. Każde dziecko ma rodzica, akcję, koszt całej ścieżki od korzenia i głębokość o jeden większą od rodzica. Napisz ją sam, bez gotowej `expand` z `introai.search`;
-- `count_tree_nodes(problem, depth)` zwraca listę `depth + 1` liczb: ile węzłów drzewa przeszukiwania leży na głębokości 0, 1, …, `depth`. Drzewo budujesz poziom po poziomie swoją funkcją `expand`, bez zapamiętywania stanów i bez testu celu.
+- `count_tree_nodes(problem, depth)` zwraca listę `depth + 1` liczb: ile węzłów drzewa przeszukiwania leży na głębokości 0, 1, …, `depth`. Najprościej budować drzewo poziom po poziomie swoją funkcją `expand`, bez zapamiętywania stanów i bez testu celu.
 
 `task.py` nie importuje `introai.search.reference`.
 
@@ -286,7 +286,7 @@ Komunikaty błędów mówią, która własność jest złamana i na jakim przyk�
 ## Czego testy nie sprawdzają
 
 - **Zrozumienia.** Przechodzące testy nie dowodzą, że rozumiesz różnicę między węzłem a stanem. Do tego służą pytania kontrolne i eksperyment.
-- **Wydajności.** Testy liczą drzewa do niewielkiej głębokości. Wersja, która buduje każdy węzeł, przejdzie je, choć dla dużych głębokości jest bardzo wolna. Szybszy sposób znajdziesz w alternatywnym rozwiązaniu.
+- **Wydajności.** Testy liczą drzewa do niewielkiej głębokości. Wersja, która buduje każdy węzeł, przejdzie je, choć dla dużych głębokości jest bardzo wolna. Szybszy sposób znajdziesz w alternatywnym rozwiązaniu. Testy sprawdzają liczby, a nie to, jak je policzysz.
 - **Stylu i czytelności kodu.**
 - **Obejścia zakazu importu.** Test wykrywa zwykły import `introai.search.reference` i wywołanie gotowej `expand`, ale nie każdą sztuczkę. Takie obejście oszukuje tylko Ciebie.
 

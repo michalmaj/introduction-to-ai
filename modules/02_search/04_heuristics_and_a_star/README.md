@@ -102,7 +102,7 @@ $$h(n) \le c(n, a, n') + h(n').$$
 
 This is the triangle inequality: the estimate from *n* cannot be greater than the cost of one step plus the estimate from where that step leads. Every consistent heuristic (with *h* = 0 at the goal) is admissible. The converse does not always hold, but in practice most admissible heuristics are also consistent.
 
-**In the warehouse the Manhattan distance is admissible and consistent.** Every move changes the row or the column by 1, so it changes the Manhattan distance to the dock by at most 1. Every move costs at least 1, including driving into a slow zone, which costs 3. Hence *h*(*n*) ≤ *h*(*n′*) + 1 ≤ *h*(*n′*) + *c*(*n*, *a*, *n′*), and that is exactly consistency. Consistency gives admissibility. Slow zones only raise the true cost, so the estimate exceeds it even less.
+**In the warehouse the Manhattan distance is admissible and consistent.** Every move changes the row or the column by 1, so it changes the Manhattan distance to the dock by at most 1. Every move costs at least 1, including driving into a slow zone, which costs 3. Hence *h*(*n*) ≤ *h*(*n′*) + 1 ≤ *h*(*n′*) + *c*(*n*, *a*, *n′*), and that is exactly consistency. Consistency gives admissibility. Slow zones only raise the true cost, so the estimate stays below it all the more.
 
 With a consistent heuristic *f* never decreases along a path: *f*(*n′*) = *g*(*n*) + *c* + *h*(*n′*) ≥ *g*(*n*) + *h*(*n*) = *f*(*n*). That is why A\* expands nodes in order of non-decreasing *f*, just as UCS expands them in order of non-decreasing *g*.
 

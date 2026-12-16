@@ -264,7 +264,7 @@ Fill in two numbers in `task.py` for the graph in "Your turn": `TREE_NODES_AT_DE
 Implement two functions in `task.py`:
 
 - `expand(problem, node)` returns the list of the node's children, one for each action, in the order of `problem.actions(node.state)`. Each child has a parent, an action, the cost of the whole path from the root and a depth one greater than its parent's. Write it yourself, without the ready-made `expand` from `introai.search`;
-- `count_tree_nodes(problem, depth)` returns a list of `depth + 1` numbers: how many search tree nodes lie at depth 0, 1, …, `depth`. Build the tree level by level with your `expand`, without remembering states and without a goal test.
+- `count_tree_nodes(problem, depth)` returns a list of `depth + 1` numbers: how many search tree nodes lie at depth 0, 1, …, `depth`. The simplest way is to build the tree level by level with your `expand`, without remembering states and without a goal test.
 
 `task.py` does not import `introai.search.reference`.
 
@@ -286,7 +286,7 @@ The failure messages say which property is broken and on which example.
 ## What the tests do not check
 
 - **Understanding.** Passing tests do not prove that you understand the difference between a node and a state. The review questions and the experiment are there for that.
-- **Speed.** The tests count trees down to a small depth. A version that builds every node passes them, even though it is very slow at large depths. You will find a faster way in the alternative solution.
+- **Speed.** The tests count trees down to a small depth. A version that builds every node passes them, even though it is very slow at large depths. You will find a faster way in the alternative solution. The tests check the numbers, not how you compute them.
 - **Style and readability.**
 - **Getting around the import ban.** The test detects a plain import of `introai.search.reference` and calls to the ready-made `expand`, but not every trick. Such a workaround only cheats you.
 

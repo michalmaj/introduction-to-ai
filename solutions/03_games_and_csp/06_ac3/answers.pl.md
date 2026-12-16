@@ -94,13 +94,13 @@ Dobra odpowiedź zawiera:
 - koszt: więcej sprawdzeń na przypisanie;
 - przykład, w którym MAC się nie opłaca (`peak`), i warunek, kiedy się opłaca.
 
-### 5. Ukryta jedynka
+### 5. Cyfra z jednym możliwym polem
 
-Ukryta jedynka to cyfra, która w wierszu, kolumnie albo kwadracie może stać już tylko w jednym polu, choć to pole ma jeszcze inne możliwe cyfry. Po AC-3 na sudoku `medium` w wierszu 2 cyfra 3 może stać tylko w polu (2, 5) o dziedzinie {3, 4}. Ograniczenie „≠” łączy jednak tylko dwa pola, a każda para z osobna dopuszcza, żeby to pole miało 4. Wniosek „któreś pole musi mieć 3, a zostało tylko jedno” wymaga spojrzenia na cały wiersz naraz, czyli ograniczenia globalnego „wszystkie różne”.
+Cyfra z jednym możliwym polem (*hidden single*) to cyfra, która w wierszu, kolumnie albo kwadracie może stać już tylko w jednym polu, choć to pole ma jeszcze inne możliwe cyfry. Po AC-3 na sudoku `medium` w wierszu 2 cyfra 3 może stać tylko w polu (2, 5) o dziedzinie {3, 4}. Ograniczenie „≠” łączy jednak tylko dwa pola, a każda para z osobna dopuszcza, żeby to pole miało 4. Wniosek „któreś pole musi mieć 3, a zostało tylko jedno” wymaga spojrzenia na cały wiersz naraz, czyli ograniczenia globalnego „wszystkie różne”.
 
 Dobra odpowiedź zawiera:
 
-- definicję ukrytej jedynki z przykładem;
+- definicję cyfry z jednym możliwym polem, z przykładem;
 - wyjaśnienie, że żadna para pól nie wymusza tej cyfry;
 - wniosek, że potrzebne jest ograniczenie na całą grupę.
 
@@ -108,6 +108,6 @@ Dobra odpowiedź zawiera:
 
 Wyniki implementacji wzorcowej.
 
-- **Eksperyment 1.** Po AC-3 sudoku `medium` ma 51 rozstrzygniętych pól na 81, a w niezałatwionych wierszach widać ukryte jedynki, na przykład 3 w wierszu 2. Z wygenerowanych łamigłówek AC-3 rozwiązuje sam 0 z 10 przy 24 podpowiedziach, 1 przy 28, 6 przy 32, 9 przy 36 i 10 przy 40. Więcej podpowiedzi to więcej pól z jedną cyfrą na starcie, a każda taka cyfra rozpoczyna łańcuch nagich jedynek. Wykres rośnie najszybciej między 28 a 32 podpowiedziami.
+- **Eksperyment 1.** Po AC-3 sudoku `medium` ma 51 rozstrzygniętych pól na 81, a w niezałatwionych wierszach widać cyfry z jednym możliwym polem, na przykład 3 w wierszu 2. Z wygenerowanych łamigłówek AC-3 rozwiązuje sam 0 z 10 przy 24 podpowiedziach, 1 przy 28, 6 przy 32, 9 przy 36 i 10 przy 40. Więcej podpowiedzi to więcej pól z jedną cyfrą na starcie, a każda taka cyfra rozpoczyna łańcuch nagich jedynek. Wykres rośnie najszybciej między 28 a 32 podpowiedziami.
 - **Eksperyment 2.** Wyniki są takie jak w tabeli z lekcji. MAC zmniejsza liczbę przypisań wszędzie poza dniem `peak`, gdzie MRV z forward checking i tak nie robi żadnego nawrotu (16 przypisań na 16 dostaw). Tam MAC płaci 11 razy więcej sprawdzeń za nic. Mniej sprawdzeń niż forward checking MAC nie robi w żadnym z tych problemów, a najbliżej jest na mapie: 597 zamiast 429.
 - **Eksperyment 3.** AC-3 nie usuwa z mapy żadnego koloru, a z dnia `overbooked` usuwa 22 wartości bez pustej dziedziny. Przeszukiwanie dowodzi braku rozwiązania w obu przypadkach. Warunek „dostawy chłodzone razem trwają najwyżej tyle, ile czynna jest rampa z chłodzeniem” dotyczy wszystkich dostaw chłodzonych naraz. Propagacja zobaczyłaby go jako ograniczenie globalne na zasoby, na przykład ograniczenie typu *cumulative* znane z systemów do szeregowania zadań.
