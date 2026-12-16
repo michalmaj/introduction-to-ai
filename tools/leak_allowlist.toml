@@ -1,0 +1,39 @@
+# Part A answers that appear in lesson files on purpose or by coincidence.
+# Each entry covers one answer of one lesson in the listed files only; the leak check
+# (tools/leak_check.py) reports entries that no longer match. Give the reason.
+
+[[allowed]]
+lesson = "04_nature_inspired/01_local_search"
+answer = "ACCEPTANCE"
+files = ["README.md", "README.pl.md"]
+reason = "The theory's table of e^(−Δ/T) shows e^(−2) = 0.135 (Δ/T = 2); the exercise pair (4, 2) has the same ratio and asks for math.exp(−Δ/T), so the table gives the formula's values, not a look-up of the exercise."
+
+[[allowed]]
+lesson = "04_nature_inspired/03_ant_colony_optimization"
+answer = "PHEROMONE_AFTER"
+files = ["README.md", "README.pl.md", "experiments.ipynb", "experiments.pl.ipynb"]
+reason = "0.25 is the evaporation rate ρ of the worked example and 1.05 an axis limit in the notebook; the exercise's pheromone values 0.25 and 1.05 on edges (2, 3) and (0, 3) are different quantities."
+
+[[allowed]]
+lesson = "04_nature_inspired/07_metaphor_zoo"
+answer = "MEANS_ALL"
+files = ["README.md", "README.pl.md"]
+reason = "The worked example's mean over all 8 functions, 0.25, equals every strategy's mean by the No Free Lunch theorem; computing it for the exercise's strategies is how the student checks the theorem."
+
+[[allowed]]
+lesson = "04_nature_inspired/07_metaphor_zoo"
+answer = "MEANS_DECREASING"
+files = ["README.md", "README.pl.md"]
+reason = "0.25 in the README is the worked strategy's mean over all functions; the exercise's 0.25 is another strategy's mean over the non-decreasing functions."
+
+[[allowed]]
+lesson = "07_machine_learning/05_decision_trees"
+answer = "GAIN_VOLTAGE"
+files = ["README.md", "README.pl.md"]
+reason = "0.8113 is the entropy of a 3:1 node in the worked example; the exercise's voltage split happens to have the same gain (a 3:1 parent split into pure sides)."
+
+[[allowed]]
+lesson = "09_modern_ai/01_language_models"
+answer = "P_PICK_AFTER_CHARGE_SMOOTHED"
+files = ["README.md", "README.pl.md", "test_task.py"]
+reason = "0.25 is P(charge | start) and P(pick | pick) in the worked example, an input of exercise 2, a test's expected probability and an exponent in a test: different quantities (D-065)."

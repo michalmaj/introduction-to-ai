@@ -3,6 +3,8 @@
 import atexit
 import os
 import shutil
+import subprocess
+import sys
 import tempfile
 
 _MPL_DIR = tempfile.mkdtemp(prefix="introai-mpl-")
@@ -54,3 +56,36 @@ def fake_repo(tmp_path: Path) -> Path:
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_text(content)
     return tmp_path
+
+
+REPO = Path(__file__).resolve().parents[1]
+
+
+@pytest.fixture
+def run_lesson(tmp_path):
+    """Run a lesson's real test_task.py on a given task.py source; return pytest's output.
+
+    The lesson (e.g. ``"05_knowledge_and_logic/01_propositional_logic"``) is copied into a
+    minimal repository with the course's pytest plugin, so the output is what a student
+    sees. Selectors are test names; none runs the whole file.
+    """
+    runs = iter(range(1_000))
+
+    def run(lesson: str, task_source: str, *selectors: str) -> str:
+        root = tmp_path / f"repo{next(runs)}"
+        target = root / "modules" / lesson
+        target.mkdir(parents=True)
+        shutil.copy(REPO / "modules" / lesson / "test_task.py", target / "test_task.py")
+        (target / "task.py").write_text(task_source, encoding="utf-8")
+        (root / "pyproject.toml").write_text(
+            '[tool.pytest.ini_options]\naddopts = ["--import-mode=importlib"]\n'
+        )
+        (root / "conftest.py").write_text('pytest_plugins = ["introai.testing.plugin"]\n')
+        paths = [f"{target}/test_task.py::{s}" for s in selectors] or [f"{target}/test_task.py"]
+        result = subprocess.run(
+            [sys.executable, "-m", "pytest", *paths, "-p", "no:cacheprovider"],
+            cwd=root, capture_output=True, text=True, timeout=600,
+        )  # fmt: skip
+        return result.stdout + result.stderr
+
+    return run

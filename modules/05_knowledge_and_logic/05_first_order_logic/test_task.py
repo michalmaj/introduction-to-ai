@@ -67,8 +67,9 @@ def apply(theta, term, who):
     try:
         return subst(theta, term)
     except ValueError:
-        pytest.fail(f"{who} returned {show(theta)}, which binds a variable to a term that "
-                    f"contains it. {OCCURS_HINT}", pytrace=False)  # fmt: skip
+        pass
+    pytest.fail(f"{who} returned {show(theta)}, which binds a variable to a term that "
+                f"contains it. {OCCURS_HINT}", pytrace=False)  # fmt: skip
 
 
 def show(theta) -> str:
@@ -113,9 +114,12 @@ def parsed_mgu(k, given):
             pytest.fail(f"Part A: in answer {k} of MGU, {name!r} is not a variable name",
                         pytrace=False)  # fmt: skip
         try:
-            theta[Var(name)] = parse_term(text)
+            term = parse_term(text)
         except (TypeError, ValueError):
+            term = None
+        if term is None:
             pytest.fail(f"Part A: in answer {k} of MGU, {text!r} is not a term", pytrace=False)
+        theta[Var(name)] = term
     return theta
 
 

@@ -141,6 +141,10 @@ def test_states_are_hashable(impl):
         try:
             hash(state)
         except TypeError:
+            hashable = False
+        else:
+            hashable = True
+        if not hashable:
             pytest.fail(f"the state {state!r} {FROZENSET_HINT}", pytrace=False)
 
 

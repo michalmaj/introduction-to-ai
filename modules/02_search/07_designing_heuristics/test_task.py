@@ -78,10 +78,11 @@ def guarded(impl, call, *args):
         with step_budget(impl.__file__, STEP_BUDGET):
             return call(*args)
     except StepBudgetExceeded:
-        pytest.fail(
-            "parcel_heuristic is too slow or loops forever — it is called thousands of times",
-            pytrace=False,
-        )
+        pass
+    pytest.fail(
+        "parcel_heuristic is too slow or loops forever — it is called thousands of times",
+        pytrace=False,
+    )
 
 
 def expansions(problem, h):

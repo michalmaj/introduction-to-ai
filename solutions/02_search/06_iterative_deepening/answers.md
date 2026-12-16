@@ -117,8 +117,8 @@ Results of the reference implementations. The IDS expansion counts on trees do n
 | *b* | *d* | BFS | IDS | IDS / BFS | BFS frontier | IDS frontier |
 |---|---|---|---|---|---|---|
 | 2 | 8 | 255 | 502 | 1.97 | 255 | 9 |
-| 3 | 8 | 3,280 | 4,916 | 1.50 | 6,559 | 17 |
-| 4 | 8 | 21,845 | 29,124 | 1.33 | 65,533 | 25 |
+| 3 | 8 | 3,280 | 4,916 | 1.50 | 6,560 | 17 |
+| 4 | 8 | 21,845 | 29,124 | 1.33 | 65,535 | 25 |
 
 | Map | Route steps | BFS | IDS (rounds) |
 |---|---|---|---|
@@ -127,5 +127,5 @@ Results of the reference implementations. The IDS expansion counts on trees do n
 | `open_floor` | 10 | 89 | 9,097 (11) |
 | `depot` | 32 | 137 | 12,388 (33) |
 
-- **Experiment 1.** The work ratios tend to 2, 1.5 and 1.33, exactly *b*/(*b* − 1). The BFS frontier grows *b* times with every level, while the IDS frontier grows by only *b* − 1 nodes: for *b* = 3 and *d* = 8 that is 6,559 against 17.
+- **Experiment 1.** The work ratios tend to 2, 1.5 and 1.33, exactly *b*/(*b* − 1). The BFS frontier grows *b* times with every level, while the IDS frontier grows by only *b* − 1 nodes: for *b* = 3 and *d* = 8 that is 6,560 against 17.
 - **Experiment 2.** In the warehouse IDS loses to BFS many times over: from 3 times on the small map to more than 100 times on the open floor. On the open floor the robot can drive in four directions from almost every cell, so the number of paths without repeats grows almost as fast as the tree of lesson 2.1. In the aisles there is less choice, so the chart grows more slowly. IDS pays off where there are few redundant paths and memory is short: in trees, and in huge spaces in which BFS would not fit in memory.

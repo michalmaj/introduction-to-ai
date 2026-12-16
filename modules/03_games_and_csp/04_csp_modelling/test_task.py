@@ -231,7 +231,14 @@ def test_domains_follow_hours_and_cooling(impl, name):
     for delivery in day.deliveries:
         if delivery.name not in csp.domains:
             pytest.fail(f"there is no domain for {delivery.name}", pytrace=False)
-        got = set(csp.domains[delivery.name])
+        listed = list(csp.domains[delivery.name])
+        if len(listed) != len(set(listed)):
+            pytest.fail(
+                f"in the {name!r} day, the domain of {delivery.name} repeats values: a domain "
+                "lists each value once",
+                pytrace=False,
+            )
+        got = set(listed)
         want = set(expected[delivery.name])
         extra = sorted(got - want, key=repr)
         missing = sorted(want - got, key=repr)

@@ -118,7 +118,8 @@ def cells_of(name, given):
     try:
         return {(int(r), int(c)) for r, c in given}
     except (TypeError, ValueError):
-        pytest.fail(f"Part A: {name} must be a list of (row, column) pairs", pytrace=False)
+        pass
+    pytest.fail(f"Part A: {name} must be a list of (row, column) pairs", pytrace=False)
 
 
 def test_part_a_models(impl):
@@ -186,6 +187,21 @@ def test_evaluate_examples(impl):
 HALL = FloodedHall.from_text("R...\n..W.\n...W\n")
 
 
+def formulas_of(got):
+    """The symbols describe_cell's result mentions; a hint when it is not a list of formulas."""
+    if not isinstance(got, list) or not got:
+        pytest.fail(f"describe_cell returned {got!r}: it must return a list of formulas",
+                    pytrace=False)  # fmt: skip
+    try:
+        mentioned = set().union(*(symbols(f) for f in got))
+    except TypeError:
+        mentioned = None
+    if mentioned is None:
+        pytest.fail(f"describe_cell returned {got!r}: every element must be a formula",
+                    pytrace=False)  # fmt: skip
+    return mentioned
+
+
 @pytest.mark.parametrize(
     "cell, is_damp, where",
     [
@@ -199,14 +215,7 @@ HALL = FloodedHall.from_text("R...\n..W.\n...W\n")
 )
 def test_describe_cell_examples(impl, cell, is_damp, where):
     got = run(impl, "describe_cell", HALL, cell, is_damp)
-    if not isinstance(got, list) or not got:
-        pytest.fail(f"describe_cell returned {got!r}: it must return a list of formulas",
-                    pytrace=False)  # fmt: skip
-    try:
-        mentioned = set().union(*(symbols(f) for f in got))
-    except TypeError:
-        pytest.fail(f"describe_cell returned {got!r}: every element must be a formula",
-                    pytrace=False)  # fmt: skip
+    mentioned = formulas_of(got)
     expected = conjoin(course_describe(HALL, cell, is_damp))
     allowed = symbols(expected)
     if mentioned - allowed:
@@ -266,6 +275,7 @@ def test_tt_entails_examples(impl):
     cases = [
         ("P", "P | Q", "the query has a symbol the knowledge base does not mention"),
         ("P", "Q", "nothing is known about Q"),
+        ("P", "~Q", "nothing is known about Q, so not Q does not follow either"),
         ("(P => Q) & P", "Q", "modus ponens"),
         ("(P => Q) & Q", "P", "the converse does not follow"),
         ("P & ~P", "Q", "an inconsistent knowledge base entails everything"),
@@ -315,7 +325,7 @@ def test_the_robot_reaches_the_dry_cells(impl):
     expected = explore(hall, course_describe, dpll_entails)
     evaluate_first(impl, [parse("D12 <=> (W11 | W13 | W22)")], "the robot (through tt_entails)")
     run(impl, "tt_entails", parse("P"), parse("P"))  # a short traced call first
-    run(impl, "describe_cell", hall, (1, 1), False)
+    formulas_of(run(impl, "describe_cell", hall, (1, 1), False))
     got = explore(hall, impl.describe_cell, impl.tt_entails)
     if got.stopped == "drove into water":
         pytest.fail(

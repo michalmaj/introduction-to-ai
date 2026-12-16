@@ -225,7 +225,7 @@ Rozmiar przestrzeni przypisań w przykładach z tej lekcji:
 | mapa, 4 kolory | 16 | 34 | 4<sup>16</sup> ≈ 4,3 · 10<sup>9</sup> |
 | 8 hetmanów | 8 | 28 | 8<sup>8</sup> ≈ 1,7 · 10<sup>7</sup> |
 | sudoku `medium` (57 pustych pól) | 81 | 810 | 9<sup>57</sup> ≈ 2,5 · 10<sup>54</sup> |
-| dzień `mini` | 3 | 5 | 144 |
+| dzień `mini` | 3 | 5 | policz w ćwiczeniu 1 |
 | dzień `small` | 8 | 33 | ≈ 8,4 · 10<sup>8</sup> |
 | dzień `peak` | 16 | 127 | ≈ 2,6 · 10<sup>21</sup> |
 

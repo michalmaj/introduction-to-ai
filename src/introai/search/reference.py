@@ -46,6 +46,8 @@ def bfs(problem: Problem) -> Node | None:
             if problem.is_goal(child.state):
                 if wants("step"):
                     _bfs_step(node, frontier, reached)
+                if wants("frontier"):  # the children generated so far are in the frontier
+                    emit("frontier", size=len(frontier))
                 emit("goal", node=child)
                 return child
             reached.add(child.state)

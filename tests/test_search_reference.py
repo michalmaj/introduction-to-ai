@@ -1,8 +1,9 @@
 import pytest
 
-from introai.search.examples import EXAMPLES, binary_tree, worked_example
+from introai.search.examples import EXAMPLES, binary_tree, complete_tree, worked_example
 from introai.search.problems import GraphProblem
 from introai.search.reference import bfs, dfs
+from introai.testing.search import max_frontier
 from introai.trace import record
 
 
@@ -266,7 +267,8 @@ def test_frontier_events_report_the_frontier_size():
 
     with record(kinds={"frontier"}) as t:
         bfs(worked_example())
-    assert [e.data["size"] for e in t.of_kind("frontier")] == [2, 2, 2]
+    # one event per expansion, and one more in the step that generates the goal
+    assert [e.data["size"] for e in t.of_kind("frontier")] == [2, 2, 2, 1]
     assert max_frontier(t) == 2
     for run in (
         lambda p: dfs(p),
@@ -295,3 +297,16 @@ def test_strategy_properties_table_is_consistent():
         assert row["optimal_unit_costs"] or not row["optimal_any_costs"]
     assert STRATEGY_PROPERTIES["UCS"]["optimal_any_costs"]
     assert not STRATEGY_PROPERTIES["BFS"]["optimal_any_costs"]
+
+
+def test_bfs_frontier_includes_the_goal_step():
+    # Complete tree b = 3, d = 2, goal the last leaf: when r22 is generated the frontier
+    # holds r00 … r21, eight nodes, the largest it ever gets.
+    problem = GraphProblem(complete_tree(3, 2).adjacency, "r", "r22")
+    with record(kinds={"expand"}) as plain:
+        node = bfs(problem)
+    with record(kinds={"expand", "frontier"}) as trace:
+        again = bfs(problem)
+    assert node.state == again.state == "r22"
+    assert len(trace.of_kind("expand")) == len(plain.of_kind("expand"))
+    assert max_frontier(trace) == 8

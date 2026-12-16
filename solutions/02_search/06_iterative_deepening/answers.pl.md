@@ -117,8 +117,8 @@ Wyniki implementacji wzorcowych. Liczby rozwinięć IDS na drzewach nie zależą
 | *b* | *d* | BFS | IDS | IDS / BFS | Frontier BFS | Frontier IDS |
 |---|---|---|---|---|---|---|
 | 2 | 8 | 255 | 502 | 1,97 | 255 | 9 |
-| 3 | 8 | 3280 | 4916 | 1,50 | 6559 | 17 |
-| 4 | 8 | 21 845 | 29 124 | 1,33 | 65 533 | 25 |
+| 3 | 8 | 3280 | 4916 | 1,50 | 6560 | 17 |
+| 4 | 8 | 21 845 | 29 124 | 1,33 | 65 535 | 25 |
 
 | Mapa | Kroki trasy | BFS | IDS (rundy) |
 |---|---|---|---|
@@ -127,5 +127,5 @@ Wyniki implementacji wzorcowych. Liczby rozwinięć IDS na drzewach nie zależą
 | `open_floor` | 10 | 89 | 9097 (11) |
 | `depot` | 32 | 137 | 12 388 (33) |
 
-- **Eksperyment 1.** Stosunki pracy dążą do 2, 1,5 i 1,33, czyli dokładnie do *b*/(*b* − 1). Frontier BFS rośnie *b* razy z każdym poziomem, a frontier IDS tylko o *b* − 1 węzłów: przy *b* = 3 i *d* = 8 to 6559 wobec 17.
+- **Eksperyment 1.** Stosunki pracy dążą do 2, 1,5 i 1,33, czyli dokładnie do *b*/(*b* − 1). Frontier BFS rośnie *b* razy z każdym poziomem, a frontier IDS tylko o *b* − 1 węzłów: przy *b* = 3 i *d* = 8 to 6560 wobec 17.
 - **Eksperyment 2.** W magazynie IDS przegrywa z BFS wielokrotnie: od 3 razy na małej mapie do ponad 100 razy na otwartej podłodze. Na otwartej podłodze z prawie każdego pola można jechać w czterech kierunkach, więc liczba dróg bez powtórzeń rośnie prawie tak szybko jak drzewo z lekcji 2.1. W alejkach wybór jest mniejszy, więc wykres rośnie wolniej. IDS opłaca się tam, gdzie ścieżek nadmiarowych jest mało, a pamięci brakuje: w drzewach i w ogromnych przestrzeniach, w których BFS nie zmieściłby się w pamięci.

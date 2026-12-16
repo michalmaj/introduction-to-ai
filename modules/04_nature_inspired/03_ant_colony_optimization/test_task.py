@@ -89,7 +89,7 @@ def random_tau(size, rng):
 
 
 def skewed_tau(size):
-    """The set-up of the frequency test: the dock prefers stops 3 and 7."""
+    """The set-up of the frequency test: pheromone 4 on dock–3, 2 on dock–7, 1 elsewhere."""
     tau = [[1.0] * size for _ in range(size)]
     tau[0][3] = tau[3][0] = 4.0
     tau[0][7] = tau[7][0] = 2.0
