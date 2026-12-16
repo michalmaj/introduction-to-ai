@@ -62,6 +62,9 @@ jobs:
       - name: Lesson gate
         run: uv run python tools/lesson_gate.py
 
+      - name: Part A answers do not leak
+        run: uv run python tools/leak_check.py
+
   notebooks:
     # Every shard runs every N-th notebook (tools/run_notebooks.py --shard), so new
     # lessons are picked up without editing this file. Add a shard when one gets slow.

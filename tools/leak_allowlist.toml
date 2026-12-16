@@ -1,0 +1,9 @@
+# Part A answers that appear in lesson files on purpose or by coincidence.
+# Each entry covers one answer of one lesson in the listed files only; the leak check
+# (tools/leak_check.py) reports entries that no longer match. Give the reason.
+
+[[allowed]]
+lesson = "09_modern_ai/01_language_models"
+answer = "P_PICK_AFTER_CHARGE_SMOOTHED"
+files = ["README.md", "README.pl.md", "test_task.py"]
+reason = "0.25 is P(charge | start) in the worked example, an input of exercise 2 and an exponent in a test: a different quantity (D-065)."
