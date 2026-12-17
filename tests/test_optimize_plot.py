@@ -8,7 +8,7 @@ def test_plot_tour_draws_the_route_and_numbers_the_stops():
     assert ax.get_title() == "tour"
     labels = sorted(t.get_text() for t in ax.texts)
     assert labels == ["1", "2", "3", "4", "D"]
-    assert ax.images[0].get_array().shape == (18, 42)
+    assert ax.get_xlim() == (-0.5, 41.5) and ax.get_ylim() == (17.5, -0.5)  # 18 × 42 cells
 
 
 def test_plot_stations_draws_the_hall_and_the_stations():
