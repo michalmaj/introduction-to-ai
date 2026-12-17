@@ -55,7 +55,7 @@ The algorithm PL-FC-ENTAILS from Russell and Norvig's textbook:
 - the algorithm takes a fact from the front of the agenda. A known fact is skipped. A new fact is recorded as known, and the count of every rule that has it among its premises drops by 1, going through the rules in file order. When a count reaches 0, the rule's conclusion goes to the end of the agenda;
 - it ends when the agenda is empty.
 
-A fact appears on the agenda a second time when two rules conclude it, or when it was given twice. It must then be skipped: otherwise it would lower the counts a second time and a rule would fire without all its premises. Skipping known facts also protects against cycles of rules, e.g. *a* ⇒ *b* and *b* ⇒ *a*.
+A fact appears on the agenda a second time when two rules conclude it, or when it was given twice. It must then be skipped: otherwise it would lower the counts a second time and a rule would fire without all its premises. Skipping known facts also protects against cycles of rules, e.g. *a* ⇒ *b* and *b* ⇒ *a*, in the version without counts, where a rule fires every time all its premises are known. The version with counts ends even without skipping, because each count passes 0 only once.
 
 ### Pseudocode
 
@@ -156,7 +156,7 @@ Write in `task.py`:
 ## Common mistakes
 
 1. **One premise is enough.** A rule fires when any of its premises is known, not all of them.
-2. **No memory of known facts.** A fact taken from the agenda a second time is processed again, and rules fire on every take. With a cycle of rules the agenda never empties.
+2. **No memory of known facts.** A fact taken from the agenda a second time is processed again and goes into the result a second time. If, in addition, a rule fires every time all its premises are known, a cycle of rules refills the agenda for ever.
 3. **A fact counted twice.** A fact that comes back to the agenda lowers the counts a second time. A rule with the premises *c* ∧ *d* then fires after *c* twice, without *d*.
 4. **Conclusions that fire nothing.** A fired rule's conclusion is recorded as known but not put on the agenda, so it does not fire further rules. Chains longer than one step break off.
 5. **Forgetting the initial facts.** The result holds only the derived facts, without the ones we started from.
@@ -173,7 +173,7 @@ Fill in `ORDER` and `COUNTS` in `task.py`, following "Your turn".
 
 Implement in `task.py`, following the pseudocode:
 
-- `forward_chain(rules, facts)`: every known fact, in the order of its first take from the agenda;
+- `forward_chain(rules, facts)`: every known fact, in the order in which the facts are first taken from the agenda;
 - `fc_entails(rules, facts, query)`: whether forward chaining reaches `query`.
 
 A rule has `rule.premises` (a tuple of names) and `rule.conclusion` (a name), and facts are names. The agenda can be a `collections.deque`.
@@ -222,7 +222,7 @@ Open [experiments.ipynb](experiments.ipynb). Before each experiment write down y
 
 1. Why is the rule *a* ∧ *b* ⇒ *c* a Horn clause? Write it as a disjunction of literals.
 2. Forward chaining is complete for Horn rules, and model checking for all sentences. What do we gain, then, by restricting ourselves to Horn rules?
-3. Why can inference fail to end without a set of known facts? Give the smallest example.
+3. Suppose a rule fires every time all its premises are known, and known facts are not skipped. Why can inference then fail to end? Give the smallest example. Why does the version with counts from the pseudocode end even without skipping?
 4. The robot on Horn rules gets as far in the hall as the robot with model checking. Is that a coincidence? What does it lack?
 5. Adding a rule never takes a conclusion away. Why? How does that make exceptions hard to write?
 
