@@ -54,7 +54,7 @@ Z głównego katalogu kursu:
 uv run pytest modules/00_start/01_setup
 ```
 
-Spodziewany wynik: **testy oblewają**. Tak ma być, bo zadanie z tej lekcji nie jest jeszcze rozwiązane. Jeśli zamiast listy testów widzisz błąd w rodzaju „command not found”, zajrzyj do sekcji „Jeśli utkniesz”.
+Spodziewany wynik: **prawie wszystkie testy nie przechodzą**. Tak ma być, bo zadanie z tej lekcji nie jest jeszcze rozwiązane. Jeden test przechodzi od razu: sprawdza, że `task.py` nie importuje rozwiązania wzorcowego. Czerwone testy na starcie to dobra wiadomość: pytest działa, znalazł lekcję, a testy naprawdę sprawdzają zadanie. Test, który przechodzi na nierozwiązanym zadaniu, niczego by nie sprawdzał. Jeśli zamiast listy testów widzisz błąd w rodzaju „command not found”, zajrzyj do sekcji „Jeśli utkniesz”.
 
 ### 4. Jupyter
 
@@ -62,7 +62,7 @@ Spodziewany wynik: **testy oblewają**. Tak ma być, bo zadanie z tej lekcji nie
 uv run jupyter lab
 ```
 
-W przeglądarce otworzy się JupyterLab. Notebooki z eksperymentami leżą w katalogach lekcji, na przykład `modules/00_start/01_setup/experiments.pl.ipynb`.
+W przeglądarce otworzy się JupyterLab. Notebooki z eksperymentami leżą w katalogach lekcji, na przykład `modules/00_start/01_setup/experiments.pl.ipynb`. JupyterLab działa, dopóki terminal, w którym go uruchomiłeś, jest otwarty. Zatrzymasz go, naciskając w tym terminalu Ctrl+C (czasem trzeba jeszcze potwierdzić literą `y`). Przy pierwszym rysunku matplotlib może wypisać „Matplotlib is building the font cache; this may take a moment.” To nie błąd, tylko jednorazowe przygotowanie czcionek.
 
 ## Jak zbudowana jest lekcja
 
@@ -99,9 +99,17 @@ FAILED modules/00_start/01_setup/test_task.py::test_part_a_start - Failed: Part 
 
 W wąskim oknie terminala ta linia bywa ucięta. Pełny komunikat każdego testu znajdziesz wyżej, w sekcji `FAILURES`.
 
+Gdy funkcja z części B nie jest jeszcze napisana, w sekcji `FAILURES` zobaczysz taką linię:
+
+```text
+E       NotImplementedError: TODO: implement free_neighbours in task.py (or set IMPLEMENTATION = "reference" in the notebook's first cell)
+```
+
+Pierwsza część mówi, którą funkcję masz napisać. Druga dotyczy tylko notebooka: przełącznik `IMPLEMENTATION` w jego pierwszej komórce pozwala uruchomić eksperymenty na wersji kursu, zanim napiszesz swoją. Na testy nie wpływa, bo testy zawsze sprawdzają Twój `task.py`.
+
 - Nazwa testu (`test_part_a_start`) mówi, co jest sprawdzane. Testy `test_part_a_...` sprawdzają odpowiedzi z części A, a pozostałe sprawdzają kod.
 - Po myślniku jest wskazówka. Komunikaty są po angielsku, jak cały kod kursu.
-- Komunikaty nigdy nie zdradzają poprawnej odpowiedzi do części A. Mówią tylko, że jeszcze jej nie ma albo że jest błędna.
+- Komunikaty nigdy nie zdradzają poprawnej odpowiedzi do części A. Mówią, że jeszcze jej nie ma albo że jest błędna, a czasem dają wskazówkę, na przykład ile elementów ma poprawna lista.
 
 Przechodzące testy oznaczają, że kod spełnia wymagania zadania. Nie dowodzą, że rozumiesz, dlaczego działa. Do tego służą eksperymenty i pytania kontrolne.
 
@@ -119,7 +127,7 @@ Większość zadań w kursie rozgrywa się w zautomatyzowanym magazynie. Mapa to
 
 - `#` to przeszkoda, czyli ściana albo regał;
 - `.` to wolna podłoga;
-- `R` to pole, w którym startuje robot;
+- `R` to pole, na którym startuje robot;
 - `D` to rampa, do której robot często ma dojechać.
 
 W dalszych lekcjach dojdą jeszcze paczki, oznaczane `P`, oraz strefy wolnego ruchu, oznaczane `~`: to wolna podłoga, ale wjazd na nią kosztuje więcej (lekcja 2.3).
@@ -136,7 +144,7 @@ wiersz 0  #######
        4  #######
 ```
 
-Lewy górny róg to `(0, 0)`, a pole `(2, 3)` leży w wierszu 2 i kolumnie 3. Najpierw zawsze podajemy wiersz. Tak samo jak przy indeksowaniu list w Pythonie: najpierw wiersz, potem element w wierszu.
+Lewy górny róg to `(0, 0)`, a pole `(2, 3)` leży w wierszu 2 i kolumnie 3. Najpierw zawsze podajemy wiersz, tak jak przy indeksowaniu listy wierszy w Pythonie: `mapa[wiersz][kolumna]`.
 
 **Kierunki.** Robot porusza się w czterech kierunkach:
 
@@ -145,7 +153,7 @@ Lewy górny róg to `(0, 0)`, a pole `(2, 3)` leży w wierszu 2 i kolumnie 3. Na
 - `S` (południe): wiersz + 1;
 - `W` (zachód): kolumna − 1.
 
-W kodzie mapę wczytasz poleceniem `WarehouseMap.from_file(...)`. Wywołanie `warehouse.is_free(pole)` mówi, czy robot może stanąć w danym polu: czy leży ono na mapie i czy nie jest przeszkodą.
+W kodzie mapę wczytasz poleceniem `WarehouseMap.from_file(...)`. Wywołanie `warehouse.is_free(pole)` mówi, czy robot może stanąć na danym polu: czy leży ono na mapie i czy nie jest przeszkodą.
 
 ## Częste błędy
 
@@ -186,7 +194,7 @@ Otwórz [experiments.pl.ipynb](experiments.pl.ipynb). Notebook sprawdza, czy śr
 
 ## Pytania kontrolne
 
-1. Dlaczego zaraz po pobraniu kursu testy lekcji oblewają i dlaczego to dobrze?
+1. Dlaczego zaraz po pobraniu kursu testy lekcji nie przechodzą i dlaczego to dobrze?
 2. Które pole ma współrzędne `(0, 0)`? Dlaczego zapisujemy `(wiersz, kolumna)`, a nie `(x, y)`?
 3. Czym różni się `uv run pytest modules/00_start/01_setup` od samego `uv run pytest` uruchomionego z głównego katalogu?
 
@@ -202,7 +210,7 @@ Zamknij terminal i otwórz nowy, bo instalator dopisuje uv do ścieżki dopiero 
 <details>
 <summary>pytest uruchamia nie te testy albo nie znajduje lekcji</summary>
 
-Sprawdź, czy jesteś w głównym katalogu kursu (tym, w którym leży `pyproject.toml`), i czy podajesz ścieżkę do lekcji: `uv run pytest modules/00_start/01_setup`. Samo `uv run pytest` uruchamia testy samego kursu, a nie lekcji.
+Sprawdź, czy jesteś w głównym katalogu kursu (tym, w którym leży `pyproject.toml`), i czy podajesz ścieżkę do lekcji: `uv run pytest modules/00_start/01_setup`. Samo `uv run pytest` uruchamia testy samego kursu, a nie lekcji. To testy dla autorów kursu: trwają około półtorej minuty, a gdy rozwiążesz zadania, część z nich (`tests/test_starters.py`) przestanie przechodzić, bo sprawdza nierozwiązane startery. Tak ma być.
 
 </details>
 

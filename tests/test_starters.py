@@ -33,7 +33,10 @@ def test_starter_messages_point_to_the_reference_switch(starter):
     if not defines_code(starter):
         pytest.skip("Part A only: nothing to implement")
     messages = not_implemented_messages(starter)
-    assert messages, "a starter should raise NotImplementedError where the student works"
+    assert messages, (
+        "a starter should raise NotImplementedError where the student works (if you have "
+        "solved this lesson yourself, this failure is expected: it checks the course's starters)"
+    )
     for message in messages:
         assert "TODO" in message and 'IMPLEMENTATION = "reference"' in message
 
