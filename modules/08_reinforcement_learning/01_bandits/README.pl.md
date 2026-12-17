@@ -98,9 +98,9 @@ Zachłanny wybór to stacja 1. Z prawdopodobieństwem 1 − ε = 0,9 robot jedzi
 | Prawdopodobieństwo wyboru | ≈ 0,0333 | 0,9 + ε / 3 ≈ 0,9333 | ≈ 0,0333 |
 <!-- /generated -->
 
-Przy ε > 0 robot co jakiś czas sprawdza każdą stację, więc w końcu pozna każdą dobrze. Płaci za to stale: nawet gdy już wie, która stacja jest najlepsza, w ε wszystkich przyjazdów jedzie gdzie indziej. Małe ε oznacza wolne poznawanie, a duże ε dużą stałą stratę.
+Przy ε > 0 robot co jakiś czas sprawdza każdą stację, więc w końcu pozna każdą dobrze. Płaci za to stale: nawet gdy już wie, która stacja jest najlepsza, w ułamku ε przyjazdów losuje stację, więc do innej niż najlepsza jedzie w ułamku ε(*k* − 1)/*k* przyjazdów. Małe ε oznacza wolne poznawanie, a duże ε dużą stałą stratę.
 
-Inny sposób na eksplorację to **optymistyczne wartości początkowe**. Robot zaczyna od oszacowań równych 1, jakby każda stacja była zawsze wolna, i aktualizuje je ze stałym krokiem α. Każda stacja wydaje mu się wtedy atrakcyjna, dopóki kilka przyjazdów nie obniży jej oszacowania. Przy średniej to nie działa: pierwsza nagroda od razu zastępuje startową jedynkę, a tyle samo daje już pierwszeństwo nieodwiedzonych stacji. W tej lekcji tego sposobu nie implementujemy, ale wróci w lekcji 8.2.
+Inny sposób na eksplorację to **optymistyczne wartości początkowe**. Robot zaczyna od oszacowań równych 1, jakby każda stacja była zawsze wolna, i aktualizuje je ze stałym krokiem α. Każda stacja wydaje mu się wtedy atrakcyjna, dopóki kilka przyjazdów nie obniży jej oszacowania. Przy średniej to nie działa: pierwsza nagroda od razu zastępuje startową jedynkę, więc optymizm daje tylko tyle co pierwszeństwo nieodwiedzonych stacji, które i tak stosujemy. W tej lekcji tego sposobu nie implementujemy, ale wróci w lekcji 8.2.
 
 ## UCB1: optymizm wobec niepewności
 
@@ -110,9 +110,9 @@ $$\text{UCB1}(a) = Q(a) + c \cdot \sqrt{\frac{\ln t}{N(a)}},$$
 
 gdzie *N*(*a*) to liczba przyjazdów do stacji *a*, a *t* to liczba wszystkich dotychczasowych ładowań. Robot wybiera stację o największej wartości UCB1 (przy remisie niższy numer), a stację nieodwiedzoną wybiera, zanim w ogóle użyje wzoru, bo jej *N*(*a*) = 0.
 
-Premia rośnie powoli wraz z *t* i maleje, gdy stacja jest często odwiedzana. Rzadko odwiedzana stacja ma dużą premię i robot w końcu do niej wróci, nawet jeśli jej oszacowanie jest niskie. Pechowa stacja 1 z przykładu zachłannego nie zostanie więc porzucona na zawsze. To zasada **optymizmu wobec niepewności**: zachowuj się tak, jakby niepewna stacja mogła być tak dobra, jak na to pozwala to, co o niej wiesz.
+Premia rośnie powoli wraz z *t* i maleje, gdy stacja jest często odwiedzana. Rzadko odwiedzana stacja ma dużą premię i robot w końcu do niej wróci, nawet jeśli jej oszacowanie jest niskie. Pechowa stacja 1 z przykładu zachłannego nie zostanie więc porzucona na zawsze. To zasada **optymizmu wobec niepewności**: zachowuj się tak, jakby niepewna stacja była tak dobra, jak tylko pozwala na to Twoja wiedza o niej.
 
-To ten sam wzór co w lekcji 3.8. Tam *U*(*n*)/*N*(*n*) to średni wynik ruchu, czyli nasze *Q*(*a*), a *N*(PARENT(*n*)) to liczba odwiedzin rodzica, czyli nasze *t*. MCTS wybiera ruchy w drzewie gry tak, jak robot wybiera stacje. Stała *c* ustala równowagę między oszacowaniem a premią. Teoria (Auer i in., 2002) proponuje *c* = √2 i tę wartość przyjmujemy domyślnie.
+Jeśli robiłeś opcjonalną lekcję 3.8, znasz już ten wzór. Tam *U*(*n*)/*N*(*n*) to średni wynik ruchu, czyli nasze *Q*(*a*), a *N*(PARENT(*n*)) to liczba odwiedzin rodzica, czyli nasze *t*. MCTS wybiera ruchy w drzewie gry tak, jak robot wybiera stacje. Stała *c* ustala równowagę między oszacowaniem a premią. Teoria (Auer i in., 2002) proponuje *c* = √2 i tę wartość przyjmujemy domyślnie.
 
 <!-- generated:ucb-table example=ucb_worked lang=pl -->
 Po *t* = 10 ładowaniach, ln *t* ≈ 2,3026:
@@ -169,6 +169,8 @@ Strategie różnią się tym, jak rośnie ich żal:
 Gwarancja logarytmiczna dotyczy jednak długiego horyzontu i mówi o rzędzie wzrostu, a nie o stałej. W eksperymencie 2 UCB1 ze stałą √2 po 1000 ładowaniach ma większy żal niż strategia zachłanna, bo bardzo długo sprawdza stacje, o których wie już dość dużo. Mniejsza stała działa tu dużo lepiej.
 
 ## Pseudokod
+
+*k* to liczba stacji, czyli długość list *Q* i *N*; stacje mają numery od 0 do *k* − 1.
 
 ```text
 function UPDATE-ESTIMATE(Q, n, r, α) returns a number
@@ -303,7 +305,7 @@ Testy lekcji wykrywają każdy z tych błędów.
 
 ### Część A: ręcznie
 
-Wypełnij w `task.py` stałe z sekcji „Twoja kolej”. Liczby zaokrąglij do trzech miejsc po przecinku i zapisz z kropką dziesiętną, a numery stacji zapisz jako liczby całkowite. Testy porównują numery stacji dokładnie, a pozostałe liczby z błędem do 0,002.
+Wypełnij w `task.py` stałe z sekcji „Twoja kolej”. Liczby zaokrąglij do trzech miejsc po przecinku i zapisz z kropką dziesiętną, a numery stacji zapisz jako liczby całkowite. Testy porównują numery stacji dokładnie, a pozostałe liczby z błędem do 0,002. Pierwiastek i logarytm naturalny policz kalkulatorem albo w Pythonie (`math.sqrt`, `math.log`).
 
 ### Część B: implementacja
 
@@ -365,7 +367,7 @@ Otwórz [experiments.pl.ipynb](experiments.pl.ipynb). Przed każdym eksperymente
 ## Pytania kontrolne
 
 1. W tysiącu przebiegów zachłanny robot w 43% kończy, jeżdżąc głównie do gorszej stacji niż najlepsza. Dlaczego, skoro zawsze wybiera stację, która dotąd wypadała najlepiej? Jak temu zapobiegają ε-zachłanny wybór i UCB1?
-2. Po 1000 ładowaniach UCB1 ze stałą √2 ma średni łączny żal 79,5, a strategia zachłanna 68,5. Po 5000 ładowaniach jest odwrotnie: 185,5 wobec 329,2. Jak to pogodzić z tym, że UCB1 ma żal rosnący logarytmicznie? Co robi stała *c* i czy w lekcji 3.8 jej wybór też miałby znaczenie?
+2. Po 1000 ładowaniach UCB1 ze stałą √2 ma średni łączny żal 79,5, a strategia zachłanna 68,5. Po 5000 ładowaniach jest odwrotnie: 185,5 wobec 329,2. Jak to pogodzić z tym, że UCB1 ma żal rosnący logarytmicznie? Co robi stała *c*? Jeśli robiłeś lekcję 3.8: czy tam jej wybór też miałby znaczenie?
 3. Po 500 ładowaniach przy najlepszej stacji tworzy się kolejka. Robot ε-zachłanny z oszacowaniem średnią ma łączny żal 103,9, a ze stałym krokiem α = 0,1 tylko 67,5. Dlaczego? Kiedy stały krok byłby gorszym wyborem?
 4. Próbkowanie Thompsona nie ma stałej do strojenia, a wypada prawie tak dobrze jak UCB1 z dobrze dobraną stałą. Skąd bierze się jego eksploracja? Czym jest „przekonanie” o stacji i jak zmienia się po przyjeździe?
 5. Każde sprawdzenie gorszej stacji to 20 minut czekania prawdziwego robota. Kto w magazynie powinien decydować, ile eksploracji jest do przyjęcia? Kiedy robot mógłby przestać eksplorować i czym by to groziło?

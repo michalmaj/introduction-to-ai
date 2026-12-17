@@ -119,3 +119,35 @@ def test_7_3_part_a_names_the_group_of_a_wrong_answer(run_lesson):
     output = run_lesson(lesson, source, "test_part_a")
     assert "1 of the 7 answers is not right yet" in output
     assert "the gates" in output
+
+
+BANDITS = "08_reinforcement_learning/01_bandits"
+UCB1_START = "    unvisited = first_unvisited(counts)\n    if unvisited is not None:\n        return unvisited\n    t = sum(counts)\n"  # noqa: E501
+
+
+def test_8_1_ucb1_without_the_unvisited_rule_is_blamed_on_ucb1(run_lesson):
+    source = solution(BANDITS, UCB1_START, "    t = sum(counts)\n")
+    output = run_lesson(BANDITS, source, "test_ucb1_tries_every_station_first",
+                        "test_run_bandit_finds_the_best_station")  # fmt: skip
+    assert "2 failed" in output
+    assert "ucb1 divided by zero" in output
+    assert "1 / count" not in output
+    assert "run_bandit raised" not in output
+    assert "Check that run_bandit updates" not in output
+
+
+def test_8_1_ucb1_taking_ln_0_gets_a_hint(run_lesson):
+    source = solution(BANDITS, UCB1_START,
+                      "    t = sum(counts)\n    math.log(t)\n" + UCB1_START)  # fmt: skip
+    output = run_lesson(BANDITS, source, "test_ucb1_tries_every_station_first")
+    assert "1 failed" in output
+    assert "ln t needs t ≥ 1" in output
+
+
+def test_8_1_a_wrong_mean_is_blamed_on_update_estimate(run_lesson):
+    source = solution(BANDITS, "    return estimate + step * (reward - estimate)\n",
+                      "    return (estimate + reward) / 2\n")  # fmt: skip
+    output = run_lesson(BANDITS, source, "test_run_bandit_finds_the_best_station")
+    assert "1 failed" in output
+    assert "the estimate is their mean" in output
+    assert "Check that run_bandit updates" not in output

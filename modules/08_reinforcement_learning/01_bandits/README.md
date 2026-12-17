@@ -98,7 +98,7 @@ The greedy choice is station 1. With probability 1 − ε = 0.9 the robot drives
 | Chance of being chosen | ≈ 0.0333 | 0.9 + ε / 3 ≈ 0.9333 | ≈ 0.0333 |
 <!-- /generated -->
 
-With ε > 0 the robot checks every station now and then, so in the end it gets to know each of them well. It pays for this all the time: even when it already knows which station is the best, it drives elsewhere in ε of all arrivals. A small ε means slow learning, and a large ε a large constant loss.
+With ε > 0 the robot checks every station now and then, so in the end it gets to know each of them well. It pays for this all the time: even when it already knows which station is the best, it draws a station at random in a share ε of arrivals, so it goes to a station other than the best in a share ε(*k* − 1)/*k*. A small ε means slow learning, and a large ε a large constant loss.
 
 Another way to explore is **optimistic initial values**. The robot starts with estimates equal to 1, as if every station were always free, and updates them with a constant step α. Every station then looks attractive until a few arrivals have brought its estimate down. With the mean this does not work: the first reward replaces the starting 1 at once, which is no more than the unvisited-first rule already gives. We do not implement this way in this lesson, but it returns in lesson 8.2.
 
@@ -110,9 +110,9 @@ $$\text{UCB1}(a) = Q(a) + c \cdot \sqrt{\frac{\ln t}{N(a)}},$$
 
 where *N*(*a*) is the number of arrivals at station *a*, and *t* is the number of all charges so far. The robot chooses the station with the largest UCB1 value (on a tie, the lower number), and it chooses an unvisited station before it uses the formula at all, because its *N*(*a*) = 0.
 
-The bonus grows slowly with *t* and shrinks when the station is visited often. A rarely visited station has a large bonus, and the robot eventually comes back to it, even if its estimate is low. The unlucky station 1 of the greedy example will therefore not be abandoned forever. This is the principle of **optimism in the face of uncertainty**: act as if an uncertain station could be as good as what you know about it allows.
+The bonus grows slowly with *t* and shrinks when the station is visited often. A rarely visited station has a large bonus, and the robot eventually comes back to it, even if its estimate is low. The unlucky station 1 of the greedy example will therefore not be abandoned forever. This is the principle of **optimism in the face of uncertainty**: act as if an uncertain station were as good as your knowledge of it allows.
 
-This is the same formula as in lesson 3.8. There *U*(*n*)/*N*(*n*) is the mean result of a move, our *Q*(*a*), and *N*(PARENT(*n*)) is the number of visits of the parent, our *t*. MCTS chooses moves in a game tree the way the robot chooses stations. The constant *c* sets the balance between the estimate and the bonus. Theory (Auer et al., 2002) suggests *c* = √2, and we use it by default.
+If you did the optional lesson 3.8, you already know this formula. There *U*(*n*)/*N*(*n*) is the mean result of a move, our *Q*(*a*), and *N*(PARENT(*n*)) is the number of visits of the parent, our *t*. MCTS chooses moves in a game tree the way the robot chooses stations. The constant *c* sets the balance between the estimate and the bonus. Theory (Auer et al., 2002) suggests *c* = √2, and we use it by default.
 
 <!-- generated:ucb-table example=ucb_worked lang=en -->
 After *t* = 10 charges, ln *t* ≈ 2.3026:
@@ -169,6 +169,8 @@ The strategies differ in how their regret grows:
 The logarithmic guarantee concerns a long horizon, however, and it speaks about the order of growth, not about the constant. In experiment 2 UCB1 with the constant √2 has a larger regret after 1000 charges than the greedy strategy, because it keeps checking stations it already knows quite well for a very long time. A smaller constant works much better here.
 
 ## Pseudocode
+
+*k* is the number of stations, the length of the lists *Q* and *N*; the stations are numbered from 0 to *k* − 1.
 
 ```text
 function UPDATE-ESTIMATE(Q, n, r, α) returns a number
@@ -303,7 +305,7 @@ The lesson's tests catch each of these mistakes.
 
 ### Part A: by hand
 
-Fill in the constants of "Your turn" in `task.py`. Round numbers to three decimal places, and write station numbers as whole numbers. The tests compare station numbers exactly and the other numbers within 0.002.
+Fill in the constants of "Your turn" in `task.py`. Round numbers to three decimal places, and write station numbers as whole numbers. The tests compare station numbers exactly and the other numbers within 0.002. Work out square roots and natural logarithms with a calculator or in Python (`math.sqrt`, `math.log`).
 
 ### Part B: implementation
 
@@ -365,7 +367,7 @@ Open [experiments.ipynb](experiments.ipynb). Before each experiment, write down 
 ## Review questions
 
 1. In a thousand runs the greedy robot ends up in 43% of them charging mostly at a station worse than the best one. Why, if it always chooses the station that has done best so far? How do ε-greedy choice and UCB1 prevent it?
-2. After 1000 charges UCB1 with the constant √2 has a mean cumulative regret of 79.5, and the greedy strategy 68.5. After 5000 charges it is the other way round: 185.5 against 329.2. How does this fit with UCB1's regret growing logarithmically? What does the constant *c* do, and would its choice matter in lesson 3.8 too?
+2. After 1000 charges UCB1 with the constant √2 has a mean cumulative regret of 79.5, and the greedy strategy 68.5. After 5000 charges it is the other way round: 185.5 against 329.2. How does this fit with UCB1's regret growing logarithmically? What does the constant *c* do? If you did lesson 3.8: would its choice matter there too?
 3. After 500 charges a queue forms at the best station. An ε-greedy robot with the mean as its estimate has a cumulative regret of 103.9, and with a constant step α = 0.1 only 67.5. Why? When would a constant step be a worse choice?
 4. Thompson sampling has no constant to tune, yet it does almost as well as UCB1 with a well-chosen constant. Where does its exploration come from? What is a "belief" about a station, and how does it change after an arrival?
 5. Every check of a worse station means 20 minutes of waiting for a real robot. Who in the warehouse should decide how much exploration is acceptable? When could the robot stop exploring, and what would be the risk?
