@@ -16,7 +16,7 @@ Po tej lekcji:
 
 ## Problem
 
-Robot magazynowy dostaje zamówienie: listę pól przy regałach, z których ma zabrać towar. Wyjeżdża z doku, odwiedza wszystkie pola w dowolnej kolejności i wraca. Od kolejności zależy, ile przejedzie. To prawie ten sam problem co zbieranie paczek z lekcji 2.5 i 2.7 (tam robot nie wracał do doku), tylko dużo większy.
+Robot magazynowy dostaje zamówienie: listę pól przy regałach, z których ma zabrać towar. Wyjeżdża z doku, odwiedza wszystkie pola w dowolnej kolejności i wraca. Od kolejności zależy, ile przejedzie. To prawie ten sam problem co zbieranie paczek z lekcji 2.5 (i opcjonalnej 2.7) (tam robot nie wracał do doku), tylko dużo większy.
 
 W lekcji 2.5 A\* rozwiązywał go dokładnie: stanem była para (pole robota, zbiór paczek, które jeszcze leżą). Przy sześciu paczkach potrzebował ponad 6800 rozwinięć, a z każdą kolejną paczką mniej więcej dwa razy więcej. Prawdziwe zamówienie ma kilkadziesiąt pozycji. Dla 40 pól jest 40! ≈ 8 · 10<sup>47</sup> kolejności. Algorytm dokładny z najlepszą znaną gwarancją czasu w najgorszym przypadku, programowanie dynamiczne Helda–Karpa, w czystym Pythonie rozwiązuje zamówienie z 16 polami w niecałe pół sekundy, ale każde dwa pola więcej wydłużają czas mniej więcej pięciokrotnie. Dla 40 pól liczyłby latami i zabrakłoby mu pamięci.
 
@@ -123,7 +123,7 @@ Teoria mówi, że jeśli temperatura spada dostatecznie wolno, wyżarzanie znajd
 
 ### Eksploracja i eksploatacja
 
-Wspinaczka tylko **eksploatuje**: idzie tam, gdzie od razu jest lepiej. Losowe restarty i gorsze ruchy w wyżarzaniu to **eksploracja**: sprawdzanie miejsc, które teraz wyglądają gorzej, ale mogą prowadzić do lepszych. Ten sam kompromis widziałeś w lekcji 3.8 we wzorze UCB1. Temperatura w wyżarzaniu przesuwa go w czasie: na początku dużo eksploracji, na końcu prawie sama eksploatacja. W kolejnych lekcjach modułu zobaczysz jeszcze inne pokrętła tego samego kompromisu.
+Wspinaczka tylko **eksploatuje**: idzie tam, gdzie od razu jest lepiej. Losowe restarty i gorsze ruchy w wyżarzaniu to **eksploracja**: sprawdzanie miejsc, które teraz wyglądają gorzej, ale mogą prowadzić do lepszych. Jeśli robiłeś opcjonalną lekcję 3.8, ten sam kompromis widziałeś we wzorze UCB1. Temperatura w wyżarzaniu przesuwa go w czasie: na początku dużo eksploracji, na końcu prawie sama eksploatacja. W kolejnych lekcjach modułu zobaczysz jeszcze inne pokrętła tego samego kompromisu.
 
 ### Przeszukiwanie lokalne w problemach z ograniczeniami
 
@@ -358,7 +358,7 @@ Otwórz [experiments.pl.ipynb](experiments.pl.ipynb). Przed każdym eksperymente
 2. Czym różni się sformułowanie przez pełny stan od sformułowania przyrostowego z modułu 2? Co w każdym z nich jest stanem, a co akcją?
 3. Wspinaczka zatrzymała się na trasie o długości 210, a najlepsza znana ma 200. Jakie masz możliwości, żeby dojść niżej, i co każda z nich kosztuje?
 4. Dlaczego wyżarzanie przy bardzo wysokiej temperaturze przez cały bieg działa gorzej niż przy umiarkowanej, choć eksploruje więcej?
-5. Wyżarzanie i min-conflicts potrafią znaleźć rozwiązanie bardzo dużego problemu. Czego nie potrafią, a co umiał backtracking z lekcji 3.5?
+5. Wyżarzanie i min-conflicts potrafią znaleźć rozwiązanie bardzo dużego problemu. Czego nie potrafią, a co potrafi przeszukiwanie systematyczne, takie jak BFS z modułu 2 albo backtracking z lekcji 3.5?
 
 ## Jeśli utkniesz
 

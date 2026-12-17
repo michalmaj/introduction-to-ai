@@ -289,7 +289,7 @@ Open [experiments.ipynb](experiments.ipynb). Before each experiment write down y
 1. The log: how many robots have each label and how the measurements spread.
 2. The decision boundary on temperature and speed for *k* = 1 and *k* = 15, in measurement units and after standardizing.
 3. Accuracy on the test robots against *k*, with and without standardization, overall and on broken robots.
-4. The yes-or-no symptoms of lesson 6.6: what happens to the distances.
+4. Yes-or-no symptoms, as in the optional lesson 6.6: what happens to the distances.
 5. Your turn: kNN without one of the measurements.
 
 ## Review questions

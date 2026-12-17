@@ -91,7 +91,7 @@ Pokrewny kłopot dotyczy samej oceny. Pozycja, w której na granicy trwa wymiana
 
 ### Głębokość a czas
 
-Program grający w turnieju ma limit czasu, a nie limit głębokości. Rozwiązaniem jest iteracyjne pogłębianie z lekcji 2.6. Szukamy na głębokość 1, potem 2, potem 3 i tak dalej, aż skończy się czas, a gramy najlepszy ruch z ostatniego ukończonego przeszukiwania. Powtórzona praca kosztuje niewiele, z tego samego powodu co w lekcji 2.6. Płytsze przeszukiwanie dostarcza przy tym kolejności ruchów dla głębszego, a od niej zależy, ile przytnie alfa-beta (lekcja 3.2).
+Program grający w turnieju ma limit czasu, a nie limit głębokości. Rozwiązaniem jest iteracyjne pogłębianie, któremu więcej miejsca poświęca opcjonalna lekcja 2.6. Szukamy na głębokość 1, potem 2, potem 3 i tak dalej, aż skończy się czas, a gramy najlepszy ruch z ostatniego ukończonego przeszukiwania. Powtórzona praca kosztuje niewiele, bo większość węzłów drzewa leży na najgłębszym poziomie. Płytsze przeszukiwanie dostarcza przy tym kolejności ruchów dla głębszego, a od niej zależy, ile przytnie alfa-beta (lekcja 3.2).
 
 ### Gra „cztery w rzędzie” na planszy 5 × 5
 

@@ -71,7 +71,7 @@ MIN-VALUE(s, α, β):
 
 To jest minimax z lekcji 3.1 z dwiema zmianami. Każde wywołanie dostaje α i β, a pętla może skończyć się przed ostatnim dzieckiem. Konwencje się nie zmieniają: funkcja zwraca parę `(wartość, ruch)`, a wartość jest liczona dla gracza, który ma ruch w `state`.
 
-**≥ czy >?** Russell i Norvig odcinają przy v ≥ β i v ≤ α i tak samo robi ten kurs. Wersja z nierównościami ostrymi (v > β, v < α) też jest poprawna. Gdy v = β, pozostałe dzieci mogą tylko podnieść v, a MIN i tak tu nie dopuści, więc obie wersje dają ten sam wynik. Wersja ostra przycina jednak mniej. W kółku i krzyżyku, gdzie wiele pozycji ma wartość 0, różnica jest ogromna. Podobny wybór między < a ≤ widziałeś przy limicie głębokości w lekcji 2.6. Testy przyjmą obie wersje.
+**≥ czy >?** Russell i Norvig odcinają przy v ≥ β i v ≤ α i tak samo robi ten kurs. Wersja z nierównościami ostrymi (v > β, v < α) też jest poprawna. Gdy v = β, pozostałe dzieci mogą tylko podnieść v, a MIN i tak tu nie dopuści, więc obie wersje dają ten sam wynik. Wersja ostra przycina jednak mniej. W kółku i krzyżyku, gdzie wiele pozycji ma wartość 0, różnica jest ogromna. Jeśli robiłeś opcjonalną lekcję 2.6, podobny wybór między < a ≤ widziałeś przy limicie głębokości. Testy przyjmą obie wersje.
 
 ### Dlaczego przycinanie nie zmienia wyniku
 
@@ -187,7 +187,7 @@ Najlepszego ruchu nie znamy z góry, bo właśnie go szukamy. W praktyce wystarc
 - **Ruchy, które zwykle są dobre, idą pierwsze.** W kółku i krzyżyku to środek i rogi, w szachach bicia i groźby.
 - **Ruchy-zabójcy** (*killer moves*). Ruch, który spowodował odcięcie w jednej gałęzi, często odcina też w sąsiednich, więc warto go sprawdzić wcześnie.
 - **Tablica transpozycji** z lekcji 3.1. Pamięta pozycje już przeszukane i najlepsze ruchy w nich znalezione.
-- **Iteracyjne pogłębianie** z lekcji 2.6. Płytsze przeszukanie podpowiada kolejność ruchów dla głębszego (wrócimy do tego w lekcji 3.3).
+- **Iteracyjne pogłębianie** z opcjonalnej lekcji 2.6. Płytsze przeszukanie podpowiada kolejność ruchów dla głębszego (wrócimy do tego w lekcji 3.3).
 
 W kółku i krzyżyku z pustej planszy minimax odwiedza 549 946 pozycji, a alfa-beta w naturalnej kolejności pól 18 297. Gdy najpierw ogląda środek, a potem rogi, wystarcza mu 7 275. Wersja z nierównościami ostrymi odwiedza 146 120 pozycji.
 

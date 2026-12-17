@@ -226,7 +226,7 @@ Wpisz w `task.py`:
 5. **Bez elity.** Wszystkie dzieci pochodzą z turniejów. Najlepszy genom może zginąć, a najmniejsza strata potrafi wzrosnąć.
 6. **Elita, która się zmienia.** Krzyżowanie zapisuje dziecko w liście pierwszego rodzica, a elita jest tą samą listą, nie kopią. Elita zmienia się, zanim trafi do nowej populacji.
 7. **Elita oceniana dwa razy.** `evolve` ocenia elitę jeszcze raz w każdym pokoleniu. Wynik się nie zmienia, ale oceny to koszt metody, a funkcja celu z symulacji może dawać przy każdej ocenie inny wynik.
-8. **Start od zer.** `evolve` zaczyna wszystkie genomy od zer, tak jak spadek gradientu w lekcji 7.6. Cała populacja startowa jest wtedy jednakowa, a różnorodność daje dopiero mutacja.
+8. **Start od zer.** `evolve` zaczyna wszystkie genomy od zer, tak jak reguła perceptronu w lekcji 7.3. Cała populacja startowa jest wtedy jednakowa, a różnorodność daje dopiero mutacja.
 
 Testy lekcji wykrywają każdy z tych błędów.
 

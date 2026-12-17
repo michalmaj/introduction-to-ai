@@ -226,7 +226,7 @@ Fill in `task.py`:
 5. **No elite.** All children come from tournaments. The best genome can be lost, and the smallest loss can rise.
 6. **An elite that changes.** Crossover writes the child into the first parent's list, and the elite is that same list, not a copy. The elite changes before it reaches the new population.
 7. **The elite evaluated twice.** `evolve` evaluates the elite once more in every generation. The result does not change, but evaluations are the method's cost, and a fitness from a simulation can give another result at every evaluation.
-8. **A start from zeros.** `evolve` starts every genome at zero, as gradient descent did in lesson 7.6. The whole first population is then the same, and only mutation brings any variety.
+8. **A start from zeros.** `evolve` starts every genome at zero, as the perceptron rule did in lesson 7.3. The whole first population is then the same, and only mutation brings any variety.
 
 The lesson's tests catch each of these mistakes.
 

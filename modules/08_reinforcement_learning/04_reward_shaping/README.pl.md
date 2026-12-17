@@ -32,7 +32,7 @@ Agent uczący się ze wzmocnieniem nie dostaje opisu celu, tylko liczby. Cel to 
 
 - **Rower.** Randløv i Alstrøm (1998) uczyli agenta jeździć na rowerze do celu. Dostawał nagrodę za każdy fragment drogi, który zbliżał go do celu, ale za oddalanie się nie było kary. Agent nauczył się jeździć w kółko, bo na połowie każdego okręgu zbliżał się do celu.
 - **Łódź w CoastRunners.** Amodei i Clark (2016) opisali agenta w grze w wyścigi łodzi, nagradzanego punktami z gry. Zamiast kończyć wyścig, agent krążył w jednej zatoce i zbierał odnawiające się premie. Zdobywał więcej punktów niż ludzie, choć płonął, zderzał się i płynął pod prąd.
-- **Świat 4 × 3 z lekcji 8.3.** Przy nagrodzie −2 za krok agent wjeżdża prosto w wyjście −1. Szybki koniec jest dla niego lepszy niż długa droga do +1.
+- **Świat 4 × 3 z opcjonalnej lekcji 8.3.** Przy nagrodzie −2 za krok agent wjeżdża prosto w wyjście −1. Szybki koniec jest dla niego lepszy niż długa droga do +1.
 
 Ta sama pułapka dotyczy ludzi i instytucji. Prawo Goodharta, w sformułowaniu Marilyn Strathern, mówi: gdy miara staje się celem, przestaje być dobrą miarą.
 

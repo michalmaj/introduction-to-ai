@@ -91,7 +91,7 @@ A related trouble concerns the evaluation itself. A position in which an exchang
 
 ### Depth and time
 
-A program playing in a tournament has a time limit, not a depth limit. The answer is the iterative deepening of lesson 2.6. Search to depth 1, then 2, then 3 and so on until time runs out, and play the best move of the last completed search. The repeated work costs little, for the same reason as in lesson 2.6. A shallower search also supplies the move order for a deeper one, and the move order decides how much alpha-beta prunes (lesson 3.2).
+A program playing in a tournament has a time limit, not a depth limit. The answer is iterative deepening, to which the optional lesson 2.6 gives more room. Search to depth 1, then 2, then 3 and so on until time runs out, and play the best move of the last completed search. The repeated work costs little, because most nodes of the tree lie on the deepest level. A shallower search also supplies the move order for a deeper one, and the move order decides how much alpha-beta prunes (lesson 3.2).
 
 ### The game "four in a row" on a 5 × 5 board
 

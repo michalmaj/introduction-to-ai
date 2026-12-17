@@ -19,7 +19,7 @@ Po tej lekcji:
 
 Magazyn chce systemu, który odpowiada na pytania pracowników: „Gdzie leży mleko?”, „Czy robot może pobrać kartony?”, „Jakiej naprawy potrzebuje robot r-2008?”. Zanim go wdroży, chce wiedzieć, jak dobrze system odpowiada.
 
-Lekcja 9.2 pokazała, że płynny tekst i pewny ton o niczym nie świadczą. Odpowiedź trzeba porównać ze źródłem prawdy. Magazyn ma dwa takie źródła: bazę wiedzy z lekcji 5.5 (gdzie leży każdy produkt, które produkty robot może pobrać, które leżą w złym miejscu) i rejestr serwisu z lekcji 6.6. Z nich biorą się odpowiedzi wzorcowe, np. „chłodnia” albo „naprawa ładowarki”.
+Lekcja 9.2 pokazała, że płynny tekst i pewny ton o niczym nie świadczą. Odpowiedź trzeba porównać ze źródłem prawdy. Magazyn ma dwa takie źródła: bazę wiedzy z opcjonalnej lekcji 5.5 (gdzie leży każdy produkt, które produkty robot może pobrać, które leżą w złym miejscu) i rejestr serwisu z opcjonalnej lekcji 6.6. Z nich biorą się odpowiedzi wzorcowe, np. „chłodnia” albo „naprawa ładowarki”.
 
 Samo porównanie nie jest jednak proste. Odpowiedzi „Chłodnia.” i „Mleko leży w chłodni.” są obie prawdziwe, choć mają inne słowa. Odpowiedź „Mleko nie leży w chłodni.” jest fałszywa, choć ma prawie te same słowa co prawdziwa. Do tego system, który czasem mówi „nie wiem”, w prostym liczeniu trafień zawsze przegra z systemem, który zgaduje. Ta lekcja buduje miary i ocenę, które radzą sobie z tymi problemami, i pokazuje, gdzie same zawodzą.
 
