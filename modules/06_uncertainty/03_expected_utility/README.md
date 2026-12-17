@@ -194,13 +194,13 @@ Fill in `task.py`:
 | Cost | O(\|*A*\| · \|*S*\|) operations for \|*A*\| actions and \|*S*\| states |
 | A tie | the action that comes first in the list wins (this lesson's convention) |
 | The best action for the most likely state | does not have to be the best |
-| Changing utilities to *a* · *U* + *b*, *a* > 0 | does not change the decision |
+| Changing utilities to *k* · *U* + *m*, *k* > 0 | does not change the decision |
 | A small change of probabilities | can change the decision when two actions have almost equal expected utility |
 
 ## Common mistakes
 
 1. **An average instead of an expectation.** `expected_utility` takes the plain average of the utilities and ignores the probabilities. A rare state then counts as much as a common one.
-2. **Deciding for the most likely state.** `best_action` picks the action that is best in the most likely state. With a red light and slow charging it then repairs the charger, although replacing the battery has a higher expected utility.
+2. **Deciding for the most likely state.** `best_action` picks the action that is best in the most likely state. With a red light and slow charging (experiment 2) it then repairs the charger, although replacing the battery has a higher expected utility.
 3. **The last of equal actions.** `best_action` compares with `>=`, so on a tie the last of the equally good actions wins, not the first.
 4. **Forgetting the downtime.** `repair_utility` charges only the cost of the repair. Waiting then always costs 0 and always wins.
 5. **Downtime for every fault.** `repair_utility` subtracts the downtime separately for each fault that remains. But a robot with two faults loses the same single shift.
@@ -246,7 +246,7 @@ Start with `expected_utility`, then write `best_action`, and finally `repair_uti
 ### Acceptance criteria
 
 - All of the lesson's tests pass.
-- You can explain why, with a red light and slow charging, it is better to replace the battery although a charger fault is more likely.
+- You can explain why, with a red light and slow charging (experiment 2), it is better to replace the battery although a charger fault is more likely.
 - You can answer the review questions before looking at the answers.
 
 ## What the tests do not check
