@@ -126,7 +126,7 @@ Wersja wzorcowa, ten sam komputer co przy poprzednich lekcjach.
 
 | Pomiar | Wynik |
 |---|---|
-| Eksperyment 1, świat 4 × 3, nagroda za krok −0,04 / −0,4 / −2 | 37 / 30 / 32 przebiegi, poniżej 1 ms; wartości (1, 1), (3, 3), (1, 3), (4, 1) przy −0,04: 0,705, 0,918, 0,812, 0,388, jak w książce |
+| Eksperyment 1, świat 4 × 3, nagroda za krok −0,04 / −0,4 / −2 | 37 / 30 / 32 przebiegi, poniżej 1 ms; wartości (1, 1), (3, 3), (1, 3), (4, 1) przy −0,04: 0,705, 0,918, 0,812, 0,388, jak w tabeli lekcji (w 4. wydaniu książki o 0,04 więcej) |
 | Eksperyment 2, hala `strip`, przebiegi przy γ = 1 (poślizg 0 / 0,05 / 0,1 / 0,2) | 12 / 40 / 57 / 116, od 0,7 do 6,6 ms |
 | Eksperyment 2, przebiegi przy γ = 0,9 | 12 / 36 / 48 / 79, od 0,8 do 4,7 ms |
 | Eksperyment 3, poślizg 0,1: iteracja wartości | 57 przebiegów, ok. 3 ms, koszt 15,32 |

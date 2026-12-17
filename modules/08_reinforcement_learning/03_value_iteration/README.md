@@ -127,7 +127,7 @@ The values after value iteration (γ = 1, 37 sweeps) and the policy:
 | *y* = 2 | 0.762 ↑ | wall | 0.660 ↑ | −1 |
 | *y* = 1 | 0.705 ↑ | 0.655 ← | 0.611 ← | 0.388 ← |
 
-These are the book's numbers. In the book the terminal states have the values +1 and −1; here +1 and −1 are rewards for entering, and the terminal states have the value 0. The values of the other cells come out the same.
+In the 4th edition of the book (Figure 17.3) the values are 0.04 higher, e.g. 0.8516 instead of 0.812 in the cell (1, 3). The book counts −0.04 only for a move to a cell that does not end the episode, so the last move, into an exit, earns just +1 or −1. Here −0.04 is the cost of every move, the last one too. With γ = 1 every drive ends with exactly one move into an exit, so the difference is 0.04 in every cell. The values of all actions in a cell shift by the same amount, so the choice of action does not change. A second difference: in the book the terminal states have the values +1 and −1; here +1 and −1 are rewards for entering, and the terminal states have the value 0.
 
 The cells (3, 1) and (4, 1) are interesting. The agent drives left from them, the long way round. From the cell (4, 1) the move up leads straight into the cell −1, and from the cell (3, 1) into the cell next to it, from which a slide could push the agent into −1. Caution costs a few moves at −0.04 each, and a slide into the cell −1 much more.
 
@@ -310,7 +310,7 @@ Start with `action_value`, then write `value_iteration` and `extract_policy`.
 
 Open [experiments.ipynb](experiments.ipynb). Before each experiment write down your prediction, then check it:
 
-1. The 4 × 3 world: your values against the book's numbers, and the policies for three rewards per step.
+1. The 4 × 3 world: your values against the numbers in this lesson's table, and the policies for three rewards per step.
 2. The number of sweeps and the time depending on the slip and γ in the `strip` hall.
 3. The same policy as Q-learning: your value iteration in milliseconds against the package's Q-learning after 300 and after 2000 episodes, compared cell by cell.
 4. Planning with a wrong model of the slip.

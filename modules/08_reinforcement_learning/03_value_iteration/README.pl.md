@@ -127,7 +127,7 @@ Wartości po iteracji wartości (γ = 1, 37 przebiegów) i polityka:
 | *y* = 2 | 0,762 ↑ | ściana | 0,660 ↑ | −1 |
 | *y* = 1 | 0,705 ↑ | 0,655 ← | 0,611 ← | 0,388 ← |
 
-To te same liczby co w książce. Tam stany końcowe mają wartości +1 i −1, a tu +1 i −1 to nagrody za wjazd, a stany końcowe mają wartość 0. Wartości pozostałych pól wychodzą takie same.
+W 4. wydaniu książki (rys. 17.3) wartości są o 0,04 wyższe, np. 0,8516 zamiast 0,812 w polu (1, 3). Książka liczy −0,04 tylko za ruch na pole, które nie kończy epizodu, więc ostatni ruch, do wyjścia, daje samo +1 albo −1. U nas −0,04 kosztuje każdy ruch, także ten ostatni. Przy γ = 1 każdy przejazd kończy się dokładnie jednym wjazdem do wyjścia, więc różnica wynosi 0,04 w każdym polu. Wartości wszystkich akcji w danym polu przesuwają się o tyle samo, więc wybór akcji się nie zmienia. Druga różnica: w książce stany końcowe mają wartości +1 i −1, a tu +1 i −1 to nagrody za wjazd, a stany końcowe mają wartość 0.
 
 Ciekawe są pola (3, 1) i (4, 1). Agent jedzie z nich w lewo, naokoło. Z pola (4, 1) ruch w górę prowadzi prosto w pole −1, a z pola (3, 1) na pole obok niego, skąd poślizg mógłby agenta zepchnąć w −1. Ostrożność kosztuje kilka ruchów po −0,04, a poślizg w pole −1 znacznie więcej.
 
@@ -310,7 +310,7 @@ Zacznij od `action_value`, a potem napisz `value_iteration` i `extract_policy`.
 
 Otwórz [experiments.pl.ipynb](experiments.pl.ipynb). Przed każdym eksperymentem zapisz swoje przewidywanie, a potem je sprawdź:
 
-1. Świat 4 × 3: Twoje wartości a liczby z książki i polityki przy trzech nagrodach za krok.
+1. Świat 4 × 3: Twoje wartości a liczby z tabeli w tej lekcji i polityki przy trzech nagrodach za krok.
 2. Liczba przebiegów i czas w zależności od poślizgu i γ w hali `strip`.
 3. Ta sama polityka co z Q-learningu: Twoja iteracja wartości w milisekundach a Q-learning z pakietu po 300 i po 2000 epizodów, porównane pole po polu.
 4. Planowanie z błędnym modelem poślizgu.

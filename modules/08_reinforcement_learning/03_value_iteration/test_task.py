@@ -6,7 +6,7 @@ Run from the repository root:
 
 Part A answers are compared with the course's numbers: the action and the number of sweeps
 exactly, the numbers within ±0.002. Part B is compared with the course's planning on the
-slippery hall and with the book's numbers for the 4 × 3 world: one backup, the values,
+slippery hall and with the lesson's table for the 4 × 3 world: one backup, the values,
 the stop rule, terminal states at 0, and the expected cost of the extracted policy (any
 equally good policy passes). Updating the values in place is accepted too; the number
 of sweeps is compared only on halls without slip, where both ways give the same count.
@@ -265,11 +265,11 @@ def test_value_iteration_examples(impl):
                 )
     world = aima_world()
     values, _ = iterate(impl, world, 1.0, 1e-9, "value_iteration(the 4 × 3 world)")
-    for (x, y), book in (((1, 1), 0.705), ((3, 3), 0.918), ((1, 3), 0.812), ((4, 1), 0.388)):
-        if abs(values[aima_cell(x, y)] - book) > 0.001:
+    for (x, y), table in (((1, 1), 0.705), ((3, 3), 0.918), ((1, 3), 0.812), ((4, 1), 0.388)):
+        if abs(values[aima_cell(x, y)] - table) > 0.001:
             pytest.fail(
-                f"value_iteration(the 4 × 3 world) gave the cell ({x}, {y}) of the book the "
-                f"value {values[aima_cell(x, y)]:.3f}; the book has {book}",
+                f"value_iteration(the 4 × 3 world) gave the cell ({x}, {y}) the value "
+                f"{values[aima_cell(x, y)]:.3f}; the lesson's table has {table}",
                 pytrace=False,
             )
 
