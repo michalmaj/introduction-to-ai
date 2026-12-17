@@ -15,7 +15,7 @@ Po tej lekcji:
 
 ## Problem
 
-Minimaks z lekcji 3.1 zakłada, że skutek ruchu jest pewny: kto stawia krzyżyk w rogu, ten ma krzyżyk w rogu. W wielu grach tak nie jest. W tryktraku o ruchu decydują kości, w brydżu rozdanie kart, a robot w magazynie, który chwyta paczkę, czasem ją upuszcza. Gracz dalej wybiera ruch, ale to, co z niego wyniknie, zależy częściowo od losu.
+Minimax z lekcji 3.1 zakłada, że skutek ruchu jest pewny: kto stawia krzyżyk w rogu, ten ma krzyżyk w rogu. W wielu grach tak nie jest. W tryktraku o ruchu decydują kości, w brydżu rozdanie kart, a robot w magazynie, który chwyta paczkę, czasem ją upuszcza. Gracz dalej wybiera ruch, ale to, co z niego wyniknie, zależy częściowo od losu.
 
 W tej lekcji grą z losowością jest **kółko i krzyżyk z poślizgiem**. Gracz celuje w wybrane pole, ale z prawdopodobieństwem *p* jego znak ześlizguje się na inne wolne pole, wylosowane spośród pozostałych. Przy *p* = 0 to zwykłe kółko i krzyżyk: przy dobrej grze obu stron kończy się remisem, a każde z dziewięciu otwarć jest tak samo dobre. Ile jest warta ta gra przy *p* = 0,2 i od którego pola warto ją zacząć?
 
@@ -52,7 +52,7 @@ $$
 \end{cases}
 $$
 
-Pierwsze trzy przypadki to minimaks z lekcji 3.1. Czwarty jest nowy: węzeł losowy jest wart sumy wartości swoich wyników, każdej pomnożonej przez jej prawdopodobieństwo. Russell i Norvig nazywają tę wartość expectiminimax. W grach bez przeciwnika, w których zostają tylko węzły MAX i węzły losowe, mówi się o expectimaksie. W praktyce obu nazw używa się zamiennie, a tytuł lekcji używa krótszej.
+Pierwsze trzy przypadki to minimax z lekcji 3.1. Czwarty jest nowy: węzeł losowy jest wart sumy wartości swoich wyników, każdej pomnożonej przez jej prawdopodobieństwo. Russell i Norvig nazywają tę wartość expectiminimax. W grach bez przeciwnika, w których zostają tylko węzły MAX i węzły losowe, mówi się o expectimaksie. W praktyce obu nazw używa się zamiennie, a tytuł lekcji używa krótszej.
 
 ### Pseudokod
 
@@ -98,7 +98,7 @@ Ruch jest wciąż parą `(wiersz, kolumna)`, a wynik losowania to pole, na któr
 
 ### Koszt i tablica transpozycji
 
-Losowość mnoży drzewo. Po każdym ruchu gracza przychodzi węzeł losowy, w którym znak może spaść na każde wolne pole. Przy *k* wolnych polach gracz ma *k* ruchów, a każdy z nich daje do *k* wyników losowania. Drzewo ma więc rzędu (*k*!)² liści, a nie *k*! jak w zwykłej grze. Weźmy pozycję `.X. / .O. / .X.`, w której ruch ma O i wolnych jest sześć pól. Minimaks wywołuje w niej `result` 1 108 razy, a expectiminimax w grze z poślizgiem 934 962 razy. Od pustej planszy takie przeszukiwanie nie skończyłoby się w rozsądnym czasie.
+Losowość mnoży drzewo. Po każdym ruchu gracza przychodzi węzeł losowy, w którym znak może spaść na każde wolne pole. Przy *k* wolnych polach gracz ma *k* ruchów, a każdy z nich daje do *k* wyników losowania. Drzewo ma więc rzędu (*k*!)² liści, a nie *k*! jak w zwykłej grze. Weźmy pozycję `.X. / .O. / .X.`, w której ruch ma O i wolnych jest sześć pól. Minimax wywołuje w niej `result` 1 108 razy, a expectiminimax w grze z poślizgiem 934 962 razy. Od pustej planszy takie przeszukiwanie nie skończyłoby się w rozsądnym czasie.
 
 Pomaga to samo co w lekcji 3.1: **pozycje się powtarzają**. Tę samą planszę daje wiele kolejności ruchów, a w tej grze także różne wyniki losowania. Tablica transpozycji, czyli słownik z wartościami pozycji już policzonych, sprawia, że każdą pozycję liczy się tylko raz. Z nią ta sama pozycja kosztuje 1 798 wywołań `result`. Cała gra od pustej planszy ma 21 645 różnych stanów, decyzyjnych i losowych, a przeszukiwanie z tablicą wywołuje `result` 81 918 razy i kończy się w ułamku sekundy.
 
@@ -106,7 +106,7 @@ Tablica musi powstawać od nowa przy każdym wywołaniu przeszukiwania. Zapisane
 
 ### Skala wartości ma znaczenie
 
-Minimaks porównuje wartości tylko ze sobą: sprawdza, która jest większa. Jeśli zmienimy wartości liści tak, że ich kolejność zostanie ta sama, na przykład wyciągniemy pierwiastek z każdej dodatniej wartości, minimaks wybierze te same ruchy.
+Minimax porównuje wartości tylko ze sobą: sprawdza, która jest większa. Jeśli zmienimy wartości liści tak, że ich kolejność zostanie ta sama, na przykład wyciągniemy pierwiastek z każdej dodatniej wartości, minimax wybierze te same ruchy.
 
 Expectimax liczy średnie, a w średniej liczą się też odległości między wartościami. Weźmy dwa węzły losowe P i Q, każdy z dwoma wynikami o prawdopodobieństwie 1/2:
 
@@ -123,7 +123,7 @@ To ważna uwaga do lekcji 3.3. W grze z losowością funkcja oceny nie może tyl
 
 Węzłem losowym może być również przeciwnik, który gra losowo. `AgainstRandom(TIC_TAC_TOE, "X")` z `introai.games` to zwykłe kółko i krzyżyk widziane oczami kółka, które wie, że X wybiera ruchy na ślepo, każdy z tym samym prawdopodobieństwem. Ruchy X stają się wtedy wynikami losowania.
 
-Minimaks gra z każdym tak, jakby miał przed sobą najlepszego możliwego przeciwnika. Z losowym X nigdy nie przegrywa, ale wygrywa rzadziej, niż mógłby. Expectimax zakłada losowego przeciwnika i chętnie gra ruchy, które dają dużą szansę wygranej, choć dobry przeciwnik by je ukarał. W 1000 partiach kółkiem z losowym X (ziarna 0–999) expectimax wygrał 937 razy, zremisował 57 i przegrał 6, a minimaks wygrał 822 razy i zremisował 178. Ten zysk jest wart tyle, ile założenie o przeciwniku. Z kimś, kto gra dobrze, ryzykowne ruchy expectimaksu mogą przegrywać.
+Minimax gra z każdym tak, jakby miał przed sobą najlepszego możliwego przeciwnika. Z losowym X nigdy nie przegrywa, ale wygrywa rzadziej, niż mógłby. Expectimax zakłada losowego przeciwnika i chętnie gra ruchy, które dają dużą szansę wygranej, choć dobry przeciwnik by je ukarał. W 1000 partiach kółkiem z losowym X (ziarna 0–999) expectimax wygrał 937 razy, zremisował 57 i przegrał 6, a minimax wygrał 822 razy i zremisował 178. Ten zysk jest wart tyle, ile założenie o przeciwniku. Z kimś, kto gra dobrze, ryzykowne ruchy expectimaksu mogą przegrywać.
 
 ### Ograniczenia
 
@@ -245,7 +245,7 @@ Następnie podnieś każdy liść do kwadratu (2 zamienia się w 4, 8 w 64 i tak
 | Optymalność | wybiera ruch o największej wartości oczekiwanej, o ile model losu jest prawdziwy |
 | Przycinanie | w ogólnym przypadku żadne |
 
-Kółko i krzyżyk z poślizgiem przy *p* = 0,2 jest warte dla X 0,3347: losowość daje przewagę temu, kto zaczyna. Najlepszym otwarciem jest środek (0,3347), róg jest wart 0,1654, a pole przy krawędzi 0,0974. W zwykłym kółku i krzyżyku minimaks nie odróżnia tych otwarć, bo wszystkie są warte 0. W notebooku sprawdzisz, jak te wartości zmieniają się wraz z *p*.
+Kółko i krzyżyk z poślizgiem przy *p* = 0,2 jest warte dla X 0,3347: losowość daje przewagę temu, kto zaczyna. Najlepszym otwarciem jest środek (0,3347), róg jest wart 0,1654, a pole przy krawędzi 0,0974. W zwykłym kółku i krzyżyku minimax nie odróżnia tych otwarć, bo wszystkie są warte 0. W notebooku sprawdzisz, jak te wartości zmieniają się wraz z *p*.
 
 ## Częste błędy
 
@@ -307,13 +307,13 @@ Otwórz [experiments.pl.ipynb](experiments.pl.ipynb). Przed każdym eksperymente
 
 1. Jak wartości otwarć w środku, w rogu i przy krawędzi zmieniają się wraz z *p* od 0 do 1?
 2. W ilu pozycjach poślizg zmienia najlepszy ruch przy *p* = 0,1, 0,2 i 0,3?
-3. Kółko z losowym X: ile partii na 1000 wygrywa, remisuje i przegrywa expectimax, a ile minimaks?
+3. Kółko z losowym X: ile partii na 1000 wygrywa, remisuje i przegrywa expectimax, a ile minimax?
 
 ## Pytania kontrolne
 
-1. W zwykłym kółku i krzyżyku minimaks uważa wszystkie dziewięć otwarć za równie dobre. Dlaczego expectimax przy *p* = 0,2 wybiera środek?
+1. W zwykłym kółku i krzyżyku minimax uważa wszystkie dziewięć otwarć za równie dobre. Dlaczego expectimax przy *p* = 0,2 wybiera środek?
 2. Porównaj ruchy expectimaksu w drzewie 2 z części A przed podniesieniem liści do kwadratu i po nim. Co stałoby się z ruchem minimaksu? Wyjaśnij różnicę.
-3. Grając kółkiem z losowym X, expectimax wygrał 937 partii z 1000 i przegrał 6, a minimaks wygrał 822 i nie przegrał żadnej. Dlaczego expectimax wygrywa częściej, a mimo to czasem przegrywa?
+3. Grając kółkiem z losowym X, expectimax wygrał 937 partii z 1000 i przegrał 6, a minimax wygrał 822 i nie przegrał żadnej. Dlaczego expectimax wygrywa częściej, a mimo to czasem przegrywa?
 4. Dlaczego tablica transpozycji pozwala policzyć całą grę z poślizgiem i dlaczego musi powstawać od nowa przy każdym wywołaniu?
 5. Załóżmy, że znak może się ześlizgnąć tylko na pole sąsiednie. Co trzeba zmienić w grze, a co w Twoim `expectiminimax_search`?
 
@@ -343,7 +343,7 @@ Dodaj słownik `solved = {}` wewnątrz `expectiminimax_search`, przed funkcją p
 ## Co zapamiętać
 
 - Węzeł losowy jest wart sumy wartości wyników ważonych ich prawdopodobieństwami. Los nie jest przeciwnikiem.
-- Expectiminimax to minimaks z jednym przypadkiem więcej. O tym, kto ma ruch, zawsze rozstrzyga `to_move`.
+- Expectiminimax to minimax z jednym przypadkiem więcej. O tym, kto ma ruch, zawsze rozstrzyga `to_move`.
 - Losowość mnoży drzewo, a tablica transpozycji, tworzona od nowa w każdym wywołaniu, sprowadza koszt do liczby różnych pozycji.
 - W expectimaksie liczy się skala wartości, nie tylko ich kolejność. Funkcja oceny musi być proporcjonalna do wartości oczekiwanej.
 - O ruchach decyduje model losu, także model przeciwnika. Dobry model daje zysk, zły naraża na straty.

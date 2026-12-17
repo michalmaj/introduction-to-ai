@@ -45,7 +45,7 @@ Wagi nie muszą być dobierane ręcznie. Dla przykładów (**x**, *y*) z *y* ró
 
 $$w_i \leftarrow w_i + \eta \, (y - \text{wyjście}) \, x_i, \qquad b \leftarrow b + \eta \, (y - \text{wyjście}).$$
 
-*η* to **współczynnik uczenia** (krok). Gdy perceptron odpowiedział 0 zamiast 1, różnica *y* − wyjście wynosi +1 i wagi przesuwają się w stronę **x**, więc suma dla tego przykładu rośnie. Gdy odpowiedział 1 zamiast 0, przesuwają się w przeciwną stronę. Gdy odpowiedź jest dobra, nic się nie zmienia. Jedno przejście przez wszystkie przykłady to **epoka**.
+*η* to **krok uczenia** (*learning rate*), nazywany też współczynnikiem uczenia. Gdy perceptron odpowiedział 0 zamiast 1, różnica *y* − wyjście wynosi +1 i wagi przesuwają się w stronę **x**, więc suma dla tego przykładu rośnie. Gdy odpowiedział 1 zamiast 0, przesuwają się w przeciwną stronę. Gdy odpowiedź jest dobra, nic się nie zmienia. Jedno przejście przez wszystkie przykłady to **epoka**.
 
 ### Pseudokod
 
@@ -123,7 +123,7 @@ Sieć 4–4–5 (cztery pomiary, cztery neurony ukryte, po jednym wyjściu na ka
 Cztery roboty ze standaryzowaną temperaturą *x*<sub>1</sub> i prędkością *x*<sub>2</sub>. Wyjście 1 oznacza przeciążenie: gorący i wolny silnik.
 
 <!-- generated:perceptron-trace example=perceptron_worked lang=pl -->
-Przykłady w kolejności czytania, (x₁, x₂) → y: (−2, −1) → 0, (1, −2) → 1, (0, −1) → 0, (1, 0) → 1. Współczynnik uczenia 1. Start: w = (0, 0), b = 0.
+Przykłady w kolejności czytania, (x₁, x₂) → y: (−2, −1) → 0, (1, −2) → 1, (0, −1) → 0, (1, 0) → 1. Krok uczenia 1. Start: w = (0, 0), b = 0.
 
 | Epoka | x | y | w · x + b | Wyjście | Poprawka | w po kroku | b po kroku |
 |---|---|---|---|---|---|---|---|
@@ -149,10 +149,10 @@ W pierwszej epoce perceptron myli się dwa razy, a poprawki przesuwają granicę
 
 1. Dobierz wagi trzech bramek dla wejść 0 i 1, jako krotki (*w*<sub>1</sub>, *w*<sub>2</sub>, *b*): `AND_WEIGHTS` (1 tylko dla (1, 1)), `OR_WEIGHTS` (0 tylko dla (0, 0)) i `NAND_WEIGHTS` (0 tylko dla (1, 1)).
 2. Zbuduj `XOR_NETWORK`: sieć z jedną warstwą ukrytą, która z funkcją skoku oblicza XOR.
-3. Prześledź regułę perceptronu, ze współczynnikiem uczenia 1, na czterech innych robotach:
+3. Prześledź regułę perceptronu, z krokiem uczenia 1, na czterech innych robotach:
 
 <!-- generated:perceptron-trace example=perceptron_exercise lang=pl show=inputs -->
-Przykłady w kolejności czytania, (x₁, x₂) → y: (1, 1) → 0, (1, −1) → 1, (1, −2) → 1, (0, −1) → 0. Współczynnik uczenia 1. Start: w = (0, 0), b = 0.
+Przykłady w kolejności czytania, (x₁, x₂) → y: (1, 1) → 0, (1, −1) → 1, (1, −2) → 1, (0, −1) → 0. Krok uczenia 1. Start: w = (0, 0), b = 0.
 <!-- /generated -->
 
 Wpisz w `task.py` wagi i wyraz wolny po pierwszej epoce (`AFTER_EPOCH_1`) i na końcu uczenia (`FINAL`), jako krotki (*w*<sub>1</sub>, *w*<sub>2</sub>, *b*), oraz liczbę epok (`EPOCHS`), wliczając ostatnią, tę bez pomyłek.
@@ -198,7 +198,7 @@ Zaimplementuj w `task.py` trzy funkcje według rozdziałów o neuronie, regule p
 Testy sprawdzają:
 
 - `perceptron_output` na przykładach, w tym sumę równą dokładnie 0 i trzy wejścia;
-- `train_perceptron` na przykładzie rozwiązanym, na bramkach AND, OR i NAND, ze współczynnikiem uczenia 0,5 i 0,25 oraz po jednej epoce, w porównaniu z wersją wzorcową;
+- `train_perceptron` na przykładzie rozwiązanym, na bramkach AND, OR i NAND, z krokiem uczenia 0,5 i 0,25 oraz po jednej epoce, w porównaniu z wersją wzorcową;
 - że `train_perceptron` na XOR kończy po zadanej liczbie epok (1, 2 i 10);
 - `forward` na sieci pasma, na sieci z trzema warstwami, z funkcją skoku, sigmoidą i bez spłaszczania, a także na sieci 4–4–5 nauczonej przez pakiet na 300 robotach z dziennika;
 - że `forward` zgłasza błąd przy złych rozmiarach, gdy wag jest za dużo i gdy jest ich za mało;

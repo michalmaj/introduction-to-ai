@@ -42,7 +42,7 @@ Lekcje modułu 9 same przedstawiają swój świat, a do wcześniejszych modułó
 
 ## Czego ten moduł nie obejmuje
 
-Ten moduł nie uruchamia ani nie dostraja prawdziwych dużych modeli językowych i nie buduje neuronowych modeli języka w kodzie. Wszystko, co liczysz, liczysz modelem n-gramowym i własnym tokenizerem, które da się w pełni sprawdzić, a duże modele opisujemy słownie, ze źródłami. Więcej o modelach języka znajdziesz np. w D. Jurafsky, J. H. Martin, *Speech and Language Processing*, 3rd ed. draft (rozdział o n-gramach i kolejne rozdziały o sieciach neuronowych i Transformerach), oraz w S. Russell, P. Norvig, *Artificial Intelligence: A Modern Approach*, 4th ed., Pearson, 2020, rozdz. 23 i 24.
+Ten moduł nie uruchamia ani nie dostraja prawdziwych dużych modeli językowych i nie buduje neuronowych modeli językowych w kodzie. Wszystko, co liczysz, liczysz modelem n-gramowym i własnym tokenizerem, które da się w pełni sprawdzić, a duże modele opisujemy słownie, ze źródłami. Więcej o modelach językowych znajdziesz np. w D. Jurafsky, J. H. Martin, *Speech and Language Processing*, 3rd ed. draft (rozdział o n-gramach i kolejne rozdziały o sieciach neuronowych i Transformerach), oraz w S. Russell, P. Norvig, *Artificial Intelligence: A Modern Approach*, 4th ed., Pearson, 2020, rozdz. 23 i 24.
 
 ## Na koniec kursu
 

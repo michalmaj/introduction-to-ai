@@ -117,7 +117,7 @@ _TEXT = {
         "split": "Podział {j}",
         "mean": "Średnia",
         "best": "Najwyższa średnia: *k* = {k}, ({terms}) / {n} {value}.",
-        "examples": "Przykłady w kolejności czytania, (x₁, x₂) → y: {examples}. Współczynnik "
+        "examples": "Przykłady w kolejności czytania, (x₁, x₂) → y: {examples}. Krok "
         "uczenia {rate}. Start: w = {w}, b = 0.",
         "trace_header": [
             "Epoka",

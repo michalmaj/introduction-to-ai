@@ -28,7 +28,7 @@ Bramki i sieć XOR to jedna z wielu dobrych odpowiedzi. Testy sprawdzają, co wa
 - **XOR**: XOR jest prawdziwy, gdy przynajmniej jedno wejście to 1 (OR), ale nie oba (NAND). Neurony ukryte liczą OR i NAND, a neuron wyjściowy łączy je bramką AND. Dla (1, 1) OR daje 1, NAND 0, więc AND daje 0. Dla (0, 1) oba neurony ukryte dają 1, więc wyjście to 1.
 
 <!-- generated:perceptron-trace example=perceptron_exercise lang=pl -->
-Przykłady w kolejności czytania, (x₁, x₂) → y: (1, 1) → 0, (1, −1) → 1, (1, −2) → 1, (0, −1) → 0. Współczynnik uczenia 1. Start: w = (0, 0), b = 0.
+Przykłady w kolejności czytania, (x₁, x₂) → y: (1, 1) → 0, (1, −1) → 1, (1, −2) → 1, (0, −1) → 0. Krok uczenia 1. Start: w = (0, 0), b = 0.
 
 | Epoka | x | y | w · x + b | Wyjście | Poprawka | w po kroku | b po kroku |
 |---|---|---|---|---|---|---|---|
