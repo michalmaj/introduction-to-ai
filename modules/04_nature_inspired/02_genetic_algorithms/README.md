@@ -32,7 +32,7 @@ Local search goes from one solution to a neighbouring one. A genetic algorithm c
 
 ### Population, encoding and fitness
 
-An **individual** is one solution. Its representation, on which the operators work, is the **genotype**, and the solution it describes is the **phenotype**. Here the genotype is a list of stop numbers, for example [3, 1, 4, 2], and the phenotype is the robot's drive: dock, cell 3, cell 1, cell 4, cell 2, dock. Such a genotype is a **permutation**: every stop appears exactly once. The choice of encoding decides which operators make sense. It is the same axis of representation that runs through the whole course.
+An **individual** is one solution. Its representation, on which the operators work, is the **genotype**, and the solution it describes is the **phenotype**. Here the genotype is a list of stop numbers, for example [3, 1, 4, 2], and the phenotype is the robot's drive: dock, cell 3, cell 1, cell 4, cell 2, dock. Such a genotype is a **permutation**: every stop appears exactly once. The choice of encoding decides which operators make sense. This holds throughout the course: the representation decides what an algorithm can do with it.
 
 The **fitness function** says how good an individual is. Genetic algorithms traditionally maximise it, and we minimise the tour length *L*. Where we need a positive number that grows with quality, we take the fitness 1/*L*. Where a comparison is enough, we simply compare lengths: the shorter tour is better.
 
@@ -98,7 +98,7 @@ This is again the trade-off between exploration and exploitation. Strong selecti
 - **No guarantee.** Like local search, a genetic algorithm does not know whether it has found the optimum.
 - **Many parameters.** Population size, number of generations, mutation rate, tournament size: each affects the result, and good values depend on the problem.
 - **Operators depend on the encoding.** Permutations need special operators such as OX. Bad operators make invalid solutions or destroy what the parents had that was good.
-- **On tours a GA alone is weak.** Crossover and random mutation rarely hit an improvement, and every child costs one tour evaluation. In experiment 4, with the same budget of 20,000 evaluations, annealing finds tours of length 200–204, and the genetic algorithm 342–398. In practice a GA is combined with local search: a **memetic algorithm**, which you try in the last cell of the notebook.
+- **On tours a GA alone is weak.** Crossover and random mutation rarely hit an improvement, and every child costs one tour evaluation. In experiment 4, on the order with 40 cells and with the same budget of 20,000 evaluations, annealing finds tours of length 200–204, and the genetic algorithm 342–398. In practice a GA is combined with local search: a **memetic algorithm**, which you try in the last cell of the notebook.
 
 ## Trace it by hand
 
@@ -195,10 +195,17 @@ Fill in the constants `CROSSOVER_CHILDREN`, `TOURNAMENT_WINNERS` and `ROULETTE` 
 Implement three functions in `task.py`:
 
 - `order_crossover(p1, p2, i, j)`: a child by OX; the parents do not change;
-- `tournament(population, lengths, contestants)`: the tour of the contestant with the shortest tour, on a tie the first one in `contestants`;
+- `tournament(population, lengths, contestants)`: the shortest of the contestants' tours, and on a tie the tour of the one that comes first in `contestants`;
 - `genetic_algorithm(problem, population_size, generations, rng, mutation_rate, tournament_size)`: the algorithm as in the pseudocode, returning the pair (best tour of the last population, history).
 
-Make the initial population with `problem.random_tour(rng)`, and measure tours only with `problem.tour_length(tour)`. Make every random choice with `rng`: `rng.sample(range(population_size), tournament_size)` draws the contestants, `sorted(rng.sample(range(n), 2))` the cut points, and `rng.random()` decides on mutation. For mutation use the ready function `reverse_segment`.
+Make the initial population with `problem.random_tour(rng)`, and measure tours only with `problem.tour_length(tour)`. After making a new population, measure every tour in it, the elite too: one generation costs as many tour evaluations as there are individuals, as in the table of properties. Make every random choice with `rng`, for each child in this order:
+
+1. `rng.sample(range(population_size), tournament_size)`: the contestants of the first tournament, then the same for the second;
+2. `sorted(rng.sample(range(n), 2))`, where *n* = `problem.n`: the cut points, two different ones, so *i* < *j*;
+3. `rng.random()`: the decision on mutation;
+4. if the mutation happens, a second `sorted(rng.sample(range(n), 2))`: the segment, which the ready function `reverse_segment` reverses.
+
+The tests do not check the order of the draws, but with this order the numbers in the notebook agree with the numbers in this lesson.
 
 The tests check crossover and the tournament exactly. They check the whole algorithm with fixed seeds: the best length must not grow from one generation to the next, and on the 12-stop order (population 60, 150 generations, mutation 0.5) the tour must be no longer than 130, 5% above the optimum of 124, in at least 8 of 10 seeds.
 

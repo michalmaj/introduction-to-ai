@@ -32,7 +32,7 @@ Przeszukiwanie lokalne idzie od jednego rozwiązania do sąsiedniego. Algorytm g
 
 ### Populacja, kodowanie i przystosowanie
 
-**Osobnik** to jedno rozwiązanie. Jego zapis, na którym działają operatory, to **genotyp**, a rozwiązanie, które ten zapis opisuje, to **fenotyp**. U nas genotyp to lista numerów przystanków, na przykład [3, 1, 4, 2], a fenotyp to przejazd robota: dok, pole 3, pole 1, pole 4, pole 2, dok. Taki genotyp to **permutacja**: każdy przystanek występuje dokładnie raz. Wybór kodowania decyduje o tym, jakie operatory mają sens. To ta sama oś reprezentacji co w całym kursie.
+**Osobnik** to jedno rozwiązanie. Jego zapis, na którym działają operatory, to **genotyp**, a rozwiązanie, które ten zapis opisuje, to **fenotyp**. U nas genotyp to lista numerów przystanków, na przykład [3, 1, 4, 2], a fenotyp to przejazd robota: dok, pole 3, pole 1, pole 4, pole 2, dok. Taki genotyp to **permutacja**: każdy przystanek występuje dokładnie raz. Wybór kodowania decyduje o tym, jakie operatory mają sens. Tak jest w całym kursie: od reprezentacji zależy, co algorytm może z nią zrobić.
 
 **Funkcja przystosowania** (*fitness*) mówi, jak dobry jest osobnik. Algorytmy genetyczne tradycyjnie ją maksymalizują, a my minimalizujemy długość trasy *L*. Tam, gdzie potrzebna jest liczba dodatnia, która rośnie z jakością, bierzemy przystosowanie 1/*L*. Tam, gdzie wystarczy porównanie, po prostu porównujemy długości: krótsza trasa jest lepsza.
 
@@ -98,7 +98,7 @@ To znów kompromis między eksploracją a eksploatacją. Silna selekcja i elityz
 - **Brak gwarancji.** Jak przeszukiwanie lokalne, algorytm genetyczny nie wie, czy znalazł optimum.
 - **Wiele parametrów.** Wielkość populacji, liczba pokoleń, prawdopodobieństwo mutacji, wielkość turnieju: każdy wpływa na wynik, a dobre wartości zależą od problemu.
 - **Operatory zależą od kodowania.** Dla permutacji potrzebne są specjalne operatory, takie jak OX. Złe operatory tworzą niepoprawne rozwiązania albo niszczą to, co rodzice mieli dobrego.
-- **Na trasach sam GA jest słaby.** Krzyżowanie i losowa mutacja rzadko trafiają w poprawę, a każde dziecko kosztuje jedną ocenę trasy. W eksperymencie 4 przy tym samym budżecie 20 000 ocen wyżarzanie znajduje trasy o długości 200–204, a algorytm genetyczny 342–398. W praktyce łączy się GA z przeszukiwaniem lokalnym: to **algorytm memetyczny**, który sprawdzisz w ostatniej komórce notebooka.
+- **Na trasach sam GA jest słaby.** Krzyżowanie i losowa mutacja rzadko trafiają w poprawę, a każde dziecko kosztuje jedną ocenę trasy. W eksperymencie 4, na zamówieniu z 40 polami i przy tym samym budżecie 20 000 ocen, wyżarzanie znajduje trasy o długości 200–204, a algorytm genetyczny 342–398. W praktyce łączy się GA z przeszukiwaniem lokalnym: to **algorytm memetyczny**, który sprawdzisz w ostatniej komórce notebooka.
 
 ## Prześledź ręcznie
 
@@ -195,10 +195,17 @@ Wypełnij w `task.py` stałe `CROSSOVER_CHILDREN`, `TOURNAMENT_WINNERS` i `ROULE
 Zaimplementuj w `task.py` trzy funkcje:
 
 - `order_crossover(p1, p2, i, j)`: dziecko według OX; rodzice się nie zmieniają;
-- `tournament(population, lengths, contestants)`: trasa zawodnika z najkrótszą trasą, przy remisie pierwszego z listy `contestants`;
+- `tournament(population, lengths, contestants)`: najkrótsza z tras zawodników, a przy remisie trasa tego, który jest pierwszy na liście `contestants`;
 - `genetic_algorithm(problem, population_size, generations, rng, mutation_rate, tournament_size)`: algorytm według pseudokodu, zwraca parę (najlepsza trasa ostatniej populacji, historia).
 
-Populację początkową twórz przez `problem.random_tour(rng)`, a trasy mierz wyłącznie przez `problem.tour_length(tour)`. Każdy losowy wybór rób przez `rng`: `rng.sample(range(population_size), tournament_size)` losuje zawodników, `sorted(rng.sample(range(n), 2))` punkty cięcia, a `rng.random()` decyduje o mutacji. Do mutacji użyj gotowej funkcji `reverse_segment`.
+Populację początkową twórz przez `problem.random_tour(rng)`, a trasy mierz wyłącznie przez `problem.tour_length(tour)`. Po utworzeniu nowej populacji zmierz każdą jej trasę, także elitę: jedno pokolenie to tyle ocen tras, ile osobników, jak w tabeli własności. Każdy losowy wybór rób przez `rng`, dla każdego dziecka w tej kolejności:
+
+1. `rng.sample(range(population_size), tournament_size)`: zawodnicy pierwszego turnieju, potem tak samo drugiego;
+2. `sorted(rng.sample(range(n), 2))`, gdzie *n* = `problem.n`: punkty cięcia, dwa różne, więc *i* < *j*;
+3. `rng.random()`: decyzja o mutacji;
+4. jeśli mutacja zachodzi, drugie `sorted(rng.sample(range(n), 2))`: odcinek, który odwraca gotowa funkcja `reverse_segment`.
+
+Testy nie sprawdzają kolejności losowań, ale przy tej kolejności liczby w notebooku zgadzają się z liczbami w tej lekcji.
 
 Testy sprawdzają krzyżowanie i turniej dokładnie. Cały algorytm sprawdzają na stałych ziarnach: najlepsza długość nie może rosnąć z pokolenia na pokolenie, a na zamówieniu z 12 polami (populacja 60, 150 pokoleń, mutacja 0,5) trasa ma być nie dłuższa niż 130, czyli 5% powyżej optimum 124, w co najmniej 8 ziarnach na 10.
 
@@ -234,7 +241,7 @@ Otwórz [experiments.pl.ipynb](experiments.pl.ipynb). Przed każdym eksperymente
 1. Jaka część dzieci z krzyżowania jednopunktowego nie jest trasą?
 2. Jak wielkość populacji i prawdopodobieństwo mutacji wpływają na wynik przy stałym budżecie?
 3. Jak zmienia się różnorodność populacji przy rzadkiej i częstej mutacji?
-4. Jak algorytm genetyczny wypada przy wyżarzaniu przy tym samym budżecie?
+4. Jak algorytm genetyczny wypada w porównaniu z wyżarzaniem przy tym samym budżecie?
 5. Twoja kolej: co daje połączenie algorytmu genetycznego z przeszukiwaniem lokalnym?
 
 ## Pytania kontrolne
@@ -272,7 +279,7 @@ Sprawdź, czy elita trafia do nowej populacji przed pozostałymi dziećmi i czy 
 
 - Algorytm genetyczny utrzymuje populację rozwiązań: selekcja wybiera rodziców, krzyżowanie łączy ich cechy, mutacja dodaje nowe, a elityzm chroni najlepsze.
 - Kodowanie decyduje o operatorach. Dla tras jako permutacji potrzebne jest krzyżowanie, które zachowuje permutację, na przykład OX.
-- Różnorodność populacji jest zasobem. Za silna selekcja i za rzadka mutacja prowadzą do przedwczesnej zbieżności.
+- Różnorodność populacji jest zasobem. Zbyt silna selekcja i zbyt rzadka mutacja prowadzą do przedwczesnej zbieżności.
 - „Inspirowany naturą” nie znaczy „lepszy”. Na trasach sam algorytm genetyczny przegrywa z wyżarzaniem przy tym samym budżecie, a dobrze działa dopiero połączony z przeszukiwaniem lokalnym.
 - Metody losowe porównuje się na tym samym problemie, przy tym samym budżecie i na wielu ziarnach.
 
