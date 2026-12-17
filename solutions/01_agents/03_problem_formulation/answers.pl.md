@@ -76,4 +76,4 @@ BFS na wzorcowym sformułowaniu. Mapa `aisles` ma 155 wolnych pól. Paczki dokł
 
 Twoje sformułowanie może dać nieco inne liczby rozwinięć, jeśli zwraca akcje w innej kolejności (na przykład `PICK` na początku listy), ale długość planu będzie taka sama.
 
-Od trzech paczek liczba rozwinięć mniej więcej podwaja się z każdą kolejną, tak jak liczba stanów. Długość planu rośnie przy tym powoli. Plan jest krótki, ale jego znalezienie robi się bardzo drogie. Przy 20 paczkach przestrzeń ma ponad 162 miliony stanów. Moduł 2 pokazuje mądrzejsze przeszukiwanie (heurystyki, A*), a moduł 4 metody przybliżone.
+Od trzech paczek liczba rozwinięć mniej więcej podwaja się z każdą kolejną, tak jak liczba stanów. Skok przy trzeciej paczce jest większy, bo plan wydłuża się z 19 do 42 ruchów: trzecia paczka leży daleko, więc BFS musi przejrzeć stany do dużo większej głębokości, zanim znajdzie cel. Długość planu rośnie przy tym powoli. Plan jest krótki, ale jego znalezienie robi się bardzo drogie. Przy 20 paczkach przestrzeń ma ponad 162 miliony stanów. Moduł 2 pokazuje mądrzejsze przeszukiwanie (heurystyki, A*), a moduł 4 metody przybliżone.

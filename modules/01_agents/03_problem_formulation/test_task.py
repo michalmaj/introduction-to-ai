@@ -34,6 +34,13 @@ def guarded(impl, call, *args):
             return call(*args)
     except StepBudgetExceeded:
         failure = "your problem ran for too long — is there a loop that never ends?"
+    except AttributeError as error:
+        if "frozenset" not in str(error):
+            raise
+        failure = (
+            f"your code raised AttributeError ({error}). The parcels in a state are a "
+            "frozenset, which cannot be changed in place: build a new one (parcels - {cell})"
+        )
     if failure:
         pytest.fail(failure, pytrace=False)
 
@@ -95,9 +102,16 @@ def test_actions_never_leave_the_map(impl):
     borderless = WarehouseMap.from_text("RP.\n...\n..D")  # the edges are free floor
     problem = make(impl, borderless)
     actions = guarded(impl, problem.actions, ((0, 0), frozenset({(0, 1)})))
+    if "PICK" in actions:
+        pytest.fail(
+            "in state ((0, 0), [(0, 1)]) actions lists PICK, but no parcel lies on the robot's "
+            "cell: add PICK only when the robot's cell is among the parcels",
+            pytrace=False,
+        )
     assert set(actions) == {"E", "S"}, (
-        "on a map without border walls, moves off the map are not possible — use "
-        "warehouse.is_free, which also checks the edges"
+        f"in state ((0, 0), [(0, 1)]) actions returned {sorted(actions)}. On a map without "
+        "border walls, moves off the map are not possible — use warehouse.is_free, which also "
+        "checks the edges"
     )
 
 

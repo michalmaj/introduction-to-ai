@@ -151,3 +151,23 @@ def test_8_1_a_wrong_mean_is_blamed_on_update_estimate(run_lesson):
     assert "1 failed" in output
     assert "the estimate is their mean" in output
     assert "Check that run_bandit updates" not in output
+
+
+FORMULATION = "01_agents/03_problem_formulation"
+
+
+def test_1_3_pick_always_listed_is_blamed_on_pick(run_lesson):
+    pick_if_parcel = '        if cell in parcels:\n            moves.append("PICK")\n'
+    source = solution(FORMULATION, pick_if_parcel, '        moves.append("PICK")\n')
+    output = run_lesson(FORMULATION, source, "test_actions_never_leave_the_map")
+    assert "1 failed" in output
+    assert "no parcel lies on the robot's cell" in output
+    assert "moves off the map" not in output
+
+
+def test_1_3_discard_on_a_frozenset_gets_a_hint(run_lesson):
+    discard = "            parcels.discard(cell)\n            return (cell, parcels)  #"
+    source = solution(FORMULATION, "            return (cell, parcels - {cell})", discard)
+    output = run_lesson(FORMULATION, source, "test_result_pick_removes_parcel")
+    assert "1 failed" in output
+    assert "cannot be changed in place" in output

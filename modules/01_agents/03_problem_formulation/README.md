@@ -30,7 +30,7 @@ But before a computer can find such a plan, the task has to be **formulated**: w
 | utility-based | a model of the world and a **utility function**: it chooses the best expected outcome, not just "any goal" | module 6 |
 | learning | any of the above that also improves from experience | modules 7 and 8 |
 
-A goal-based agent needs two things a reflex agent lacks: a model, meaning knowledge of what happens after each action, and a description of the goal. With them it can predict the effects of actions "in its head" and search for a plan.
+A goal-based agent needs two things a reflex agent lacks: a model, meaning knowledge of what happens after each action, and a description of the goal. With them it can predict the effects of actions "in its head" and search for a plan. The word "model" means something else here than in the row of the model-based agent: there it is the internal state, what the agent knows about the world now; here it is the transition model, knowledge of what changes after an action. A model-based agent remembers the state of the world, but it still chooses an action by a rule and does not predict the effects of a whole sequence of actions.
 
 ## Formulating a problem
 
@@ -85,7 +85,7 @@ A small map: a corridor with one parcel.
 ```
 
 - **Free cells:** `(1, 1)`, `(1, 2)`, `(1, 3)`, `(1, 4)`, so 4 cells.
-- **Sets of parcels:** the parcel is either still there or collected, so there are 2 possible sets: `{(1, 2)}` and `{}`.
+- **Sets of parcels:** the parcel is either still there or collected, so there are 2 possible sets: {(1, 2)} and the empty set ∅.
 - **Number of states:** 4 · 2 = **8**.
 - **Initial state:** `((1, 1), frozenset({(1, 2)}))`.
 - **Actions at the start:** `["E"]`, because N, S and W lead into walls, and there is no parcel on the start cell.
@@ -142,7 +142,7 @@ Implement the class `ParcelPickupProblem(warehouse)`:
 uv run pytest modules/01_agents/03_problem_formulation
 ```
 
-One of the tests runs the reference BFS on your formulation and compares the plan's length with the optimal one.
+One of the tests runs the reference BFS on your formulation and compares the plan's length with the optimal one. BFS, breadth-first search, is a ready algorithm from lesson 2.2: it checks states starting from those nearest to the start. An expansion is taking one state from the queue and generating its successors, so the number of expansions measures the algorithm's work.
 
 ### Acceptance criteria
 
