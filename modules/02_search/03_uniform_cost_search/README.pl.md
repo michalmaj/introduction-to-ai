@@ -211,7 +211,9 @@ Oznaczenia: *b* to współczynnik rozgałęzienia, *C*\* to koszt optymalnego ro
 
 **Skąd wykładnik 1 + ⌊*C*\*/*ε*⌋?** Optymalna ścieżka ma koszt *C*\*, a każdy krok kosztuje co najmniej *ε*, więc UCS może zejść na głębokość około *C*\*/*ε*. Gdy wszystkie kroki kosztują tyle samo, ta głębokość to po prostu *d*, a UCS zachowuje się prawie jak BFS. Jedyna różnica: rozwija jeszcze węzły z głębokości *d*, bo cel sprawdza dopiero przy zdejmowaniu.
 
-**Ograniczenia.** Gdy koszt kroku może być zerowy, UCS może utknąć w nieskończonym ciągu darmowych kroków. Gdy koszt może być ujemny, w ogóle nie gwarantuje optymalności. UCS nie wie też, gdzie jest cel, więc rozchodzi się we wszystkich kierunkach. Tym zajmie się lekcja 2.4.
+### Ograniczenia
+
+Gdy koszt kroku może być zerowy, UCS może utknąć w nieskończonym ciągu darmowych kroków. Gdy koszt może być ujemny, w ogóle nie gwarantuje optymalności. UCS nie wie też, gdzie jest cel, więc rozchodzi się we wszystkich kierunkach. Tym zajmie się lekcja 2.4.
 
 ## Częste błędy
 

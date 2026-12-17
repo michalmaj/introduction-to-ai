@@ -180,7 +180,9 @@ Oznaczenia: *b* to współczynnik rozgałęzienia, *d* to głębokość najpłyt
 
 **Kiedy IDS jest najlepszym wyborem?** Gdy przestrzeń stanów jest duża, głębokość celu nieznana, a kroki kosztują tyle samo. Russell i Norvig piszą wprost, że w takiej sytuacji iteracyjne pogłębianie jest preferowaną metodą przeszukiwania bez informacji.
 
-**Ograniczenia.** IDS sprawdza cykle tylko na bieżącej ścieżce, więc ścieżki nadmiarowe z lekcji 2.1 bada za każdym razem od nowa. W drzewie to nie szkodzi, ale w siatce magazynu dróg bez powtórzeń jest bardzo dużo i IDS rozwija wielokrotnie więcej węzłów niż BFS. Przy różnych kosztach kroków IDS traci optymalność. Wtedy można zamiast głębokości ograniczać koszt ścieżki, co daje iteracyjne wydłużanie (*iterative lengthening*), albo zastosować IDA\*, czyli iteracyjne pogłębianie z limitem na *f* = *g* + *h*.
+### Ograniczenia
+
+IDS sprawdza cykle tylko na bieżącej ścieżce, więc ścieżki nadmiarowe z lekcji 2.1 bada za każdym razem od nowa. W drzewie to nie szkodzi, ale w siatce magazynu dróg bez powtórzeń jest bardzo dużo i IDS rozwija wielokrotnie więcej węzłów niż BFS. Przy różnych kosztach kroków IDS traci optymalność. Wtedy można zamiast głębokości ograniczać koszt ścieżki, co daje iteracyjne wydłużanie (*iterative lengthening*), albo zastosować IDA\*, czyli iteracyjne pogłębianie z limitem na *f* = *g* + *h*.
 
 ## Częste błędy
 

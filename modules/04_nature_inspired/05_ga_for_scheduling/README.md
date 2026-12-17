@@ -173,6 +173,13 @@ Write the child in `CHILD` (for example `{"A": ("R1", 8), ...}`), and its cost w
 
 In the reference version a population of 100 plans for 200 generations on the `rush` day takes about 0.2 s.
 
+### Limitations
+
+- **No guarantees.** The genetic algorithm does not prove that there is no plan, and does not guarantee that the plan it finds satisfies all the rules.
+- **The penalty weight has to be tuned.** Too small, and rules get broken; too large, and it hides the goal.
+- **The result depends on chance.** Different seeds give different plans, so the results of many runs are compared.
+- **When there are few correct plans, backtracking is better.** The genetic algorithm has the edge when there are many correct plans and we look for the best of them.
+
 ## Common mistakes
 
 1. **Starting before the truck arrives.** The placements start at the warehouse's opening instead of at the arrival. The plan then looks excellent, because nobody waits, but deliveries start before their trucks are there.

@@ -182,6 +182,12 @@ Notation: *b* is the number of legal moves in a state (the branching factor), *m
 
 **Positions repeat.** Many move orders lead to the same position. Two crosses in opposite corners and a nought in the centre make the same board whichever corner X took first. The tic-tac-toe tree has 549,946 nodes but only 5,478 distinct positions. It is the same situation as the redundant paths of lesson 2.1, with the same cure: remember the positions already solved. In games such a dictionary is called a transposition table.
 
+### Limitations
+
+- **Only one kind of game.** Minimax applies to games of two players with opposite goals, alternating moves, perfect information and no chance. Games with chance are the topic of lesson 3.7.
+- **It assumes the best opponent.** It does not exploit a weaker player's mistakes, as the paragraph "Optimal against whom?" describes.
+- **It goes through the whole game tree.** In games larger than tic-tac-toe this is impossible. Pruning from lesson 3.2 and limited depth from lesson 3.3 are needed.
+
 ## Common mistakes
 
 1. **MAX everywhere.** The function takes the largest value at every level, as if the opponent played for us. Such a player counts on moves the opponent will never make.

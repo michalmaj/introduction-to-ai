@@ -232,6 +232,13 @@ Write in `task.py` the list `PROOF` with steps `(i, j, resolvent)`: the resolven
 | Worst-case time | exponential | exponential | bounded by the number of flips |
 | Memory | all the clauses produced | one partial assignment | one assignment |
 
+### Limitations
+
+- **When the conclusion does not follow, resolution must generate all the clauses.** There can be exponentially many.
+- **The conjunctive normal form can be much longer than the sentence.** Distributing a disjunction over a conjunction can multiply the number of clauses.
+- **WalkSAT cannot show that there is no model.** A failed search proves nothing.
+- **It is propositional logic only.** Every fact about every object is a separate symbol. First-order logic, in lesson 5.5, speaks of objects and relations.
+
 ## Common mistakes
 
 1. **Two pairs at once.** When the clauses have two pairs of opposite literals, both disappear in one resolvent. (*A* ∨ *B*) and (¬*A* ∨ ¬*B*) then give □, although both clauses can be true.

@@ -67,6 +67,13 @@ Dobra abstrakcja jest:
 
 To ta sama hala i te same paczki, ale reprezentacja decyduje, co agent może zrobić. Właśnie o to chodzi w pytaniu przewodnim kursu.
 
+## Ograniczenia
+
+- **Sformułowanie zakłada, że świat jest znany.** Stan początkowy, akcje i model przejść muszą być znane z góry, a akcje muszą dawać przewidywalny wynik. Gdy robot nie wie, co jest za rogiem, albo ruch może się nie udać, potrzebne są metody z modułów 6 i 8.
+- **Abstrakcja może pominąć coś ważnego.** Rozwiązanie jest poprawne w modelu. Jeśli abstrakcja pominęła coś istotnego, na przykład czas albo innych robotów, plan może nie działać w prawdziwym magazynie.
+- **Liczba stanów rośnie wykładniczo.** Każda kolejna paczka mnoży liczbę stanów, więc nawet poprawne sformułowanie może dać przestrzeń zbyt dużą, żeby ją przeszukać.
+- **Sformułowanie wybiera człowiek.** Ten sam świat można opisać na wiele sposobów, a od tego wyboru zależy, czy problem da się rozwiązać szybko.
+
 ## Prześledź ręcznie
 
 Mała mapa: korytarz z jedną paczką.

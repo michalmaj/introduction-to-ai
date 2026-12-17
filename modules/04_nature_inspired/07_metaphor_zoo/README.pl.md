@@ -77,6 +77,12 @@ Za tym, że FHO jest lepsze od PSO, nie przemawia więc nic poza danymi z eksper
 - **Ten sam wysiłek strojenia.** Jeśli nowa metoda dostała kilka prób różnych parametrów, stara też powinna je dostać. Każde ustawienie, które sprawdzono, należy zgłosić.
 - **Usuwanie składników po kolei.** Gdy metoda składa się ze znanej części i nowego dodatku, porównaj ją z wersją bez dodatku. Tak samo w lekcji opcjonalnej 4.6 usuwa się po kolei reguły boidów.
 
+## Ograniczenia
+
+- **No free lunch mówi o średniej po wszystkich funkcjach.** Nie mówi nic o konkretnym problemie. Na danej klasie problemów jedna metoda może być wyraźnie lepsza od innej.
+- **Przepisanie metody na standardową notację wymaga jej zrozumienia.** Gdy opis jest niejasny, trudno ustalić, co w metodzie jest nowe.
+- **Uczciwe porównanie dużo kosztuje.** Wiele ziaren, ten sam budżet ocen i ten sam wysiłek strojenia to dużo obliczeń. Mały eksperyment może wskazać zwycięzcę przypadkiem.
+
 ## Prześledź ręcznie
 
 ### Przykład rozwiązany

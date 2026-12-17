@@ -240,7 +240,9 @@ Oznaczenia: *b* to współczynnik rozgałęzienia, *d* to głębokość, *n* to 
 | Zatrzymanie na skończonym grafie z cyklami | niekoniecznie | tak |
 | Kiedy się opłaca | ścieżek nadmiarowych prawie nie ma | ścieżek nadmiarowych jest dużo (siatki, mapy) |
 
-**Ograniczenia.** Przeszukiwanie grafu zakłada, że stan da się zapamiętać i porównać, czyli że w Pythonie jest hashowalny (lekcja 1.3). Gdy przestrzeń stanów jest ogromna, samo reached może nie zmieścić się w pamięci. Wtedy wracamy do przeszukiwania drzewa ze sprawdzaniem cykli na ścieżce, jak w iteracyjnym pogłębianiu z lekcji 2.6.
+### Ograniczenia
+
+Przeszukiwanie grafu zakłada, że stan da się zapamiętać i porównać, czyli że w Pythonie jest hashowalny (lekcja 1.3). Gdy przestrzeń stanów jest ogromna, samo reached może nie zmieścić się w pamięci. Wtedy wracamy do przeszukiwania drzewa ze sprawdzaniem cykli na ścieżce, jak w iteracyjnym pogłębianiu z lekcji 2.6.
 
 ## Częste błędy
 

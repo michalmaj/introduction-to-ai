@@ -67,6 +67,13 @@ A good abstraction is:
 
 It is the same hall with the same parcels, but the representation decides what the agent can do. That is exactly what the course's guiding question is about.
 
+## Limitations
+
+- **The formulation assumes a known world.** The initial state, the actions and the transition model must be known in advance, and actions must have predictable results. When the robot does not know what is round the corner, or a move can fail, the methods of modules 6 and 8 are needed.
+- **Abstraction can leave out something important.** A solution is correct in the model. If the abstraction left out something that matters, such as time or other robots, the plan may not work in the real warehouse.
+- **The number of states grows exponentially.** Each further parcel multiplies the number of states, so even a correct formulation can give a space too large to search.
+- **A person chooses the formulation.** The same world can be described in many ways, and that choice decides whether the problem can be solved quickly.
+
 ## Trace it by hand
 
 A small map: a corridor with one parcel.

@@ -223,7 +223,9 @@ Notation as in lesson 2.3: *b* is the branching factor, *m* is the maximum depth
 | Time | O(*b*<sup>*m*</sup>) in the worst case; very fast with a good heuristic | depends on the heuristic; expands every node with *f* < *C*\* |
 | Memory | O(*b*<sup>*m*</sup>) in the worst case | all generated nodes, which is usually a lot |
 
-**Limitations.** A\* keeps the whole frontier and reached in memory, so on huge state spaces it runs out of memory sooner than out of time. The quality of A\* depends on the heuristic: with *h* = 0 it is plain UCS. A good heuristic has to be found for every problem separately, which is the topic of lesson 2.7.
+### Limitations
+
+A\* keeps the whole frontier and reached in memory, so on huge state spaces it runs out of memory sooner than out of time. The quality of A\* depends on the heuristic: with *h* = 0 it is plain UCS. A good heuristic has to be found for every problem separately, which is the topic of lesson 2.7.
 
 ## Common mistakes
 

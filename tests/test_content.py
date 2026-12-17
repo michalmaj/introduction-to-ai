@@ -257,3 +257,50 @@ def test_header_separators(tmp_path):
         GOOD["02_b"][1],
     )
     assert len(check_lesson_headers(course_repo(tmp_path / "c", extra))) == 1
+
+
+# --- every lesson that teaches a method describes its limitations --------------------------
+
+from introai.authoring.content import check_limitations  # noqa: E402
+
+
+def test_limitations_section_is_required(tmp_path):
+    root = course_repo(tmp_path)
+    for lesson in ("01_a", "02_b", "03_c"):
+        write(root, f"modules/01_m/{lesson}/task.py", "X = None\n")
+    problems = check_limitations(root)
+    # 1.1 is exempt (the first lesson); 1.2 and 1.3 lack the section in both languages
+    assert len(problems) == 4 and all("01_a" not in p for p in problems)
+    for lesson in ("02_b", "03_c"):
+        base = f"modules/01_m/{lesson}/README"
+        pl, en = (root / f"{base}.pl.md").read_text(), (root / f"{base}.md").read_text()
+        write(root, f"{base}.pl.md", pl + "\n## Ograniczenia\n\n- **A.** B.\n")
+        write(root, f"{base}.md", en + "\n## Limitations\n\n- **A.** B.\n")
+    assert check_limitations(root) == []
+
+
+def test_limitations_as_a_subsection_or_with_properties(tmp_path):
+    root = course_repo(tmp_path)
+    for lesson in ("02_b", "03_c"):
+        write(root, f"modules/01_m/{lesson}/task.py", "X = None\n")
+    base = "modules/01_m/02_b/README"
+    write(root, f"{base}.pl.md", (root / f"{base}.pl.md").read_text() + "\n### Ograniczenia A\n")
+    write(root, f"{base}.md", (root / f"{base}.md").read_text() + "\n### Limitations of A\n")
+    base = "modules/01_m/03_c/README"
+    write(
+        root,
+        f"{base}.pl.md",
+        (root / f"{base}.pl.md").read_text() + "\n## Własności i ograniczenia\n",
+    )
+    write(
+        root, f"{base}.md", (root / f"{base}.md").read_text() + "\n## Properties and limitations\n"
+    )
+    assert check_limitations(root) == []
+
+
+def test_lessons_without_a_task_need_no_limitations(tmp_path):
+    assert check_limitations(course_repo(tmp_path)) == []
+
+
+def test_real_lessons_have_limitations():
+    assert check_limitations(REPO) == []

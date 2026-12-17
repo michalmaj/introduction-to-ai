@@ -112,6 +112,13 @@ Our agent's rules, checked in order:
 2. Otherwise, drive in the first free direction in the order N, E, S, W.
 3. If no direction is free, do `WAIT`.
 
+## Limitations
+
+- **The reflex agent remembers nothing.** It decides from the current percept alone, so in a partially observable world it easily falls into loops. In experiment 1 it drives back and forth between two cells.
+- **A person writes the rules.** A reflex agent is only as good as its rules. Rules that work on one map can fail on another, and the agent cannot correct them itself.
+- **The designer chooses the performance measure.** The agent does what the measure rewards. A badly defined measure gives a rational agent that does something other than what was meant.
+- **PEAS and the properties of environments are a description, not an algorithm.** They help choose the kind of agent, but do not say how to build it.
+
 ## Trace it by hand
 
 The map `data/maps/parcels.txt` contains three parcels `P`:

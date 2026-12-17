@@ -12,7 +12,11 @@ Rules (decision D-011):
   and are committed without outputs;
 - when the repository has a ``course.toml``, the header line of every lesson README
   (the first line after the title) names the lesson's kind and its prerequisites with
-  their full titles, as in ``course.toml`` (:func:`check_lesson_headers`).
+  their full titles, as in ``course.toml`` (:func:`check_lesson_headers`);
+- every lesson with a ``task.py`` except the first one has a section on the limitations of
+  its method: a heading (``##`` or ``###``) that starts with ``Ograniczenia`` /
+  ``Limitations``, or ``## Własności i ograniczenia`` / ``## Properties and limitations``
+  (:func:`check_limitations`).
 
 Hidden directories (``.git``, ``.github``, ``.venv`` ...), ``decisions/`` and
 ``__pycache__`` are not checked.
@@ -229,6 +233,33 @@ def check_lesson_headers(repo_root: Path) -> list[str]:
     return problems
 
 
+_LIMITATIONS = {
+    "README.pl.md": re.compile(r"#{2,3} (?:Ograniczenia\b.*|Własności i ograniczenia\s*)"),
+    "README.md": re.compile(r"#{2,3} (?:Limitations\b.*|Properties and limitations\s*)"),
+}
+
+
+def check_limitations(repo_root: Path) -> list[str]:
+    """Lessons with a ``task.py`` (all but the course's first lesson) whose README lacks the
+    limitations section."""
+    from introai.authoring.course import load_course
+
+    repo_root = Path(repo_root)
+    lessons = load_course(repo_root / "course.toml").lessons()
+    problems = []
+    for index, (module, lesson) in enumerate(lessons):
+        directory = repo_root / module.dir / lesson.dir
+        if index == 0 or not (directory / "task.py").exists():
+            continue
+        for name, heading in _LIMITATIONS.items():
+            path = directory / name
+            lines = _lines_outside_fences(path.read_text("utf-8")) if path.exists() else []
+            if path.exists() and not any(heading.fullmatch(line) for line in lines):
+                rel = path.relative_to(repo_root).as_posix()
+                problems.append(f"{rel}: no section on the method's limitations")
+    return problems
+
+
 def check_repository(repo_root: Path) -> list[str]:
     """Return every content problem in the repository (empty list when clean)."""
     repo_root = Path(repo_root)
@@ -239,6 +270,7 @@ def check_repository(repo_root: Path) -> list[str]:
         problems += _check_notebook(path, repo_root)
     if (repo_root / "course.toml").exists():
         problems += check_lesson_headers(repo_root)
+        problems += check_limitations(repo_root)
     return problems
 
 

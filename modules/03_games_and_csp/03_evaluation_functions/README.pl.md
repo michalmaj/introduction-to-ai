@@ -178,6 +178,12 @@ X przeszukuje na głębokość 1 z oceną *e*: dla każdego swojego ruchu liczy 
 
 Na pustej planszy 5 × 5 przeszukiwanie z oceną przez linie ważone odwiedza 26 pozycji przy głębokości 1, 236 przy 2, 2 360 przy 3 i 21 788 przy 4. Każdy kolejny półruch kosztuje mniej więcej dziesięć razy więcej.
 
+### Ograniczenia
+
+- **Horyzont.** Przeszukiwanie nie widzi niczego za granicą głębokości. Groźba, która pojawi się półruch dalej, jest dla niego niewidoczna.
+- **Ocena to tylko oszacowanie.** Jakość gry zależy od funkcji oceny, a dobrą funkcję trzeba zaprojektować dla każdej gry osobno.
+- **Każdy półruch więcej kosztuje wielokrotnie więcej.** Na planszy 5 × 5 to mniej więcej dziesięć razy więcej pozycji, więc czas ogranicza głębokość.
+
 ## Częste błędy
 
 1. **Wygrana tylko oszacowana.** Funkcja sprawdza głębokość przed sprawdzeniem końca gry. Na granicy pozycja wygrana dostaje wtedy zwykłe oszacowanie zamiast 1 i przeszukiwanie potrafi przegapić wygraną w jednym ruchu.

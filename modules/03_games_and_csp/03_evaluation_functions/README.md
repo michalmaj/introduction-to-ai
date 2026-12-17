@@ -178,6 +178,12 @@ X searches to depth 1 with the evaluation *e*: for each of its moves it computes
 
 On the empty 5 × 5 board a search with the weighted-lines evaluation visits 26 positions at depth 1, 236 at 2, 2,360 at 3 and 21,788 at 4. Every further ply costs roughly ten times more.
 
+### Limitations
+
+- **The horizon.** The search sees nothing beyond its depth limit. A threat that appears one ply further is invisible to it.
+- **An evaluation is only an estimate.** The quality of play depends on the evaluation function, and a good function has to be designed for each game separately.
+- **Each further ply costs many times more.** On the 5 × 5 board it is about ten times as many positions, so time limits the depth.
+
 ## Common mistakes
 
 1. **A win that is only estimated.** The function checks the depth before checking whether the game is over. At the boundary a won position then gets an ordinary estimate instead of 1, and the search can miss a win in one move.

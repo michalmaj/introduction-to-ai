@@ -68,6 +68,13 @@ Watch out with DFS. Its small memory, O(*b*·*m*), is an advantage only when *m*
 - **Memory is short and the depth of the goal is unknown:** iterative deepening (lesson 2.6). It uses memory like DFS and finds the shortest route like BFS.
 - **The state space is gigantic,** for example with dozens of parcels: none of these algorithms is enough. You need the approximate methods of module 4.
 
+## Limitations
+
+- **The table of properties speaks of guarantees, not of a particular map.** An algorithm without a guarantee of optimality can find the cheapest route on a given map, as DFS does on `depot.txt`, and an optimal algorithm can be the slowest on it.
+- **All five algorithms assume full knowledge and certain moves.** They know the map in advance, and every move of the robot succeeds as planned.
+- **Exact search does not scale.** With many parcels the state space grows exponentially, and none of these algorithms can go through it in reasonable time. Then the approximate methods of module 4 are needed.
+- **Measurements depend on the implementation.** The number of expansions depends on the order of actions and on tie-breaking, and the time on the language and the computer. So we compare trends, not single numbers.
+
 ## Trace it by hand
 
 ### Worked example

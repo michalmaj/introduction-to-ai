@@ -231,6 +231,13 @@ The size of the assignment space in this lesson's examples:
 
 "Generate and test", which goes through every complete assignment, is enough for `mini`. For `small`, checking every assignment would take about an hour on an ordinary laptop, for `peak` several hundred million years, and for sudoku far longer than the universe has existed. Lesson 3.5 shows how backtracking search skips almost all of this space.
 
+### Limitations
+
+- **A person builds the model.** The choice of variables and domains decides whether the rules can be written as binary constraints and how large the space of assignments is.
+- **A CSP looks for a consistent assignment, not the best one.** When we want the shortest or cheapest plan, optimization is needed, as in lesson 4.5.
+- **The rules are hard.** The model expresses neither preferences nor rules that may be broken at some price.
+- **The space grows exponentially.** "Generate and test" is enough only for the `mini` day. Lessons 3.5 and 3.6 show how to prune the search.
+
 ## Common mistakes
 
 1. **The last start left out.** A delivery of *d* hours may start at *closing* − *d* and end exactly at closing. `range(opening, closing - d)` loses this last start.

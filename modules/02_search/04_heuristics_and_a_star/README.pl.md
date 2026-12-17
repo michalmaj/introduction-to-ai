@@ -223,7 +223,9 @@ Oznaczenia jak w lekcji 2.3: *b* to współczynnik rozgałęzienia, *m* to najwi
 | Czas | O(*b*<sup>*m*</sup>) w najgorszym razie; z dobrą heurystyką bardzo szybki | zależy od heurystyki; rozwija każdy węzeł o *f* < *C*\* |
 | Pamięć | O(*b*<sup>*m*</sup>) w najgorszym razie | wszystkie wygenerowane węzły, czyli zwykle dużo |
 
-**Ograniczenia.** A\* trzyma w pamięci cały frontier i reached, więc na ogromnych przestrzeniach stanów pamięć kończy się szybciej niż czas. Jakość A\* zależy od heurystyki: z *h* = 0 jest zwykłym UCS. Dobrej heurystyki trzeba poszukać dla każdego problemu osobno, o czym jest lekcja 2.7.
+### Ograniczenia
+
+A\* trzyma w pamięci cały frontier i reached, więc na ogromnych przestrzeniach stanów pamięć kończy się szybciej niż czas. Jakość A\* zależy od heurystyki: z *h* = 0 jest zwykłym UCS. Dobrej heurystyki trzeba poszukać dla każdego problemu osobno, o czym jest lekcja 2.7.
 
 ## Częste błędy
 

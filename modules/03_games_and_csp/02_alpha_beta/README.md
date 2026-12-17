@@ -191,6 +191,12 @@ We do not know the best move in advance; that is what we are looking for. In pra
 
 In tic-tac-toe from the empty board minimax visits 549,946 positions, and alpha-beta with the cells in their natural order 18,297. When it looks at the centre first and then the corners, 7,275 are enough. The version with strict inequalities visits 146,120 positions.
 
+### Limitations
+
+- **The same assumptions as minimax.** Alpha-beta gives the same result, so it has the same limits: two players, perfect information, the best opponent.
+- **The gain depends on the order of moves.** With a bad order alpha-beta prunes nothing and is as slow as minimax.
+- **The cost still grows exponentially.** Even with the perfect order it is about *b*<sup>*m*/2</sup> nodes. In chess that is still far too many, so the limited depth of lesson 3.3 is needed.
+
 ## Common mistakes
 
 1. **Bounds without a cutoff.** The function updates α and β but never breaks off the loop. The result is right, but the work is the same as minimax's.

@@ -180,7 +180,9 @@ Notation: *b* is the branching factor, *d* is the depth of the shallowest goal.
 
 **When is IDS the best choice?** When the state space is large, the depth of the goal unknown, and steps cost the same. Russell and Norvig say outright that in this situation iterative deepening is the preferred uninformed search method.
 
-**Limitations.** IDS checks for cycles only on the current path, so it explores the redundant paths of lesson 2.1 again every time. In a tree that does no harm, but in the warehouse grid there are very many paths without repeats, and IDS expands many times more nodes than BFS. With different step costs IDS loses optimality. Then one can limit the path cost instead of the depth, which gives iterative lengthening, or use IDA\*, iterative deepening with a limit on *f* = *g* + *h*.
+### Limitations
+
+IDS checks for cycles only on the current path, so it explores the redundant paths of lesson 2.1 again every time. In a tree that does no harm, but in the warehouse grid there are very many paths without repeats, and IDS expands many times more nodes than BFS. With different step costs IDS loses optimality. Then one can limit the path cost instead of the depth, which gives iterative lengthening, or use IDA\*, iterative deepening with a limit on *f* = *g* + *h*.
 
 ## Common mistakes
 

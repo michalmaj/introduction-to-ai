@@ -186,6 +186,13 @@ Fill in `task.py`:
 | What it does not give | it does not fix a badly written goal; with γ < 1 it may slow learning down |
 | A good potential | minus a heuristic from search, for example the distance to the goal |
 
+### Limitations
+
+- **Shaping does not fix a badly written goal.** The best policy does not change, so if the reward does not express what we want, the potential will not correct it.
+- **The guarantee concerns the best policy, not the speed of learning.** A bad potential, and with γ < 1 even a good one, can slow learning down.
+- **The potential has to be designed.** A good potential is usually minus a heuristic from search, and for a new problem one has to be found.
+- **Checking a reward is never complete.** We check it in the situations we foresaw. The agent can find a shortcut in one that nobody checked.
+
 ## Common mistakes
 
 1. **A fixed penalty.** `reward` gives a puddle a fixed penalty, for example 50. On one hall it is enough, but in a long corridor with a puddle near the start the robot drives into it, because that is cheaper than the way to the dock.

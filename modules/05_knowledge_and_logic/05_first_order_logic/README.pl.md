@@ -255,6 +255,13 @@ Wpisz w `task.py` listę `MGU`: dla każdej pary słownik {zmienna: term} zapisa
 | Zupełne | tak | tak, dla klauzul określonych | każdy wniosek pojawi się w skończonej liczbie rund |
 | Kończy się | zawsze | zawsze | nie zawsze |
 
+### Ograniczenia
+
+- **Wynikanie jest półrozstrzygalne.** Z symbolami funkcyjnymi wnioskowanie w przód może trwać bez końca, a gdy wniosek nie wynika, żadna metoda nie musi się zatrzymać.
+- **Tylko klauzule określone.** Wnioskowanie w przód z tej lekcji jest zupełne dla reguł postaci „koniunkcja ⇒ atom”. Nie wyrazi alternatywy we wniosku ani negacji.
+- **Logika nie wyraża niepewności.** Fakt jest prawdziwy albo fałszywy. „Zwykle” i „prawdopodobnie” to temat modułu 6.
+- **Bazę wiedzy pisze człowiek.** Brakujący albo błędny fakt daje błędne wnioski, a wnioskowanie tego nie wykryje.
+
 ## Częste błędy
 
 1. **Brak sprawdzania wystąpień.** Zmienna *x* zostaje związana z *F*(*x*). Wtedy *x* i *F*(*x*) mają „unifikator”, a podstawienie wartości nigdy się nie kończy.

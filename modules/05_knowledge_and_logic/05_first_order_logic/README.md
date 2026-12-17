@@ -255,6 +255,13 @@ Write in `task.py` the list `MGU`: for each pair a dict {variable: term} written
 | Complete | yes | yes, for definite clauses | every conclusion appears within finitely many rounds |
 | Stops | always | always | not always |
 
+### Limitations
+
+- **Entailment is semi-decidable.** With function symbols forward chaining can go on forever, and when the conclusion does not follow, no method has to stop.
+- **Definite clauses only.** The forward chaining of this lesson is complete for rules of the form "conjunction ⇒ atom". It cannot express a disjunction in the conclusion, or negation.
+- **Logic does not express uncertainty.** A fact is true or false. "Usually" and "probably" are the topic of module 6.
+- **A person writes the knowledge base.** A missing or wrong fact gives wrong conclusions, and inference will not notice.
+
 ## Common mistakes
 
 1. **No occurs check.** The variable *x* gets bound to *F*(*x*). Then *x* and *F*(*x*) have a "unifier", and substituting its value never ends.

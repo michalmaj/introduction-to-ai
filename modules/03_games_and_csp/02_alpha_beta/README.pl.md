@@ -191,6 +191,12 @@ Najlepszego ruchu nie znamy z góry, bo właśnie go szukamy. W praktyce wystarc
 
 W kółku i krzyżyku z pustej planszy minimax odwiedza 549 946 pozycji, a alfa-beta w naturalnej kolejności pól 18 297. Gdy najpierw ogląda środek, a potem rogi, wystarcza mu 7 275. Wersja z nierównościami ostrymi odwiedza 146 120 pozycji.
 
+### Ograniczenia
+
+- **Te same założenia co minimax.** Alfa-beta daje ten sam wynik, więc ma te same ograniczenia: dwóch graczy, pełna informacja, najlepszy przeciwnik.
+- **Zysk zależy od kolejności ruchów.** Przy złej kolejności alfa-beta nie przycina nic i jest tak wolna jak minimax.
+- **Koszt wciąż rośnie wykładniczo.** Nawet przy idealnej kolejności to około *b*<sup>*m*/2</sup> węzłów. W szachach to nadal zbyt wiele, więc potrzebna jest ograniczona głębokość z lekcji 3.3.
+
 ## Częste błędy
 
 1. **Granice bez odcięcia.** Funkcja aktualizuje α i β, ale nigdy nie przerywa pętli. Wynik jest dobry, ale pracy tyle samo co w minimaksie.

@@ -47,6 +47,13 @@ A heuristic *h*<sub>2</sub> **dominates** a heuristic *h*<sub>1</sub> if both ar
 
 A stronger heuristic saves expansions, but it costs something itself: you compute it for every generated node. A heuristic that looks at every pair of parcels (*p*, *q*) computes a hundred distances for every node with ten parcels. Usually that pays off, because every expansion saved means many fewer generated nodes, but it is worth measuring rather than assuming.
 
+## Limitations
+
+- **A relaxed problem has to be found.** The method does not say which constraint to remove. It is looked for separately for each problem.
+- **Admissibility has to be proved.** A measurement on a few maps is not enough: one state in which the heuristic overestimates takes away A\*'s guarantee of optimality.
+- **A stronger heuristic can cost more.** Fewer expansions do not mean less time if each computation of *h* takes long.
+- **A heuristic fits one problem.** A heuristic for parcels in the warehouse does not carry over to another problem.
+
 ## Trace it by hand
 
 ### Worked example

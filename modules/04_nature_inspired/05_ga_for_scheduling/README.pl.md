@@ -173,6 +173,13 @@ Wpisz dziecko w `CHILD` (na przykład `{"A": ("R1", 8), ...}`), a jego koszt prz
 
 W wersji wzorcowej populacja 100 planów przez 200 pokoleń na dniu `rush` to około 0,2 s.
 
+### Ograniczenia
+
+- **Brak gwarancji.** Algorytm genetyczny nie dowodzi, że planu nie ma, i nie gwarantuje, że znaleziony plan spełnia wszystkie reguły.
+- **Wagę kary trzeba dobrać.** Za mała pozwala łamać reguły, za duża zasłania cel.
+- **Wynik zależy od losowania.** Różne ziarna dają różne plany, więc porównuje się wyniki wielu uruchomień.
+- **Gdy poprawnych planów jest mało, lepszy jest backtracking.** Algorytm genetyczny ma przewagę, gdy poprawnych planów jest wiele, a szukamy wśród nich najlepszego.
+
 ## Częste błędy
 
 1. **Start przed przyjazdem ciężarówki.** Ustawienia dopuszczalne zaczynają się od otwarcia magazynu zamiast od przyjazdu. Plan wygląda wtedy świetnie, bo nikt nie czeka, ale dostawy zaczynają się, zanim ciężarówka przyjedzie.

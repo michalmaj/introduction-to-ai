@@ -211,7 +211,9 @@ Notation: *b* is the branching factor, *C*\* is the cost of the optimal solution
 
 **Where does the exponent 1 + ⌊*C*\*/*ε*⌋ come from?** The optimal path costs *C*\*, and every step costs at least *ε*, so UCS may go down to a depth of about *C*\*/*ε*. When all steps cost the same, that depth is simply *d*, and UCS behaves almost like BFS. The only difference: it still expands nodes at depth *d*, because it tests for the goal only when a node is removed.
 
-**Limitations.** When a step can cost 0, UCS can get stuck in an endless sequence of free steps. When a cost can be negative, it does not guarantee optimality at all. UCS also does not know where the goal is, so it spreads in every direction. Lesson 2.4 deals with that.
+### Limitations
+
+When a step can cost 0, UCS can get stuck in an endless sequence of free steps. When a cost can be negative, it does not guarantee optimality at all. UCS also does not know where the goal is, so it spreads in every direction. Lesson 2.4 deals with that.
 
 ## Common mistakes
 

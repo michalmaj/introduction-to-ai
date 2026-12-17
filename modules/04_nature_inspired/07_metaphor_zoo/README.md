@@ -77,6 +77,12 @@ So nothing but experimental data speaks for FHO being better than PSO. The theor
 - **The same tuning effort.** If the new method got several tries with different parameters, the old one should get them too. Every setting that was tried should be reported.
 - **Removing components one at a time.** When a method consists of a known part and a new addition, compare it with the version without the addition. The optional lesson 4.6 removes the rules of boids one at a time in the same way.
 
+## Limitations
+
+- **No free lunch speaks of the average over all functions.** It says nothing about a particular problem. On a given class of problems one method can be clearly better than another.
+- **Rewriting a method in standard notation requires understanding it.** When a description is unclear, it is hard to tell what in the method is new.
+- **A fair comparison costs a lot.** Many seeds, the same budget of evaluations and the same tuning effort mean a lot of computing. A small experiment can pick a winner by chance.
+
 ## Trace it by hand
 
 ### Worked example

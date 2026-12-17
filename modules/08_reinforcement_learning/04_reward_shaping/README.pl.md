@@ -186,6 +186,13 @@ Wpisz w `task.py`:
 | Czego nie daje | nie naprawia źle zapisanego celu; przy γ < 1 może spowolnić naukę |
 | Dobry potencjał | minus heurystyka z przeszukiwania, np. odległość do celu |
 
+### Ograniczenia
+
+- **Kształtowanie nie naprawia źle zapisanego celu.** Najlepsza polityka się nie zmienia, więc jeśli nagroda nie wyraża tego, o co chodzi, potencjał tego nie poprawi.
+- **Gwarancja dotyczy najlepszej polityki, a nie szybkości nauki.** Zły potencjał, a przy γ < 1 nawet dobry, może naukę spowolnić.
+- **Potencjał trzeba zaprojektować.** Dobry potencjał to zwykle minus heurystyka z przeszukiwania, a dla nowego problemu trzeba ją wymyślić.
+- **Sprawdzenie nagrody jest niepełne.** Sprawdzamy ją w sytuacjach, które przewidzieliśmy. Agent może znaleźć skrót w takiej, której nikt nie sprawdził.
+
 ## Częste błędy
 
 1. **Stała kara.** `reward` daje za kałużę stałą karę, np. 50. Na jednej hali wystarcza, ale w długim korytarzu z kałużą blisko startu robot wjeżdża w nią, bo to taniej niż dojazd.

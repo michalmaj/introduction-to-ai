@@ -180,7 +180,9 @@ Notation: *b* is the branching factor (the largest number of children of a node)
 
 **Why does the early goal test not break BFS's optimality?** BFS generates nodes in order of non-decreasing depth. Before it generates the first node at depth *k* + 1, it has already expanded every node at depth *k*. So the first goal node it generates lies at the smallest possible depth. This argument only works when every step costs the same. When steps have different costs, fewer steps do not mean a lower cost. Lesson 2.3 deals with that.
 
-**Limitations.** BFS keeps the whole ripple in memory, so on large spaces it quickly runs out of memory. DFS uses little memory only when it does not remember visited states. Then, however, it can go round cycles, and on an infinite state space it can descend an infinitely long branch and never come back. A middle ground is a DFS that only checks whether a new state already lies on the current path. Such a DFS needs O(*b*·*m*) memory and stops on every finite graph, but it may expand a state reached along different paths many times.
+### Limitations
+
+BFS keeps the whole ripple in memory, so on large spaces it quickly runs out of memory. DFS uses little memory only when it does not remember visited states. Then, however, it can go round cycles, and on an infinite state space it can descend an infinitely long branch and never come back. A middle ground is a DFS that only checks whether a new state already lies on the current path. Such a DFS needs O(*b*·*m*) memory and stops on every finite graph, but it may expand a state reached along different paths many times.
 
 ## Common mistakes
 
