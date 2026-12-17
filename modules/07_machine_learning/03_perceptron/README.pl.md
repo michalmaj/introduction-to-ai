@@ -106,14 +106,14 @@ Gradient dla wszystkich wag naraz liczy algorytm **propagacji wstecznej** (*back
 
 Spadek gradientu przypomina przeszukiwanie lokalne z lekcji 4.1. Idzie zawsze w dół, więc może utknąć w **minimum lokalnym**. Sieć z dwoma neuronami ukrytymi uczy się XOR w 77 na 100 losowych startów, a w pozostałych utyka z wyjściami w rodzaju (0, 0,5, 1, 0,5). Z czterema neuronami ukrytymi udaje się w 100 na 100 (eksperyment 4). Większa sieć ma więcej dróg do dobrego rozwiązania.
 
-Sieć 4–4–5 (cztery pomiary, cztery neurony ukryte, po jednym wyjściu na każdą naprawę) nauczona na dzienniku serwisu ma 45 parametrów: 36 wag i 9 wyrazów wolnych. Na robotach testowych trafia w 92,7% robotów i rozpoznaje 64,2% zepsutych. kNN z *k* = 15 trafia w 92,1% i rozpoznaje 58,6%, choć pamięta cały dziennik: 2000 robotów po cztery pomiary (eksperyment 5).
+Sieć 4–4–5 (cztery pomiary, cztery neurony ukryte, po jednym wyjściu na każdą naprawę) nauczona na dzienniku serwisu ma 45 parametrów: 36 wag i 9 wyrazów wolnych. Na robotach testowych ma trafność 92,7% i rozpoznaje 64,2% zepsutych. kNN z *k* = 15 ma trafność 92,1% i rozpoznaje 58,6%, choć pamięta cały dziennik: 2000 robotów po cztery pomiary (eksperyment 5).
 
 ## Ograniczenia
 
 - **Jeden neuron, jedna prosta.** Perceptron rozdziela tylko dane liniowo separowalne. Na danych, które się nakładają, reguła uczenia nigdy się nie zatrzymuje, a wynik zależy od tego, kiedy przerwiemy.
 - **Ile neuronów.** Liczba neuronów ukrytych, krok uczenia i liczba epok to parametry, które trzeba wybrać walidacją, jak *k* w lekcji 7.2.
 - **Minima lokalne.** Spadek gradientu nie gwarantuje najlepszych wag. Wynik zależy od losowego startu.
-- **Wyjaśnienie.** 45 liczb trudno przełożyć na zdanie w rodzaju „bo silnik jest gorący”. Sieć jest trafna, ale nie umie się wytłumaczyć tak jak reguły technika.
+- **Wyjaśnienie.** 45 liczb trudno przełożyć na zdanie w rodzaju „bo silnik jest gorący”. Sieć często ma rację, ale nie potrafi uzasadnić decyzji tak jak reguły technika.
 - **Zakres lekcji.** Głębokie sieci, propagacja wsteczna krok po kroku i sposoby ich trenowania to osobny, obszerny temat, który wykracza poza ten kurs.
 
 ## Prześledź ręcznie

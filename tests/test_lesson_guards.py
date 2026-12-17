@@ -1,4 +1,4 @@
-"""What a student sees when common wrong code meets a lesson's tests (lessons 3.4–5.3).
+"""What a student sees when common wrong code meets a lesson's tests.
 
 Each case runs the lesson's real test_task.py on the reference solution changed in one
 place, and checks that the failure names the rule instead of showing a raw exception.
@@ -93,3 +93,29 @@ def test_5_3_ask_hint_is_not_given_for_own_helpers(run_lesson):
     assert "failed" in output
     assert "prove() missing 1 required positional argument" in output
     assert "Call ask(observation, chain)" not in output
+
+
+def test_7_3_a_bias_that_never_changes_gets_the_bias_hint(run_lesson):
+    lesson = "07_machine_learning/03_perceptron"
+    source = solution(lesson, "                bias += rate * error\n", "")
+    output = run_lesson(lesson, source, "test_train_perceptron_examples")
+    assert "1 failed" in output
+    assert "The bias never changed" in output
+
+
+def test_7_3_layers_that_read_the_network_inputs_get_a_hint(run_lesson):
+    lesson = "07_machine_learning/03_perceptron"
+    source = solution(lesson, "        values = outputs\n    return values\n",
+                      "    return outputs\n")  # fmt: skip
+    output = run_lesson(lesson, source, "test_forward_examples")
+    assert "1 failed" in output
+    assert "previous layer" in output
+
+
+def test_7_3_part_a_names_the_group_of_a_wrong_answer(run_lesson):
+    lesson = "07_machine_learning/03_perceptron"
+    source = solution(lesson, "NAND_WEIGHTS: tuple | None = ",
+                      "NAND_WEIGHTS: tuple | None = (0, 0, 0)  # ")  # fmt: skip
+    output = run_lesson(lesson, source, "test_part_a")
+    assert "1 of the 7 answers is not right yet" in output
+    assert "the gates" in output
