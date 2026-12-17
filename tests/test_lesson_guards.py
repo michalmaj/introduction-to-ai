@@ -171,3 +171,15 @@ def test_1_3_discard_on_a_frozenset_gets_a_hint(run_lesson):
     output = run_lesson(FORMULATION, source, "test_result_pick_removes_parcel")
     assert "1 failed" in output
     assert "cannot be changed in place" in output
+
+
+def test_2_3_a_max_heap_gets_the_priority_queue_hint(run_lesson):
+    lesson = "02_search/03_uniform_cost_search"
+    push = "(child.path_cost, next(counter), child)"
+    source = solution(lesson, push, "(-child.path_cost, next(counter), child)")
+    output = run_lesson(lesson, source, "test_ucs_expands_in_nondecreasing_path_cost")
+    assert "failed" in output
+    assert "is the frontier a priority queue ordered by path cost" in output
+    output = run_lesson(lesson, source, "test_ucs_finds_the_cheapest_path")
+    assert "failed" in output
+    assert "the cheapest node first" in output

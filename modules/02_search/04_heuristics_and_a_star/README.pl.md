@@ -152,7 +152,7 @@ Sąsiadów każdego stanu rozpatrujemy w kolejności alfabetycznej, a przy równ
 **Greedy best-first.** Kolumna *f* zawiera tu samo *h*:
 
 <!-- generated:trace-table algorithm=greedy example=weighted_example lang=pl -->
-| Krok | Zdjęty | g | f | Wynik | Frontier: stan f, w kolejności zdejmowania | Najlepsze znane g |
+| Krok | Zdjęty | g | f | Wynik | Frontier (stan i jego f), w kolejności zdejmowania | Najlepsze znane g |
 |---|---|---|---|---|---|---|
 | 1 | S | 0 | 5 | rozwinięty | B 3, A 5 | A 1, B 6, S 0 |
 | 2 | B | 6 | 3 | rozwinięty | G 0, C 2, A 5 | A 1, B 6, C 8, G 12, S 0 |
@@ -166,7 +166,7 @@ Greedy po rozwinięciu `S` wybiera `B`, bo *h*(`B`) = 3 jest mniejsze niż *h*(`
 **A\*.** Kolumna *f* zawiera *g* + *h*:
 
 <!-- generated:trace-table algorithm=astar example=weighted_example lang=pl -->
-| Krok | Zdjęty | g | f | Wynik | Frontier: stan f, w kolejności zdejmowania | Najlepsze znane g |
+| Krok | Zdjęty | g | f | Wynik | Frontier (stan i jego f), w kolejności zdejmowania | Najlepsze znane g |
 |---|---|---|---|---|---|---|
 | 1 | S | 0 | 5 | rozwinięty | A 6, B 9 | A 1, B 6, S 0 |
 | 2 | A | 1 | 6 | rozwinięty | B 6, B 9, D 9 | A 1, B 3, D 8, S 0 |

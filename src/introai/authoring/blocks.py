@@ -52,7 +52,7 @@ _TEXT = {
         "path": "Ścieżka: {path}.",
         "unreachable": "Frontier jest pusty: cel jest nieosiągalny.",
         "best_header": (
-            "| Krok | Zdjęty | g | f | Wynik | Frontier: stan f, w kolejności zdejmowania "
+            "| Krok | Zdjęty | g | f | Wynik | Frontier (stan i jego f), w kolejności zdejmowania "
             "| Najlepsze znane g |"
         ),
         "reached_cost": "Cel **{goal}** osiągnięty kosztem {cost}. Ścieżka: {path}.",
@@ -74,8 +74,8 @@ _TEXT = {
         "initial_goal": "The initial state **{goal}** is a goal. Path: {path}.",
         "path": "Path: {path}.",
         "unreachable": "The frontier is empty: the goal cannot be reached.",
-        "best_header": "| Step | Popped | g | f | Outcome | Frontier: state f, in removal order "
-        "| Best known g |",
+        "best_header": "| Step | Popped | g | f | Outcome | Frontier (state and its f), in removal "
+        "order | Best known g |",
         "reached_cost": "Goal **{goal}** reached at cost {cost}. Path: {path}.",
         "ids_header": "| Step | Limit | Popped (depth) | Outcome | Stack (top first) |",
         "ids_outcomes": {

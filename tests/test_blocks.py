@@ -161,7 +161,7 @@ def test_graph_block_shows_weights():
 
 
 UCS_PL = """\
-| Krok | Zdjęty | g | f | Wynik | Frontier: stan f, w kolejności zdejmowania | Najlepsze znane g |
+| Krok | Zdjęty | g | f | Wynik | Frontier (stan i jego f), w kolejności zdejmowania | Najlepsze znane g |
 |---|---|---|---|---|---|---|
 | 1 | S | 0 | 0 | rozwinięty | A 1, B 6 | A 1, B 6, S 0 |
 | 2 | A | 1 | 1 | rozwinięty | B 3, B 6, D 8 | A 1, B 3, D 8, S 0 |
@@ -178,7 +178,7 @@ def test_ucs_trace_table():
     assert render_block("trace-table", params) == UCS_PL
     english = render_block("trace-table", {**params, "lang": "en"})
     assert english.splitlines()[0] == (
-        "| Step | Popped | g | f | Outcome | Frontier: state f, in removal order | Best known g |"
+        "| Step | Popped | g | f | Outcome | Frontier (state and its f), in removal order | Best known g |"
     )
     assert english.endswith("Goal **G** reached at cost 7. Path: S → A → B → C → G.")
 

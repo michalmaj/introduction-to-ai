@@ -9,7 +9,7 @@ Zajrzyj tutaj dopiero po własnej próbie. Treść zadań znajdziesz w [lekcji](
 ### Greedy best-first
 
 <!-- generated:trace-table algorithm=greedy example=astar_exercise lang=pl -->
-| Krok | Zdjęty | g | f | Wynik | Frontier: stan f, w kolejności zdejmowania | Najlepsze znane g |
+| Krok | Zdjęty | g | f | Wynik | Frontier (stan i jego f), w kolejności zdejmowania | Najlepsze znane g |
 |---|---|---|---|---|---|---|
 | 1 | A | 0 | 7 | rozwinięty | D 4, B 6, C 8 | A 0, B 2, C 1, D 3 |
 | 2 | D | 3 | 4 | rozwinięty | G 0, B 6, C 8 | A 0, B 2, C 1, D 3, G 9 |
@@ -25,7 +25,7 @@ Po rozwinięciu `A` najmniejsze *h* ma `D` (4), więc greedy idzie do `D`, a sta
 ### A*
 
 <!-- generated:trace-table algorithm=astar example=astar_exercise lang=pl -->
-| Krok | Zdjęty | g | f | Wynik | Frontier: stan f, w kolejności zdejmowania | Najlepsze znane g |
+| Krok | Zdjęty | g | f | Wynik | Frontier (stan i jego f), w kolejności zdejmowania | Najlepsze znane g |
 |---|---|---|---|---|---|---|
 | 1 | A | 0 | 7 | rozwinięty | D 7, B 8, C 9 | A 0, B 2, C 1, D 3 |
 | 2 | D | 3 | 7 | rozwinięty | B 8, C 9, G 9 | A 0, B 2, C 1, D 3, G 9 |
@@ -45,7 +45,7 @@ Najczęstsze pomyłki to porównywanie samych *h* zamiast *f* = *g* + *h*, pomin
 ### Dla porównania: UCS
 
 <!-- generated:trace-table algorithm=ucs example=astar_exercise lang=pl -->
-| Krok | Zdjęty | g | f | Wynik | Frontier: stan f, w kolejności zdejmowania | Najlepsze znane g |
+| Krok | Zdjęty | g | f | Wynik | Frontier (stan i jego f), w kolejności zdejmowania | Najlepsze znane g |
 |---|---|---|---|---|---|---|
 | 1 | A | 0 | 0 | rozwinięty | C 1, B 2, D 3 | A 0, B 2, C 1, D 3 |
 | 2 | C | 1 | 1 | rozwinięty | B 2, E 2, D 3 | A 0, B 2, C 1, D 3, E 2 |

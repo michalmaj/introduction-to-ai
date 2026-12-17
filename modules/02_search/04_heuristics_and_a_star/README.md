@@ -152,7 +152,7 @@ The neighbours of each state are considered in alphabetical order, and when *f* 
 **Greedy best-first search.** Here the column *f* holds *h* alone:
 
 <!-- generated:trace-table algorithm=greedy example=weighted_example lang=en -->
-| Step | Popped | g | f | Outcome | Frontier: state f, in removal order | Best known g |
+| Step | Popped | g | f | Outcome | Frontier (state and its f), in removal order | Best known g |
 |---|---|---|---|---|---|---|
 | 1 | S | 0 | 5 | expanded | B 3, A 5 | A 1, B 6, S 0 |
 | 2 | B | 6 | 3 | expanded | G 0, C 2, A 5 | A 1, B 6, C 8, G 12, S 0 |
@@ -166,7 +166,7 @@ After expanding `S`, greedy chooses `B`, because *h*(`B`) = 3 is smaller than *h
 **A\*.** The column *f* holds *g* + *h*:
 
 <!-- generated:trace-table algorithm=astar example=weighted_example lang=en -->
-| Step | Popped | g | f | Outcome | Frontier: state f, in removal order | Best known g |
+| Step | Popped | g | f | Outcome | Frontier (state and its f), in removal order | Best known g |
 |---|---|---|---|---|---|---|
 | 1 | S | 0 | 5 | expanded | A 6, B 9 | A 1, B 6, S 0 |
 | 2 | A | 1 | 6 | expanded | B 6, B 9, D 9 | A 1, B 3, D 8, S 0 |
