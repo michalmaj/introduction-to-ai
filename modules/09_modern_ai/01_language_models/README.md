@@ -2,7 +2,7 @@
 
 # Lesson 9.1 — Generative and language models
 
-**Core** · Requires: 6.3 Decisions under uncertainty, 7.3 The perceptron and a small neural network (see the [course map](../../../COURSE_MAP.md)).
+**Core** · Prerequisites: 6.3 Decisions under uncertainty and 7.3 The perceptron and a small neural network (see the [course map](../../../COURSE_MAP.md)).
 
 ## Learning goals
 

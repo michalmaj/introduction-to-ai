@@ -2,7 +2,7 @@
 
 # Lekcja 2.2 — BFS i DFS
 
-**Core** · Wymagania: 1.3 Typy agentów i sformułowanie problemu, 2.1 Przestrzeń stanów i drzewo przeszukiwania (zobacz [mapę kursu](../../../COURSE_MAP.pl.md)).
+**Core** · Wymagania: 2.1 Przestrzeń stanów i drzewo przeszukiwania (zobacz [mapę kursu](../../../COURSE_MAP.pl.md)).
 
 ## Cele lekcji
 

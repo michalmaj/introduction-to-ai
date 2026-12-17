@@ -2,7 +2,7 @@
 
 # Lesson 9.2 — Limits and responsibility
 
-**Core** · Requires: 9.1 Generative and language models (see the [course map](../../../COURSE_MAP.md)).
+**Core** · Prerequisites: 9.1 Generative and language models (see the [course map](../../../COURSE_MAP.md)).
 
 ## Learning goals
 

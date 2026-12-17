@@ -2,7 +2,7 @@
 
 # Lesson 2.6 — Iterative deepening
 
-**Optional** · Requires: 2.5 Comparing search strategies (see the [course map](../../../COURSE_MAP.md)).
+**Optional** · Prerequisites: 2.5 Comparing search strategies (see the [course map](../../../COURSE_MAP.md)).
 
 ## Learning goals
 

@@ -2,7 +2,7 @@
 
 # Lekcja 4.6 — Boidy i emergencja
 
-**Opcjonalna** · Wymagania: 4.3 Optymalizacja mrowiskowa (zobacz [mapę kursu](../../../COURSE_MAP.pl.md)).
+**Opcjonalna** · Wymagania: 4.3 Optymalizacja mrowiskowa (ACO) (zobacz [mapę kursu](../../../COURSE_MAP.pl.md)).
 
 ## Cele lekcji
 

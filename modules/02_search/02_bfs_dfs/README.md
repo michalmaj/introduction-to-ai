@@ -2,7 +2,7 @@
 
 # Lesson 2.2 — BFS and DFS
 
-**Core** · Prerequisites: 1.3 Agent types and problem formulation, 2.1 State spaces and search trees (see the [course map](../../../COURSE_MAP.md)).
+**Core** · Prerequisites: 2.1 State spaces and search trees (see the [course map](../../../COURSE_MAP.md)).
 
 ## Learning goals
 

@@ -2,7 +2,7 @@
 
 # Lekcja 4.5 — Algorytm genetyczny dla harmonogramu
 
-**Opcjonalna** · Wymagania: 4.3 Optymalizacja mrowiskowa i 3.5 Backtracking z heurystykami (zobacz [mapę kursu](../../../COURSE_MAP.pl.md)).
+**Opcjonalna** · Wymagania: 4.3 Optymalizacja mrowiskowa (ACO) i 3.5 Backtracking z heurystykami i forward checking (zobacz [mapę kursu](../../../COURSE_MAP.pl.md)).
 
 ## Cele lekcji
 

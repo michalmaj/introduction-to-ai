@@ -2,7 +2,7 @@
 
 # Lesson 4.6 — Boids and emergence
 
-**Optional** · Prerequisites: 4.3 Ant colony optimization (see the [course map](../../../COURSE_MAP.md)).
+**Optional** · Prerequisites: 4.3 Ant colony optimization (ACO) (see the [course map](../../../COURSE_MAP.md)).
 
 ## Learning goals
 

@@ -2,7 +2,7 @@
 
 # Lesson 2.1 — State spaces and search trees
 
-**Core** · Requires: 1.3 Agent types and problem formulation (see the [course map](../../../COURSE_MAP.md)).
+**Core** · Prerequisites: 1.3 Agent types and problem formulation (see the [course map](../../../COURSE_MAP.md)).
 
 ## Learning goals
 

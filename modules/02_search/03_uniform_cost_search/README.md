@@ -2,7 +2,7 @@
 
 # Lesson 2.3 — Uniform-cost search (UCS)
 
-**Core** · Requires: 2.2 BFS and DFS (see the [course map](../../../COURSE_MAP.md)).
+**Core** · Prerequisites: 2.2 BFS and DFS (see the [course map](../../../COURSE_MAP.md)).
 
 ## Learning goals
 

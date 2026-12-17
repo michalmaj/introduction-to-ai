@@ -2,7 +2,7 @@
 
 # Lesson 4.5 — A genetic algorithm for scheduling
 
-**Optional** · Prerequisites: 4.3 Ant colony optimization and 3.5 Backtracking with heuristics (see the [course map](../../../COURSE_MAP.md)).
+**Optional** · Prerequisites: 4.3 Ant colony optimization (ACO) and 3.5 Backtracking with heuristics and forward checking (see the [course map](../../../COURSE_MAP.md)).
 
 ## Learning goals
 

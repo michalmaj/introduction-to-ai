@@ -2,7 +2,7 @@
 
 # Lesson 2.5 — Comparing search strategies
 
-**Core** · Requires: 2.4 Heuristics, greedy best-first search and A* (see the [course map](../../../COURSE_MAP.md)).
+**Core** · Prerequisites: 2.4 Heuristics, greedy best-first search and A* (see the [course map](../../../COURSE_MAP.md)).
 
 ## Learning goals
 

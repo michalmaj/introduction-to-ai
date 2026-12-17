@@ -9,7 +9,10 @@ Rules (decision D-011):
 - both files of a pair have the same sequence of heading levels;
 - relative links point to existing files;
 - notebooks come in pairs ``X.ipynb`` / ``X.pl.ipynb`` with identical code cells
-  and are committed without outputs.
+  and are committed without outputs;
+- when the repository has a ``course.toml``, the header line of every lesson README
+  (the first line after the title) names the lesson's kind and its prerequisites with
+  their full titles, as in ``course.toml`` (:func:`check_lesson_headers`).
 
 Hidden directories (``.git``, ``.github``, ``.venv`` ...), ``decisions/`` and
 ``__pycache__`` are not checked.
@@ -163,6 +166,69 @@ def _check_notebook(path: Path, repo_root: Path) -> list[str]:
     return problems
 
 
+_KIND = {"pl": {"core": "**Core**", "optional": "**Opcjonalna**"},
+         "en": {"core": "**Core**", "optional": "**Optional**"}}  # fmt: skip
+_LABEL = {"pl": ("Wymagania", "brak", " i "), "en": ("Prerequisites", "none", " and ")}
+
+
+def _header_line(text: str) -> str:
+    """The first non-empty line after the page title."""
+    lines = text.splitlines()
+    for index, line in enumerate(lines):
+        if line.startswith("# "):
+            return next((rest for rest in lines[index + 1 :] if rest.strip()), "")
+    return ""
+
+
+_JOIN = r"(?:, and |, | i | oraz | and )"
+
+
+def _expected_header(kind: str, requires: list[str], lang: str) -> str:
+    """How the header should start, for messages."""
+    label, nothing, last = _LABEL[lang]
+    if not requires:
+        names = nothing
+    elif len(requires) == 1:
+        names = requires[0]
+    else:
+        names = ", ".join(requires[:-1]) + last + requires[-1]
+    return f"{_KIND[lang][kind]} · {label}: {names}"
+
+
+def _header_pattern(kind: str, requires: list[str], lang: str) -> re.Pattern[str]:
+    """The kind, the label and the prerequisites in order, joined by ", ", " i ", " oraz ",
+    " and " or ", and", then " (" or "."."""
+    label, nothing, _ = _LABEL[lang]
+    names = _JOIN.join(re.escape(r) for r in requires) if requires else re.escape(nothing)
+    return re.compile(rf"{re.escape(_KIND[lang][kind])} · {label}: {names}(?: \(|\.)")
+
+
+def check_lesson_headers(repo_root: Path) -> list[str]:
+    """Problems with the header lines of the lesson READMEs listed in ``course.toml``.
+
+    A header starts with the kind and the prerequisites, each as ``<id> <full title>`` in
+    the README's language, joined by ", " and " i " / " and "; then comes " (" or ".".
+    """
+    from introai.authoring.course import load_course
+
+    repo_root = Path(repo_root)
+    course = load_course(repo_root / "course.toml")
+    lessons = {lesson.id: lesson for _, lesson in course.lessons()}
+    problems = []
+    for module, lesson in course.lessons():
+        for lang, name in (("pl", "README.pl.md"), ("en", "README.md")):
+            path = repo_root / module.dir / lesson.dir / name
+            if not path.exists():
+                continue
+            requires = [f"{r} {lessons[r].title[lang]}" for r in lesson.requires if r in lessons]
+            expected = _expected_header(lesson.kind, requires, lang)
+            line = _header_line(path.read_text(encoding="utf-8"))
+            if not _header_pattern(lesson.kind, requires, lang).match(line):
+                rel = path.relative_to(repo_root).as_posix()
+                problems.append(f"{rel}: the header should start with {expected!r}")
+    return problems
+
+
 def check_repository(repo_root: Path) -> list[str]:
     """Return every content problem in the repository (empty list when clean)."""
     repo_root = Path(repo_root)
@@ -171,6 +237,8 @@ def check_repository(repo_root: Path) -> list[str]:
         problems += _check_markdown(path, repo_root)
     for path in _files(repo_root, ".ipynb"):
         problems += _check_notebook(path, repo_root)
+    if (repo_root / "course.toml").exists():
+        problems += check_lesson_headers(repo_root)
     return problems
 
 

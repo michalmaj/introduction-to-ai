@@ -141,3 +141,119 @@ def test_notebook_cell_structure_must_match(tmp_path):
     write_cells(tmp_path, "modules/a/e.pl.ipynb", [("md", "Wstęp"), ("code", "x = 1")])
     problems = check_repository(tmp_path)
     assert any("cell structure differs" in p and "cell 3" in p for p in problems)
+
+
+# --- lesson headers name their prerequisites as in course.toml ----------------------------
+
+from pathlib import Path  # noqa: E402
+
+from introai.authoring.content import check_lesson_headers  # noqa: E402
+
+REPO = Path(__file__).resolve().parents[1]
+
+COURSE = """\
+[[module]]
+id = "M1"
+dir = "modules/01_m"
+title = { pl = "Moduł", en = "Module" }
+
+[[module.lesson]]
+id = "1.1"
+dir = "01_a"
+title = { pl = "Pierwsza lekcja", en = "First lesson" }
+kind = "core"
+status = "ready"
+
+[[module.lesson]]
+id = "1.2"
+dir = "02_b"
+title = { pl = "Druga lekcja", en = "Second lesson" }
+kind = "core"
+status = "ready"
+requires = ["1.1"]
+
+[[module.lesson]]
+id = "1.3"
+dir = "03_c"
+title = { pl = "Trzecia lekcja", en = "Third lesson" }
+kind = "optional"
+status = "ready"
+requires = ["1.2", "1.1"]
+"""
+
+GOOD = {
+    "01_a": ("**Core** · Wymagania: brak. To pierwsza lekcja kursu.",
+             "**Core** · Prerequisites: none. This is the first lesson of the course."),
+    "02_b": ("**Core** · Wymagania: 1.1 Pierwsza lekcja (zobacz [mapę kursu](x)).",
+             "**Core** · Prerequisites: 1.1 First lesson (see the [course map](x))."),
+    "03_c": ("**Opcjonalna** · Wymagania: 1.2 Druga lekcja i 1.1 Pierwsza lekcja (zobacz [mapę "
+             "kursu](x)).",
+             "**Optional** · Prerequisites: 1.2 Second lesson and 1.1 First lesson (see the "
+             "[course map](x))."),
+}  # fmt: skip
+
+
+def course_repo(root, headers=GOOD):
+    write(root, "course.toml", COURSE)
+    for lesson, (pl, en) in headers.items():
+        base = f"modules/01_m/{lesson}/README"
+        write(root, base + ".pl.md", PL_SWITCH.format("README") + f"# Lekcja\n\n{pl}\n\n## A\n")
+        write(root, base + ".md", EN_SWITCH.format("README") + f"# Lesson\n\n{en}\n\n## A\n")
+    return root
+
+
+def test_header_names_every_prerequisite(tmp_path):
+    assert check_lesson_headers(course_repo(tmp_path / "good")) == []
+    bad = dict(GOOD)
+    bad["02_b"] = ("**Core** · Wymagania: 1.1 Pierwsza (zobacz [mapę kursu](x)).", GOOD["02_b"][1])
+    bad["03_c"] = (
+        GOOD["03_c"][0],
+        "**Optional** · Requires: 1.2 Second lesson and 1.1 First lesson (see x).",
+    )
+    problems = check_lesson_headers(course_repo(tmp_path / "bad", bad))
+    assert len(problems) == 2
+    assert "02_b/README.pl.md" in problems[0] and "1.1 Pierwsza lekcja" in problems[0]
+    assert "03_c/README.md" in problems[1] and "Prerequisites: 1.2 Second lesson" in problems[1]
+    kind = dict(GOOD)
+    kind["02_b"] = ("**Opcjonalna** · Wymagania: 1.1 Pierwsza lekcja (zobacz x).", GOOD["02_b"][1])
+    assert len(check_lesson_headers(course_repo(tmp_path / "kind", kind))) == 1
+    missing = dict(GOOD)
+    missing["03_c"] = ("**Opcjonalna** · Wymagania: 1.2 Druga lekcja (zobacz x).", GOOD["03_c"][1])
+    assert len(check_lesson_headers(course_repo(tmp_path / "missing", missing))) == 1
+
+
+def test_header_without_prerequisites(tmp_path):
+    other = dict(GOOD)
+    other["01_a"] = ("**Core** · Wymagania: brak (zobacz x).", "**Core** · Prerequisites: none.")
+    assert check_lesson_headers(course_repo(tmp_path, other)) == []
+
+
+def test_headers_are_checked_with_the_repository(tmp_path):
+    bad = dict(GOOD)
+    bad["02_b"] = ("**Core** · Wymagania: 1.1 Pierwsza (zobacz x).", GOOD["02_b"][1])
+    assert any("02_b/README.pl.md" in p for p in check_repository(course_repo(tmp_path, bad)))
+
+
+def test_real_lesson_headers_match_the_course():
+    assert check_lesson_headers(REPO) == []
+
+
+def test_header_separators(tmp_path):
+    joined = dict(GOOD)
+    joined["03_c"] = (
+        "**Opcjonalna** · Wymagania: 1.2 Druga lekcja oraz 1.1 Pierwsza lekcja (zobacz x).",
+        "**Optional** · Prerequisites: 1.2 Second lesson, and 1.1 First lesson (see x).",
+    )
+    assert check_lesson_headers(course_repo(tmp_path / "a", joined)) == []
+    commas = dict(GOOD)
+    commas["03_c"] = (
+        "**Opcjonalna** · Wymagania: 1.2 Druga lekcja, 1.1 Pierwsza lekcja (zobacz x).",
+        GOOD["03_c"][1],
+    )
+    assert check_lesson_headers(course_repo(tmp_path / "b", commas)) == []
+    extra = dict(GOOD)
+    extra["02_b"] = (
+        "**Core** · Wymagania: 1.3 Trzecia lekcja, 1.1 Pierwsza lekcja (zobacz x).",
+        GOOD["02_b"][1],
+    )
+    assert len(check_lesson_headers(course_repo(tmp_path / "c", extra))) == 1

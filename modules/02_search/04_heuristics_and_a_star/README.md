@@ -2,7 +2,7 @@
 
 # Lesson 2.4 — Heuristics, greedy best-first search and A*
 
-**Core** · Requires: 2.3 Uniform-cost search (UCS) (see the [course map](../../../COURSE_MAP.md)).
+**Core** · Prerequisites: 2.3 Uniform-cost search (UCS) (see the [course map](../../../COURSE_MAP.md)).
 
 ## Learning goals
 
