@@ -4,10 +4,31 @@ from introai.world.warehouse import WarehouseMap
 SMALL = "#######\n#R..#.#\n#.#...#\n#...#D#\n#######"
 
 
+def cell_boxes(ax):
+    """The extents of the drawn cells (the collection with gid "cells")."""
+    (cells,) = [c for c in ax.collections if c.get_gid() == "cells"]
+    return [path.get_extents() for path in cells.get_paths()]
+
+
 def test_plot_map_draws_grid():
     ax = plot_map(WarehouseMap.from_text(SMALL), path=[(1, 1)], title="small")
-    assert ax.images[0].get_array().shape == (5, 7)
+    assert not ax.images
+    assert ax.get_xlim() == (-0.5, 6.5) and ax.get_ylim() == (4.5, -0.5)
     assert ax.get_title() == "small"
+
+
+def test_plot_map_draws_every_cell_the_same_size():
+    # Q-019: imshow and pixel-snapped grid lines gave uneven gaps between cells.
+    m = WarehouseMap.from_text(SMALL)
+    ax = plot_map(m, path=[(1, 1), (1, 2)], expanded=[(2, 1)])
+    boxes = cell_boxes(ax)
+    sizes = {(round(b.width, 9), round(b.height, 9)) for b in boxes}
+    assert len(sizes) == 1
+    ((width, height),) = sizes
+    assert width == height and 0.8 <= width < 1
+    centres = {(round((b.x0 + b.x1) / 2, 9), round((b.y0 + b.y1) / 2, 9)) for b in boxes}
+    drawn = set(m.walls) | {(1, 1), (1, 2), (2, 1)}
+    assert centres == {(col, row) for row, col in drawn}
 
 
 def test_plot_map_has_legend_and_start_dock_labels():

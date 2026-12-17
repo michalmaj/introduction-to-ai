@@ -10,8 +10,6 @@ from __future__ import annotations
 from collections.abc import Iterable, Sequence
 from typing import TYPE_CHECKING
 
-import numpy as np
-
 from introai.world.warehouse import Cell, WarehouseMap
 
 if TYPE_CHECKING:
@@ -24,7 +22,7 @@ PATH = "#eb6834"
 SLOW = "#1baf7a"
 INK = "#0b0b0b"
 
-_FLOOR, _OBSTACLE, _EXPANDED, _PATH, _SLOW = range(5)
+CELL_GAP = 0.1  # the surface-colored gap between neighbouring cells, as a share of a cell
 
 
 def plot_map(
@@ -42,32 +40,34 @@ def plot_map(
     With ``show_start=False`` the robot's start ``R`` is drawn as plain floor.
     """
     import matplotlib.pyplot as plt
-    from matplotlib.colors import ListedColormap
+    from matplotlib.collections import PatchCollection
     from matplotlib.patches import Patch, Rectangle
 
     if ax is None:
         _, ax = plt.subplots(figsize=(warehouse.cols * 0.35 + 1.8, warehouse.rows * 0.35 + 0.6))
 
-    grid = np.full((warehouse.rows, warehouse.cols), _FLOOR)
-    for cell in warehouse.slow:
-        grid[cell] = _SLOW
+    colors: dict[Cell, str] = {cell: SLOW for cell in warehouse.slow}
     expanded_cells = list(expanded)
-    for cell in expanded_cells:
-        grid[cell] = _EXPANDED
-    for cell in path:
-        grid[cell] = _PATH
-    for cell in warehouse.walls:
-        grid[cell] = _OBSTACLE
+    colors.update({cell: EXPANDED for cell in expanded_cells})
+    colors.update({cell: PATH for cell in path})
+    colors.update({cell: OBSTACLE for cell in warehouse.walls})
 
-    cmap = ListedColormap([SURFACE, OBSTACLE, EXPANDED, PATH, SLOW])
-    ax.imshow(grid, cmap=cmap, vmin=0, vmax=4, interpolation="nearest")
+    # Every marked cell is a square of the same size in data units, so the surface-colored
+    # gaps between cells are even at any size (Q-019: imshow with pixel-snapped grid lines
+    # made some gaps vanish). Free floor is the axes' surface color.
+    side = 1 - CELL_GAP
+    cells = sorted(colors)
+    squares = [Rectangle((col - side / 2, row - side / 2), side, side) for row, col in cells]
+    collection = PatchCollection(squares, facecolors=[colors[c] for c in cells], linewidths=0)
+    collection.set_gid("cells")
+    ax.add_collection(collection)
     # Slow zones also get a hatch, so they stay visible under the path and expanded marks.
     for row, col in sorted(warehouse.slow):
         ax.add_patch(
             Rectangle(
-                (col - 0.5, row - 0.5),
-                1,
-                1,
+                (col - side / 2, row - side / 2),
+                side,
+                side,
                 fill=False,
                 hatch="///",
                 edgecolor=INK,
@@ -75,12 +75,12 @@ def plot_map(
                 alpha=0.35,
             )
         )
-
-    # A thin surface-colored gap between cells keeps neighbouring fills apart.
-    ax.set_xticks(np.arange(-0.5, warehouse.cols, 1), minor=True)
-    ax.set_yticks(np.arange(-0.5, warehouse.rows, 1), minor=True)
-    ax.grid(which="minor", color=SURFACE, linewidth=1.5)
-    ax.tick_params(which="both", length=0, labelbottom=False, labelleft=False)
+    ax.set_facecolor(SURFACE)
+    ax.set_xlim(-0.5, warehouse.cols - 0.5)
+    ax.set_ylim(warehouse.rows - 0.5, -0.5)
+    ax.set_aspect("equal")
+    ax.set_xticks([])
+    ax.set_yticks([])
     for spine in ax.spines.values():
         spine.set_visible(False)
 
