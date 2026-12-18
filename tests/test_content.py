@@ -1,4 +1,5 @@
 import nbformat
+import pytest
 
 from introai.authoring.content import check_repository, main
 
@@ -220,6 +221,25 @@ def test_header_names_every_prerequisite(tmp_path):
     missing = dict(GOOD)
     missing["03_c"] = ("**Opcjonalna** · Wymagania: 1.2 Druga lekcja (zobacz x).", GOOD["03_c"][1])
     assert len(check_lesson_headers(course_repo(tmp_path / "missing", missing))) == 1
+
+
+@pytest.mark.parametrize(
+    ("lesson", "lang", "header"),
+    [
+        ("02_b", "en", "**Core** · Prerequisites: 1.1 First (see the [course map](x))."),
+        ("02_b", "en", "**Optional** · Prerequisites: 1.1 First lesson (see x)."),
+        ("03_c", "en", "**Optional** · Prerequisites: 1.2 Second lesson (see x)."),
+        ("02_b", "pl", "**Core** · Wymagane: 1.1 Pierwsza lekcja (zobacz x)."),
+    ],
+    ids=["en-short-title", "en-wrong-kind", "en-missing", "pl-wrong-label"],
+)
+def test_header_defects_in_either_language(tmp_path, lesson, lang, header):
+    bad = dict(GOOD)
+    pl, en = GOOD[lesson]
+    bad[lesson] = (header, en) if lang == "pl" else (pl, header)
+    problems = check_lesson_headers(course_repo(tmp_path, bad))
+    name = "README.pl.md" if lang == "pl" else "README.md"
+    assert len(problems) == 1 and f"{lesson}/{name}" in problems[0]
 
 
 def test_header_without_prerequisites(tmp_path):
