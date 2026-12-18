@@ -25,12 +25,12 @@ But before a computer can find such a plan, the task has to be **formulated**: w
 | Agent type | What it decides from | Where in the course |
 |---|---|---|
 | simple reflex | only the current percept and "condition → action" rules | lesson 1.2 |
-| model-based | the percept plus an **internal state**: a model of the world built from past percepts | the model-based agent in lesson 1.2 |
+| model-based | the percept plus an **internal state**: what the agent knows about the world, updated from past percepts and from knowledge of how the world changes | the model-based agent in lesson 1.2 |
 | goal-based | a model of the world and a **goal**: it searches for a sequence of actions that reaches the goal | this lesson and module 2 |
 | utility-based | a model of the world and a **utility function**: it chooses the best expected outcome, not just "any goal" | module 6 |
 | learning | any of the above that also improves from experience | modules 7 and 8 |
 
-A goal-based agent needs two things a reflex agent lacks: a model, meaning knowledge of what happens after each action, and a description of the goal. With them it can predict the effects of actions "in its head" and search for a plan. The word "model" means something else here than in the row of the model-based agent: there it is the internal state, what the agent knows about the world now; here it is the transition model, knowledge of what changes after an action. A model-based agent remembers the state of the world, but it still chooses an action by a rule and does not predict the effects of a whole sequence of actions.
+A goal-based agent needs two things a reflex agent lacks: a model, meaning knowledge of what happens after each action, and a description of the goal. With them it can predict the effects of actions "in its head" and search for a plan. Both agents, model-based and goal-based, use a model: knowledge of how the world changes. The model-based agent uses it only to update its internal state, and it still chooses an action by a rule. The goal-based agent uses it to predict the effects of whole sequences of actions.
 
 ## Formulating a problem
 

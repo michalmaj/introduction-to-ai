@@ -210,7 +210,7 @@ Close the terminal and open a new one, because the installer adds uv to the path
 <details>
 <summary>pytest runs the wrong tests or cannot find the lesson</summary>
 
-Make sure you are in the course's root directory (the one with `pyproject.toml`) and that you give the path to the lesson: `uv run pytest modules/00_start/01_setup`. A plain `uv run pytest` runs the course's own tests, not a lesson's. These tests are for the course's authors: they take about a minute and a half, and once you solve the tasks some of them (`tests/test_starters.py`) will fail, because they check the unsolved starters. That is expected.
+Make sure you are in the course's root directory (the one with `pyproject.toml`) and that you give the path to the lesson: `uv run pytest modules/00_start/01_setup`. A plain `uv run pytest` runs the course's own tests, not a lesson's. These tests are for the course's authors: they take about a minute and a half, and once you solve the tasks some of them will fail, because they check the unsolved starters (for example `tests/test_starters.py`). That is expected.
 
 </details>
 

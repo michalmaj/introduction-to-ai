@@ -25,12 +25,12 @@ W lekcji 1.2 nawet agent z pamięcią błądził po hali, bo nie wiedział, gdzi
 | Typ agenta | Na podstawie czego decyduje | Gdzie w kursie |
 |---|---|---|
 | reaktywny | wyłącznie bieżąca percepcja i reguły „warunek → akcja” | lekcja 1.2 |
-| z modelem | percepcja i **stan wewnętrzny**, czyli model świata budowany z dotychczasowych percepcji | agent z pamięcią z lekcji 1.2 |
+| z modelem | percepcja i **stan wewnętrzny**, czyli to, co agent wie o świecie, aktualizowane na podstawie dotychczasowych percepcji i wiedzy o tym, jak zmienia się świat | agent z pamięcią z lekcji 1.2 |
 | z celem | model świata i **cel**: szuka sekwencji akcji, która do celu prowadzi | ta lekcja i moduł 2 |
 | z użytecznością | model świata i **funkcja użyteczności**: wybiera najlepszy oczekiwany wynik, nie tylko „jakikolwiek cel” | moduł 6 |
 | uczący się | dowolny z powyższych, który dodatkowo poprawia się na podstawie doświadczenia | moduły 7 i 8 |
 
-Agent z celem potrzebuje dwóch rzeczy, których nie ma agent reaktywny: modelu, czyli wiedzy, co dzieje się po każdej akcji, i opisu celu. Mając je, może przewidywać skutki akcji „w głowie” i szukać planu. Słowo „model” znaczy tu co innego niż w wierszu agenta z modelem: tam to stan wewnętrzny, czyli to, co agent wie o świecie teraz, a tu model przejść, czyli wiedza o tym, co się zmieni po akcji. Agent z modelem pamięta stan świata, ale akcję wybiera nadal regułą i nie przewiduje skutków całej sekwencji akcji.
+Agent z celem potrzebuje dwóch rzeczy, których nie ma agent reaktywny: modelu, czyli wiedzy, co dzieje się po każdej akcji, i opisu celu. Mając je, może przewidywać skutki akcji „w głowie” i szukać planu. Obaj agenci, z modelem i z celem, korzystają z modelu, czyli wiedzy o tym, jak zmienia się świat. Agent z modelem używa go tylko do aktualizowania stanu wewnętrznego, a akcję wybiera nadal regułą. Agent z celem przewiduje nim skutki całych sekwencji akcji.
 
 ## Sformułowanie problemu
 

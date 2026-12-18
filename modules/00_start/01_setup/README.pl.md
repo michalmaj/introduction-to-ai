@@ -210,7 +210,7 @@ Zamknij terminal i otwórz nowy, bo instalator dopisuje uv do ścieżki dopiero 
 <details>
 <summary>pytest uruchamia nie te testy albo nie znajduje lekcji</summary>
 
-Sprawdź, czy jesteś w głównym katalogu kursu (tym, w którym leży `pyproject.toml`), i czy podajesz ścieżkę do lekcji: `uv run pytest modules/00_start/01_setup`. Samo `uv run pytest` uruchamia testy samego kursu, a nie lekcji. To testy dla autorów kursu: trwają około półtorej minuty, a gdy rozwiążesz zadania, część z nich (`tests/test_starters.py`) przestanie przechodzić, bo sprawdza nierozwiązane startery. Tak ma być.
+Sprawdź, czy jesteś w głównym katalogu kursu (tym, w którym leży `pyproject.toml`), i czy podajesz ścieżkę do lekcji: `uv run pytest modules/00_start/01_setup`. Samo `uv run pytest` uruchamia testy samego kursu, a nie lekcji. To testy dla autorów kursu: trwają około półtorej minuty, a gdy rozwiążesz zadania, część z nich przestanie przechodzić, bo sprawdzają nierozwiązane startery (na przykład `tests/test_starters.py`). Tak ma być.
 
 </details>
 

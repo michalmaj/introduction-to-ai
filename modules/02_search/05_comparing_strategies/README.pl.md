@@ -70,7 +70,7 @@ Uwaga na DFS. Jego mała pamięć O(*b*·*m*) to zaleta tylko wtedy, gdy *m*, cz
 
 ## Ograniczenia
 
-- **Tabela własności mówi o gwarancjach, a nie o konkretnej mapie.** Algorytm bez gwarancji optymalności może na danej mapie znaleźć najtańszą trasę, jak DFS na `depot.txt`, a algorytm optymalny może być na niej najwolniejszy.
+- **Tabela własności mówi o gwarancjach, a nie o konkretnej mapie.** Algorytm bez gwarancji optymalności może na konkretnej mapie trafić na najtańszą trasę, a algorytm optymalny może rozwinąć na niej więcej pól niż algorytm bez tej gwarancji.
 - **Wszystkie pięć algorytmów zakłada pełną wiedzę i pewne ruchy.** Znają mapę z góry, a każdy ruch robota udaje się tak, jak zaplanowano.
 - **Przeszukiwanie dokładne nie skaluje się.** Przy wielu paczkach przestrzeń stanów rośnie wykładniczo i żaden z tych algorytmów nie przejrzy jej w rozsądnym czasie. Wtedy potrzebne są metody przybliżone z modułu 4.
 - **Pomiary zależą od implementacji.** Liczba rozwinięć zależy od kolejności akcji i rozstrzygania remisów, a czas od języka i komputera. Porównujemy więc tendencje, a nie pojedyncze liczby.
