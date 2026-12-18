@@ -160,8 +160,13 @@ def test_graph_block_shows_weights():
     assert "    A ---|2| B" in text and "    S ---|6| B" not in text and "    B ---|6| S" in text
 
 
-UCS_PL = """\
-| Krok | Zdjęty | g | f | Wynik | Frontier (stan i jego f), w kolejności zdejmowania | Najlepsze znane g |
+UCS_PL_HEADER = (
+    "| Krok | Zdjęty | g | f | Wynik | Frontier (stan i jego f), w kolejności zdejmowania "
+    "| Najlepsze znane g |\n"
+)
+UCS_PL = (
+    UCS_PL_HEADER
+    + """\
 |---|---|---|---|---|---|---|
 | 1 | S | 0 | 0 | rozwinięty | A 1, B 6 | A 1, B 6, S 0 |
 | 2 | A | 1 | 1 | rozwinięty | B 3, B 6, D 8 | A 1, B 3, D 8, S 0 |
@@ -171,6 +176,7 @@ UCS_PL = """\
 | 6 | G | 7 | 7 | cel | D 8, G 9 | A 1, B 3, C 5, D 8, G 7, S 0 |
 
 Cel **G** osiągnięty kosztem 7. Ścieżka: S → A → B → C → G."""
+)
 
 
 def test_ucs_trace_table():
@@ -178,7 +184,8 @@ def test_ucs_trace_table():
     assert render_block("trace-table", params) == UCS_PL
     english = render_block("trace-table", {**params, "lang": "en"})
     assert english.splitlines()[0] == (
-        "| Step | Popped | g | f | Outcome | Frontier (state and its f), in removal order | Best known g |"
+        "| Step | Popped | g | f | Outcome | Frontier (state and its f), in removal order "
+        "| Best known g |"
     )
     assert english.endswith("Goal **G** reached at cost 7. Path: S → A → B → C → G.")
 
