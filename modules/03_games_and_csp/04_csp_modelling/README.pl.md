@@ -231,6 +231,13 @@ Rozmiar przestrzeni przypisań w przykładach z tej lekcji:
 
 Metoda „wygeneruj i sprawdź”, która przegląda wszystkie pełne przypisania, wystarcza na `mini`. Przy `small` sprawdzenie wszystkich przypisań zajęłoby na zwykłym laptopie około godziny, przy `peak` kilkaset milionów lat, a przy sudoku znacznie dłużej, niż istnieje Wszechświat. Lekcja 3.5 pokaże, jak przeszukiwanie z nawrotami omija prawie całą tę przestrzeń.
 
+### Ograniczenia
+
+- **Model układa człowiek.** Wybór zmiennych i dziedzin decyduje o tym, czy reguły da się zapisać jako ograniczenia binarne i jak duża jest przestrzeń przypisań.
+- **CSP szuka przypisania spójnego, a nie najlepszego.** Gdy chcemy planu najkrótszego albo najtańszego, potrzebna jest optymalizacja, jak w opcjonalnej lekcji 4.5.
+- **Reguły są twarde.** Model nie wyraża preferencji ani reguł, które wolno złamać za jakąś cenę.
+- **Przestrzeń rośnie wykładniczo.** „Wygeneruj i sprawdź” wystarcza tylko na dzień `mini`. Lekcja 3.5 i opcjonalna 3.6 pokazują, jak przycinać przeszukiwanie.
+
 ## Częste błędy
 
 1. **Ostatni możliwy start pominięty.** Dostawa trwająca *d* godzin może zacząć się o *zamknięcie* − *d* i skończyć dokładnie o zamknięciu. `range(otwarcie, zamknięcie - d)` gubi ten ostatni start.

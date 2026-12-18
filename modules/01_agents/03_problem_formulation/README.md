@@ -25,12 +25,12 @@ But before a computer can find such a plan, the task has to be **formulated**: w
 | Agent type | What it decides from | Where in the course |
 |---|---|---|
 | simple reflex | only the current percept and "condition → action" rules | lesson 1.2 |
-| model-based | the percept plus an **internal state**: a model of the world built from past percepts | the model-based agent in lesson 1.2 |
+| model-based | the percept plus an **internal state**: what the agent knows about the world, updated from past percepts and from knowledge of how the world changes | the model-based agent in lesson 1.2 |
 | goal-based | a model of the world and a **goal**: it searches for a sequence of actions that reaches the goal | this lesson and module 2 |
 | utility-based | a model of the world and a **utility function**: it chooses the best expected outcome, not just "any goal" | module 6 |
 | learning | any of the above that also improves from experience | modules 7 and 8 |
 
-A goal-based agent needs two things a reflex agent lacks: a model, meaning knowledge of what happens after each action, and a description of the goal. With them it can predict the effects of actions "in its head" and search for a plan.
+A goal-based agent needs two things a reflex agent lacks: a model, meaning knowledge of what happens after each action, and a description of the goal. With them it can predict the effects of actions "in its head" and search for a plan. Both agents, model-based and goal-based, use a model: knowledge of how the world changes. The model-based agent uses it only to update its internal state, and it still chooses an action by a rule. The goal-based agent uses it to predict the effects of whole sequences of actions.
 
 ## Formulating a problem
 
@@ -67,6 +67,13 @@ A good abstraction is:
 
 It is the same hall with the same parcels, but the representation decides what the agent can do. That is exactly what the course's guiding question is about.
 
+## Limitations
+
+- **The formulation assumes a known world.** The initial state, the actions and the transition model must be known in advance, and actions must have predictable results. When the robot does not know what is round the corner, or a move can fail, the methods of modules 6 and 8 are needed.
+- **Abstraction can leave out something important.** A solution is correct in the model. If the abstraction left out something that matters, such as time or other robots, the plan may not work in the real warehouse.
+- **The number of states grows exponentially.** Each further parcel multiplies the number of states, so even a correct formulation can give a space too large to search.
+- **A person chooses the formulation.** The same world can be described in many ways, and that choice decides whether the problem can be solved quickly.
+
 ## Trace it by hand
 
 A small map: a corridor with one parcel.
@@ -78,7 +85,7 @@ A small map: a corridor with one parcel.
 ```
 
 - **Free cells:** `(1, 1)`, `(1, 2)`, `(1, 3)`, `(1, 4)`, so 4 cells.
-- **Sets of parcels:** the parcel is either still there or collected, so there are 2 possible sets: `{(1, 2)}` and `{}`.
+- **Sets of parcels:** the parcel is either still there or collected, so there are 2 possible sets: {(1, 2)} and the empty set ∅.
 - **Number of states:** 4 · 2 = **8**.
 - **Initial state:** `((1, 1), frozenset({(1, 2)}))`.
 - **Actions at the start:** `["E"]`, because N, S and W lead into walls, and there is no parcel on the start cell.
@@ -135,7 +142,7 @@ Implement the class `ParcelPickupProblem(warehouse)`:
 uv run pytest modules/01_agents/03_problem_formulation
 ```
 
-One of the tests runs the reference BFS on your formulation and compares the plan's length with the optimal one.
+One of the tests runs the reference BFS on your formulation and compares the plan's length with the optimal one. BFS, breadth-first search, is a ready algorithm from lesson 2.2: it checks states starting from those nearest to the start. An expansion is taking one state from the queue and generating its successors, so the number of expansions measures the algorithm's work.
 
 ### Acceptance criteria
 

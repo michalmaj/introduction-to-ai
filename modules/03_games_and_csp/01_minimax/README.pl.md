@@ -182,6 +182,12 @@ Oznaczenia: *b* to liczba ruchów dozwolonych w stanie (współczynnik rozgałę
 
 **Pozycje się powtarzają.** Do tej samej pozycji prowadzi wiele kolejności ruchów. Dwa krzyżyki w przeciwległych rogach i kółko w środku to ta sama plansza, niezależnie od tego, który róg X zajął najpierw. Drzewo kółka i krzyżyka ma 549 946 węzłów, ale tylko 5 478 różnych pozycji. To ta sama sytuacja co ścieżki nadmiarowe z lekcji 2.1 i to samo lekarstwo: zapamiętywać pozycje już policzone. W grach taki słownik nazywa się tablicą transpozycji (*transposition table*).
 
+### Ograniczenia
+
+- **Tylko jeden rodzaj gier.** Minimax dotyczy gier dwóch graczy o przeciwnych celach, z ruchami na zmianę, pełną informacją i bez losowości. Gry z losowością to temat opcjonalnej lekcji 3.7.
+- **Zakłada najlepszego przeciwnika.** Nie wykorzystuje błędów słabszego gracza, co opisuje akapit „Optymalność przeciw komu?”.
+- **Przechodzi całe drzewo gry.** W grach większych niż kółko i krzyżyk to niemożliwe. Potrzebne są przycinanie z lekcji 3.2 i ograniczona głębokość z lekcji 3.3.
+
 ## Częste błędy
 
 1. **MAX wszędzie.** Funkcja na każdym poziomie wybiera największą wartość, jakby przeciwnik grał dla nas. Taki gracz liczy na ruchy, których przeciwnik nigdy nie zrobi.

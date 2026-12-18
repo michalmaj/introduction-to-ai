@@ -2,7 +2,7 @@
 
 # Lesson 9.1 — Generative and language models
 
-**Core** · Requires: 6.3 Decisions under uncertainty, 7.3 The perceptron and a small neural network (see the [course map](../../../COURSE_MAP.md)).
+**Core** · Prerequisites: 6.3 Decisions under uncertainty and 7.3 The perceptron and a small neural network (see the [course map](../../../COURSE_MAP.md)).
 
 ## Learning goals
 
@@ -24,7 +24,7 @@ The warehouse service keeps a repair register. For each robot it records the sym
 
 The archive holds 595 such reports. Can a program that has read them write another one? What would it have to know to do so?
 
-**Where the reports come from.** The reports in this course are not real documents. The course generated them itself from the register of lesson 6.6. The register holds 3000 robots drawn from the diagnostics network of lesson 6.2: each has symptoms (a red battery light, slow charging, slow driving, a hot motor) and the right repair from lesson 6.3. Every robot with at least one symptom got a report built from templates: one of three ways to describe the symptoms, a sentence about the repair and one of three closings. The first 2000 robots give 595 training reports, and the next 1000 give 304 test reports. The reports name no people. The technician writes in the first person, so in Polish the verb form shows whether a woman ("wymieniłam", I replaced) or a man ("wymieniłem") wrote the report. The course chose the share of reports written by women: for each report it drew the author's gender, a woman with probability 0.2 and a man with probability 0.8. Women wrote 18.3% of the training reports. Lesson 9.2 comes back to this choice. Every report also has a Polish version with the same content.
+**Where the reports come from.** The reports in this course are not real documents. The course generated them itself from the repair register that the optional lesson 6.6 also uses. The register holds 3000 robots drawn from the diagnostics network of lesson 6.2: each has symptoms (a red battery light, slow charging, slow driving, a hot motor) and the right repair from lesson 6.3. Every robot with at least one symptom got a report built from templates: one of three ways to describe the symptoms, a sentence about the repair and one of three closings. The first 2000 robots give 595 training reports, and the next 1000 give 304 test reports. The reports name no people. The technician writes in the first person, so in Polish the verb form shows whether a woman ("wymieniłam", I replaced) or a man ("wymieniłem") wrote the report. The course chose the share of reports written by women: for each report it drew the author's gender, a woman with probability 0.2 and a man with probability 0.8. Women wrote 18.3% of the training reports. Lesson 9.2 comes back to this choice. Every report also has a Polish version with the same content.
 
 So that the experiments do not depend on the course's templates alone, their second part uses real text: a frozen copy of the course's own lesson texts of modules 0–8, in Polish and in English.
 
@@ -42,7 +42,7 @@ A text is a sequence of words *w*<sub>1</sub>, *w*<sub>2</sub>, …, *w*<sub>*m*
 
 $$P(w_1, \dots, w_m) = \prod_{i=1}^{m} P(w_i \mid w_1, \dots, w_{i-1}).$$
 
-Each factor depends on all the words before it, and beginnings that long occur in the archive at most once. The **Markov assumption** shortens them: the next word depends only on the *n* − 1 words before it. This is an **n-gram model**. With *n* = 1 (**unigrams**) words depend on nothing, with *n* = 2 (**bigrams**) on one word before, and with *n* = 3 (**trigrams**) on two.
+Each factor depends on all the earlier words, and beginnings that long occur in the archive at most once. The **Markov assumption** shortens them: the next word depends only on the *n* − 1 words before it. This is an **n-gram model**. With *n* = 1 (**unigrams**) words depend on nothing, with *n* = 2 (**bigrams**) on one word before, and with *n* = 3 (**trigrams**) on two.
 
 Two special tokens mark the edges of a sentence. Every sentence gets *n* − 1 tokens `<s>` (START) in front, so that the first word has a context too, and a token `</s>` (END) at the back. The model predicts END like any word, because it has to know when to stop. START is never predicted: it is only a context. The vocabulary *V* is the words of the training data together with END.
 
@@ -66,13 +66,13 @@ P(*w* | context) = (count + *k*) / (total + *k* · |*V*|). Without smoothing *k*
 | `start` | `pick` 2, `charge` 1 | 3 | `pick` ≈ 0.6667; `charge` ≈ 0.3333 | `pick` 0.375; `charge` 0.25; any other 0.125 |
 <!-- /generated -->
 
-In the column without smoothing the context `charge` gives `pick` the probability 1 and every other word 0. In the three logs a charge was always followed by a pick, but that does not mean nothing else can happen. A zero is dangerous. A text with an event of probability 0 gets probability 0 as a whole, however well the other words fit. It is the same problem as in the naive Bayes classifier of lesson 6.6.
+In the column without smoothing the context `charge` gives `pick` the probability 1 and every other word 0. In the three logs a charge was always followed by a pick, but that does not mean nothing else can happen. A zero is dangerous. A text with an event of probability 0 gets probability 0 as a whole, however well the other words fit. If you did the optional lesson 6.6, you know this problem from the naive Bayes classifier.
 
 **Add-*k* smoothing** adds *k* to every count and *k* · |*V*| to the total:
 
 $$P(w \mid c) = \frac{\mathrm{count}(c, w) + k}{\mathrm{count}(c) + k\,|V|}.$$
 
-With *k* = 1 this is the Laplace smoothing of lesson 6.6. Every word gets a little probability, and frequent words give up some of theirs. With a large vocabulary *k* = 1 gives rare words far too much, so real text uses a small *k*, e.g. 0.001. A context that never occurred in the data has no distribution without smoothing (0 / 0). With smoothing it gets the uniform distribution.
+With *k* = 1 this is the Laplace smoothing that the naive Bayes classifier of the optional lesson 6.6 also uses. Every word gets a little probability, and frequent words give up some of theirs. With a large vocabulary *k* = 1 gives rare words far too much, so real text uses a small *k*, e.g. 0.001. A context that never occurred in the data has no distribution without smoothing (0 / 0). With smoothing it gets the uniform distribution.
 
 **From history.** Claude Shannon generated text in exactly this way in 1948, though without a computer. He opened a book at a random page, read until he came to the word he had just written down, and wrote down the word after it. Then he opened another page and looked for that new word. This gives text from a bigram model in which the book itself replaces the table of counts. Pieces of his English text sound like fragments of real sentences, but the whole makes no sense. Your models will do the same in the experiments.
 
@@ -186,11 +186,11 @@ flowchart LR
 - **A network instead of a table.** A table of counts treats every context separately. It knows what followed "I replaced the battery" but carries nothing of it over to "I changed the battery". Bengio and colleagues (2003) replaced the table with a neural network like the one in lesson 7.3. Each word gets a vector of numbers in it, and words used in similar contexts get similar vectors. What the network learns about one context then carries over to similar contexts, including ones that never occurred in the data.
 - **Attention and the Transformer.** An n-gram model sees only the last *n* − 1 tokens, and raising *n* ends in overfitting. The **Transformer** architecture (Vaswani et al., 2017) replaces the fixed context with **attention**: at every token the network itself decides which earlier tokens of the text to look at, and with what weight. The context can then be thousands of tokens long.
 - **Huge data.** A large model learns to predict the next token on huge collections of text. In doing so it minimizes the mean of −ln *P* of the next token, which is the logarithm of perplexity. Your quality measure is its training goal.
-- **Tuning with a reward.** A model that only continues text does not answer questions the way a user wants. Ouyang and colleagues (2022) therefore tuned it in two steps. First on examples of good answers written by people. Then people ranked several answers of the model, a separate network learned to predict a reward from these rankings, and the model was tuned with reinforcement learning to increase that reward. This is lesson 8.4 in practice: the model optimizes a reward learned from people's rankings, not what people really wanted.
+- **Tuning with a reward.** A model that only continues text does not answer questions the way a user wants. Ouyang and colleagues (2022) therefore tuned it in two steps. First on examples of good answers written by people. Then people ranked several answers of the model, a separate network learned to predict a reward from these rankings, and the model was tuned with reinforcement learning (learning from rewards for its own actions, module 8) to increase that reward. So the model optimizes a reward learned from people's rankings, not what people really wanted. If you did the optional lesson 8.4, you know this problem: the agent earns the reward but does not do what was meant.
 
 What stays the same? The model still predicts the next token from data, still draws with a temperature, and still knows only what could be read from the text. Lesson 9.2 shows what follows from this.
 
-**ELIZA, the other way round.** The ELIZA program (Weizenbaum, 1966) of lesson 1.4 had no probabilities at all. It looked for key words in the user's sentence and built an answer from a ready template. Even so, people talking to it credited it with understanding. Your n-gram model understands nothing either, yet it writes reports that look real. A text that sounds right tells you nothing about whether it is true.
+**The illusion of understanding.** The ELIZA program (Weizenbaum, 1966), which the optional lesson 1.4 mentions, had no probabilities at all. It looked for key words in the user's sentence and built an answer from a ready template. Even so, people talking to it credited it with understanding. Your n-gram model understands nothing either, yet it writes reports that look real. A text that sounds right tells you nothing about whether it is true.
 
 ## Limitations
 
@@ -310,7 +310,7 @@ The lesson's tests catch each of these mistakes.
 
 ### Part A: by hand
 
-Fill in the constants from "Your turn" in `task.py`. Round numbers to three decimal places. The tests accept an error of up to 0.002.
+Fill in the constants from "Your turn" in `task.py`. Round numbers to three decimal places. The tests accept an error of up to 0.002. Work out powers and roots with a calculator or in Python.
 
 ### Part B: implementation
 
@@ -370,7 +370,7 @@ Open [experiments.ipynb](experiments.ipynb). Before each experiment write down y
 3. The course's lesson texts: sentences from a trigram model, the number of word forms, new n-grams and the perplexity on the training and test sentences.
 4. Your turn: another *n*, *k*, temperature or start of a report.
 
-For the large measurements the notebook uses the package's `NgramModel`. It computes the same as your functions, but faster, and for a context never seen in the data it can shorten the context (*backoff*). In the perplexity of the course texts, a word that never occurred in the training sentences counts as one extra word of the vocabulary, `<unk>`. Your `perplexity` would raise an error for such a word. The first cell checks that the model gives the same counts, reports and perplexity as your code.
+For the large measurements the notebook uses the package's `NgramModel`. It computes the same as your functions, but faster, and for a context never seen in the data it can shorten the context (*backoff*). In the perplexity of the course texts, a word that never occurred in the training sentences counts as one extra word of the vocabulary, `<unk>`. Your `perplexity` would raise an error for such a word. The second code cell, the one with the imports, checks that the model gives the same counts, reports and perplexity as your code.
 
 ## Review questions
 
@@ -399,7 +399,7 @@ For each sentence build `tokens = [START] * (n - 1) + list(sentence) + [END]`. T
 <details>
 <summary>Hint 3: generate</summary>
 
-Keep two lists: `history` (with the START tokens) and `words` (without them). The context is `history[len(history) - (n - 1):]`, and the empty list at *n* = 1. At temperature 0 `max(vocabulary, key=lambda w: probs[w])` returns the first of the equally probable words. Otherwise draw `r = rng.random()` and go through the words adding up their probabilities until the sum passes `r`. Check for END before you append the word.
+Keep two lists: `history` (with the START tokens) and `words` (without them). The context is `history[len(history) - (n - 1):]`, and the empty list at *n* = 1. At temperature 0 `max(vocabulary, key=lambda w: probs[w])` returns the first of the equally probable words. Otherwise draw `r = rng.random()` and go through the words adding up their probabilities until the sum passes `r`. If rounding keeps the sum from passing `r` all the way to the end, take the last word with a probability above 0. Check for END before you append the word.
 
 </details>
 

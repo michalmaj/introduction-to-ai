@@ -151,7 +151,7 @@ def test_cv_table_in_english_and_the_exercise_inputs():
 
 PERCEPTRON_WORKED_PL = """\
 Przykłady w kolejności czytania, (x₁, x₂) → y: (−2, −1) → 0, (1, −2) → 1, (0, −1) → 0, \
-(1, 0) → 1. Współczynnik uczenia 1. Start: w = (0, 0), b = 0.
+(1, 0) → 1. Krok uczenia 1. Start: w = (0, 0), b = 0.
 
 | Epoka | x | y | w · x + b | Wyjście | Poprawka | w po kroku | b po kroku |
 |---|---|---|---|---|---|---|---|
@@ -187,7 +187,7 @@ def test_perceptron_trace_in_english_and_the_exercise_inputs():
     inputs = render("perceptron-trace", example="perceptron_exercise", lang="pl", show="inputs")
     assert inputs == (
         "Przykłady w kolejności czytania, (x₁, x₂) → y: (1, 1) → 0, (1, −1) → 1, "
-        "(1, −2) → 1, (0, −1) → 0. Współczynnik uczenia 1. Start: w = (0, 0), b = 0."
+        "(1, −2) → 1, (0, −1) → 0. Krok uczenia 1. Start: w = (0, 0), b = 0."
     )
 
 

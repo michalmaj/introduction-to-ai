@@ -25,12 +25,12 @@ W lekcji 1.2 nawet agent z pamięcią błądził po hali, bo nie wiedział, gdzi
 | Typ agenta | Na podstawie czego decyduje | Gdzie w kursie |
 |---|---|---|
 | reaktywny | wyłącznie bieżąca percepcja i reguły „warunek → akcja” | lekcja 1.2 |
-| z modelem | percepcja i **stan wewnętrzny**, czyli model świata budowany z dotychczasowych percepcji | agent z pamięcią z lekcji 1.2 |
+| z modelem | percepcja i **stan wewnętrzny**, czyli to, co agent wie o świecie, aktualizowane na podstawie dotychczasowych percepcji i wiedzy o tym, jak zmienia się świat | agent z pamięcią z lekcji 1.2 |
 | z celem | model świata i **cel**: szuka sekwencji akcji, która do celu prowadzi | ta lekcja i moduł 2 |
 | z użytecznością | model świata i **funkcja użyteczności**: wybiera najlepszy oczekiwany wynik, nie tylko „jakikolwiek cel” | moduł 6 |
 | uczący się | dowolny z powyższych, który dodatkowo poprawia się na podstawie doświadczenia | moduły 7 i 8 |
 
-Agent z celem potrzebuje dwóch rzeczy, których nie ma agent reaktywny: modelu, czyli wiedzy, co dzieje się po każdej akcji, i opisu celu. Mając je, może przewidywać skutki akcji „w głowie” i szukać planu.
+Agent z celem potrzebuje dwóch rzeczy, których nie ma agent reaktywny: modelu, czyli wiedzy, co dzieje się po każdej akcji, i opisu celu. Mając je, może przewidywać skutki akcji „w głowie” i szukać planu. Obaj agenci, z modelem i z celem, korzystają z modelu, czyli wiedzy o tym, jak zmienia się świat. Agent z modelem używa go tylko do aktualizowania stanu wewnętrznego, a akcję wybiera nadal regułą. Agent z celem przewiduje nim skutki całych sekwencji akcji.
 
 ## Sformułowanie problemu
 
@@ -55,17 +55,24 @@ Prawdziwy robot ma dokładną pozycję w centymetrach, prędkość, baterię, ch
 Dobra abstrakcja jest:
 
 - **poprawna:** każdy plan znaleziony w abstrakcyjnym problemie da się wykonać w prawdziwym świecie;
-- **użyteczna:** abstrakcyjne akcje są na tyle proste, że ich wykonanie samo nie jest trudnym problemem.
+- **użyteczna:** abstrakcyjne akcje są na tyle proste, że samo ich wykonanie nie jest trudne.
 
 ## Ten sam świat, dwie reprezentacje
 
 | | Lekcja 1.2: agent | Lekcja 1.3: problem przeszukiwania |
 |---|---|---|
 | Co wiadomo | percepcja: paczka na polu i wolne kierunki | pełny stan: pole robota i wszystkie pozostałe paczki |
-| Kiedy decyzja | w każdym kroku, na bieżąco | całą sekwencję planujemy z góry |
+| Kiedy zapada decyzja | w każdym kroku, na bieżąco | całą sekwencję planujemy z góry |
 | Co jest potrzebne | reguły (i ewentualnie pamięć) | model przejść i test celu |
 
 To ta sama hala i te same paczki, ale reprezentacja decyduje, co agent może zrobić. Właśnie o to chodzi w pytaniu przewodnim kursu.
+
+## Ograniczenia
+
+- **Sformułowanie zakłada, że świat jest znany.** Stan początkowy, akcje i model przejść muszą być znane z góry, a akcje muszą dawać przewidywalny wynik. Gdy robot nie wie, co jest za rogiem, albo ruch może się nie udać, potrzebne są metody z modułów 6 i 8.
+- **Abstrakcja może pominąć coś ważnego.** Rozwiązanie jest poprawne w modelu. Jeśli abstrakcja pominęła coś istotnego, na przykład czas albo innych robotów, plan może nie działać w prawdziwym magazynie.
+- **Liczba stanów rośnie wykładniczo.** Każda kolejna paczka mnoży liczbę stanów, więc nawet poprawne sformułowanie może dać przestrzeń zbyt dużą, żeby ją przeszukać.
+- **Sformułowanie wybiera człowiek.** Ten sam świat można opisać na wiele sposobów, a od tego wyboru zależy, czy problem da się rozwiązać szybko.
 
 ## Prześledź ręcznie
 
@@ -78,7 +85,7 @@ Mała mapa: korytarz z jedną paczką.
 ```
 
 - **Wolne pola:** `(1, 1)`, `(1, 2)`, `(1, 3)`, `(1, 4)`, czyli 4 pola.
-- **Zbiory paczek:** paczka może jeszcze leżeć albo być zebrana, więc są 2 możliwe zbiory: `{(1, 2)}` i `{}`.
+- **Zbiory paczek:** paczka może jeszcze leżeć albo być zebrana, więc są 2 możliwe zbiory: {(1, 2)} i zbiór pusty ∅.
 - **Liczba stanów:** 4 · 2 = **8**.
 - **Stan początkowy:** `((1, 1), frozenset({(1, 2)}))`.
 - **Akcje na starcie:** `["E"]`, bo N, S i W prowadzą w ścianę, a na polu startu nie ma paczki.
@@ -109,7 +116,7 @@ Każda dodatkowa paczka podwaja liczbę stanów. Na spójnej mapie każdy z tych
 1. **PICK bez paczki.** Akcja `PICK` jest możliwa tylko na polu, na którym leży paczka.
 2. **Ruch w przeszkodę.** Akcje to wyłącznie ruchy na wolne pola: robot nie przenika przez regały.
 3. **Zły test celu.** Celem jest zebranie wszystkich paczek, a nie dojechanie do rampy.
-4. **Zmienny zbiór paczek.** Jeśli paczki są w `set` i `result` zmienia go w miejscu, poprzedni stan też się zmienia. Na dodatek `set` nie da się wstawić do zbioru, więc algorytm przeszukiwania nie zapamięta stanu. Używaj `frozenset` i twórz nowy zbiór: `parcels - {cell}`.
+4. **Modyfikowalny zbiór paczek.** Jeśli paczki są w `set` i `result` zmienia go w miejscu, poprzedni stan też się zmienia. Na dodatek stanu ze zbiorem `set` nie da się wstawić do innego zbioru, więc algorytm przeszukiwania nie zapamięta stanu. Używaj `frozenset` i twórz nowy zbiór: `parcels - {cell}`.
 
 Testy lekcji wykrywają każdy z tych błędów.
 
@@ -135,7 +142,7 @@ Zaimplementuj klasę `ParcelPickupProblem(warehouse)`:
 uv run pytest modules/01_agents/03_problem_formulation
 ```
 
-Jeden z testów uruchamia na Twoim sformułowaniu wzorcowy BFS i porównuje długość planu z optymalną.
+Jeden z testów uruchamia na Twoim sformułowaniu wzorcowy BFS i porównuje długość planu z optymalną. BFS, czyli przeszukiwanie wszerz, to gotowy algorytm z lekcji 2.2: sprawdza stany od najbliższych startowi. Rozwinięcie to zdjęcie jednego stanu z kolejki i wygenerowanie jego następników, więc liczba rozwinięć mierzy pracę algorytmu.
 
 ### Kryteria akceptacji
 
@@ -151,7 +158,7 @@ Jeden z testów uruchamia na Twoim sformułowaniu wzorcowy BFS i porównuje dłu
 
 ## Eksperymenty
 
-Otwórz [experiments.pl.ipynb](experiments.pl.ipynb). Notebook uruchamia BFS na Twoim sformułowaniu dla mapy z alejkami i od 1 do 8 paczek, a potem rysuje wykres liczby rozwinięć. Zanim go uruchomisz, przewidź, ile razy wzrośnie praca BFS po dodaniu jednej paczki.
+Otwórz [experiments.pl.ipynb](experiments.pl.ipynb). Notebook uruchamia BFS na Twoim sformułowaniu, na mapie z alejkami, z liczbą paczek od 1 do 8, a potem rysuje wykres liczby rozwinięć. Zanim go uruchomisz, przewidź, ile razy wzrośnie praca BFS po dodaniu jednej paczki.
 
 ## Pytania kontrolne
 

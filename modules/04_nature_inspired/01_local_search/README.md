@@ -16,7 +16,7 @@ After this lesson you will be able to:
 
 ## The problem
 
-A warehouse robot gets an order: a list of cells next to shelves where it has to pick up goods. It leaves the dock, visits all the cells in any order and comes back. The order of the visits decides how far it drives. This is almost the same problem as collecting parcels in lessons 2.5 and 2.7 (there the robot did not return to the dock), only much larger.
+A warehouse robot gets an order: a list of cells next to shelves where it has to pick up goods. It leaves the dock, visits all the cells in any order and comes back. The order of the visits decides how far it drives. This is almost the same problem as collecting parcels in lesson 2.5 and the optional lesson 2.7 (there the robot did not return to the dock), only much larger.
 
 In lesson 2.5 A\* solved it exactly: a state was the pair (the robot's cell, the set of parcels still on the floor). With six parcels it needed over 6800 expansions, and roughly twice as many with each further parcel. A real order has dozens of lines. For 40 cells there are 40! ≈ 8 · 10<sup>47</sup> orders. The exact algorithm with the best known worst-case time guarantee, the Held–Karp dynamic programme, solves an order of 16 cells in under half a second in pure Python, but every two extra cells make it about five times slower. For 40 cells it would run for years and run out of memory.
 
@@ -123,7 +123,7 @@ Theory says that if the temperature falls slowly enough, annealing finds the glo
 
 ### Exploration and exploitation
 
-Hill climbing only **exploits**: it goes where things are better right away. Random restarts and worse moves in annealing are **exploration**: trying places that look worse now but may lead somewhere better. You saw the same trade-off in lesson 3.8, in the UCB1 formula. The temperature in annealing shifts it over time: much exploration at the start, almost pure exploitation at the end. Later lessons of this module show other knobs for the same trade-off.
+Hill climbing only **exploits**: it goes where things are better right away. Random restarts and worse moves in annealing are **exploration**: trying places that look worse now but may lead somewhere better. If you did the optional lesson 3.8, you saw the same trade-off in the UCB1 formula. The temperature in annealing shifts it over time: much exploration at the start, almost pure exploitation at the end. Later lessons of this module show other knobs for the same trade-off.
 
 ### Local search for constraint satisfaction problems
 
@@ -358,7 +358,7 @@ Open [experiments.ipynb](experiments.ipynb). Before each experiment, write down 
 2. How does the complete-state formulation differ from the incremental formulation of module 2? What is a state and what is an action in each?
 3. Hill climbing stopped at a tour of length 210, and the best known has 200. What can you do to get lower, and what does each option cost?
 4. Why does annealing at a very high temperature throughout the run work worse than at a moderate one, even though it explores more?
-5. Annealing and min-conflicts can find a solution of a very large problem. What can they not do that backtracking from lesson 3.5 could?
+5. Annealing and min-conflicts can find a solution of a very large problem. What can they not do that systematic search can, such as BFS from module 2 or backtracking from lesson 3.5?
 
 ## If you get stuck
 

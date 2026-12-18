@@ -137,7 +137,7 @@ Dobra odpowiedź zawiera:
 
 ### 3. Kolejka przy najlepszej stacji
 
-Po 500 ładowaniach średnia stacji 2 opiera się na kilkuset przyjazdach, z których ok. 75% było udanych. Każdy nowy nieudany przyjazd zmienia ją tylko o (0 − *Q*)/*n*, czyli przy kilkuset przyjazdach o mniej więcej 0,002, więc robot długo jeszcze uważa stację 2 za najlepszą i czeka w kolejce. Stały krok α = 0,1 zmienia oszacowanie o 10% różnicy przy każdym przyjeździe, więc kilka nieudanych przyjazdów wystarcza, żeby spadło poniżej stacji 3. Stały krok byłby gorszy w świecie, który się nie zmienia: oszacowanie skacze po każdym pechowym przyjeździe i nigdy nie uspokaja się tak jak średnia, więc robot częściej przez pomyłkę porzuca najlepszą stację.
+Po 500 ładowaniach średnia stacji 2 opiera się na kilkuset przyjazdach, z których ok. 75% było udanych. Każdy nowy nieudany przyjazd zmienia ją tylko o (0 − *Q*)/*n*, czyli przy kilkuset przyjazdach o mniej więcej 0,002, więc robot długo jeszcze uważa stację 2 za najlepszą i czeka w kolejce. Stały krok α = 0,1 zmienia oszacowanie o 10% różnicy przy każdym przyjeździe, więc kilka nieudanych przyjazdów wystarcza, żeby spadło poniżej stacji 3. Stały krok byłby gorszy w świecie, który się nie zmienia: oszacowanie skacze po każdym pechowym przyjeździe i nigdy nie uspokaja się tak jak średnia, więc robot częściej przez pomyłkę porzuca najlepszą stację. Eksperyment 4 to pokazuje: bez kolejki łączny żal ze średnią wynosi 43,1, a ze stałym krokiem 64,7.
 
 Dobra odpowiedź zawiera:
 
@@ -174,6 +174,7 @@ Wersja wzorcowa, ten sam komputer co przy poprzednich lekcjach.
 | Eksperyment 3, łączny żal po 1000 / 5000 ładowaniach (300 przebiegów) | zachłanna 68,5 / 329,2; ε = 0,1: 41,2 / 125,8; UCB1 √2: 79,5 / 185,5; UCB1 0,5: 25,3 / 40,1; Thompson 30,1 / 46,5 |
 | Eksperyment 4, kolejka po 500 ładowaniach, Twoje funkcje (100 przebiegów) | średnia: żal 96,8, stacja 3 na końcu najczęściej w 73 przebiegach; α = 0,1: żal 65, w 77 przebiegach |
 | Eksperyment 4, 1000 przebiegów: łączny żal / stacja 3 w ostatnich 100 | zachłanna 130,2 / 32,6%; ε = 0,1 ze średnią 103,9 / 58,7%; ε = 0,1 z α = 0,1: 67,5 / 59,7% |
+| Eksperyment 4, ten sam świat bez kolejki, 1000 przebiegów: łączny żal | ε = 0,1 ze średnią 43,1; ε = 0,1 z α = 0,1: 64,7 |
 | Eksperyment 5, 100 przebiegów Twoim `run_bandit`: żal / utknięte | Thompson 27,1 / 0; UCB1 √2: 80,3 / 12; UCB1 0,5: 26 / 2 |
 | Eksperyment 6, UCB1 z *c* = 1 | żal 57,1, najlepsza stacja w ostatnich 100: 79%, utknięte 5,3% |
 | Czas działania notebooka | ok. 14 s na wersję językową |

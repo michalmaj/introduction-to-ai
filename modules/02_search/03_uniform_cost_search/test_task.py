@@ -132,15 +132,30 @@ def test_ucs_finds_the_cheapest_path(impl, name):
         # The cheapest cost is not printed: on the exercise graph it would be a hint.
         pytest.fail(
             f"ucs found a path of cost {result.path_cost:g} on {name}, but a cheaper one "
-            "exists. Do you test for the goal when a node is removed from the frontier, and "
-            "do you add a child again when you find a cheaper path to its state?",
+            "exists. Do you test for the goal when a node is removed from the frontier, do "
+            "you add a child again when you find a cheaper path to its state, and does the "
+            "frontier give you the cheapest node first (heapq.heappop returns the smallest "
+            "entry: no minus sign in front of the cost)?",
             pytrace=False,
         )
 
 
-@pytest.mark.parametrize("name", ["weighted_example", "congested_map"])
+def without_goal(problem):
+    """The same graph with no goal: ucs has to expand every reachable state."""
+    problem.goal = None
+    return problem
+
+
+ORDER_PROBLEMS = {
+    "weighted_example": weighted_example,
+    "congested_map": PROBLEMS["congested_map"],
+    "weighted_example without a goal": lambda: without_goal(weighted_example()),
+}
+
+
+@pytest.mark.parametrize("name", ORDER_PROBLEMS)
 def test_ucs_expands_in_nondecreasing_path_cost(impl, name):
-    _, nodes = search(impl, PROBLEMS[name]())
+    _, nodes = search(impl, ORDER_PROBLEMS[name]())
     violation = first_decrease(nodes, key=lambda node: node.path_cost)
     if violation:
         _, before, after = violation

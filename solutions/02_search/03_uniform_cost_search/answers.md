@@ -7,7 +7,7 @@ Look here only after your own attempt. The tasks are in the [lesson](../../../mo
 ## Part A
 
 <!-- generated:trace-table algorithm=ucs example=weighted_exercise lang=en -->
-| Step | Popped | g | f | Outcome | Frontier: state f, in removal order | Best known g |
+| Step | Popped | g | f | Outcome | Frontier (state and its f), in removal order | Best known g |
 |---|---|---|---|---|---|---|
 | 1 | A | 0 | 0 | expanded | B 2, C 4 | A 0, B 2, C 4 |
 | 2 | B | 2 | 2 | expanded | C 3, C 4, D 9 | A 0, B 2, C 3, D 9 |

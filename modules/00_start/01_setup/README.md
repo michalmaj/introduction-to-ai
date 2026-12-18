@@ -54,7 +54,7 @@ From the course's root directory:
 uv run pytest modules/00_start/01_setup
 ```
 
-Expected result: **the tests fail**. That is how it should be, because this lesson's task is not solved yet. If you see an error such as "command not found" instead of a list of tests, see "If you get stuck".
+Expected result: **almost all the tests fail**. That is how it should be, because this lesson's task is not solved yet. One test passes at once: it checks that `task.py` does not import the reference solution. Red tests at the start are good news: pytest works, it found the lesson, and the tests really check the task. A test that passes on an unsolved task would check nothing. If you see an error such as "command not found" instead of a list of tests, see "If you get stuck".
 
 ### 4. Jupyter
 
@@ -62,7 +62,7 @@ Expected result: **the tests fail**. That is how it should be, because this less
 uv run jupyter lab
 ```
 
-JupyterLab opens in your browser. The experiment notebooks are in the lesson directories, for example `modules/00_start/01_setup/experiments.ipynb`.
+JupyterLab opens in your browser. The experiment notebooks are in the lesson directories, for example `modules/00_start/01_setup/experiments.ipynb`. JupyterLab runs as long as the terminal you started it from stays open. You stop it by pressing Ctrl+C in that terminal (sometimes you also have to confirm with `y`). At the first figure matplotlib may print "Matplotlib is building the font cache; this may take a moment." That is not an error, only a one-time preparation of fonts.
 
 ## What a lesson is made of
 
@@ -99,9 +99,17 @@ FAILED modules/00_start/01_setup/test_task.py::test_part_a_start - Failed: Part 
 
 In a narrow terminal window this line may be cut off. The full message of every test is further up, in the `FAILURES` section.
 
+While a Part B function is not written yet, the `FAILURES` section shows a line like this:
+
+```text
+E       NotImplementedError: TODO: implement free_neighbours in task.py (or set IMPLEMENTATION = "reference" in the notebook's first cell)
+```
+
+The first part says which function you have to write. The second is only about the notebook: the `IMPLEMENTATION` switch in its first cell lets you run the experiments on the course's version before you write yours. It does not affect the tests, which always check your `task.py`.
+
 - The test's name (`test_part_a_start`) says what is being checked. Tests named `test_part_a_...` check your Part A answers; the others check your code.
 - After the dash comes a hint.
-- Messages never reveal the correct Part A answer. They only say that it is still missing or wrong.
+- Messages never reveal the correct Part A answer. They say that it is still missing or wrong, and sometimes give a hint, for example how many elements the correct list has.
 
 Passing tests mean your code meets the task's requirements. They do not prove you understand why it works. The experiments and review questions are there for that.
 
@@ -136,7 +144,7 @@ row 0  #######
     4  #######
 ```
 
-The top-left corner is `(0, 0)`, and the cell `(2, 3)` lies in row 2, column 3. The row always comes first, just like indexing a list of rows in Python: first the row, then the element in that row.
+The top-left corner is `(0, 0)`, and the cell `(2, 3)` lies in row 2, column 3. The row always comes first, just like indexing a list of rows in Python: `grid[row][column]`.
 
 **Directions.** The robot moves in four directions:
 
@@ -202,7 +210,7 @@ Close the terminal and open a new one, because the installer adds uv to the path
 <details>
 <summary>pytest runs the wrong tests or cannot find the lesson</summary>
 
-Make sure you are in the course's root directory (the one with `pyproject.toml`) and that you give the path to the lesson: `uv run pytest modules/00_start/01_setup`. A plain `uv run pytest` runs the course's own tests, not a lesson's.
+Make sure you are in the course's root directory (the one with `pyproject.toml`) and that you give the path to the lesson: `uv run pytest modules/00_start/01_setup`. A plain `uv run pytest` runs the course's own tests, not a lesson's. These tests are for the course's authors: they take about a minute and a half, and once you solve the tasks some of them will fail, because they check the unsolved starters (for example `tests/test_starters.py`). That is expected.
 
 </details>
 

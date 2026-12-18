@@ -106,14 +106,14 @@ The gradient for all weights at once is computed by the **backpropagation** algo
 
 Gradient descent resembles the local search of lesson 4.1. It always goes downhill, so it can get stuck in a **local minimum**. A network with two hidden neurons learns XOR in 77 of 100 random starts, and in the others it gets stuck with outputs like (0, 0.5, 1, 0.5). With four hidden neurons it succeeds in 100 of 100 (experiment 4). A larger network has more paths to a good solution.
 
-A 4–4–5 network (four measurements, four hidden neurons, one output per repair) trained on the service log has 45 parameters: 36 weights and 9 biases. On the test robots it is right about 92.7% of the robots and recognizes 64.2% of the broken ones. kNN with *k* = 15 gets 92.1% and recognizes 58.6%, although it remembers the whole log: 2000 robots with four measurements each (experiment 5).
+A 4–4–5 network (four measurements, four hidden neurons, one output per repair) trained on the service log has 45 parameters: 36 weights and 9 biases. On the test robots it has an accuracy of 92.7% and recognizes 64.2% of the broken ones. kNN with *k* = 15 has an accuracy of 92.1% and recognizes 58.6%, although it remembers the whole log: 2000 robots with four measurements each (experiment 5).
 
 ## Limitations
 
 - **One neuron, one line.** A perceptron separates only linearly separable data. On data that overlap, the learning rule never stops, and the result depends on when we interrupt it.
 - **How many neurons.** The number of hidden neurons, the learning rate and the number of epochs are parameters that have to be chosen by validation, like *k* in lesson 7.2.
 - **Local minima.** Gradient descent does not guarantee the best weights. The result depends on the random start.
-- **Explanation.** 45 numbers are hard to turn into a sentence like "because the motor is hot". The network is accurate, but it cannot explain itself the way the technician's rules can.
+- **Explanation.** 45 numbers are hard to turn into a sentence like "because the motor is hot". The network is often right, but it cannot justify its decisions the way the technician's rules can.
 - **The scope of this lesson.** Deep networks, backpropagation step by step and how to train them are a separate, large topic beyond this course.
 
 ## Trace it by hand

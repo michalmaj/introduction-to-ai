@@ -7,7 +7,7 @@ Zajrzyj tutaj dopiero po własnej próbie. Treść zadań znajdziesz w [lekcji](
 ## Część A
 
 <!-- generated:trace-table algorithm=ucs example=weighted_exercise lang=pl -->
-| Krok | Zdjęty | g | f | Wynik | Frontier: stan f, w kolejności zdejmowania | Najlepsze znane g |
+| Krok | Zdjęty | g | f | Wynik | Frontier (stan i jego f), w kolejności zdejmowania | Najlepsze znane g |
 |---|---|---|---|---|---|---|
 | 1 | A | 0 | 0 | rozwinięty | B 2, C 4 | A 0, B 2, C 4 |
 | 2 | B | 2 | 2 | rozwinięty | C 3, C 4, D 9 | A 0, B 2, C 3, D 9 |

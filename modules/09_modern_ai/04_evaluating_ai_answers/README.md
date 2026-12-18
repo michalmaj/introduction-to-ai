@@ -2,7 +2,7 @@
 
 # Lesson 9.4 — Evaluating AI answers
 
-**Optional** · Requires: 9.2 Limits and responsibility (see the [course map](../../../COURSE_MAP.md)).
+**Optional** · Prerequisites: 9.2 Limits and responsibility (see the [course map](../../../COURSE_MAP.md)).
 
 ## Learning goals
 
@@ -19,7 +19,7 @@ After this lesson you will be able to:
 
 A warehouse wants a system that answers its workers' questions: "Where is the milk stored?", "Can a robot pick up the boxes?", "Which repair does robot r-2008 need?". Before deploying it, the warehouse wants to know how well the system answers.
 
-Lesson 9.2 showed that fluent text and a confident tone prove nothing. An answer must be compared with a source of truth. The warehouse has two such sources: the knowledge base of lesson 5.5 (where each product is stored, which products a robot can pick up, which are stored in the wrong place) and the service register of lesson 6.6. They give the reference answers, e.g. "cold room" or "charger repair".
+Lesson 9.2 showed that fluent text and a confident tone prove nothing. An answer must be compared with a source of truth. The warehouse has two such sources: the knowledge base of the optional lesson 5.5 (where each product is stored, which products a robot can pick up, which are stored in the wrong place) and the service register of the optional lesson 6.6. They give the reference answers, e.g. "cold room" or "charger repair".
 
 The comparison itself is not simple, though. The answers "Cold room." and "Milk is in the cold room." are both true, although they have different words. The answer "Milk is not in the cold room." is false, although it has almost the same words as the true one. On top of that, a system that sometimes says "I don't know" will always lose to a system that guesses, if we simply count right answers. This lesson builds measures and a score that deal with these problems, and shows where they fail themselves.
 

@@ -2,7 +2,7 @@
 
 # Lesson 9.3 — Tokenization
 
-**Optional** · Requires: 9.2 Limits and responsibility (see the [course map](../../../COURSE_MAP.md)).
+**Optional** · Prerequisites: 9.2 Limits and responsibility (see the [course map](../../../COURSE_MAP.md)).
 
 ## Learning goals
 

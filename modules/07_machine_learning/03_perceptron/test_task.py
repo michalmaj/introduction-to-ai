@@ -53,6 +53,11 @@ def run(impl, name, *args):
         )
     except ValueError as error:
         failure = f"{name} raised ValueError ({error}) on an ordinary case."
+        if name == "forward":
+            failure += (
+                " The sizes in this network do match: does each layer take the outputs of the "
+                "previous layer as its inputs, and not the inputs of the network?"
+            )
     except (OverflowError, ZeroDivisionError) as error:
         failure = f"{name} raised {type(error).__name__} ({error}) on an ordinary case."
     except RecursionError:
@@ -114,12 +119,12 @@ def network_answer(impl):
 
 def test_part_a(impl):
     # pytrace=False everywhere in Part A: pytest must not print the answers.
-    wrong = 0
+    wrong = {"gates": 0, "network": 0, "trace": 0}
     for name, gate in GATES.items():
         w1, w2, b = gate_answer(impl, name)
-        wrong += any(course_output((w1, w2), b, x) != gate(*x) for x in INPUTS)
+        wrong["gates"] += any(course_output((w1, w2), b, x) != gate(*x) for x in INPUTS)
     outputs = network_answer(impl)
-    wrong += any(out != [a ^ b] for out, (a, b) in zip(outputs, INPUTS))
+    wrong["network"] += any(out != [a ^ b] for out, (a, b) in zip(outputs, INPUTS))
     ex = perceptron_exercise()
     steps = perceptron_steps(list(ex.examples), 20, ex.rate)
     first = [s for s in steps if s.epoch == 1][-1]
@@ -137,19 +142,25 @@ def test_part_a(impl):
             or any(isinstance(v, bool) or not isinstance(v, int | float) for v in value)
         ):
             pytest.fail(f"Part A: {name} is a tuple of three numbers (w1, w2, b)", pytrace=False)
-        wrong += any(abs(v - e) > 0.002 for v, e in zip(value, expected))
+        wrong["trace"] += any(abs(v - e) > 0.002 for v, e in zip(value, expected))
     if impl.EPOCHS is None:
         pytest.fail("Part A: fill in EPOCHS", pytrace=False)
     if isinstance(impl.EPOCHS, bool) or not isinstance(impl.EPOCHS, int):
         pytest.fail("Part A: EPOCHS is a whole number", pytrace=False)
-    wrong += impl.EPOCHS != epochs_used(steps)
-    if wrong:
-        pytest.fail(
-            f"Part A: {wrong} of the 7 answers are not right yet. Check each gate on all four "
-            "inputs (the output is 1 only when the sum is greater than 0), and trace the "
-            "perceptron example by example, correcting only after a mistake.",
-            pytrace=False,
-        )
+    wrong["trace"] += impl.EPOCHS != epochs_used(steps)
+    total = sum(wrong.values())
+    if total:
+        hints = {
+            "gates": "the gates: check each one on all four inputs (the output is 1 only when "
+            "the sum is greater than 0)",
+            "network": "XOR_NETWORK: check its output on all four inputs",
+            "trace": "the trace (AFTER_EPOCH_1, FINAL, EPOCHS): go example by example and "
+            "correct only after a mistake",
+        }
+        where = "; ".join(hints[group] for group, count in wrong.items() if count)
+        verb = "is" if total == 1 else "are"
+        pytest.fail(f"Part A: {total} of the 7 answers {verb} not right yet. Look at {where}.",
+                    pytrace=False)  # fmt: skip
 
 
 # --- Part B: perceptron_output ------------------------------------------------------------
@@ -231,9 +242,9 @@ def gate_data(gate):
 def test_train_perceptron_examples(impl):
     output_first(impl, "train_perceptron")
     worked = [(tuple(x), y) for x, y in perceptron_worked().examples]
+    for name, gate in GATES.items():  # first: their bias is not 0, so a bias that never
+        check_training(impl, gate_data(gate), 20, 1.0, name.split("_")[0])  # changes shows
     check_training(impl, worked, 20, 1.0, "the worked example")
-    for name, gate in GATES.items():
-        check_training(impl, gate_data(gate), 20, 1.0, name.split("_")[0])
     check_training(impl, worked, 20, 0.5, "the worked example, rate 0.5")
     check_training(impl, [((2, 1), 1), ((1, 3), 0), ((-1, 2), 0)], 20, 0.25, "rate 0.25")
     check_training(impl, worked, 1, 1.0, "the worked example, one epoch")

@@ -112,6 +112,13 @@ Reguły naszego agenta, sprawdzane po kolei:
 2. W przeciwnym razie jedź w pierwszym wolnym kierunku w kolejności N, E, S, W.
 3. Jeśli żaden kierunek nie jest wolny, wykonaj `WAIT`.
 
+## Ograniczenia
+
+- **Agent reaktywny niczego nie pamięta.** Decyduje tylko na podstawie bieżącej percepcji, więc w środowisku częściowo obserwowalnym łatwo wpada w pętle. W eksperymencie 1 jeździ tam i z powrotem między dwoma polami.
+- **Reguły pisze człowiek.** Agent reaktywny jest tak dobry jak jego reguły. Reguły, które działają na jednej mapie, na innej mogą zawieść, a agent sam ich nie poprawi.
+- **Miarę jakości wybiera projektant.** Agent robi to, co ona nagradza. Źle określona miara daje agenta racjonalnego, który robi nie to, o co chodziło.
+- **PEAS i własności środowisk to opis, a nie algorytm.** Pomagają wybrać rodzaj agenta, ale nie mówią, jak go zbudować.
+
 ## Prześledź ręcznie
 
 Mapa `data/maps/parcels.txt` zawiera trzy paczki `P`:

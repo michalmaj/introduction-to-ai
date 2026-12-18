@@ -65,9 +65,9 @@ A good answer includes the comparison of costs and what we lose.
 
 ### 3. A loop without end
 
-The smallest example is the rules *a* ⇒ *b* and *b* ⇒ *a* with the fact *a*. If every fact taken from the agenda triggers the rules whose premises are all known, *a* adds *b*, *b* adds *a*, *a* adds *b* again and so on: the agenda never empties. The version with counts that does not skip known facts happens to end, because the counts go below zero, but then a fact counted twice gives wrong conclusions (mistake 3).
+The smallest example is the rules *a* ⇒ *b* and *b* ⇒ *a* with the fact *a*. If every fact taken from the agenda triggers the rules whose premises are all known, *a* adds *b*, *b* adds *a*, *a* adds *b* again and so on: the agenda never empties. The version with counts ends even without skipping known facts: each count passes 0 only once, so each rule fires at most once. In it, though, a fact counted twice gives wrong conclusions (mistake 3), and facts repeat in the result.
 
-A good answer includes an example with a cycle and the mechanism that breaks it (the set of known facts).
+A good answer includes an example with a cycle, the mechanism that breaks it (the set of known facts), and the reason why the counts end the loop on their own (each passes 0 only once).
 
 ### 4. The robot on Horn rules
 

@@ -68,6 +68,13 @@ Uwaga na DFS. Jego mała pamięć O(*b*·*m*) to zaleta tylko wtedy, gdy *m*, cz
 - **Brakuje pamięci, a głębokość celu jest nieznana:** iteracyjne pogłębianie (lekcja 2.6). Zużywa pamięć jak DFS, a znajduje najkrótszą trasę jak BFS.
 - **Przestrzeń stanów jest gigantyczna,** na przykład przy kilkudziesięciu paczkach: żaden z tych algorytmów nie wystarczy. Potrzebne są metody przybliżone z modułu 4.
 
+## Ograniczenia
+
+- **Tabela własności mówi o gwarancjach, a nie o konkretnej mapie.** Algorytm bez gwarancji optymalności może na konkretnej mapie trafić na najtańszą trasę, a algorytm optymalny może rozwinąć na niej więcej pól niż algorytm bez tej gwarancji.
+- **Wszystkie pięć algorytmów zakłada pełną wiedzę i pewne ruchy.** Znają mapę z góry, a każdy ruch robota udaje się tak, jak zaplanowano.
+- **Przeszukiwanie dokładne nie skaluje się.** Przy wielu paczkach przestrzeń stanów rośnie wykładniczo i żaden z tych algorytmów nie przejrzy jej w rozsądnym czasie. Wtedy potrzebne są metody przybliżone z modułu 4.
+- **Pomiary zależą od implementacji.** Liczba rozwinięć zależy od kolejności akcji i rozstrzygania remisów, a czas od języka i komputera. Porównujemy więc tendencje, a nie pojedyncze liczby.
+
 ## Prześledź ręcznie
 
 ### Przykład rozwiązany

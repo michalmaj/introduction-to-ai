@@ -24,7 +24,7 @@ Serwis magazynu prowadzi rejestr napraw. Przy każdym robocie zapisuje objawy, k
 
 W archiwum jest 595 takich raportów. Czy program, który je przeczytał, potrafi napisać kolejny? Co musiałby w tym celu wiedzieć?
 
-**Skąd są raporty.** Raporty w tym kursie nie są prawdziwymi dokumentami. Wygenerował je sam kurs z rejestru lekcji 6.6. Jest w nim 3000 robotów wylosowanych z sieci diagnostyki z lekcji 6.2: każdy ma objawy (czerwona lampka baterii, wolne ładowanie, wolna jazda, gorący silnik) i właściwą naprawę z lekcji 6.3. Każdy robot z co najmniej jednym objawem dostał raport złożony z szablonów: jeden z trzech sposobów opisu objawów, zdanie o naprawie i jedno z trzech zakończeń. Pierwsze 2000 robotów daje 595 raportów uczących, a kolejne 1000 daje 304 raporty testowe. Raporty nie podają żadnych nazwisk. Technik pisze w pierwszej osobie, więc po polsku forma czasownika zdradza, czy raport napisała kobieta („wymieniłam”), czy mężczyzna („wymieniłem”). Udział raportów pisanych przez kobiety ustalił kurs: przy każdym raporcie losował płeć autora, kobietę z prawdopodobieństwem 0,2, a mężczyznę z prawdopodobieństwem 0,8. Kobiety napisały 18,3% raportów uczących. Lekcja 9.2 wraca do tego wyboru. Każdy raport ma też wersję angielską o tej samej treści.
+**Skąd są raporty.** Raporty w tym kursie nie są prawdziwymi dokumentami. Wygenerował je sam kurs z rejestru napraw, którego używa też opcjonalna lekcja 6.6. Jest w nim 3000 robotów wylosowanych z sieci diagnostyki z lekcji 6.2: każdy ma objawy (czerwona lampka baterii, wolne ładowanie, wolna jazda, gorący silnik) i właściwą naprawę z lekcji 6.3. Każdy robot z co najmniej jednym objawem dostał raport złożony z szablonów: jeden z trzech sposobów opisu objawów, zdanie o naprawie i jedno z trzech zakończeń. Pierwsze 2000 robotów daje 595 raportów uczących, a kolejne 1000 daje 304 raporty testowe. Raporty nie podają żadnych nazwisk. Technik pisze w pierwszej osobie, więc po polsku forma czasownika zdradza, czy raport napisała kobieta („wymieniłam”), czy mężczyzna („wymieniłem”). Udział raportów pisanych przez kobiety ustalił kurs: przy każdym raporcie losował płeć autora, kobietę z prawdopodobieństwem 0,2, a mężczyznę z prawdopodobieństwem 0,8. Kobiety napisały 18,3% raportów uczących. Lekcja 9.2 wraca do tego wyboru. Każdy raport ma też wersję angielską o tej samej treści.
 
 Żeby nie zależeć od szablonów kursu, druga część eksperymentów używa prawdziwego tekstu: zamrożonych tekstów lekcji 0–8 tego kursu, po polsku i po angielsku.
 
@@ -42,7 +42,7 @@ Tekst to ciąg słów *w*<sub>1</sub>, *w*<sub>2</sub>, …, *w*<sub>*m*</sub>. 
 
 $$P(w_1, \dots, w_m) = \prod_{i=1}^{m} P(w_i \mid w_1, \dots, w_{i-1}).$$
 
-Każdy czynnik zależy od wszystkich słów wcześniej, a tak długie początki zdarzają się w archiwum co najwyżej raz. **Założenie Markowa** skraca je: następne słowo zależy tylko od *n* − 1 słów przed nim. To **model n-gramowy**. Przy *n* = 1 (**unigramy**) słowa nie zależą od niczego, przy *n* = 2 (**bigramy**) od jednego słowa wcześniej, a przy *n* = 3 (**trigramy**) od dwóch.
+Każdy czynnik zależy od wszystkich wcześniejszych słów, a tak długie początki występują w archiwum najwyżej raz. **Założenie Markowa** skraca je: następne słowo zależy tylko od *n* − 1 słów przed nim. To **model n-gramowy**. Przy *n* = 1 (**unigramy**) słowa nie zależą od niczego, przy *n* = 2 (**bigramy**) od jednego słowa wcześniej, a przy *n* = 3 (**trigramy**) od dwóch.
 
 Dwa tokeny specjalne zaznaczają granice zdania. Każde zdanie dostaje z przodu *n* − 1 tokenów `<s>` (START), żeby pierwsze słowo też miało kontekst, a na końcu token `</s>` (END). Model przewiduje END tak jak każde słowo, bo musi wiedzieć, kiedy skończyć. START nigdy nie jest przewidywany: jest tylko kontekstem. Słownik *V* to słowa z danych uczących razem z END.
 
@@ -66,13 +66,13 @@ P(*w* | kontekst) = (liczba + *k*) / (suma + *k* · |*V*|). Bez wygładzania *k*
 | `start` | `pick` 2, `charge` 1 | 3 | `pick` ≈ 0,6667; `charge` ≈ 0,3333 | `pick` 0,375; `charge` 0,25; każde inne 0,125 |
 <!-- /generated -->
 
-W kolumnie bez wygładzania kontekst `charge` daje słowu `pick` prawdopodobieństwo 1, a wszystkim innym 0. W trzech dziennikach po ładowaniu zawsze było pobranie paczki, ale to nie znaczy, że inaczej być nie może. Zero jest groźne. Tekst ze zdarzeniem o prawdopodobieństwie 0 dostaje w całości prawdopodobieństwo 0, choćby wszystkie inne słowa pasowały idealnie. To ten sam problem co w naiwnym klasyfikatorze Bayesa z lekcji 6.6.
+W kolumnie bez wygładzania kontekst `charge` daje słowu `pick` prawdopodobieństwo 1, a wszystkim innym 0. W trzech dziennikach po ładowaniu zawsze było pobranie paczki, ale to nie znaczy, że inaczej być nie może. Zero jest groźne. Tekst ze zdarzeniem o prawdopodobieństwie 0 dostaje w całości prawdopodobieństwo 0, choćby wszystkie inne słowa pasowały idealnie. Jeśli robiłeś opcjonalną lekcję 6.6, znasz ten problem z naiwnego klasyfikatora Bayesa.
 
 **Wygładzanie add-*k*** dodaje *k* do każdej liczby i *k* · |*V*| do sumy:
 
 $$P(w \mid c) = \frac{\mathrm{liczba}(c, w) + k}{\mathrm{liczba}(c) + k\,|V|}.$$
 
-Przy *k* = 1 to wygładzanie Laplace'a z lekcji 6.6. Każde słowo dostaje wtedy trochę prawdopodobieństwa, a słowa częste oddają część swojego. Przy dużym słowniku *k* = 1 oddaje rzadkim słowom zbyt dużo, więc dla prawdziwego tekstu używa się małego *k*, np. 0,001. Kontekst, którego w danych nie było, bez wygładzania nie ma żadnego rozkładu (0 / 0). Z wygładzaniem dostaje rozkład jednostajny.
+Przy *k* = 1 to wygładzanie Laplace'a, którego używa też naiwny klasyfikator Bayesa z opcjonalnej lekcji 6.6. Każde słowo dostaje wtedy trochę prawdopodobieństwa, a słowa częste oddają część swojego. Przy dużym słowniku *k* = 1 oddaje rzadkim słowom zbyt dużo, więc dla prawdziwego tekstu używa się małego *k*, np. 0,001. Kontekst, którego w danych nie było, bez wygładzania nie ma żadnego rozkładu (0 / 0). Z wygładzaniem dostaje rozkład jednostajny.
 
 **Z historii.** Claude Shannon w 1948 roku generował tekst właśnie tak, choć bez komputera. Otwierał książkę na przypadkowej stronie, czytał, aż trafił na słowo, które właśnie zapisał, i zapisywał słowo stojące po nim. Potem otwierał inną stronę i szukał tego nowego słowa. Tak powstaje tekst z modelu bigramów, w którym tabelę zliczeń zastępuje sama książka. Kawałki jego angielskiego tekstu brzmią jak urywki prawdziwych zdań, ale całość nie ma sensu. Twoje modele w eksperymentach dadzą to samo.
 
@@ -186,11 +186,11 @@ flowchart LR
 - **Sieć zamiast tabeli.** Tabela zliczeń traktuje każdy kontekst osobno. Wie, co było po „wymieniłem baterię”, ale nic z tego nie przenosi na „wymieniłam baterię”. Bengio i współautorzy (2003) zastąpili tabelę siecią neuronową, taką jak w lekcji 7.3. Każde słowo dostaje w niej wektor liczb, a słowa używane w podobnych kontekstach dostają podobne wektory. To, czego sieć nauczy się o jednym kontekście, przenosi się wtedy na podobne konteksty, także takie, których w danych nie było.
 - **Uwaga i Transformer.** Model n-gramowy widzi tylko *n* − 1 ostatnich tokenów, a zwiększanie *n* kończy się przeuczeniem. Architektura **Transformer** (Vaswani i in., 2017) zastępuje stały kontekst **uwagą** (*attention*): przy każdym tokenie sieć sama ustala, na które wcześniejsze tokeny tekstu patrzeć i z jaką wagą. Kontekst może mieć wtedy tysiące tokenów.
 - **Ogrom danych.** Duży model uczy się przewidywać następny token na ogromnych zbiorach tekstu. Minimalizuje przy tym średnią z −ln *P* następnego tokenu, czyli logarytm perpleksji. Twoja miara jakości jest więc jego celem uczenia.
-- **Dostrajanie nagrodą.** Model, który tylko kontynuuje tekst, nie odpowiada na pytania tak, jak chce użytkownik. Ouyang i współautorzy (2022) dostrajali go więc w dwóch krokach. Najpierw na przykładach dobrych odpowiedzi napisanych przez ludzi. Potem ludzie oceniali kilka odpowiedzi modelu, osobna sieć uczyła się z tych ocen przewidywać nagrodę, a model był dostrajany uczeniem ze wzmocnieniem, żeby tę nagrodę zwiększać. To lekcja 8.4 w praktyce: model optymalizuje nagrodę wyuczoną z ocen ludzi, a nie to, czego ludzie naprawdę chcieli.
+- **Dostrajanie nagrodą.** Model, który tylko kontynuuje tekst, nie odpowiada na pytania tak, jak chce użytkownik. Ouyang i współautorzy (2022) dostrajali go więc w dwóch krokach. Najpierw na przykładach dobrych odpowiedzi napisanych przez ludzi. Potem ludzie oceniali kilka odpowiedzi modelu, osobna sieć uczyła się z tych ocen przewidywać nagrodę, a model był dostrajany uczeniem ze wzmocnieniem (uczeniem z nagród za własne działania, moduł 8), żeby tę nagrodę zwiększać. Model optymalizuje więc nagrodę wyuczoną z ocen ludzi, a nie to, czego ludzie naprawdę chcieli. Jeśli robiłeś opcjonalną lekcję 8.4, znasz ten problem: agent zdobywa nagrodę, ale nie robi tego, o co chodziło.
 
 Co zostaje takie samo? Model wciąż przewiduje następny token na podstawie danych, wciąż losuje z temperaturą i wciąż wie tylko to, co dało się odczytać z tekstu. Lekcja 9.2 pokazuje, co z tego wynika.
 
-**ELIZA na odwrót.** Program ELIZA (Weizenbaum, 1966) z lekcji 1.4 nie miał żadnych prawdopodobieństw. Szukał w zdaniu użytkownika słów kluczowych i składał odpowiedź z gotowego szablonu. Mimo to rozmówcy przypisywali mu zrozumienie. Twój model n-gramowy też niczego nie rozumie, a pisze raporty, które wyglądają jak prawdziwe. To, że tekst brzmi dobrze, nie mówi nic o tym, czy jest prawdziwy.
+**Złudzenie zrozumienia.** Program ELIZA (Weizenbaum, 1966), o którym mówi opcjonalna lekcja 1.4, nie miał żadnych prawdopodobieństw. Szukał w zdaniu użytkownika słów kluczowych i składał odpowiedź z gotowego szablonu. Mimo to rozmówcy przypisywali mu zrozumienie. Twój model n-gramowy też niczego nie rozumie, a pisze raporty, które wyglądają jak prawdziwe. To, że tekst brzmi dobrze, nie mówi nic o tym, czy jest prawdziwy.
 
 ## Ograniczenia
 
@@ -310,7 +310,7 @@ Testy lekcji wykrywają każdy z tych błędów.
 
 ### Część A: ręcznie
 
-Wypełnij w `task.py` stałe z sekcji „Twoja kolej”. Liczby zaokrąglij do trzech miejsc po przecinku i zapisz z kropką dziesiętną. Testy porównują je z błędem do 0,002.
+Wypełnij w `task.py` stałe z sekcji „Twoja kolej”. Liczby zaokrąglij do trzech miejsc po przecinku i zapisz z kropką dziesiętną. Testy porównują je z błędem do 0,002. Potęgi i pierwiastki policz kalkulatorem albo w Pythonie.
 
 ### Część B: implementacja
 
@@ -370,7 +370,7 @@ Otwórz [experiments.pl.ipynb](experiments.pl.ipynb). Przed każdym eksperymente
 3. Teksty lekcji kursu: zdania z modelu trigramów, liczba form słów, nowe n-gramy i perpleksja na zdaniach uczących i testowych.
 4. Twoja kolej: inne *n*, *k*, temperatura albo początek raportu.
 
-Do dużych pomiarów notebook używa modelu `NgramModel` z pakietu. Liczy to samo co Twoje funkcje, ale szybciej, a dla kontekstu, którego nie było w danych, umie skrócić kontekst (*backoff*). W perpleksji tekstów kursu słowo, którego nie było w zdaniach uczących, liczy jako jedno dodatkowe słowo słownika, `<unk>`. Twoje `perplexity` zgłosiłoby dla takiego słowa błąd. Pierwsza komórka sprawdza, że model daje te same zliczenia, raporty i perpleksję co Twój kod.
+Do dużych pomiarów notebook używa modelu `NgramModel` z pakietu. Liczy to samo co Twoje funkcje, ale szybciej, a dla kontekstu, którego nie było w danych, umie skrócić kontekst (*backoff*). W perpleksji tekstów kursu słowo, którego nie było w zdaniach uczących, liczy jako jedno dodatkowe słowo słownika, `<unk>`. Twoje `perplexity` zgłosiłoby dla takiego słowa błąd. Druga komórka kodu, ta z importami, sprawdza, że model daje te same zliczenia, raporty i perpleksję co Twój kod.
 
 ## Pytania kontrolne
 
@@ -399,7 +399,7 @@ Dla każdego zdania zbuduj `tokens = [START] * (n - 1) + list(sentence) + [END]`
 <details>
 <summary>Podpowiedź 3: generate</summary>
 
-Trzymaj dwie listy: `history` (z tokenami START) i `words` (bez nich). Kontekst to `history[len(history) - (n - 1):]`, a przy *n* = 1 pusta lista. Przy temperaturze 0 `max(vocabulary, key=lambda w: probs[w])` zwraca pierwsze z równie prawdopodobnych słów. W przeciwnym razie wylosuj `r = rng.random()` i przechodź po słowach, sumując prawdopodobieństwa, aż suma przekroczy `r`. Sprawdź END, zanim dopiszesz słowo.
+Trzymaj dwie listy: `history` (z tokenami START) i `words` (bez nich). Kontekst to `history[len(history) - (n - 1):]`, a przy *n* = 1 pusta lista. Przy temperaturze 0 `max(vocabulary, key=lambda w: probs[w])` zwraca pierwsze z równie prawdopodobnych słów. W przeciwnym razie wylosuj `r = rng.random()` i przechodź po słowach, sumując prawdopodobieństwa, aż suma przekroczy `r`. Jeśli przez zaokrąglenia suma nie przekroczy `r` aż do końca, weź ostatnie słowo o prawdopodobieństwie większym od 0. Sprawdź END, zanim dopiszesz słowo.
 
 </details>
 

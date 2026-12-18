@@ -1,4 +1,4 @@
-"""What a student sees when common wrong code meets a lesson's tests (lessons 3.4–5.3).
+"""What a student sees when common wrong code meets a lesson's tests.
 
 Each case runs the lesson's real test_task.py on the reference solution changed in one
 place, and checks that the failure names the rule instead of showing a raw exception.
@@ -93,3 +93,93 @@ def test_5_3_ask_hint_is_not_given_for_own_helpers(run_lesson):
     assert "failed" in output
     assert "prove() missing 1 required positional argument" in output
     assert "Call ask(observation, chain)" not in output
+
+
+def test_7_3_a_bias_that_never_changes_gets_the_bias_hint(run_lesson):
+    lesson = "07_machine_learning/03_perceptron"
+    source = solution(lesson, "                bias += rate * error\n", "")
+    output = run_lesson(lesson, source, "test_train_perceptron_examples")
+    assert "1 failed" in output
+    assert "The bias never changed" in output
+
+
+def test_7_3_layers_that_read_the_network_inputs_get_a_hint(run_lesson):
+    lesson = "07_machine_learning/03_perceptron"
+    source = solution(lesson, "        values = outputs\n    return values\n",
+                      "    return outputs\n")  # fmt: skip
+    output = run_lesson(lesson, source, "test_forward_examples")
+    assert "1 failed" in output
+    assert "previous layer" in output
+
+
+def test_7_3_part_a_names_the_group_of_a_wrong_answer(run_lesson):
+    lesson = "07_machine_learning/03_perceptron"
+    source = solution(lesson, "NAND_WEIGHTS: tuple | None = ",
+                      "NAND_WEIGHTS: tuple | None = (0, 0, 0)  # ")  # fmt: skip
+    output = run_lesson(lesson, source, "test_part_a")
+    assert "1 of the 7 answers is not right yet" in output
+    assert "the gates" in output
+
+
+BANDITS = "08_reinforcement_learning/01_bandits"
+UCB1_START = "    unvisited = first_unvisited(counts)\n    if unvisited is not None:\n        return unvisited\n    t = sum(counts)\n"  # noqa: E501
+
+
+def test_8_1_ucb1_without_the_unvisited_rule_is_blamed_on_ucb1(run_lesson):
+    source = solution(BANDITS, UCB1_START, "    t = sum(counts)\n")
+    output = run_lesson(BANDITS, source, "test_ucb1_tries_every_station_first",
+                        "test_run_bandit_finds_the_best_station")  # fmt: skip
+    assert "2 failed" in output
+    assert "ucb1 divided by zero" in output
+    assert "1 / count" not in output
+    assert "run_bandit raised" not in output
+    assert "Check that run_bandit updates" not in output
+
+
+def test_8_1_ucb1_taking_ln_0_gets_a_hint(run_lesson):
+    source = solution(BANDITS, UCB1_START,
+                      "    t = sum(counts)\n    math.log(t)\n" + UCB1_START)  # fmt: skip
+    output = run_lesson(BANDITS, source, "test_ucb1_tries_every_station_first")
+    assert "1 failed" in output
+    assert "ln t needs t ≥ 1" in output
+
+
+def test_8_1_a_wrong_mean_is_blamed_on_update_estimate(run_lesson):
+    source = solution(BANDITS, "    return estimate + step * (reward - estimate)\n",
+                      "    return (estimate + reward) / 2\n")  # fmt: skip
+    output = run_lesson(BANDITS, source, "test_run_bandit_finds_the_best_station")
+    assert "1 failed" in output
+    assert "the estimate is their mean" in output
+    assert "Check that run_bandit updates" not in output
+
+
+FORMULATION = "01_agents/03_problem_formulation"
+
+
+def test_1_3_pick_always_listed_is_blamed_on_pick(run_lesson):
+    pick_if_parcel = '        if cell in parcels:\n            moves.append("PICK")\n'
+    source = solution(FORMULATION, pick_if_parcel, '        moves.append("PICK")\n')
+    output = run_lesson(FORMULATION, source, "test_actions_never_leave_the_map")
+    assert "1 failed" in output
+    assert "no parcel lies on the robot's cell" in output
+    assert "moves off the map" not in output
+
+
+def test_1_3_discard_on_a_frozenset_gets_a_hint(run_lesson):
+    discard = "            parcels.discard(cell)\n            return (cell, parcels)  #"
+    source = solution(FORMULATION, "            return (cell, parcels - {cell})", discard)
+    output = run_lesson(FORMULATION, source, "test_result_pick_removes_parcel")
+    assert "1 failed" in output
+    assert "cannot be changed in place" in output
+
+
+def test_2_3_a_max_heap_gets_the_priority_queue_hint(run_lesson):
+    lesson = "02_search/03_uniform_cost_search"
+    push = "(child.path_cost, next(counter), child)"
+    source = solution(lesson, push, "(-child.path_cost, next(counter), child)")
+    output = run_lesson(lesson, source, "test_ucs_expands_in_nondecreasing_path_cost")
+    assert "failed" in output
+    assert "is the frontier a priority queue ordered by path cost" in output
+    output = run_lesson(lesson, source, "test_ucs_finds_the_cheapest_path")
+    assert "failed" in output
+    assert "the cheapest node first" in output

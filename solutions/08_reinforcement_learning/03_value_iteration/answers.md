@@ -126,7 +126,7 @@ The reference version, on the same computer as for the previous lessons.
 
 | Measurement | Result |
 |---|---|
-| Experiment 1, the 4 × 3 world, reward per step −0.04 / −0.4 / −2 | 37 / 30 / 32 sweeps, under 1 ms; values of (1, 1), (3, 3), (1, 3), (4, 1) at −0.04: 0.705, 0.918, 0.812, 0.388, as in the book |
+| Experiment 1, the 4 × 3 world, reward per step −0.04 / −0.4 / −2 | 37 / 30 / 32 sweeps, under 1 ms; values of (1, 1), (3, 3), (1, 3), (4, 1) at −0.04: 0.705, 0.918, 0.812, 0.388, as in the lesson's table (0.04 more in the 4th edition of the book) |
 | Experiment 2, the `strip` hall, sweeps with γ = 1 (slip 0 / 0.05 / 0.1 / 0.2) | 12 / 40 / 57 / 116, from 0.7 to 6.6 ms |
 | Experiment 2, sweeps with γ = 0.9 | 12 / 36 / 48 / 79, from 0.8 to 4.7 ms |
 | Experiment 3, slip 0.1: value iteration | 57 sweeps, about 3 ms, cost 15.32 |

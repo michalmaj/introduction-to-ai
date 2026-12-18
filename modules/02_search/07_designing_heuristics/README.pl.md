@@ -47,6 +47,13 @@ Heurystyka *h*<sub>2</sub> **dominuje** heurystykę *h*<sub>1</sub>, jeśli obie
 
 Silniejsza heurystyka oszczędza rozwinięcia, ale sama też kosztuje: liczysz ją przy każdym wygenerowanym węźle. Heurystyka, która przegląda wszystkie pary paczek (*p*, *q*), przy dziesięciu paczkach liczy sto odległości na każdy węzeł. Zwykle to się opłaca, bo każde zaoszczędzone rozwinięcie to wiele wygenerowanych węzłów mniej, ale warto to zmierzyć, a nie zakładać.
 
+## Ograniczenia
+
+- **Problem zrelaksowany trzeba wymyślić.** Metoda nie mówi, które ograniczenie usunąć. Dla każdego problemu szuka się go osobno.
+- **Dopuszczalności trzeba dowieść.** Pomiar na kilku mapach nie wystarcza: jeden stan, w którym heurystyka przeszacowuje, odbiera A\* gwarancję optymalności.
+- **Silniejsza heurystyka bywa droższa.** Mniej rozwinięć nie oznacza krótszego czasu, jeśli każde obliczenie *h* trwa długo.
+- **Heurystyka pasuje do jednego problemu.** Heurystyka dla paczek w magazynie nie przenosi się na inny problem.
+
 ## Prześledź ręcznie
 
 ### Przykład rozwiązany

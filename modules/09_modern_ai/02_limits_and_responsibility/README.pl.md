@@ -26,7 +26,7 @@ Raport wygląda jak prawdziwy. Rejestr serwisu mówi jednak co innego: robot r-2
 
 Jak często model pisze płynnie, pewnie i nieprawdziwie? Skąd się to bierze? Kto odpowiada za raport, w którym model się pomylił? Ta lekcja mierzy to na modelu z lekcji 9.1, a potem pyta, co z tego wynika dla ludzi, którzy z takich systemów korzystają.
 
-Raporty i rejestr są takie same jak w lekcji 9.1: wygenerował je kurs z rejestru napraw lekcji 6.6, a udział raportów pisanych przez kobiety ustalił kurs. To nie są prawdziwe dokumenty.
+Raporty i rejestr są takie same jak w lekcji 9.1: wygenerował je kurs z rejestru napraw, którego używa też opcjonalna lekcja 6.6, a udział raportów pisanych przez kobiety ustalił kurs. To nie są prawdziwe dokumenty.
 
 ## Rejestr jako źródło prawdy
 
@@ -141,7 +141,7 @@ Polski traci też w inny sposób. Lekcja 9.1 pokazała, że przy tej samej treś
 
 ## Zaufanie
 
-Joseph Weizenbaum, autor programu ELIZA z lekcji 1.4, pisał w 1966 roku, że niektórych rozmówców bardzo trudno było przekonać, że ELIZA nie jest człowiekiem. Program nie miał żadnej wiedzy, tylko reguły i szablony. Skłonność do przypisywania programowi zrozumienia, gdy tylko odpowiada płynnie, nazywa się **efektem ELIZY**.
+Joseph Weizenbaum, autor programu ELIZA, o którym mówiła lekcja 9.1, pisał w 1966 roku, że niektórych rozmówców bardzo trudno było przekonać, że ELIZA nie jest człowiekiem. Program nie miał żadnej wiedzy, tylko reguły i szablony. Skłonność do przypisywania programowi zrozumienia, gdy tylko odpowiada płynnie, nazywa się **efektem ELIZY**.
 
 Druga skłonność dotyczy ludzi, którzy pracują z automatem: zbyt łatwo przyjmują jego wynik, także wtedy, gdy powinni go sprawdzić. To **błąd automatyzacji** (*automation bias*). Unijny akt o sztucznej inteligencji (rozporządzenie (UE) 2024/1689) nazywa go wprost: osoby nadzorujące system wysokiego ryzyka mają pamiętać o skłonności do automatycznego albo nadmiernego polegania na jego wynikach (art. 14 ust. 4 lit. b).
 
@@ -164,7 +164,7 @@ Raporty sprzeczne są dla modelu prawie tak samo prawdopodobne jak zgodne, a ich
 
 - **Kto ponosi ryzyko** (lekcja 6.3)? Fałszywy raport „nie stwierdziłem usterki” może odesłać do pracy robota, który ma przegrzany silnik. Koszt błędu ponosi magazyn i ludzie pracujący obok robota, a nie model.
 - **Co model widział i jak go ocenić** (lekcja 7.2)? Model widział 595 raportów, każdy robot raz. Ocena na robotach, których raporty widział, daje 44,7% zgodnych raportów, a na nowych 6,0%. Liczy się ta druga liczba.
-- **Kto ustala cel** (lekcja 8.4)? Model optymalizuje prawdopodobieństwo tekstu, a nie prawdziwość raportu. Ktoś wybiera temperaturę, a z nią kompromis między naprawami pasującymi do objawów a proporcją form.
+- **Kto ustala cel** (opcjonalna lekcja 8.4)? Model optymalizuje prawdopodobieństwo tekstu, a nie prawdziwość raportu. Ktoś wybiera temperaturę, a z nią kompromis między naprawami pasującymi do objawów a proporcją form.
 
 Model językowy może pomóc technikowi, np. podpowiadając sformułowania. Fakty w raporcie musi jednak sprawdzić człowiek, który zna robota, w źródle, które od modelu nie zależy.
 

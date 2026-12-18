@@ -50,6 +50,8 @@ function BACKTRACK(csp, assignment, domains) returns a solution or failure
 
 `INFERENCE` returns new domains and leaves the old ones untouched. After backtracking it is therefore enough to go back to the old dictionary of domains, with no need to undo changes one by one.
 
+With forward checking the test "value is consistent with assignment" always passes, because FC has already removed the values that conflict with the assignment. We keep it because without FC it is needed. It also counts towards the checks in the table below, so if you leave it out, your number of checks will be smaller.
+
 ### Choosing a variable: MRV
 
 The **MRV** (*minimum remaining values*) heuristic chooses the variable with the fewest values left in its current domain. It is also called the "fail first" rule. If some variable cannot be given a value anyway, it is better to find out at once than after assigning ten others.
@@ -170,8 +172,8 @@ What the table shows:
 ## Common mistakes
 
 1. **MRV without the tie-break.** With equal domains it simply takes the first variable. At the start of the search, when all domains are equal, MRV then chooses blindly.
-2. **Degree counted with assigned neighbours.** The tie is broken by the number of all neighbours, not only the unassigned ones. A variable whose neighbours are already assigned constrains no future decisions.
-3. **LCV turned around.** The values are sorted from the most constraining, because the sort direction got mixed up. That is the opposite of the rule we want.
+2. **Degree counted with assigned neighbours.** The function breaks the tie by the number of all neighbours instead of only the unassigned ones. A variable whose neighbours are already assigned constrains no future decisions.
+3. **LCV turned around.** The values are sorted from the most constraining, e.g. through `reverse=True` or a reversed sign of the key. That is the opposite of the rule we want.
 4. **An empty domain passed on.** Forward checking removes values but does not check whether a domain became empty. The search then goes one level deeper and only there notices that a variable has no value left. The function also breaks its contract, which says to return `None` on a wipeout.
 5. **Domains pruned in place.** Forward checking changes the dictionary it was given instead of a copy. After backtracking the search sees domains pruned by a branch that no longer exists.
 6. **Forward checking whose result is thrown away.** The search checks whether forward checking returned `None`, but continues with the old domains. MRV then sees full domains, and the search makes millions of checks.

@@ -39,17 +39,22 @@ def guarded(impl, name, thunk):
     except NotImplementedError as error:
         failure = str(error) if "TODO" in str(error) else f"{name} is not written yet"
     except ZeroDivisionError:
-        failure = (
-            f"{name} divided by zero. A station that has not been visited yet (count 0) is "
-            "chosen first, before any formula; without alpha the step is 1 / count with "
-            "count at least 1."
-        )
+        unvisited = "A station that has not been visited yet (count 0) is chosen first."
+        step = "Without alpha the step is 1 / count, and count is at least 1."
+        hint = {"ucb1": unvisited, "update_estimate": step}.get(name, f"{unvisited} {step}")
+        failure = f"{name} divided by zero. {hint}"
     except (IndexError, KeyError, TypeError, ValueError, AttributeError) as error:
         failure = (
             f"{name} raised {type(error).__name__} ({error}) on an ordinary case. Estimates "
             "and counts are lists with one entry per station; stations are numbered from 0; "
             "a strategy is called as choose(estimates, counts, rng)."
         )
+        # math.log(0): Python 3.12 says "math domain error", 3.14 "expected a positive input".
+        if any(text in str(error) for text in ("math domain error", "expected a positive input")):
+            failure = (
+                f"{name} raised ValueError ({error}): ln t needs t ≥ 1, so while a station "
+                "has count 0, ucb1 returns that station before it uses the formula."
+            )
     except StepBudgetExceeded:
         failure = (
             f"{name} ran for too long (over {STEP_BUDGET:,} lines of task.py in one call). Is "
@@ -280,7 +285,7 @@ def check_ucb(impl, estimates, counts, c, expected, why=UCB_HINT):
 
 def test_ucb1_examples(impl):
     check_ucb(impl, [0.6, 2 / 3, 0.5], [5, 3, 2], None, 2,
-              UCB_HINT + " The default c is √2, as in lesson 3.8.")  # fmt: skip
+              UCB_HINT + " The default c is √2.")  # fmt: skip
     check_ucb(impl, [0.6, 2 / 3, 0.5], [5, 3, 2], 0.5, 1)
     check_ucb(impl, [0.2, 0.8, 0.5], [9, 1, 1], 0.0, 1, "with c = 0 UCB1 is greedy")
     check_ucb(impl, [0.9, 0.1], [1000, 1], 10.0, 1,
@@ -382,6 +387,8 @@ def test_run_bandit_bookkeeping(impl):
 
 
 def test_run_bandit_finds_the_best_station(impl):
+    test_update_estimate_examples(impl)
+    test_ucb1_tries_every_station_first(impl)
     test_ucb1_examples(impl)
     found = 0
     for seed in range(20):

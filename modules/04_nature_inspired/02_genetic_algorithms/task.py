@@ -87,7 +87,8 @@ def genetic_algorithm(
     The first population is made of random tours. In every generation the best tour
     (the elite) is copied unchanged; every other child comes from two tournaments, an
     order crossover with random cut points and, with probability ``mutation_rate``, the
-    reversal of a random segment. ``history[g]`` is the best length in population g,
+    reversal of a random segment. Every tour of a new population is measured, the elite
+    too. ``history[g]`` is the best length in population g,
     for g = 0, …, generations. The tour returned is the best of the last population.
     """
     raise NotImplementedError(

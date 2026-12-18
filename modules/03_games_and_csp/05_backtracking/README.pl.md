@@ -50,6 +50,8 @@ function BACKTRACK(csp, przypisanie, dziedziny) returns rozwiązanie albo poraż
 
 `INFERENCE` zwraca nowe dziedziny, a stare zostają nietknięte. Po nawrocie wystarczy więc wrócić do starego słownika dziedzin, bez cofania zmian jedna po drugiej.
 
+Przy forward checking test „wartość jest spójna z przypisaniem” zawsze przechodzi, bo FC usunął już z dziedzin wartości sprzeczne z przypisaniem. Zostawiamy go, bo bez FC jest potrzebny. Liczy się też do sprawdzeń w tabeli niżej, więc jeśli go pominiesz, Twoja liczba sprawdzeń będzie mniejsza.
+
 ### Wybór zmiennej: MRV
 
 Heurystyka **MRV** (*minimum remaining values*) wybiera zmienną, której zostało najmniej wartości w bieżącej dziedzinie. Nazywa się ją też regułą „najpierw porażka” (*fail first*). Jeśli jakiejś zmiennej i tak nie da się przypisać wartości, lepiej przekonać się o tym od razu, a nie po przypisaniu dziesięciu innych.
@@ -170,8 +172,8 @@ Wnioski z tabeli:
 ## Częste błędy
 
 1. **MRV bez rozstrzygania remisów.** Przy równych dziedzinach wybierana jest po prostu pierwsza zmienna. Na początku przeszukiwania, gdy wszystkie dziedziny są równe, MRV wybiera wtedy na ślepo.
-2. **Stopień liczony z przypisanymi sąsiadami.** Remis rozstrzyga liczba wszystkich sąsiadów, a nie tylko nieprzypisanych. Zmienna, której sąsiedzi są już przypisani, nie ogranicza żadnych przyszłych decyzji.
-3. **Odwrócone LCV.** Wartości są sortowane od najbardziej ograniczającej, bo pomylił się kierunek sortowania. To reguła odwrotna do tej, której chcemy.
+2. **Stopień liczony z przypisanymi sąsiadami.** Funkcja rozstrzyga remis liczbą wszystkich sąsiadów zamiast tylko nieprzypisanych. Zmienna, której sąsiedzi są już przypisani, nie ogranicza żadnych przyszłych decyzji.
+3. **Odwrócone LCV.** Wartości są sortowane od najbardziej ograniczającej, np. przez `reverse=True` albo odwrócony znak klucza. To reguła odwrotna do tej, której chcemy.
 4. **Pusta dziedzina przekazana dalej.** Forward checking usuwa wartości, ale nie sprawdza, czy któraś dziedzina została pusta. Przeszukiwanie schodzi wtedy o poziom głębiej i dopiero tam zauważa, że zmienna nie ma żadnej wartości. Funkcja łamie przy tym umowę, która każe przy wyczerpaniu zwrócić `None`.
 5. **Dziedziny przycinane w miejscu.** Forward checking zmienia słownik, który dostał, zamiast kopii. Po nawrocie przeszukiwanie widzi dziedziny przycięte przez gałąź, której już nie ma.
 6. **Wynik forward checking wyrzucony.** Przeszukiwanie sprawdza, czy forward checking zwrócił `None`, ale dalej idzie ze starymi dziedzinami. MRV widzi wtedy pełne dziedziny i przeszukiwanie robi miliony sprawdzeń.

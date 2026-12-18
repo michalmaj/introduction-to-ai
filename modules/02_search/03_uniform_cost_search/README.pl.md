@@ -11,7 +11,7 @@ Po tej lekcji:
 - wyjaśnisz, dlaczego najkrótsza trasa nie musi być najtańsza i dlaczego BFS wtedy zawodzi;
 - prześledzisz przeszukiwanie kosztowe (UCS, *uniform-cost search*) ręcznie, krok po kroku;
 - użyjesz kolejki priorytetowej z modułu `heapq`;
-- zaimplementujesz UCS i uzasadnisz, dlaczego test celu musi nastąpić przy zdejmowaniu węzła z frontier;
+- zaimplementujesz UCS i uzasadnisz, dlaczego cel trzeba sprawdzać dopiero przy zdejmowaniu węzła z frontier;
 - porównasz UCS z BFS w magazynie, w którym kroki mają różne koszty.
 
 ## Problem
@@ -99,7 +99,7 @@ Trzy rzeczy odróżniają UCS od BFS:
 2. **Reached pamięta koszt.** Jeśli znajdziemy tańszą drogę do stanu, który już był osiągnięty, zapisujemy nowy koszt i dodajemy nowy węzeł do frontier.
 3. **Cel sprawdzamy przy zdejmowaniu węzła**, a nie przy jego generowaniu. Dlaczego, wyjaśnia sekcja „Wczesny test celu”.
 
-**Nieaktualne wpisy.** Kiedy znajdziemy tańszą drogę do stanu, stary węzeł z tym stanem nadal leży we frontier. Kolejka priorytetowa z `heapq` nie pozwala go łatwo usunąć. Zostawiamy go więc i pomijamy, gdy w końcu zostanie zdjęty: jego koszt jest wtedy wyższy niż najlepszy znany. Taki pominięty wpis **nie jest rozwinięciem**.
+**Nieaktualne wpisy.** Kiedy znajdziemy tańszą drogę do stanu, stary węzeł z tym stanem nadal leży we frontier. Kolejka priorytetowa z `heapq` nie pozwala go łatwo usunąć. Zostawiamy go więc i pomijamy, gdy w końcu zostanie zdjęty: jego koszt jest wtedy wyższy niż najlepszy znany. Taki pominięty wpis **nie jest rozwinięciem**. Pominięcie jest bezpieczne: kolejka wydaje węzły od najtańszego, więc tańszy wpis dla tego samego stanu został zdjęty wcześniej i wygenerował te same dzieci taniej.
 
 ### Kolejka priorytetowa w Pythonie: `heapq`
 
@@ -126,7 +126,7 @@ heapq.heappush(frontier, (node.path_cost, next(counter), node))
 cost, _, node = heapq.heappop(frontier)
 ```
 
-Licznik jest zawsze inny, więc Python nigdy nie dojdzie do porównywania węzłów. Przy równych kosztach wygrywa węzeł dodany wcześniej.
+Każdy wpis dostaje inną wartość licznika, więc Python nigdy nie dojdzie do porównywania węzłów. Przy równych kosztach wygrywa węzeł dodany wcześniej.
 
 ### Związek z algorytmem Dijkstry
 
@@ -139,7 +139,7 @@ UCS to w istocie **algorytm Dijkstry**, znany z teorii grafów. Dijkstra zwykle 
 UCS na grafie z sekcji „Dlaczego BFS zawodzi”. Sąsiadów każdego stanu rozpatrujemy w kolejności alfabetycznej, a przy równych kosztach z frontier zdejmujemy węzeł dodany wcześniej. Dla UCS kolumny *g* i *f* są równe, bo *f*(*n*) = *g*(*n*).
 
 <!-- generated:trace-table algorithm=ucs example=weighted_example lang=pl -->
-| Krok | Zdjęty | g | f | Wynik | Frontier: stan f, w kolejności zdejmowania | Najlepsze znane g |
+| Krok | Zdjęty | g | f | Wynik | Frontier (stan i jego f), w kolejności zdejmowania | Najlepsze znane g |
 |---|---|---|---|---|---|---|
 | 1 | S | 0 | 0 | rozwinięty | A 1, B 6 | A 1, B 6, S 0 |
 | 2 | A | 1 | 1 | rozwinięty | B 3, B 6, D 8 | A 1, B 3, D 8, S 0 |
@@ -153,7 +153,7 @@ Cel **G** osiągnięty kosztem 7. Ścieżka: S → A → B → C → G.
 
 Prześledźmy najciekawsze kroki:
 
-- **Krok 2.** Rozwinięcie `A` znajduje drogę do `B` o koszcie 1 + 2 = 3, tańszą niż bezpośrednia krawędź S–B o koszcie 6. Reached dostaje nowy koszt, a we frontier leżą teraz dwa wpisy dla `B`: B 3 i nieaktualny B 6.
+- **Krok 2.** Rozwinięcie `A` znajduje drogę do `B` o koszcie 1 + 2 = 3, tańszą niż bezpośrednia krawędź S–B o koszcie 6. W `reached` zapisujemy nowy koszt, a we frontier leżą teraz dwa wpisy dla `B`: B 3 i nieaktualny B 6.
 - **Krok 3.** Rozwinięcie `B` generuje `G` o koszcie 3 + 6 = 9. Cel jest już we frontier, ale UCS go jeszcze nie zwraca.
 - **Krok 4.** Rozwinięcie `C` daje tańszą drogę do `G`, o koszcie 7.
 - **Krok 5.** Zdjęty zostaje nieaktualny wpis B 6. Najlepszy znany koszt `B` to 3, więc wpis jest pomijany.
@@ -198,7 +198,7 @@ Powód: w chwili wygenerowania węzła nie wiemy jeszcze, czy we frontier nie cz
 
 ## Własności
 
-Oznaczenia: *b* to współczynnik rozgałęzienia, *C*\* to koszt optymalnego rozwiązania, a *ε* > 0 to najmniejszy koszt kroku.
+Oznaczenia: *b* to współczynnik rozgałęzienia, *d* to głębokość najpłytszego celu, *C*\* to koszt optymalnego rozwiązania, a *ε* > 0 to najmniejszy koszt kroku.
 
 | | UCS |
 |---|---|
@@ -211,7 +211,9 @@ Oznaczenia: *b* to współczynnik rozgałęzienia, *C*\* to koszt optymalnego ro
 
 **Skąd wykładnik 1 + ⌊*C*\*/*ε*⌋?** Optymalna ścieżka ma koszt *C*\*, a każdy krok kosztuje co najmniej *ε*, więc UCS może zejść na głębokość około *C*\*/*ε*. Gdy wszystkie kroki kosztują tyle samo, ta głębokość to po prostu *d*, a UCS zachowuje się prawie jak BFS. Jedyna różnica: rozwija jeszcze węzły z głębokości *d*, bo cel sprawdza dopiero przy zdejmowaniu.
 
-**Ograniczenia.** Gdy koszt kroku może być zerowy, UCS może utknąć w nieskończonym ciągu darmowych kroków. Gdy koszt może być ujemny, w ogóle nie gwarantuje optymalności. UCS nie wie też, gdzie jest cel, więc rozchodzi się we wszystkich kierunkach. Tym zajmie się lekcja 2.4.
+### Ograniczenia
+
+Gdy koszt kroku może być zerowy, a przestrzeń stanów jest nieskończona, UCS może bez końca rozwijać nowe stany o tym samym koszcie. W skończonym grafie przed pętlą chroni `reached`, nawet przy kosztach zerowych. Gdy koszt może być ujemny, w ogóle nie gwarantuje optymalności. UCS nie wie też, gdzie jest cel, więc rozchodzi się we wszystkich kierunkach. Tym zajmie się lekcja 2.4.
 
 ## Częste błędy
 
@@ -249,7 +251,7 @@ Z głównego katalogu repozytorium:
 uv run pytest modules/02_search/03_uniform_cost_search
 ```
 
-Komunikaty błędów mówią, która własność jest złamana i na jakim przykładzie, a często podpowiadają też, jaki to typowy błąd.
+Komunikaty błędów mówią, która własność jest złamana i na jakim przykładzie, a często podpowiadają też, jaki to typowy błąd. W komunikatach przykłady mają angielskie nazwy: `weighted_example` to graf z sekcji „Dlaczego BFS zawodzi”, `weighted_exercise` to graf z sekcji „Twoja kolej”, `unit_costs` to graf z przykładu rozwiązanego w lekcji 2.2, w którym każdy krok kosztuje 1, a `congested_map` i `aisles_map` to mapy `data/maps/congested.txt` i `data/maps/aisles.txt`.
 
 ### Kryteria akceptacji
 

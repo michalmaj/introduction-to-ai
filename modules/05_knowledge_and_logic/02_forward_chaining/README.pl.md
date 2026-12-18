@@ -40,7 +40,7 @@ To jest **wnioskowanie w przód**: od faktów do wniosków, sterowane danymi.
 
 **Literał** to symbol albo jego negacja. **Klauzula** to alternatywa literałów. **Klauzula Horna** ma co najwyżej jeden literał bez negacji, a **klauzula określona** dokładnie jeden. Klauzula określona ¬*a* ∨ ¬*b* ∨ *c* jest równoważna implikacji *a* ∧ *b* ⇒ *c*, czyli regule. Fakt *a* to klauzula określona bez przesłanek.
 
-Reguły w tej lekcji są klauzulami określonymi: koniunkcja symboli ⇒ jeden symbol. Symbole, których nie wnioskuje żadna reguła (np. `battery_light_red`), to **obserwacje**: system może je tylko usłyszeć.
+Reguły w tej lekcji są klauzulami określonymi: koniunkcja symboli ⇒ jeden symbol. Symbole, których nie wnioskuje żadna reguła (np. `battery_light_red`), to **obserwacje**: system może je tylko dostać z zewnątrz.
 
 ### Modus ponens
 
@@ -55,7 +55,7 @@ Algorytm PL-FC-ENTAILS z podręcznika Russella i Norviga:
 - algorytm zdejmuje fakt z początku agendy. Fakt już znany pomija. Nowy fakt zapisuje jako znany i zmniejsza o 1 licznik każdej reguły, w której ten fakt jest przesłanką, przeglądając reguły w kolejności z pliku. Gdy licznik spada do 0, wniosek reguły trafia na koniec agendy;
 - kończy, gdy agenda jest pusta.
 
-Fakt pojawia się na agendzie drugi raz, gdy wnioskują go dwie reguły albo gdy podano go dwa razy. Wtedy trzeba go pominąć: inaczej zmniejszyłby liczniki drugi raz i reguła odpaliłaby bez wszystkich przesłanek. Pomijanie znanych faktów chroni też przed cyklami reguł, np. *a* ⇒ *b* i *b* ⇒ *a*.
+Fakt pojawia się na agendzie drugi raz, gdy wnioskują go dwie reguły albo gdy podano go dwa razy. Wtedy trzeba go pominąć: inaczej zmniejszyłby liczniki drugi raz i reguła odpaliłaby bez wszystkich przesłanek. Pomijanie znanych faktów chroni też przed cyklami reguł, np. *a* ⇒ *b* i *b* ⇒ *a*, w wersji bez liczników, w której reguła odpala za każdym razem, gdy wszystkie jej przesłanki są znane. Wersja z licznikami kończy się nawet bez pomijania, bo każdy licznik przechodzi przez 0 tylko raz.
 
 ### Pseudokod
 
@@ -156,7 +156,7 @@ Wpisz w `task.py`:
 ## Częste błędy
 
 1. **Jedna przesłanka wystarcza.** Reguła odpala, gdy znana jest którakolwiek przesłanka, a nie wszystkie.
-2. **Brak pamięci znanych faktów.** Fakt zdjęty z agendy drugi raz jest przetwarzany jeszcze raz, a reguły odpalają przy każdym zdjęciu. Przy cyklu reguł agenda nigdy się nie opróżnia.
+2. **Brak pamięci znanych faktów.** Fakt zdjęty z agendy drugi raz jest przetwarzany jeszcze raz i drugi raz trafia do wyniku. Jeśli do tego reguła odpala za każdym razem, gdy wszystkie jej przesłanki są znane, cykl reguł napełnia agendę bez końca.
 3. **Fakt liczony dwa razy.** Fakt, który wraca na agendę, zmniejsza liczniki drugi raz. Reguła z przesłankami *c* ∧ *d* odpala wtedy po dwukrotnym *c*, bez *d*.
 4. **Wnioski, które niczego nie uruchamiają.** Wniosek odpalonej reguły jest zapisany jako znany, ale nie trafia na agendę, więc nie odpala kolejnych reguł. Łańcuchy dłuższe niż jeden krok się urywają.
 5. **Zapomniane fakty startowe.** Wynik zawiera tylko fakty wyprowadzone, bez tych, od których zaczęliśmy.
@@ -173,7 +173,7 @@ Wypełnij w `task.py` `ORDER` i `COUNTS` według sekcji „Twoja kolej”.
 
 Zaimplementuj w `task.py` według pseudokodu:
 
-- `forward_chain(rules, facts)`: wszystkie znane fakty, w kolejności pierwszego zdjęcia z agendy;
+- `forward_chain(rules, facts)`: wszystkie znane fakty, w kolejności, w jakiej po raz pierwszy schodzą z agendy;
 - `fc_entails(rules, facts, query)`: czy wnioskowanie w przód dochodzi do `query`.
 
 Reguła ma `rule.premises` (krotkę nazw) i `rule.conclusion` (nazwę), a fakty to nazwy. Agendą może być `collections.deque`.
@@ -222,7 +222,7 @@ Otwórz [experiments.pl.ipynb](experiments.pl.ipynb). Przed każdym eksperymente
 
 1. Dlaczego reguła *a* ∧ *b* ⇒ *c* jest klauzulą Horna? Zapisz ją jako alternatywę literałów.
 2. Wnioskowanie w przód jest zupełne dla reguł Horna, a sprawdzanie modeli dla wszystkich zdań. Co w takim razie zyskujemy, ograniczając się do reguł Horna?
-3. Dlaczego bez zbioru znanych faktów wnioskowanie może się nie skończyć? Podaj najmniejszy przykład.
+3. Załóżmy, że reguła odpala za każdym razem, gdy wszystkie jej przesłanki są znane, a znanych faktów nie pomijamy. Dlaczego wnioskowanie może się wtedy nie skończyć? Podaj najmniejszy przykład. Dlaczego wersja z licznikami z pseudokodu kończy się nawet bez pomijania?
 4. Robot na regułach Horna dojeżdża w hali tak samo daleko jak robot ze sprawdzaniem modeli. Czy to przypadek? Czego mu brakuje?
 5. Dodanie reguły nigdy nie odbiera wniosku. Dlaczego? Jak to utrudnia zapis wyjątków?
 

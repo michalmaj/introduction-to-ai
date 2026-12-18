@@ -289,7 +289,7 @@ Otwórz [experiments.pl.ipynb](experiments.pl.ipynb). Przed każdym eksperymente
 1. Dziennik: ile robotów ma każdą etykietę i jak rozkładają się pomiary.
 2. Granica decyzyjna na temperaturze i prędkości dla *k* = 1 i *k* = 15, w jednostkach pomiaru i po standaryzacji.
 3. Trafność na robotach testowych w zależności od *k*, z standaryzacją i bez niej, ogólnie i na zepsutych robotach.
-4. Objawy „tak albo nie” z lekcji 6.6: co się dzieje z odległościami.
+4. Objawy „tak albo nie”, jak w opcjonalnej lekcji 6.6: co się dzieje z odległościami.
 5. Twoja kolej: kNN bez jednego z pomiarów.
 
 ## Pytania kontrolne

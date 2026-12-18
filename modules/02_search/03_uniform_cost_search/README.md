@@ -2,7 +2,7 @@
 
 # Lesson 2.3 — Uniform-cost search (UCS)
 
-**Core** · Requires: 2.2 BFS and DFS (see the [course map](../../../COURSE_MAP.md)).
+**Core** · Prerequisites: 2.2 BFS and DFS (see the [course map](../../../COURSE_MAP.md)).
 
 ## Learning goals
 
@@ -11,7 +11,7 @@ After this lesson you will be able to:
 - explain why the shortest route need not be the cheapest one, and why BFS then fails;
 - trace uniform-cost search (UCS) by hand, step by step;
 - use a priority queue from the `heapq` module;
-- implement UCS and justify why the goal test has to happen when a node is removed from the frontier;
+- implement UCS and justify why the goal must be tested only when a node is removed from the frontier;
 - compare UCS with BFS in a warehouse where steps have different costs.
 
 ## The problem
@@ -99,7 +99,7 @@ Three things set UCS apart from BFS:
 2. **Reached remembers a cost.** If we find a cheaper way to a state that has already been reached, we store the new cost and add a new node to the frontier.
 3. **The goal is tested when a node is removed**, not when it is generated. The section "The early goal test" explains why.
 
-**Out-of-date entries.** When we find a cheaper way to a state, the old node with that state is still in the frontier. A priority queue built with `heapq` offers no easy way to remove it. So we leave it there and skip it when it is finally removed: its cost is then higher than the best known one. Such a skipped entry **is not an expansion**.
+**Out-of-date entries.** When we find a cheaper way to a state, the old node with that state is still in the frontier. A priority queue built with `heapq` offers no easy way to remove it. So we leave it there and skip it when it is finally removed: its cost is then higher than the best known one. Such a skipped entry **is not an expansion**. Skipping it is safe: the queue gives out nodes from the cheapest, so the cheaper entry for the same state was removed earlier and generated the same children more cheaply.
 
 ### A priority queue in Python: `heapq`
 
@@ -126,7 +126,7 @@ heapq.heappush(frontier, (node.path_cost, next(counter), node))
 cost, _, node = heapq.heappop(frontier)
 ```
 
-The counter is always different, so Python never gets as far as comparing nodes. When costs are equal, the node added first wins.
+Each entry gets a different counter value, so Python never gets as far as comparing nodes. When costs are equal, the node added first wins.
 
 ### The link to Dijkstra's algorithm
 
@@ -139,7 +139,7 @@ UCS is in essence **Dijkstra's algorithm** from graph theory. Dijkstra's algorit
 UCS on the graph from "Why BFS fails". The neighbours of each state are considered in alphabetical order, and when costs are equal the node added earlier is removed first. For UCS the columns *g* and *f* are equal, because *f*(*n*) = *g*(*n*).
 
 <!-- generated:trace-table algorithm=ucs example=weighted_example lang=en -->
-| Step | Popped | g | f | Outcome | Frontier: state f, in removal order | Best known g |
+| Step | Popped | g | f | Outcome | Frontier (state and its f), in removal order | Best known g |
 |---|---|---|---|---|---|---|
 | 1 | S | 0 | 0 | expanded | A 1, B 6 | A 1, B 6, S 0 |
 | 2 | A | 1 | 1 | expanded | B 3, B 6, D 8 | A 1, B 3, D 8, S 0 |
@@ -153,7 +153,7 @@ Goal **G** reached at cost 7. Path: S → A → B → C → G.
 
 Let us follow the most interesting steps:
 
-- **Step 2.** Expanding `A` finds a way to `B` that costs 1 + 2 = 3, cheaper than the direct edge S–B, which costs 6. Reached gets the new cost, and the frontier now holds two entries for `B`: B 3 and the out-of-date B 6.
+- **Step 2.** Expanding `A` finds a way to `B` that costs 1 + 2 = 3, cheaper than the direct edge S–B, which costs 6. `reached` records the new cost, and the frontier now holds two entries for `B`: B 3 and the out-of-date B 6.
 - **Step 3.** Expanding `B` generates `G` at a cost of 3 + 6 = 9. The goal is now in the frontier, but UCS does not return it yet.
 - **Step 4.** Expanding `C` gives a cheaper way to `G`, at a cost of 7.
 - **Step 5.** The out-of-date entry B 6 is removed. The best known cost of `B` is 3, so the entry is skipped.
@@ -198,7 +198,7 @@ The reason: at the moment a node is generated we do not know yet whether a cheap
 
 ## Properties
 
-Notation: *b* is the branching factor, *C*\* is the cost of the optimal solution, and *ε* > 0 is the smallest step cost.
+Notation: *b* is the branching factor, *d* is the depth of the shallowest goal, *C*\* is the cost of the optimal solution, and *ε* > 0 is the smallest step cost.
 
 | | UCS |
 |---|---|
@@ -211,7 +211,9 @@ Notation: *b* is the branching factor, *C*\* is the cost of the optimal solution
 
 **Where does the exponent 1 + ⌊*C*\*/*ε*⌋ come from?** The optimal path costs *C*\*, and every step costs at least *ε*, so UCS may go down to a depth of about *C*\*/*ε*. When all steps cost the same, that depth is simply *d*, and UCS behaves almost like BFS. The only difference: it still expands nodes at depth *d*, because it tests for the goal only when a node is removed.
 
-**Limitations.** When a step can cost 0, UCS can get stuck in an endless sequence of free steps. When a cost can be negative, it does not guarantee optimality at all. UCS also does not know where the goal is, so it spreads in every direction. Lesson 2.4 deals with that.
+### Limitations
+
+When a step can cost 0 and the state space is infinite, UCS can keep expanding new states of the same cost for ever. In a finite graph `reached` prevents a loop, even with zero costs. When a cost can be negative, it does not guarantee optimality at all. UCS also does not know where the goal is, so it spreads in every direction. Lesson 2.4 deals with that.
 
 ## Common mistakes
 
@@ -249,7 +251,7 @@ From the repository root:
 uv run pytest modules/02_search/03_uniform_cost_search
 ```
 
-The failure messages say which property is broken and on which example, and often also hint at which common mistake it is.
+The failure messages say which property is broken and on which example, and often also hint at which common mistake it is. In the messages the examples have these names: `weighted_example` is the graph from "Why BFS fails", `weighted_exercise` is the graph from "Your turn", `unit_costs` is the graph of the worked example in lesson 2.2, where every step costs 1, and `congested_map` and `aisles_map` are the maps `data/maps/congested.txt` and `data/maps/aisles.txt`.
 
 ### Acceptance criteria
 

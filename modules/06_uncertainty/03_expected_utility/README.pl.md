@@ -81,11 +81,11 @@ $$(1 - p) \cdot (-5) + p \cdot (-20) = -9, \qquad p = \frac{9 - 5}{20 - 5} = \fr
 
 Skrót opłaca się, gdy *p* < 0,267, a bezpieczna trasa, gdy *p* > 0,267. Próg nie zależy od tego, jak bardzo wierzymy w blokadę. Wyznaczają go same koszty. Prawdopodobieństwo trzeba tylko z nim porównać.
 
-To samo działa dla robota w hali z kałużami z lekcji 6.2. Wjazd na pole z granicy daje jedno suche pole więcej, a zwarcie kosztuje tyle, co *C* pól. Pole ma wodę z prawdopodobieństwem *p*. Postój daje 0, a wjazd (1 − *p*) · 1 − *p* · *C*, więc wjazd opłaca się, gdy
+To samo działa dla robota w hali z kałużami z lekcji 6.2. Wjazd na pole na granicy daje jedno suche pole więcej, a zwarcie kosztuje tyle, co *C* pól. Pole ma wodę z prawdopodobieństwem *p*. Postój daje 0, a wjazd (1 − *p*) · 1 − *p* · *C*, więc wjazd opłaca się, gdy
 
 $$p < \frac{1}{1 + C}.$$
 
-Przy zwarciu kosztującym 5 pól próg wynosi 1/6 ≈ 0,17, a przy 20 polach około 0,05. Reguła liczy jednak tylko jeden ruch. Suche pole jest warte więcej niż jedno pole, bo otwiera drogę dalej. Eksperyment 3 pokazuje, że przez to reguła jest zbyt ostrożna, gdy zwarcie jest tanie.
+Gdy zwarcie kosztuje tyle co 5 pól, próg wynosi 1/6 ≈ 0,17, a gdy tyle co 20 pól, około 0,05. Reguła liczy jednak tylko jeden ruch. Suche pole jest warte więcej niż jedno pole, bo otwiera drogę dalej. Eksperyment 3 pokazuje, że przez to reguła jest zbyt ostrożna, gdy zwarcie jest tanie.
 
 ## Decyzja o naprawie
 
@@ -194,13 +194,13 @@ Wpisz w `task.py`:
 | Koszt | O(\|*A*\| · \|*S*\|) działań dla \|*A*\| akcji i \|*S*\| stanów |
 | Remis | wygrywa akcja pierwsza na liście (konwencja tej lekcji) |
 | Akcja najlepsza dla najbardziej prawdopodobnego stanu | nie musi być najlepsza |
-| Zmiana użyteczności na *a* · *U* + *b*, *a* > 0 | nie zmienia decyzji |
+| Zmiana użyteczności na *k* · *U* + *m*, *k* > 0 | nie zmienia decyzji |
 | Mała zmiana prawdopodobieństw | może zmienić decyzję, gdy dwie akcje mają prawie równą oczekiwaną użyteczność |
 
 ## Częste błędy
 
 1. **Średnia zamiast wartości oczekiwanej.** `expected_utility` liczy zwykłą średnią użyteczności i pomija prawdopodobieństwa. Rzadki i częsty stan liczą się wtedy tak samo.
-2. **Decyzja dla najbardziej prawdopodobnego stanu.** `best_action` wybiera akcję najlepszą w najbardziej prawdopodobnym stanie. Przy czerwonej lampce i wolnym ładowaniu naprawia wtedy ładowarkę, choć wymiana baterii ma większą oczekiwaną użyteczność.
+2. **Decyzja dla najbardziej prawdopodobnego stanu.** `best_action` wybiera akcję najlepszą w najbardziej prawdopodobnym stanie. Przy czerwonej lampce i wolnym ładowaniu (eksperyment 2) naprawia wtedy ładowarkę, choć wymiana baterii ma większą oczekiwaną użyteczność.
 3. **Ostatnia z równych akcji.** `best_action` porównuje przez `>=`, więc przy remisie wygrywa ostatnia z równie dobrych akcji, a nie pierwsza.
 4. **Zapomniany przestój.** `repair_utility` liczy tylko koszt naprawy. Czekanie kosztuje wtedy zawsze 0 i zawsze wygrywa.
 5. **Przestój za każdą usterkę.** `repair_utility` odejmuje przestój osobno za każdą usterkę, która została. Robot z dwiema usterkami traci jednak tę samą jedną zmianę.
@@ -246,7 +246,7 @@ Zacznij od `expected_utility`, potem napisz `best_action`, a na końcu `repair_u
 ### Kryteria akceptacji
 
 - Wszystkie testy lekcji przechodzą.
-- Potrafisz wyjaśnić, dlaczego przy czerwonej lampce i wolnym ładowaniu lepiej wymienić baterię, choć bardziej prawdopodobna jest usterka ładowarki.
+- Potrafisz wyjaśnić, dlaczego przy czerwonej lampce i wolnym ładowaniu (eksperyment 2) lepiej wymienić baterię, choć bardziej prawdopodobna jest usterka ładowarki.
 - Potrafisz odpowiedzieć na pytania kontrolne, zanim zajrzysz do odpowiedzi.
 
 ## Czego testy nie sprawdzają

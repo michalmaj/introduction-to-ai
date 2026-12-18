@@ -2,7 +2,7 @@
 
 # Lesson 9.2 — Limits and responsibility
 
-**Core** · Requires: 9.1 Generative and language models (see the [course map](../../../COURSE_MAP.md)).
+**Core** · Prerequisites: 9.1 Generative and language models (see the [course map](../../../COURSE_MAP.md)).
 
 ## Learning goals
 
@@ -28,7 +28,7 @@ The report looks real. The service register says otherwise: robot r-2005 was dri
 
 How often does the model write fluently, confidently and falsely? Where does this come from? Who answers for a report in which the model was wrong? This lesson measures it on the model of lesson 9.1, then asks what follows for the people who use such systems.
 
-The reports and the register are the same as in lesson 9.1: the course generated them from the repair register of lesson 6.6, and the course chose the share of reports written by women. They are not real documents. The examples quote the Polish reports, because the verb forms of lesson 9.1 exist only in Polish; the English reports behave the same way in the tests.
+The reports and the register are the same as in lesson 9.1: the course generated them from the repair register that the optional lesson 6.6 also uses, and the course chose the share of reports written by women. They are not real documents. The examples quote the Polish reports, because the verb forms of lesson 9.1 exist only in Polish; the English reports behave the same way in the tests.
 
 ## The register as the source of truth
 
@@ -143,7 +143,7 @@ Polish loses out in another way too. Lesson 9.1 showed that with the same conten
 
 ## Trust
 
-Joseph Weizenbaum, the author of the ELIZA program of lesson 1.4, wrote in 1966 that some people talking to ELIZA were very hard to convince that it was not human. The program had no knowledge at all, only rules and templates. The tendency to credit a program with understanding as soon as it answers fluently is called the **ELIZA effect**.
+Joseph Weizenbaum, the author of the ELIZA program that lesson 9.1 mentioned, wrote in 1966 that some people talking to ELIZA were very hard to convince that it was not human. The program had no knowledge at all, only rules and templates. The tendency to credit a program with understanding as soon as it answers fluently is called the **ELIZA effect**.
 
 A second tendency concerns people who work with an automated system: they accept its output too easily, even when they should check it. This is **automation bias**. The EU Artificial Intelligence Act (Regulation (EU) 2024/1689) names it explicitly: the people overseeing a high-risk system are to remain aware of the tendency of automatically relying or over-relying on its output (Article 14(4)(b)).
 
@@ -166,7 +166,7 @@ Contradicted reports are almost as probable to the model as consistent ones, and
 
 - **Who bears the risk** (lesson 6.3)? A false report "I found no fault" can send back to work a robot with an overheating motor. The cost of the error falls on the warehouse and the people working next to the robot, not on the model.
 - **What did the model see, and how should it be evaluated** (lesson 7.2)? The model saw 595 reports, each robot once. Evaluated on robots whose reports it saw, it gives 44.7% consistent reports; on new ones, 6.0%. The second number is the one that counts.
-- **Who sets the goal** (lesson 8.4)? The model optimizes the probability of the text, not the truth of the report. Someone chooses the temperature, and with it the trade-off between repairs that fit the symptoms and the proportion of forms.
+- **Who sets the goal** (optional lesson 8.4)? The model optimizes the probability of the text, not the truth of the report. Someone chooses the temperature, and with it the trade-off between repairs that fit the symptoms and the proportion of forms.
 
 A language model can help a technician, e.g. by suggesting wording. But the facts in a report must be checked by a person who knows the robot, in a source that does not depend on the model.
 

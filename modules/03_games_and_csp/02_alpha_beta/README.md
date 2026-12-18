@@ -71,7 +71,7 @@ MIN-VALUE(s, α, β):
 
 This is the minimax of lesson 3.1 with two changes. Every call receives α and β, and the loop may end before the last child. The conventions stay the same: the function returns a pair `(value, move)`, and the value is computed for the player to move at `state`.
 
-**≥ or >?** Russell and Norvig cut off at v ≥ β and v ≤ α, and so does this course. The version with strict inequalities (v > β, v < α) is correct too. When v = β, the remaining children can only raise v, and MIN will not allow this node anyway, so both versions give the same result. The strict version prunes less, though. In tic-tac-toe, where many positions are worth 0, the difference is huge. You met a similar choice between < and ≤ with the depth limit of lesson 2.6. The tests accept both versions.
+**≥ or >?** Russell and Norvig cut off at v ≥ β and v ≤ α, and so does this course. The version with strict inequalities (v > β, v < α) is correct too. When v = β, the remaining children can only raise v, and MIN will not allow this node anyway, so both versions give the same result. The strict version prunes less, though. In tic-tac-toe, where many positions are worth 0, the difference is huge. If you did the optional lesson 2.6, you met a similar choice between < and ≤ with the depth limit. The tests accept both versions.
 
 ### Why pruning never changes the result
 
@@ -187,9 +187,15 @@ We do not know the best move in advance; that is what we are looking for. In pra
 - **Moves that are usually good go first.** In tic-tac-toe that means the centre and the corners, in chess captures and threats.
 - **Killer moves.** A move that caused a cutoff in one branch often cuts off in the neighbouring ones too, so it is worth trying early.
 - **The transposition table** of lesson 3.1. It remembers positions already searched and the best moves found in them.
-- **Iterative deepening** from lesson 2.6. A shallower search suggests the move order for a deeper one (more on this in lesson 3.3).
+- **Iterative deepening** from the optional lesson 2.6. A shallower search suggests the move order for a deeper one (more on this in lesson 3.3).
 
 In tic-tac-toe from the empty board minimax visits 549,946 positions, and alpha-beta with the cells in their natural order 18,297. When it looks at the centre first and then the corners, 7,275 are enough. The version with strict inequalities visits 146,120 positions.
+
+### Limitations
+
+- **The same assumptions as minimax.** Alpha-beta gives the same result, so it has the same limits: two players, perfect information, the best opponent.
+- **The gain depends on the order of moves.** With a bad order alpha-beta prunes nothing and is as slow as minimax.
+- **The cost still grows exponentially.** Even with the perfect order it is about *b*<sup>*m*/2</sup> nodes. In chess that is still far too many, so the limited depth of lesson 3.3 is needed.
 
 ## Common mistakes
 

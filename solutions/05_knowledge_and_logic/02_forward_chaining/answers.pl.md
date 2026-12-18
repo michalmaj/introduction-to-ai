@@ -65,9 +65,9 @@ Dobra odpowiedź zawiera porównanie kosztów i to, co tracimy.
 
 ### 3. Pętla bez końca
 
-Najmniejszy przykład to reguły *a* ⇒ *b* i *b* ⇒ *a* z faktem *a*. Jeśli każdy fakt zdjęty z agendy uruchamia reguły, których wszystkie przesłanki są znane, *a* dodaje *b*, *b* dodaje *a*, *a* znów *b* i tak dalej: agenda nigdy się nie opróżnia. Wersja z licznikami bez pomijania znanych faktów akurat się kończy, bo liczniki schodzą poniżej zera, ale wtedy fakt liczony dwa razy daje błędne wnioski (błąd 3).
+Najmniejszy przykład to reguły *a* ⇒ *b* i *b* ⇒ *a* z faktem *a*. Jeśli każdy fakt zdjęty z agendy uruchamia reguły, których wszystkie przesłanki są znane, *a* dodaje *b*, *b* dodaje *a*, *a* znów *b* i tak dalej: agenda nigdy się nie opróżnia. Wersja z licznikami kończy się nawet bez pomijania znanych faktów: każdy licznik przechodzi przez 0 tylko raz, więc każda reguła odpala najwyżej raz. Fakt liczony dwa razy daje w niej jednak błędne wnioski (błąd 3), a fakty powtarzają się w wyniku.
 
-Dobra odpowiedź zawiera przykład z cyklem i mechanizm, który go przerywa (zbiór znanych faktów).
+Dobra odpowiedź zawiera przykład z cyklem, mechanizm, który go przerywa (zbiór znanych faktów), i powód, dla którego liczniki same kończą pętlę (każdy przechodzi przez 0 tylko raz).
 
 ### 4. Robot na regułach Horna
 

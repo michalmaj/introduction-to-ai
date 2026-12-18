@@ -94,7 +94,7 @@ Gdyby w miejscu węzłów losowych stały węzły MIN, wybór by się nie zmieni
 
 ## Część B
 
-Rozwiązanie wzorcowe to minimaks z lekcji 3.1 z czwartym przypadkiem dla węzła losowego i ze słownikiem `solved`, tworzonym na początku każdego wywołania. Każdy stan jest liczony raz: przy całej grze z poślizgiem to 21 645 stanów i 81 918 wywołań `result`.
+Rozwiązanie wzorcowe to minimax z lekcji 3.1 z czwartym przypadkiem dla węzła losowego i ze słownikiem `solved`, tworzonym na początku każdego wywołania. Każdy stan jest liczony raz: przy całej grze z poślizgiem to 21 645 stanów i 81 918 wywołań `result`.
 
 Alternatywy:
 
@@ -106,17 +106,17 @@ Alternatywy:
 
 ### 1. Dlaczego środek
 
-W zwykłym kółku i krzyżyku każde otwarcie prowadzi przy dobrej grze do remisu, więc minimaks widzi dziewięć ruchów wartych 0. Z poślizgiem gra przestaje być wymuszonym remisem. Przeciwnik może nie zablokować groźby, bo jego znak się ześlizgnie, a mój znak może się ześlizgnąć na pole, które i tak jest przydatne. Środek leży na czterech liniach, róg na trzech, a pole przy krawędzi na dwóch. Krzyżyk w środku daje więc najwięcej okazji, żeby skorzystać z cudzych poślizgów. Przy *p* = 0,2 środek jest wart 0,3347, róg 0,1654, a pole przy krawędzi 0,0974.
+W zwykłym kółku i krzyżyku każde otwarcie prowadzi przy dobrej grze do remisu, więc minimax widzi dziewięć ruchów wartych 0. Z poślizgiem gra przestaje być wymuszonym remisem. Przeciwnik może nie zablokować groźby, bo jego znak się ześlizgnie, a mój znak może się ześlizgnąć na pole, które i tak jest przydatne. Środek leży na czterech liniach, róg na trzech, a pole przy krawędzi na dwóch. Krzyżyk w środku daje więc najwięcej okazji, żeby skorzystać z cudzych poślizgów. Przy *p* = 0,2 środek jest wart 0,3347, róg 0,1654, a pole przy krawędzi 0,0974.
 
 Dobra odpowiedź zawiera:
 
-- powód, dla którego minimaks nie odróżnia otwarć: przy dobrej grze wszystkie kończą się remisem;
+- powód, dla którego minimax nie odróżnia otwarć: przy dobrej grze wszystkie kończą się remisem;
 - rolę poślizgu: nieudane bloki i groźby przeciwnika, które się nie spełniają;
 - liczbę linii przechodzących przez środek, róg i pole przy krawędzi.
 
 ### 2. Kwadraty liści
 
-Minimaks porównuje wartości tylko ze sobą. Podniesienie dodatnich liczb do kwadratu nie zmienia ich kolejności, więc minimaks wybierze to samo. Expectimax liczy średnie ważone, a w średniej ważą też odległości. Kwadrat bardzo podnosi duże wartości: w B liść 8 zamienia się w 64 i ciągnie średnią w górę, więc ryzykowne B (2 albo 8) wyprzedza pewniejsze C (5 albo 6). Decyzje expectimaksu na pewno się nie zmienią tylko przy przekształceniu *a*·*x* + *b* z *a* > 0. Dlatego funkcja oceny w grze z losowością musi być proporcjonalna do wartości oczekiwanej, a nie tylko zachowywać kolejność.
+Minimax porównuje wartości tylko ze sobą. Podniesienie dodatnich liczb do kwadratu nie zmienia ich kolejności, więc minimax wybierze to samo. Expectimax liczy średnie ważone, a w średniej ważą też odległości. Kwadrat bardzo podnosi duże wartości: w B liść 8 zamienia się w 64 i ciągnie średnią w górę, więc ryzykowne B (2 albo 8) wyprzedza pewniejsze C (5 albo 6). Decyzje expectimaksu na pewno się nie zmienią tylko przy przekształceniu *a*·*x* + *b* z *a* > 0. Dlatego funkcja oceny w grze z losowością musi być proporcjonalna do wartości oczekiwanej, a nie tylko zachowywać kolejność.
 
 Dobra odpowiedź zawiera:
 
@@ -126,7 +126,7 @@ Dobra odpowiedź zawiera:
 
 ### 3. Expectimax z losowym przeciwnikiem
 
-Expectimax zakłada, że X gra losowo, więc wybiera ruchy o największej średniej wygranej. Niektóre z nich zostawiają X wygraną, którą dobry gracz by znalazł, a losowy trafia tylko czasem. Dlatego expectimax wygrywa częściej (937 razy), ale w kilku partiach losowy X trafia akurat w taki ruch (6 porażek). Minimaks zakłada, że X gra najlepiej, jak się da, więc nigdy nie ryzykuje: nie przegrywa, ale w 178 partiach zadowala się remisem, którego wcale nie musiał przyjmować.
+Expectimax zakłada, że X gra losowo, więc wybiera ruchy o największej średniej wygranej. Niektóre z nich zostawiają X wygraną, którą dobry gracz by znalazł, a losowy trafia tylko czasem. Dlatego expectimax wygrywa częściej (937 razy), ale w kilku partiach losowy X trafia akurat w taki ruch (6 porażek). Minimax zakłada, że X gra najlepiej, jak się da, więc nigdy nie ryzykuje: nie przegrywa, ale w 178 partiach zadowala się remisem, którego wcale nie musiał przyjmować.
 
 Dobra odpowiedź zawiera:
 

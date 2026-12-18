@@ -110,7 +110,7 @@ function EXPLAIN(proof, depth = 0) returns lines
 
 An **expert system** is a program that solves problems in a narrow domain from knowledge written down by experts. It has three parts: a knowledge base (rules), an inference mechanism and a dialog with the user. The best-known example is MYCIN, built in the 1970s at Stanford University. With a few hundred rules and backward chaining it identified the bacteria behind severe infections and chose antibiotics. It answered "why?" and "how?" questions, and expressed uncertainty with certainty factors. Although it worked, it was never used routinely with patients.
 
-### The limits of the symbolic approach
+### Limitations of the symbolic approach
 
 - **Brittleness.** The system knows only what is in its rules. Outside them it is silent, or wrong with full certainty: in experiment 3 a single wrong observation gives a certain, wrong diagnosis with a convincing explanation.
 - **The knowledge-acquisition bottleneck.** Someone has to invent, write and check every rule. For real devices that means thousands of rules that are hard to keep consistent.

@@ -81,6 +81,7 @@ def run_lesson(tmp_path):
             '[tool.pytest.ini_options]\naddopts = ["--import-mode=importlib"]\n'
         )
         (root / "conftest.py").write_text('pytest_plugins = ["introai.testing.plugin"]\n')
+        shutil.copytree(REPO / "data", root / "data")  # 1.6 MB; a link needs a privilege on Windows
         paths = [f"{target}/test_task.py::{s}" for s in selectors] or [f"{target}/test_task.py"]
         result = subprocess.run(
             [sys.executable, "-m", "pytest", *paths, "-p", "no:cacheprovider"],

@@ -137,7 +137,7 @@ A good answer includes:
 
 ### 3. A queue at the best station
 
-After 500 charges the mean of station 2 rests on several hundred arrivals, about 75% of them successful. Each new unsuccessful arrival changes it only by (0 − *Q*)/*n*, which with several hundred arrivals is roughly 0.002, so the robot keeps considering station 2 the best for a long time and waits in the queue. The constant step α = 0.1 changes the estimate by 10% of the difference at every arrival, so a few unsuccessful arrivals are enough to bring it below station 3. A constant step would be worse in a world that does not change: the estimate jumps after every unlucky arrival and never settles like the mean, so the robot more often abandons the best station by mistake.
+After 500 charges the mean of station 2 rests on several hundred arrivals, about 75% of them successful. Each new unsuccessful arrival changes it only by (0 − *Q*)/*n*, which with several hundred arrivals is roughly 0.002, so the robot keeps considering station 2 the best for a long time and waits in the queue. The constant step α = 0.1 changes the estimate by 10% of the difference at every arrival, so a few unsuccessful arrivals are enough to bring it below station 3. A constant step would be worse in a world that does not change: the estimate jumps after every unlucky arrival and never settles like the mean, so the robot more often abandons the best station by mistake. Experiment 4 shows this: without the queue the cumulative regret is 43.1 with the mean and 64.7 with the constant step.
 
 A good answer includes:
 
@@ -174,6 +174,7 @@ The reference version, the same computer as for the previous lessons.
 | Experiment 3, cumulative regret after 1000 / 5000 charges (300 runs) | greedy 68.5 / 329.2; ε = 0.1: 41.2 / 125.8; UCB1 √2: 79.5 / 185.5; UCB1 0.5: 25.3 / 40.1; Thompson 30.1 / 46.5 |
 | Experiment 4, a queue after 500 charges, your functions (100 runs) | mean: regret 96.8, station 3 most frequent at the end in 73 runs; α = 0.1: regret 65, in 77 runs |
 | Experiment 4, 1000 runs: cumulative regret / station 3 in the last 100 | greedy 130.2 / 32.6%; ε = 0.1 with the mean 103.9 / 58.7%; ε = 0.1 with α = 0.1: 67.5 / 59.7% |
+| Experiment 4, the same world without the queue, 1000 runs: cumulative regret | ε = 0.1 with the mean 43.1; ε = 0.1 with α = 0.1: 64.7 |
 | Experiment 5, 100 runs with your `run_bandit`: regret / stuck | Thompson 27.1 / 0; UCB1 √2: 80.3 / 12; UCB1 0.5: 26 / 2 |
 | Experiment 6, UCB1 with *c* = 1 | regret 57.1, best station in the last 100: 79%, stuck 5.3% |
 | Notebook running time | about 14 s per language version |

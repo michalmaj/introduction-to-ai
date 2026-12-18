@@ -2,7 +2,7 @@
 
 # Lesson 2.4 — Heuristics, greedy best-first search and A*
 
-**Core** · Requires: 2.3 Uniform-cost search (UCS) (see the [course map](../../../COURSE_MAP.md)).
+**Core** · Prerequisites: 2.3 Uniform-cost search (UCS) (see the [course map](../../../COURSE_MAP.md)).
 
 ## Learning goals
 
@@ -152,7 +152,7 @@ The neighbours of each state are considered in alphabetical order, and when *f* 
 **Greedy best-first search.** Here the column *f* holds *h* alone:
 
 <!-- generated:trace-table algorithm=greedy example=weighted_example lang=en -->
-| Step | Popped | g | f | Outcome | Frontier: state f, in removal order | Best known g |
+| Step | Popped | g | f | Outcome | Frontier (state and its f), in removal order | Best known g |
 |---|---|---|---|---|---|---|
 | 1 | S | 0 | 5 | expanded | B 3, A 5 | A 1, B 6, S 0 |
 | 2 | B | 6 | 3 | expanded | G 0, C 2, A 5 | A 1, B 6, C 8, G 12, S 0 |
@@ -166,7 +166,7 @@ After expanding `S`, greedy chooses `B`, because *h*(`B`) = 3 is smaller than *h
 **A\*.** The column *f* holds *g* + *h*:
 
 <!-- generated:trace-table algorithm=astar example=weighted_example lang=en -->
-| Step | Popped | g | f | Outcome | Frontier: state f, in removal order | Best known g |
+| Step | Popped | g | f | Outcome | Frontier (state and its f), in removal order | Best known g |
 |---|---|---|---|---|---|---|
 | 1 | S | 0 | 5 | expanded | A 6, B 9 | A 1, B 6, S 0 |
 | 2 | A | 1 | 6 | expanded | B 6, B 9, D 9 | A 1, B 3, D 8, S 0 |
@@ -223,7 +223,9 @@ Notation as in lesson 2.3: *b* is the branching factor, *m* is the maximum depth
 | Time | O(*b*<sup>*m*</sup>) in the worst case; very fast with a good heuristic | depends on the heuristic; expands every node with *f* < *C*\* |
 | Memory | O(*b*<sup>*m*</sup>) in the worst case | all generated nodes, which is usually a lot |
 
-**Limitations.** A\* keeps the whole frontier and reached in memory, so on huge state spaces it runs out of memory sooner than out of time. The quality of A\* depends on the heuristic: with *h* = 0 it is plain UCS. A good heuristic has to be found for every problem separately, which is the topic of lesson 2.7.
+### Limitations
+
+A\* keeps the whole frontier and reached in memory, so on huge state spaces it runs out of memory sooner than out of time. The quality of A\* depends on the heuristic: with *h* = 0 it is plain UCS. A good heuristic has to be found for every problem separately, which is the topic of lesson 2.7.
 
 ## Common mistakes
 

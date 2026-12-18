@@ -2,7 +2,7 @@
 
 # Lesson 2.1 — State spaces and search trees
 
-**Core** · Requires: 1.3 Agent types and problem formulation (see the [course map](../../../COURSE_MAP.md)).
+**Core** · Prerequisites: 1.3 Agent types and problem formulation (see the [course map](../../../COURSE_MAP.md)).
 
 ## Learning goals
 
@@ -240,7 +240,9 @@ Notation: *b* is the branching factor, *d* is the depth, *n* is the number of st
 | Stops on a finite graph with cycles | not necessarily | yes |
 | Worth it when | there are hardly any redundant paths | there are many redundant paths (grids, maps) |
 
-**Limitations.** Graph search assumes that a state can be stored and compared, which in Python means it is hashable (lesson 1.3). When the state space is huge, reached alone may not fit in memory. We then go back to tree search with cycle checking along the path, as in iterative deepening in lesson 2.6.
+### Limitations
+
+Graph search assumes that a state can be stored and compared, which in Python means it is hashable (lesson 1.3). When the state space is huge, reached alone may not fit in memory. We then go back to tree search with cycle checking along the path, as in iterative deepening in lesson 2.6.
 
 ## Common mistakes
 

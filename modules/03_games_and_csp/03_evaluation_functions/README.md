@@ -91,7 +91,7 @@ A related trouble concerns the evaluation itself. A position in which an exchang
 
 ### Depth and time
 
-A program playing in a tournament has a time limit, not a depth limit. The answer is the iterative deepening of lesson 2.6. Search to depth 1, then 2, then 3 and so on until time runs out, and play the best move of the last completed search. The repeated work costs little, for the same reason as in lesson 2.6. A shallower search also supplies the move order for a deeper one, and the move order decides how much alpha-beta prunes (lesson 3.2).
+A program playing in a tournament has a time limit, not a depth limit. The answer is iterative deepening, to which the optional lesson 2.6 gives more room. Search to depth 1, then 2, then 3 and so on until time runs out, and play the best move of the last completed search. The repeated work costs little, because most nodes of the tree lie on the deepest level. A shallower search also supplies the move order for a deeper one, and the move order decides how much alpha-beta prunes (lesson 3.2).
 
 ### The game "four in a row" on a 5 × 5 board
 
@@ -177,6 +177,12 @@ X searches to depth 1 with the evaluation *e*: for each of its moves it computes
 | Full depth | gives exactly the result of the alpha-beta of lesson 3.2 |
 
 On the empty 5 × 5 board a search with the weighted-lines evaluation visits 26 positions at depth 1, 236 at 2, 2,360 at 3 and 21,788 at 4. Every further ply costs roughly ten times more.
+
+### Limitations
+
+- **The horizon.** The search sees nothing beyond its depth limit. A threat that appears one ply further is invisible to it.
+- **An evaluation is only an estimate.** The quality of play depends on the evaluation function, and a good function has to be designed for each game separately.
+- **Each further ply costs many times more.** On the 5 × 5 board it is about ten times as many positions, so time limits the depth.
 
 ## Common mistakes
 

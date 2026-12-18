@@ -2,7 +2,7 @@
 
 # Lekcja 4.5 — Algorytm genetyczny dla harmonogramu
 
-**Opcjonalna** · Wymagania: 4.3 Optymalizacja mrowiskowa i 3.5 Backtracking z heurystykami (zobacz [mapę kursu](../../../COURSE_MAP.pl.md)).
+**Opcjonalna** · Wymagania: 4.3 Optymalizacja mrowiskowa (ACO) i 3.5 Backtracking z heurystykami i forward checking (zobacz [mapę kursu](../../../COURSE_MAP.pl.md)).
 
 ## Cele lekcji
 
@@ -172,6 +172,13 @@ Wpisz dziecko w `CHILD` (na przykład `{"A": ("R1", 8), ...}`), a jego koszt prz
 | Dowód, że planu nie ma | nie |
 
 W wersji wzorcowej populacja 100 planów przez 200 pokoleń na dniu `rush` to około 0,2 s.
+
+### Ograniczenia
+
+Czego algorytm genetyczny nie potrafi w porównaniu z backtrackingiem, opisuje sekcja o tym tytule wyżej: nie dowodzi, że planu nie ma, nie gwarantuje poprawności i słabo radzi sobie, gdy poprawnych planów jest mało. Do tego dochodzą dwie rzeczy:
+
+- **Wagę kary trzeba dobrać.** Za mała pozwala łamać reguły, za duża zasłania cel.
+- **Wynik zależy od losowania.** Różne ziarna dają różne plany, więc porównuje się wyniki wielu uruchomień.
 
 ## Częste błędy
 

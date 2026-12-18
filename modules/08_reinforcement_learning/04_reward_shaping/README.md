@@ -32,7 +32,7 @@ An agent that learns by reinforcement gets no description of the goal, only numb
 
 - **The bicycle.** Randløv and Alstrøm (1998) trained an agent to ride a bicycle to a goal. It got a reward for every stretch of the ride that brought it closer to the goal, but no penalty for moving away. The agent learned to ride in circles, because on half of every circle it got closer to the goal.
 - **The boat in CoastRunners.** Amodei and Clark (2016) described an agent in a boat racing game, rewarded with the game's points. Instead of finishing the race, the agent circled in one lagoon and collected bonuses that kept reappearing. It scored more points than human players, although it caught fire, crashed and went the wrong way.
-- **The 4 × 3 world of lesson 8.3.** With a reward of −2 per step the agent drives straight into the −1 exit. A quick end is better for it than a long way to +1.
+- **The 4 × 3 world of the optional lesson 8.3.** With a reward of −2 per step the agent drives straight into the −1 exit. A quick end is better for it than a long way to +1.
 
 The same trap catches people and institutions. Goodhart's law, as Marilyn Strathern put it, says: when a measure becomes a target, it ceases to be a good measure.
 
@@ -185,6 +185,13 @@ Fill in `task.py`:
 | What it gives | faster learning, when the potential hints where it is good to be |
 | What it does not give | it does not fix a badly written goal; with γ < 1 it may slow learning down |
 | A good potential | minus a heuristic from search, for example the distance to the goal |
+
+### Limitations
+
+- **Shaping does not fix a badly written goal.** The best policy does not change, so if the reward does not express what we want, the potential will not correct it.
+- **The guarantee concerns the best policy, not the speed of learning.** A bad potential, and with γ < 1 even a good one, can slow learning down.
+- **The potential has to be designed.** A good potential is usually minus a heuristic from search, and for a new problem one has to be found.
+- **Checking a reward is never complete.** We check it in the situations we foresaw. The agent can find a shortcut in one that nobody checked.
 
 ## Common mistakes
 

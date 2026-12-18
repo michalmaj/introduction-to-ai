@@ -232,6 +232,13 @@ Wpisz w `task.py` listę `PROOF` z krokami `(i, j, rezolwenta)`: rezolwenta klau
 | Czas w najgorszym przypadku | wykładniczy | wykładniczy | ograniczony liczbą zmian |
 | Pamięć | wszystkie wytworzone klauzule | jedno częściowe przypisanie | jedno przypisanie |
 
+### Ograniczenia
+
+- **Gdy wniosek nie wynika, rezolucja musi wytworzyć wszystkie klauzule.** Może ich być wykładniczo wiele.
+- **Postać koniunkcyjna bywa dużo dłuższa od zdania.** Rozdzielanie alternatywy względem koniunkcji może zwielokrotnić liczbę klauzul.
+- **WalkSAT nie wykaże, że modelu nie ma.** Nieudane poszukiwanie niczego nie dowodzi.
+- **To tylko logika zdań.** Każdy fakt o każdym obiekcie to osobny symbol. O obiektach i relacjach mówi logika pierwszego rzędu z lekcji 5.5.
+
 ## Częste błędy
 
 1. **Dwie pary naraz.** Gdy klauzule mają dwie pary przeciwnych literałów, obie znikają w jednej rezolwencie. Z (*A* ∨ *B*) oraz (¬*A* ∨ ¬*B*) wychodzi wtedy □, choć obie klauzule mogą być prawdziwe.

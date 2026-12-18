@@ -2,7 +2,7 @@
 
 # Lesson 4.5 — A genetic algorithm for scheduling
 
-**Optional** · Prerequisites: 4.3 Ant colony optimization and 3.5 Backtracking with heuristics (see the [course map](../../../COURSE_MAP.md)).
+**Optional** · Prerequisites: 4.3 Ant colony optimization (ACO) and 3.5 Backtracking with heuristics and forward checking (see the [course map](../../../COURSE_MAP.md)).
 
 ## Learning goals
 
@@ -172,6 +172,13 @@ Write the child in `CHILD` (for example `{"A": ("R1", 8), ...}`), and its cost w
 | Proof that there is no plan | no |
 
 In the reference version a population of 100 plans for 200 generations on the `rush` day takes about 0.2 s.
+
+### Limitations
+
+What a genetic algorithm cannot do compared with backtracking is in the section of that title above: it does not prove that there is no plan, it does not guarantee a correct plan, and it does poorly when there are few correct plans. Two more things come on top:
+
+- **The penalty weight has to be tuned.** Too small, and rules get broken; too large, and it hides the goal.
+- **The result depends on chance.** Different seeds give different plans, so the results of many runs are compared.
 
 ## Common mistakes
 

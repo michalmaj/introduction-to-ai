@@ -9,7 +9,7 @@ Look here only after your own attempt. The tasks are in the [lesson](../../../mo
 ### Greedy best-first search
 
 <!-- generated:trace-table algorithm=greedy example=astar_exercise lang=en -->
-| Step | Popped | g | f | Outcome | Frontier: state f, in removal order | Best known g |
+| Step | Popped | g | f | Outcome | Frontier (state and its f), in removal order | Best known g |
 |---|---|---|---|---|---|---|
 | 1 | A | 0 | 7 | expanded | D 4, B 6, C 8 | A 0, B 2, C 1, D 3 |
 | 2 | D | 3 | 4 | expanded | G 0, B 6, C 8 | A 0, B 2, C 1, D 3, G 9 |
@@ -25,7 +25,7 @@ After expanding `A`, the smallest *h* belongs to `D` (4), so greedy goes to `D` 
 ### A*
 
 <!-- generated:trace-table algorithm=astar example=astar_exercise lang=en -->
-| Step | Popped | g | f | Outcome | Frontier: state f, in removal order | Best known g |
+| Step | Popped | g | f | Outcome | Frontier (state and its f), in removal order | Best known g |
 |---|---|---|---|---|---|---|
 | 1 | A | 0 | 7 | expanded | D 7, B 8, C 9 | A 0, B 2, C 1, D 3 |
 | 2 | D | 3 | 7 | expanded | B 8, C 9, G 9 | A 0, B 2, C 1, D 3, G 9 |
@@ -45,7 +45,7 @@ The most common mistakes are comparing *h* alone instead of *f* = *g* + *h*, lea
 ### For comparison: UCS
 
 <!-- generated:trace-table algorithm=ucs example=astar_exercise lang=en -->
-| Step | Popped | g | f | Outcome | Frontier: state f, in removal order | Best known g |
+| Step | Popped | g | f | Outcome | Frontier (state and its f), in removal order | Best known g |
 |---|---|---|---|---|---|---|
 | 1 | A | 0 | 0 | expanded | C 1, B 2, D 3 | A 0, B 2, C 1, D 3 |
 | 2 | C | 1 | 1 | expanded | B 2, E 2, D 3 | A 0, B 2, C 1, D 3, E 2 |
