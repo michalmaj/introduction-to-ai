@@ -184,7 +184,7 @@ Oznaczenia: *b* to liczba ruchów dozwolonych w stanie (współczynnik rozgałę
 
 ### Ograniczenia
 
-- **Tylko jeden rodzaj gier.** Minimax dotyczy gier dwóch graczy o przeciwnych celach, z ruchami na zmianę, pełną informacją i bez losowości. Gry z losowością to temat lekcji 3.7.
+- **Tylko jeden rodzaj gier.** Minimax dotyczy gier dwóch graczy o przeciwnych celach, z ruchami na zmianę, pełną informacją i bez losowości. Gry z losowością to temat opcjonalnej lekcji 3.7.
 - **Zakłada najlepszego przeciwnika.** Nie wykorzystuje błędów słabszego gracza, co opisuje akapit „Optymalność przeciw komu?”.
 - **Przechodzi całe drzewo gry.** W grach większych niż kółko i krzyżyk to niemożliwe. Potrzebne są przycinanie z lekcji 3.2 i ograniczona głębokość z lekcji 3.3.
 

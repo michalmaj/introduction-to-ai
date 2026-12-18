@@ -16,7 +16,7 @@ Po tej lekcji:
 
 ## Problem
 
-Robot magazynowy dostaje zamówienie: listę pól przy regałach, z których ma zabrać towar. Wyjeżdża z doku, odwiedza wszystkie pola w dowolnej kolejności i wraca. Od kolejności zależy, ile przejedzie. To prawie ten sam problem co zbieranie paczek z lekcji 2.5 (i opcjonalnej 2.7) (tam robot nie wracał do doku), tylko dużo większy.
+Robot magazynowy dostaje zamówienie: listę pól przy regałach, z których ma zabrać towar. Wyjeżdża z doku, odwiedza wszystkie pola w dowolnej kolejności i wraca. Od kolejności zależy, ile przejedzie. To prawie ten sam problem co zbieranie paczek z lekcji 2.5 i opcjonalnej 2.7 (tam robot nie wracał do doku), tylko dużo większy.
 
 W lekcji 2.5 A\* rozwiązywał go dokładnie: stanem była para (pole robota, zbiór paczek, które jeszcze leżą). Przy sześciu paczkach potrzebował ponad 6800 rozwinięć, a z każdą kolejną paczką mniej więcej dwa razy więcej. Prawdziwe zamówienie ma kilkadziesiąt pozycji. Dla 40 pól jest 40! ≈ 8 · 10<sup>47</sup> kolejności. Algorytm dokładny z najlepszą znaną gwarancją czasu w najgorszym przypadku, programowanie dynamiczne Helda–Karpa, w czystym Pythonie rozwiązuje zamówienie z 16 polami w niecałe pół sekundy, ale każde dwa pola więcej wydłużają czas mniej więcej pięciokrotnie. Dla 40 pól liczyłby latami i zabrakłoby mu pamięci.
 

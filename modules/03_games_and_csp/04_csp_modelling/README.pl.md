@@ -234,9 +234,9 @@ Metoda „wygeneruj i sprawdź”, która przegląda wszystkie pełne przypisani
 ### Ograniczenia
 
 - **Model układa człowiek.** Wybór zmiennych i dziedzin decyduje o tym, czy reguły da się zapisać jako ograniczenia binarne i jak duża jest przestrzeń przypisań.
-- **CSP szuka przypisania spójnego, a nie najlepszego.** Gdy chcemy planu najkrótszego albo najtańszego, potrzebna jest optymalizacja, jak w lekcji 4.5.
+- **CSP szuka przypisania spójnego, a nie najlepszego.** Gdy chcemy planu najkrótszego albo najtańszego, potrzebna jest optymalizacja, jak w opcjonalnej lekcji 4.5.
 - **Reguły są twarde.** Model nie wyraża preferencji ani reguł, które wolno złamać za jakąś cenę.
-- **Przestrzeń rośnie wykładniczo.** „Wygeneruj i sprawdź” wystarcza tylko na dzień `mini`. Lekcje 3.5 i 3.6 pokazują, jak przycinać przeszukiwanie.
+- **Przestrzeń rośnie wykładniczo.** „Wygeneruj i sprawdź” wystarcza tylko na dzień `mini`. Lekcja 3.5 i opcjonalna 3.6 pokazują, jak przycinać przeszukiwanie.
 
 ## Częste błędy
 

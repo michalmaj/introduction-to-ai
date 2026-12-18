@@ -184,7 +184,7 @@ Notation: *b* is the number of legal moves in a state (the branching factor), *m
 
 ### Limitations
 
-- **Only one kind of game.** Minimax applies to games of two players with opposite goals, alternating moves, perfect information and no chance. Games with chance are the topic of lesson 3.7.
+- **Only one kind of game.** Minimax applies to games of two players with opposite goals, alternating moves, perfect information and no chance. Games with chance are the topic of the optional lesson 3.7.
 - **It assumes the best opponent.** It does not exploit a weaker player's mistakes, as the paragraph "Optimal against whom?" describes.
 - **It goes through the whole game tree.** In games larger than tic-tac-toe this is impossible. Pruning from lesson 3.2 and limited depth from lesson 3.3 are needed.
 

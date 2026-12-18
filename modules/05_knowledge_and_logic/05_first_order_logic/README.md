@@ -257,7 +257,7 @@ Write in `task.py` the list `MGU`: for each pair a dict {variable: term} written
 
 ### Limitations
 
-- **Entailment is semi-decidable.** With function symbols forward chaining can go on forever, and when the conclusion does not follow, no method has to stop.
+- **Entailment is semi-decidable.** With function symbols forward chaining can go on forever, and when the conclusion does not follow, no method is guaranteed to stop.
 - **Definite clauses only.** The forward chaining of this lesson is complete for rules of the form "conjunction ⇒ atom". It cannot express a disjunction in the conclusion, or negation.
 - **Logic does not express uncertainty.** A fact is true or false. "Usually" and "probably" are the topic of module 6.
 - **A person writes the knowledge base.** A missing or wrong fact gives wrong conclusions, and inference will not notice.

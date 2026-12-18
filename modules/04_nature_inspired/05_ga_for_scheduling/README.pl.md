@@ -175,10 +175,10 @@ W wersji wzorcowej populacja 100 planów przez 200 pokoleń na dniu `rush` to ok
 
 ### Ograniczenia
 
-- **Brak gwarancji.** Algorytm genetyczny nie dowodzi, że planu nie ma, i nie gwarantuje, że znaleziony plan spełnia wszystkie reguły.
+Czego algorytm genetyczny nie potrafi w porównaniu z backtrackingiem, opisuje sekcja o tym tytule wyżej: nie dowodzi, że planu nie ma, nie gwarantuje poprawności i słabo radzi sobie, gdy poprawnych planów jest mało. Do tego dochodzą dwie rzeczy:
+
 - **Wagę kary trzeba dobrać.** Za mała pozwala łamać reguły, za duża zasłania cel.
 - **Wynik zależy od losowania.** Różne ziarna dają różne plany, więc porównuje się wyniki wielu uruchomień.
-- **Gdy poprawnych planów jest mało, lepszy jest backtracking.** Algorytm genetyczny ma przewagę, gdy poprawnych planów jest wiele, a szukamy wśród nich najlepszego.
 
 ## Częste błędy
 

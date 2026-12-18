@@ -257,7 +257,7 @@ Wpisz w `task.py` listę `MGU`: dla każdej pary słownik {zmienna: term} zapisa
 
 ### Ograniczenia
 
-- **Wynikanie jest półrozstrzygalne.** Z symbolami funkcyjnymi wnioskowanie w przód może trwać bez końca, a gdy wniosek nie wynika, żadna metoda nie musi się zatrzymać.
+- **Wynikanie jest półrozstrzygalne.** Z symbolami funkcyjnymi wnioskowanie w przód może trwać bez końca, a gdy wniosek nie wynika, nie ma metody, która zawsze się zatrzyma.
 - **Tylko klauzule określone.** Wnioskowanie w przód z tej lekcji jest zupełne dla reguł postaci „koniunkcja ⇒ atom”. Nie wyrazi alternatywy we wniosku ani negacji.
 - **Logika nie wyraża niepewności.** Fakt jest prawdziwy albo fałszywy. „Zwykle” i „prawdopodobnie” to temat modułu 6.
 - **Bazę wiedzy pisze człowiek.** Brakujący albo błędny fakt daje błędne wnioski, a wnioskowanie tego nie wykryje.

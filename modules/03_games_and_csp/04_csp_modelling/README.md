@@ -234,9 +234,9 @@ The size of the assignment space in this lesson's examples:
 ### Limitations
 
 - **A person builds the model.** The choice of variables and domains decides whether the rules can be written as binary constraints and how large the space of assignments is.
-- **A CSP looks for a consistent assignment, not the best one.** When we want the shortest or cheapest plan, optimization is needed, as in lesson 4.5.
+- **A CSP looks for a consistent assignment, not the best one.** When we want the shortest or cheapest plan, optimization is needed, as in the optional lesson 4.5.
 - **The rules are hard.** The model expresses neither preferences nor rules that may be broken at some price.
-- **The space grows exponentially.** "Generate and test" is enough only for the `mini` day. Lessons 3.5 and 3.6 show how to prune the search.
+- **The space grows exponentially.** "Generate and test" is enough only for the `mini` day. Lesson 3.5 and the optional lesson 3.6 show how to prune the search.
 
 ## Common mistakes
 

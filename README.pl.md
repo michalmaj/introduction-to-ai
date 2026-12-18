@@ -14,7 +14,7 @@ Dla osób, które znają Pythona na poziomie programowania obiektowego i mają z
 
 ## Przygotowanie
 
-Potrzebujesz narzędzia [uv](https://docs.astral.sh/uv/getting-started/installation/). Samo pobierze Pythona 3.12, którego wersję wskazuje plik `.python-version`.
+Potrzebujesz narzędzia [uv](https://docs.astral.sh/uv/getting-started/installation/). Użyje Pythona 3.12, czyli wersji wskazanej w pliku `.python-version`, a jeśli go nie masz, sam go pobierze.
 
 ```bash
 git clone https://github.com/michalmaj/introduction-to-ai.git

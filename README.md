@@ -14,7 +14,7 @@ For people who know Python at the level of object-oriented programming and have 
 
 ## Setup
 
-You need [uv](https://docs.astral.sh/uv/getting-started/installation/). It downloads Python 3.12 by itself, the version named in the file `.python-version`.
+You need [uv](https://docs.astral.sh/uv/getting-started/installation/). It uses Python 3.12, the version named in the file `.python-version`, and downloads it by itself if you do not have it.
 
 ```bash
 git clone https://github.com/michalmaj/introduction-to-ai.git

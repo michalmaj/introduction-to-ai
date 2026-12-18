@@ -16,7 +16,7 @@ After this lesson you will be able to:
 
 ## The problem
 
-A warehouse robot gets an order: a list of cells next to shelves where it has to pick up goods. It leaves the dock, visits all the cells in any order and comes back. The order of the visits decides how far it drives. This is almost the same problem as collecting parcels in lesson 2.5 (and the optional 2.7) (there the robot did not return to the dock), only much larger.
+A warehouse robot gets an order: a list of cells next to shelves where it has to pick up goods. It leaves the dock, visits all the cells in any order and comes back. The order of the visits decides how far it drives. This is almost the same problem as collecting parcels in lesson 2.5 and the optional lesson 2.7 (there the robot did not return to the dock), only much larger.
 
 In lesson 2.5 A\* solved it exactly: a state was the pair (the robot's cell, the set of parcels still on the floor). With six parcels it needed over 6800 expansions, and roughly twice as many with each further parcel. A real order has dozens of lines. For 40 cells there are 40! ≈ 8 · 10<sup>47</sup> orders. The exact algorithm with the best known worst-case time guarantee, the Held–Karp dynamic programme, solves an order of 16 cells in under half a second in pure Python, but every two extra cells make it about five times slower. For 40 cells it would run for years and run out of memory.
 
