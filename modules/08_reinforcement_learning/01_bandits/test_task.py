@@ -49,7 +49,8 @@ def guarded(impl, name, thunk):
             "and counts are lists with one entry per station; stations are numbered from 0; "
             "a strategy is called as choose(estimates, counts, rng)."
         )
-        if "math domain error" in str(error):
+        # math.log(0): Python 3.12 says "math domain error", 3.14 "expected a positive input".
+        if any(text in str(error) for text in ("math domain error", "expected a positive input")):
             failure = (
                 f"{name} raised ValueError ({error}): ln t needs t ≥ 1, so while a station "
                 "has count 0, ucb1 returns that station before it uses the formula."
