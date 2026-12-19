@@ -43,6 +43,7 @@ _LINK = re.compile(r"\[[^\]]*\]\(([^)\s]+)(?:\s+\"[^\"]*\")?\)")
 _INLINE_CODE = re.compile(r"`[^`]*`")
 _FENCE = re.compile(r"^\s*(```|~~~)")
 _RELEASE_HEADING = re.compile(r"^## \[(\d+\.\d+\.\d+)\] - (\d{4}-\d{2}-\d{2})$")
+_UNRELEASED = frozenset({"## [Unreleased]", "## [Niewydane]"})
 
 
 def _files(repo_root: Path, suffix: str) -> Iterator[Path]:
@@ -275,10 +276,28 @@ def _project_version(repo_root: Path) -> str | None:
     return version if isinstance(version, str) else None
 
 
-def _releases(path: Path) -> list[tuple[str, ...]]:
-    text = path.read_text(encoding="utf-8")
-    matches = (_RELEASE_HEADING.match(line.rstrip()) for line in _lines_outside_fences(text))
-    return [match.groups() for match in matches if match]
+def _changelog(path: Path) -> tuple[list[tuple[str, ...]], list[str]]:
+    """Return the (version, date) release headings and the other ``##`` headings."""
+    releases: list[tuple[str, ...]] = []
+    others: list[str] = []
+    for line in _lines_outside_fences(path.read_text(encoding="utf-8")):
+        line = line.rstrip()
+        if not line.startswith("## "):
+            continue
+        match = _RELEASE_HEADING.match(line)
+        if match:
+            releases.append(match.groups())
+        elif line not in _UNRELEASED:
+            others.append(line)
+    return releases, others
+
+
+def _heading_problems(name: str, others: list[str]) -> list[str]:
+    return [
+        f"{name}: '{heading}' is not a release heading like '## [1.0.0] - 2026-12-19' "
+        "or '## [Unreleased]' / '## [Niewydane]'"
+        for heading in others
+    ]
 
 
 def _links_to(line: str, name: str) -> bool:
@@ -294,22 +313,35 @@ def _names_version(line: str, version: str) -> bool:
 
 
 def check_version(repo_root: Path) -> list[str]:
-    """Check that ``pyproject.toml``, both changelogs and both READMEs name the same version."""
+    """Check that ``pyproject.toml``, both changelogs and both READMEs name the same version.
+
+    The changelogs' ``##`` headings are releases (``## [X.Y.Z] - YYYY-MM-DD``, newest first)
+    or ``## [Unreleased]`` / ``## [Niewydane]``.
+    """
     repo_root = Path(repo_root)
     version = _project_version(repo_root)
     if version is None:
         return ["pyproject.toml: no [project] version"]
-    problems: list[str] = []
-    releases = _releases(repo_root / "CHANGELOG.md")
+    english = repo_root / "CHANGELOG.md"
+    if not english.exists():
+        return ["CHANGELOG.md: missing"]
+    releases, others = _changelog(english)
+    problems = _heading_problems("CHANGELOG.md", others)
     if not releases:
         problems.append("CHANGELOG.md: no release heading like '## [1.0.0] - 2026-12-19'")
     elif releases[0][0] != version:
         problems.append(
             f"CHANGELOG.md: newest release is {releases[0][0]}, but pyproject.toml has {version}"
         )
+    numbers = [tuple(int(part) for part in number.split(".")) for number, _ in releases]
+    if any(newer <= older for newer, older in zip(numbers, numbers[1:])):
+        problems.append("CHANGELOG.md: releases must go from newest to oldest")
     polish = repo_root / "CHANGELOG.pl.md"
-    if polish.exists() and _releases(polish) != releases:
-        problems.append("CHANGELOG.pl.md: releases differ from CHANGELOG.md")
+    if polish.exists():
+        polish_releases, polish_others = _changelog(polish)
+        problems += _heading_problems("CHANGELOG.pl.md", polish_others)
+        if polish_releases != releases:
+            problems.append("CHANGELOG.pl.md: releases differ from CHANGELOG.md")
     for readme, changelog in (("README.md", "CHANGELOG.md"), ("README.pl.md", "CHANGELOG.pl.md")):
         path = repo_root / readme
         text = path.read_text(encoding="utf-8") if path.exists() else ""
