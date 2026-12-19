@@ -53,6 +53,10 @@ Lessons are either **core**, forming the minimal path, or **optional**, extendin
 
 Reference solutions are public and live in [`solutions/`](solutions/README.md). The tasks are there to learn from, not to be graded. You gain the most by comparing a reference solution with your own attempt, not by reading it instead.
 
+## Versions
+
+The current version of the course is 1.0.0. Every release has a tag such as `v1.0.0`, and the [changelog](CHANGELOG.md) describes what changed in it and what each number in a version means. The `main` branch may contain corrections made after the last release.
+
 ## Licenses
 
 - Code: [MIT](LICENSE).

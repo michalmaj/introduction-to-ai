@@ -53,6 +53,10 @@ Lekcje dzielą się na **core**, które tworzą ścieżkę minimalną, oraz **op
 
 Rozwiązania wzorcowe są publiczne i leżą w katalogu [`solutions/`](solutions/README.pl.md). Zadania służą nauce, a nie ocenie. Najwięcej zyskasz, jeśli porównasz rozwiązanie wzorcowe z własną próbą, zamiast czytać je w jej miejsce.
 
+## Wersje
+
+Aktualna wersja kursu to 1.0.0. Każde wydanie ma tag, na przykład `v1.0.0`, a [dziennik zmian](CHANGELOG.pl.md) opisuje, co się w nim zmieniło i co oznaczają poszczególne liczby w numerze wersji. Gałąź `main` może zawierać poprawki wprowadzone po ostatnim wydaniu.
+
 ## Licencje
 
 - Kod: [MIT](LICENSE).

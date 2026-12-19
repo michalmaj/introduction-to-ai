@@ -1,7 +1,7 @@
 import nbformat
 import pytest
 
-from introai.authoring.content import check_repository, main
+from introai.authoring.content import check_repository, check_version, main
 
 EN_SWITCH = "**English** | [Polski]({}.pl.md)\n\n"
 PL_SWITCH = "[English]({}.md) | **Polski**\n\n"
@@ -403,3 +403,8 @@ def test_missing_pyproject_version(tmp_path):
 def test_no_changelog_means_no_version_check(tmp_path):
     write(tmp_path, "pyproject.toml", '[project]\nname = "x"\nversion = "1.2.3"\n')
     assert check_repository(tmp_path) == []
+
+
+def test_course_version_is_consistent():
+    assert (REPO / "CHANGELOG.md").exists()
+    assert check_version(REPO) == []
