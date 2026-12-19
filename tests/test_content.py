@@ -1,7 +1,7 @@
 import nbformat
 import pytest
 
-from introai.authoring.content import check_repository, main
+from introai.authoring.content import check_repository, check_version, main
 
 EN_SWITCH = "**English** | [Polski]({}.pl.md)\n\n"
 PL_SWITCH = "[English]({}.md) | **Polski**\n\n"
@@ -324,3 +324,155 @@ def test_lessons_without_a_task_need_no_limitations(tmp_path):
 
 def test_real_lessons_have_limitations():
     assert check_limitations(REPO) == []
+
+
+CHANGELOG_EN = "# Changelog\n\n## [1.2.3] - 2026-01-02\n\n- First.\n"
+CHANGELOG_PL = "# Dziennik zmian\n\n## [1.2.3] - 2026-01-02\n\n- Pierwsze.\n"
+README_EN = "# T\n\nVersion 1.2.3; see the [changelog](CHANGELOG.md).\n"
+README_PL = "# T\n\nWersja 1.2.3; zob. [dziennik zmian](CHANGELOG.pl.md).\n"
+
+
+def write_release(
+    root,
+    version="1.2.3",
+    en_changelog=CHANGELOG_EN,
+    pl_changelog=CHANGELOG_PL,
+    en_readme=README_EN,
+    pl_readme=README_PL,
+):
+    write(root, "pyproject.toml", f'[project]\nname = "x"\nversion = "{version}"\n')
+    write(root, "CHANGELOG.md", EN_SWITCH.format("CHANGELOG") + en_changelog)
+    write(root, "CHANGELOG.pl.md", PL_SWITCH.format("CHANGELOG") + pl_changelog)
+    write(root, "README.md", EN_SWITCH.format("README") + en_readme)
+    write(root, "README.pl.md", PL_SWITCH.format("README") + pl_readme)
+    return root
+
+
+def test_consistent_release_has_no_problems(tmp_path):
+    assert check_repository(write_release(tmp_path)) == []
+
+
+OLDER_EN = "\n## [1.2.2] - 2025-12-01\n\n- Older.\n"
+OLDER_PL = "\n## [1.2.2] - 2025-12-01\n\n- Starsze.\n"
+
+
+def two_releases(tmp_path, **kwargs):
+    en, pl = CHANGELOG_EN + OLDER_EN, CHANGELOG_PL + OLDER_PL
+    return write_release(tmp_path, en_changelog=en, pl_changelog=pl, **kwargs)
+
+
+def test_changelog_newest_release_must_match_pyproject(tmp_path):
+    problems = check_repository(two_releases(tmp_path, version="1.2.4"))
+    assert any(p.startswith("CHANGELOG.md:") and "1.2.3" in p and "1.2.4" in p for p in problems)
+
+
+def test_newest_of_several_releases_is_the_one_compared(tmp_path):
+    assert check_repository(two_releases(tmp_path)) == []
+
+
+def test_changelog_languages_list_the_same_dates(tmp_path):
+    pl = CHANGELOG_PL.replace("2026-01-02", "2026-01-03")
+    problems = check_repository(write_release(tmp_path, pl_changelog=pl))
+    assert "CHANGELOG.pl.md: releases differ from CHANGELOG.md" in problems
+
+
+def test_release_headings_in_code_fences_are_ignored(tmp_path):
+    fence = "```\n## [9.9.9] - 2030-01-01\n```\n\n"
+    en = CHANGELOG_EN.replace("## [1.2.3]", fence + "## [1.2.3]")
+    pl = CHANGELOG_PL.replace("## [1.2.3]", fence + "## [1.2.3]")
+    assert check_repository(write_release(tmp_path, en_changelog=en, pl_changelog=pl)) == []
+
+
+def test_changelog_links_in_code_fences_do_not_count(tmp_path):
+    readme = "# T\n\n```\nVersion 1.2.3; see the [changelog](CHANGELOG.md).\n```\n"
+    problems = check_repository(write_release(tmp_path, en_readme=readme))
+    assert "README.md: no link to CHANGELOG.md" in problems
+
+
+@pytest.mark.parametrize(
+    "heading",
+    ["## [1.2.4] \u2013 2026-02-01", "## 1.2.4 - 2026-02-01", "## [1.2.4]"],
+    ids=["en-dash", "no-brackets", "no-date"],
+)
+def test_changelog_headings_must_be_releases(tmp_path, heading):
+    en = CHANGELOG_EN.replace("## [1.2.3]", heading + "\n\n- New.\n\n## [1.2.3]")
+    pl = CHANGELOG_PL.replace("## [1.2.3]", heading + "\n\n- Nowe.\n\n## [1.2.3]")
+    problems = check_repository(write_release(tmp_path, en_changelog=en, pl_changelog=pl))
+    for name in ("CHANGELOG.md", "CHANGELOG.pl.md"):
+        assert any(p.startswith(f"{name}: '{heading}' is not a release heading") for p in problems)
+
+
+def test_changelog_releases_go_from_newest_to_oldest(tmp_path):
+    later_en, later_pl = (
+        "\n## [1.2.4] - 2026-02-01\n\n- Later.\n",
+        "\n## [1.2.4] - 2026-02-01\n\n- P.\n",
+    )
+    en, pl = CHANGELOG_EN + later_en, CHANGELOG_PL + later_pl
+    problems = check_repository(write_release(tmp_path, en_changelog=en, pl_changelog=pl))
+    assert "CHANGELOG.md: releases must go from newest to oldest" in problems
+
+
+def test_check_version_without_changelog(tmp_path):
+    write(tmp_path, "pyproject.toml", '[project]\nname = "x"\nversion = "1.2.3"\n')
+    assert check_version(tmp_path) == ["CHANGELOG.md: missing"]
+
+
+def test_changelog_without_release_heading(tmp_path):
+    body = "# Changes\n\n## Next\n"
+    problems = check_repository(write_release(tmp_path, en_changelog=body, pl_changelog=body))
+    assert any(p.startswith("CHANGELOG.md:") and "no release heading" in p for p in problems)
+
+
+def test_changelog_languages_list_the_same_releases(tmp_path):
+    two = CHANGELOG_EN + "\n## [1.2.2] - 2025-12-01\n\n- Older.\n"
+    problems = check_repository(write_release(tmp_path, en_changelog=two))
+    assert any(p.startswith("CHANGELOG.pl.md: releases differ") for p in problems)
+
+
+def test_unreleased_section_is_ignored(tmp_path):
+    en = CHANGELOG_EN.replace("## [1.2.3]", "## [Unreleased]\n\n- Soon.\n\n## [1.2.3]")
+    pl = CHANGELOG_PL.replace("## [1.2.3]", "## [Niewydane]\n\n- Wkrótce.\n\n## [1.2.3]")
+    assert check_repository(write_release(tmp_path, en_changelog=en, pl_changelog=pl)) == []
+
+
+@pytest.mark.parametrize(
+    ("key", "readme", "body"),
+    [
+        ("en_readme", "README.md", README_EN.replace("1.2.3", "1.2.2")),
+        ("pl_readme", "README.pl.md", README_PL.replace("1.2.3", "1.2.2")),
+        ("en_readme", "README.md", "# T\n\nVersion 1.2.3.\n\nSee the [changelog](CHANGELOG.md).\n"),
+        ("en_readme", "README.md", README_EN.replace("1.2.3", "11.2.3")),
+        ("en_readme", "README.md", README_EN.replace("1.2.3", "1.2.3.1")),
+    ],
+    ids=[
+        "en-old-version",
+        "pl-old-version",
+        "en-version-on-another-line",
+        "en-longer-major",
+        "en-extra-part",
+    ],
+)
+def test_readme_must_name_the_version_next_to_the_changelog_link(tmp_path, key, readme, body):
+    problems = check_repository(write_release(tmp_path, **{key: body}))
+    assert any(p.startswith(f"{readme}:") and "1.2.3" in p for p in problems)
+
+
+def test_readme_must_link_the_changelog(tmp_path):
+    problems = check_repository(write_release(tmp_path, en_readme="# T\n\nVersion 1.2.3.\n"))
+    assert "README.md: no link to CHANGELOG.md" in problems
+
+
+def test_missing_pyproject_version(tmp_path):
+    write_release(tmp_path)
+    write(tmp_path, "pyproject.toml", '[project]\nname = "x"\n')
+    assert "pyproject.toml: no [project] version" in check_repository(tmp_path)
+
+
+def test_no_changelog_means_no_version_check(tmp_path):
+    write(tmp_path, "pyproject.toml", '[project]\nname = "x"\nversion = "1.2.3"\n')
+    assert check_repository(tmp_path) == []
+
+
+def test_course_version_is_consistent():
+    assert (REPO / "CHANGELOG.md").exists()
+    assert check_version(REPO) == []

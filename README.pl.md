@@ -43,7 +43,7 @@ Każda lekcja to katalog w `modules/`, na przykład `modules/02_search/02_bfs_df
 4. Otwórz `experiments.pl.ipynb` i wykonaj eksperymenty. Przed uruchomieniem każdej komórki zapisz, czego się spodziewasz.
 5. Dopiero po własnej próbie porównaj się z rozwiązaniem w `solutions/`.
 
-Przechodzące testy oznaczają, że implementacja spełnia wymagania zadania. Nie są dowodem zrozumienia, dlatego każda lekcja opisuje też, czego jej testy nie sprawdzają.
+Przechodzące testy oznaczają, że implementacja spełnia wymagania zadania. Nie są dowodem zrozumienia, dlatego każda lekcja z zadaniem opisuje też, czego jej testy nie sprawdzają.
 
 ## Mapa kursu
 
@@ -52,6 +52,10 @@ Lekcje dzielą się na **core**, które tworzą ścieżkę minimalną, oraz **op
 ## Rozwiązania
 
 Rozwiązania wzorcowe są publiczne i leżą w katalogu [`solutions/`](solutions/README.pl.md). Zadania służą nauce, a nie ocenie. Najwięcej zyskasz, jeśli porównasz rozwiązanie wzorcowe z własną próbą, zamiast czytać je w jej miejsce.
+
+## Wersje
+
+Aktualna wersja kursu to 1.0.0. Każde wydanie ma tag, na przykład `v1.0.0`, a [dziennik zmian](CHANGELOG.pl.md) opisuje, co zmieniło się w każdym wydaniu i co oznaczają poszczególne liczby w numerze wersji. Gałąź `main` może zawierać zmiany wprowadzone po ostatnim wydaniu.
 
 ## Licencje
 
