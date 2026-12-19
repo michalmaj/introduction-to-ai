@@ -16,7 +16,11 @@ Rules (decision D-011):
 - every lesson with a ``task.py`` except the first one has a section on the limitations of
   its method: a heading (``##`` or ``###``) that starts with ``Ograniczenia`` /
   ``Limitations``, or ``## Własności i ograniczenia`` / ``## Properties and limitations``
-  (:func:`check_limitations`).
+  (:func:`check_limitations`);
+- when the repository has a ``CHANGELOG.md``, its newest release heading
+  (``## [X.Y.Z] - YYYY-MM-DD``) is the version in ``pyproject.toml``, ``CHANGELOG.pl.md``
+  lists the same releases, and each README names that version in a line that links to the
+  changelog of its language (:func:`check_version`).
 
 Hidden directories (``.git``, ``.github``, ``.venv`` ...), ``decisions/`` and
 ``__pycache__`` are not checked.
@@ -28,8 +32,9 @@ import argparse
 import json
 import os
 import re
+import tomllib
 from collections.abc import Iterator, Sequence
-from pathlib import Path
+from pathlib import Path, PurePosixPath
 from urllib.parse import unquote
 
 UNPAIRED_ALLOWED = frozenset({"LICENSE-CONTENT.md"})
@@ -37,6 +42,7 @@ _SKIPPED_DIRS = {"decisions", "__pycache__"}
 _LINK = re.compile(r"\[[^\]]*\]\(([^)\s]+)(?:\s+\"[^\"]*\")?\)")
 _INLINE_CODE = re.compile(r"`[^`]*`")
 _FENCE = re.compile(r"^\s*(```|~~~)")
+_RELEASE_HEADING = re.compile(r"^## \[(\d+\.\d+\.\d+)\] - (\d{4}-\d{2}-\d{2})$")
 
 
 def _files(repo_root: Path, suffix: str) -> Iterator[Path]:
@@ -260,6 +266,63 @@ def check_limitations(repo_root: Path) -> list[str]:
     return problems
 
 
+def _project_version(repo_root: Path) -> str | None:
+    path = repo_root / "pyproject.toml"
+    if not path.exists():
+        return None
+    with path.open("rb") as file:
+        version = tomllib.load(file).get("project", {}).get("version")
+    return version if isinstance(version, str) else None
+
+
+def _releases(path: Path) -> list[tuple[str, ...]]:
+    text = path.read_text(encoding="utf-8")
+    matches = (_RELEASE_HEADING.match(line.rstrip()) for line in _lines_outside_fences(text))
+    return [match.groups() for match in matches if match]
+
+
+def _links_to(line: str, name: str) -> bool:
+    for target in _LINK.findall(_INLINE_CODE.sub("", line)):
+        file_part = unquote(target.split("#", 1)[0])
+        if file_part and PurePosixPath(file_part) == PurePosixPath(name):
+            return True
+    return False
+
+
+def _names_version(line: str, version: str) -> bool:
+    return re.search(rf"(?<![\d.]){re.escape(version)}(?!\.?\d)", line) is not None
+
+
+def check_version(repo_root: Path) -> list[str]:
+    """Check that ``pyproject.toml``, both changelogs and both READMEs name the same version."""
+    repo_root = Path(repo_root)
+    version = _project_version(repo_root)
+    if version is None:
+        return ["pyproject.toml: no [project] version"]
+    problems: list[str] = []
+    releases = _releases(repo_root / "CHANGELOG.md")
+    if not releases:
+        problems.append("CHANGELOG.md: no release heading like '## [1.0.0] - 2026-12-19'")
+    elif releases[0][0] != version:
+        problems.append(
+            f"CHANGELOG.md: newest release is {releases[0][0]}, but pyproject.toml has {version}"
+        )
+    polish = repo_root / "CHANGELOG.pl.md"
+    if polish.exists() and _releases(polish) != releases:
+        problems.append("CHANGELOG.pl.md: releases differ from CHANGELOG.md")
+    for readme, changelog in (("README.md", "CHANGELOG.md"), ("README.pl.md", "CHANGELOG.pl.md")):
+        path = repo_root / readme
+        text = path.read_text(encoding="utf-8") if path.exists() else ""
+        linking = [line for line in _lines_outside_fences(text) if _links_to(line, changelog)]
+        if not linking:
+            problems.append(f"{readme}: no link to {changelog}")
+        elif not any(_names_version(line, version) for line in linking):
+            problems.append(
+                f"{readme}: the line that links to {changelog} must name version {version}"
+            )
+    return problems
+
+
 def check_repository(repo_root: Path) -> list[str]:
     """Return every content problem in the repository (empty list when clean)."""
     repo_root = Path(repo_root)
@@ -271,6 +334,8 @@ def check_repository(repo_root: Path) -> list[str]:
     if (repo_root / "course.toml").exists():
         problems += check_lesson_headers(repo_root)
         problems += check_limitations(repo_root)
+    if (repo_root / "CHANGELOG.md").exists():
+        problems += check_version(repo_root)
     return problems
 
 
