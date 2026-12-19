@@ -43,7 +43,7 @@ Every lesson is a directory under `modules/`, for example `modules/02_search/02_
 4. Open `experiments.ipynb` and run the experiments. Before running each cell, write down what you expect.
 5. Only after your own attempt, compare it with the solution in `solutions/`.
 
-Passing tests mean your implementation meets the task's requirements. They do not prove understanding, which is why every lesson also says what its tests do not check.
+Passing tests mean your implementation meets the task's requirements. They do not prove understanding, which is why every lesson with a task also says what its tests do not check.
 
 ## Course map
 
@@ -55,7 +55,7 @@ Reference solutions are public and live in [`solutions/`](solutions/README.md). 
 
 ## Versions
 
-The current version of the course is 1.0.0. Every release has a tag such as `v1.0.0`, and the [changelog](CHANGELOG.md) describes what changed in it and what each number in a version means. The `main` branch may contain corrections made after the last release.
+The current version of the course is 1.0.0. Every release has a tag such as `v1.0.0`, and the [changelog](CHANGELOG.md) describes what changed in each release and what each number in a version means. The `main` branch may contain changes made after the last release.
 
 ## Licenses
 
